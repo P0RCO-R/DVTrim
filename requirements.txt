@@ -1,0 +1,11 @@
+# DVTrim runtime dependencies for Python 3.
+# Install with: python3 -m pip install -r requirements.txt
+#
+# numpy       - array math for the Python reference pipeline and metadata handling.
+# vapoursynth - Python bindings and native core libraries. Install it into the
+#               same interpreter that runs your .vpy scripts.
+#
+# No version pins are enforced here. Building the C++ kernel needs no pip
+# package: it only uses the C++20 standard library and platform threads.
+numpy
+vapoursynth

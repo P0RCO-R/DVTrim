@@ -1,0 +1,41 @@
+# Native build artifacts
+*.dll
+*.so
+*.dylib
+*.pdb
+*.lib
+*.exp
+*.obj
+*.o
+*.ilk
+build/
+*.tmp
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Fixed LUT inputs: the only binary files tracked by git.
+# Everything else under dv_cm29_data/ stays local.
+dv_cm29_data/*
+!dv_cm29_data/builtin_lut_65.bin
+!dv_cm29_data/lutobj_0x300.bin
+
+# Other binary data is local only
+*.bin
+!dv_cm29_data/builtin_lut_65.bin
+!dv_cm29_data/lutobj_0x300.bin
+
+# Release output
+dist/
+
+# Local media and metadata (never tracked)
+*.mkv
+*.hevc
+*.264
+*.lwi
+*.ffindex
+L1.json
+L2.json
+RPU*.bin
+*.vpy
