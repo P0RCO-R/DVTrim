@@ -36,6 +36,10 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 `python3 -I -B tests/native/test_fixed.py` 独立复测 6 项通过。`scripts/gen_cm29_fixed.py --kobj <本地对象> --output <构建目录>/cm29_fixed_data.cpp` 对五份对象生成相同代码，验证 R08 四表及固定矩阵、标量和目标标志。篡改、缺失和截断会失败。C++ 编译后复核位模式（含 OETF 表中的特殊值）。生成物不入库，输入矩阵、偏置、T1/T2/T3 和动态常量不从固定数据读取。
 
+## C++ 标量颜色行
+
+`python3 -B tests/native/test_color.py <cm29_fixed_data.o>` 编译独立驱动并与仓库参考 `color_kernel_row` 对照。11 例逐样本一致，含 5 组各 50000 个随机左对齐 4:4:4 像素、非默认偏置与源 PQ、P3、非中性 L2 和黑白边界。颜色行接收 16 位左对齐输入，输出 10 位 4:4:4，显式 FMA、软件半精度最近偶数舍入。这里只验颜色核，未覆盖 L5、采样、整帧封装及 SIMD。
+
 ## 原生路径验收清单
 
 - 接口：仅接受 `(clip, rpu="RPU.bin")`，旧调用报错。
