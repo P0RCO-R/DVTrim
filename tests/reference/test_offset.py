@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Self-contained regression tests for CM 2.9 L2 trim_offset handling.
+
+Run with::
+
+    python3 -B tests/reference/test_offset.py
+
+The tests exercise ``compute_cm_params`` / ``build_tone_tables`` from the
+sibling ``dee_renderer_cm29.py`` only.  When the research assets
+(``dee_renderer_cm29/assets``) are available, the computed CM parameter blocks
+are additionally compared bit-for-bit against the captured official blocks.
+"""
+from __future__ import annotations
+
+import math
+import os
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import dee_renderer_cm29 as D  # noqa: E402
+
+
+def _find_assets():
+    env = os.environ.get("DVTRIM_KOBJ")
+    candidates = []
+    if env:
+        candidates.append(Path(env).parent)
+    for base in (HERE, *HERE.parents):
+        candidates.append(base / "dee_renderer_cm29" / "assets")
+        candidates.append(base / "DVTrim" / "dee_renderer_cm29" / "assets")
+    for cand in candidates:
+        if (cand / "kobj_baseline.bin").is_file() and (cand / "rpu_l2_neutral.bin").is_file():
+            return cand
+    return None
+
+
+ASSETS = _find_assets()
+L1 = (0, 1229, 3079)
+SRC_MIN, SRC_MAX = 7, 3079
+
+
+def _trims(offset, slope=2048, power=2048, sat=2048):
+    return {
+        "trim_slope": slope,
+        "trim_offset": offset,
+        "trim_power": power,
+        "trim_chroma_weight": 2048,
+        "trim_saturation_gain": sat,
+        "ms_weight": 2048,
+    }
+
+
+class OffsetCurveTests(unittest.TestCase):
+    def test_finite_curve_across_offsets(self):
+        for off in (0, 1, 27, 28, 29, 30, 1042, 2047, 2048, 2049, 3061, 4066, 4067):
+            p = D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(off))
+            self.assertEqual(len(p.t1_coef), 13)
+            for v in p.t1_coef:
+                self.assertTrue(math.isfinite(float(v)), (off, p.t1_coef))
+            for v in p.curve2:
+                self.assertTrue(math.isfinite(float(v)), (off, p.curve2))
+            t1, t2, t3 = D.build_tone_tables(p)
+            for name, tab in (("t1", t1), ("t2", t2), ("t3", t3)):
+                self.assertTrue(np.all(np.isfinite(tab)), (off, name))
+
+    def test_top_control_point_at_domain_end(self):
+        # For offset 0 the trimmed curve at S[2]=0.7519 is below TPQ0 while
+        # trimmed(1.0) is above it: the T1 spline must reach the latter, not
+        # collapse to a constant (official output is non-constant there).
+        p = D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(0))
+        t1, _, _ = D.build_tone_tables(p)
+        self.assertGreater(float(t1.max()), float(t1.min()))
+        self.assertTrue(0.04 < float(t1.max()) < 0.06, float(t1.max()))
+
+    def test_degenerate_curve_raises_valueerror_with_params(self):
+        for off in (4068, 4094, 4095):
+            with self.assertRaises(ValueError) as cm:
+                D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(off))
+            msg = str(cm.exception)
+            self.assertIn("trim_offset", msg)
+            self.assertIn(str(off), msg)
+
+    def test_non_finite_inputs_raise_valueerror(self):
+        bad = [
+            ((0, float("nan"), 3079), SRC_MIN, SRC_MAX, _trims(2048)),
+            ((0, 1229, 3079), float("inf"), SRC_MAX, _trims(2048)),
+            ((0, 1229, 3079), SRC_MIN, SRC_MAX, _trims(2048, slope=float("nan"))),
+            ((0, 1229, 3079), 0, 0, _trims(2048)),
+        ]
+        for l1, smin, smax, tr in bad:
+            with self.assertRaises(ValueError):
+                D.compute_cm_params(l1, smin, smax, tr)
+
+    def test_zero_source_min_pq_generates_finite_tables(self):
+        # R12-verified source_min_pq=0 must be accepted and yield finite tables.
+        p = D.compute_cm_params(L1, 0, SRC_MAX, _trims(2048))
+        self.assertEqual(len(p.t1_coef), 13)
+        for v in (*p.t1_coef, *p.curve2):
+            self.assertTrue(math.isfinite(float(v)), v)
+        t1, t2, t3 = D.build_tone_tables(p)
+        for name, tab in (("t1", t1), ("t2", t2), ("t3", t3)):
+            self.assertTrue(np.all(np.isfinite(tab)), name)
+
+    def test_source_pq_endpoint_validation(self):
+        # Equal, reversed, negative and overflow endpoints must raise ValueError.
+        for name, smin, smax in (
+            ("equal", 7, 7),
+            ("reversed", 3079, 7),
+            ("negative_min", -1, 3079),
+            ("overflow_max", 7, 4096),
+        ):
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError) as cm:
+                    D.compute_cm_params(L1, smin, smax, _trims(2048))
+                msg = str(cm.exception)
+                self.assertIn("source_min_pq", msg)
+                self.assertIn("source_max_pq", msg)
+                self.assertIn(str(smin), msg)
+                self.assertIn(str(smax), msg)
+
+    def test_upper_source_endpoint_sampled(self):
+        # Upper endpoint 4095 is sampled verification only, not a claim over
+        # the full source-endpoint range.
+        p = D.compute_cm_params(L1, SRC_MIN, 4095, _trims(2048))
+        t1, t2, t3 = D.build_tone_tables(p)
+        for name, tab in (("t1", t1), ("t2", t2), ("t3", t3)):
+            self.assertTrue(np.all(np.isfinite(tab)), name)
+
+    @unittest.skipIf(ASSETS is None, "research assets not found")
+    def test_captured_blocks_match(self):
+        for name, rpu_name in (
+            ("baseline", "rpu_l2_neutral.bin"),
+            ("l2", "rpu_l2.bin"),
+            ("extra_l2", "rpu_extra_l2.bin"),
+            ("extra_l1", "rpu_extra_l1.bin"),
+        ):
+            cap = D.CM29Params.from_capture(ASSETS / ("cmparams_%s.bin" % name))
+            rpu = D.load_rpu(ASSETS / rpu_name)[0]
+            got = D.compute_cm_params(rpu.l1_codes, rpu.source_min_pq, rpu.source_max_pq, rpu.trims)
+            a = np.asarray(cap.t1_coef, dtype=np.float32)
+            b = np.asarray(got.t1_coef, dtype=np.float32)
+            self.assertTrue(np.array_equal(a, b), (name, "t1_coef", a, b))
+            ca = np.asarray(cap.curve2, dtype=np.float32)
+            cb = np.asarray(got.curve2, dtype=np.float32)
+            # The captured reference stores a ~4e-14 rounding artefact in
+            # curve2 cubic2 for non-neutral L2; all other entries match.
+            self.assertTrue(np.array_equal(ca[:12], cb[:12]), (name, "curve2", ca, cb))
+            self.assertLessEqual(abs(float(ca[12]) - float(cb[12])), 1e-12)
+            for field in ("luma_min", "luma_slope", "chroma_min", "chroma_slope", "sat_gain"):
+                self.assertEqual(float(getattr(cap, field)), float(getattr(got, field)), (name, field))
+
+
+if __name__ == "__main__":
+    unittest.main()

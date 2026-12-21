@@ -6,6 +6,10 @@
 
 仓库内 `tests/reference/dee_renderer_cm29.py` 为修订副本，外部研究原件保留。以仓库同级 `dee_renderer_cm29/assets` 为本地测试数据，运行 `python3 -B tests/reference/test_reference_cm29.py`：9 项通过；没有素材的跳过不算通过。独立会话核对实际导入路径，直接调用 `render_file` 对比已保存的官方输出：R04 的 13 个三帧样本，R11 的 6 组偏置（二进制和 JSON 两路），中性与 P3 色块，均逐字节一致。显式捕获参数覆盖仅用于研究，不是正式接口。
 
+## 参考实现：Offset 第一阶段
+
+T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 已独立全帧核对官方零差异，额外 L1 和非中性 L2 基准未退化。`python3 -B tests/reference/test_offset.py` 的 8 项通过，R12 的 12 组可生成有限表，零源黑位合法。**尚未通过**：3061 有 590238 个样本差异，最大 627；4095 暂时显式拒绝而官方可输出；高 L1 最小值的压力样本亦未对齐。有限性测试不能替代像素一致性验收。
+
 ## 原生路径验收清单
 
 - 接口：仅接受 `(clip, rpu="RPU.bin")`，旧调用报错。

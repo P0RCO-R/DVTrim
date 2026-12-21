@@ -992,16 +992,59 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
     tools/dump_cm_params.py: it reproduces the CM setup 0xb51ac0 for the
     CM 2.9 L2-only sdr_100_10 path.
     """
-    s_min, s_mid, s_max = [float(v) / 4095.0 for v in l1_codes]
-    spq0 = float(source_min_pq) / 4095.0
-    spq1 = float(source_max_pq) / 4095.0
-    tpq0 = _cm_pq_oetf_nits(tmin_nits)
-    tpq1 = _cm_pq_oetf_nits(tmax_nits)
-
-    slope = float(trims.get("trim_slope", 2048)) / 4096.0 + 0.5
-    offset = float(trims.get("trim_offset", 2048)) / 4096.0 - 0.5
-    power = float(trims.get("trim_power", 2048)) / 4096.0 + 0.5
-    sat_gain = float(trims.get("trim_saturation_gain", 2048)) / 4096.0 + 0.5
+    l1_vals = tuple(float(v) for v in l1_codes)
+    if len(l1_vals) != 3 or any(not math.isfinite(v) for v in l1_vals):
+        raise ValueError(
+            "compute_cm_params: non-finite or malformed L1 codes %r "
+            "(source_min_pq=%r, source_max_pq=%r, trims=%r)"
+            % (l1_codes, source_min_pq, source_max_pq, trims)
+        )
+    try:
+        src_min = float(source_min_pq)
+        src_max = float(source_max_pq)
+        tmin_n = float(tmin_nits)
+        tmax_n = float(tmax_nits)
+        slope = float(trims.get("trim_slope", 2048)) / 4096.0 + 0.5
+        offset = float(trims.get("trim_offset", 2048)) / 4096.0 - 0.5
+        power = float(trims.get("trim_power", 2048)) / 4096.0 + 0.5
+        sat_gain = float(trims.get("trim_saturation_gain", 2048)) / 4096.0 + 0.5
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "compute_cm_params: non-numeric metadata %r "
+            "(l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r)"
+            % (exc, l1_codes, source_min_pq, source_max_pq, trims)
+        ) from exc
+    for _name, _val in (("source_min_pq", src_min), ("source_max_pq", src_max),
+                        ("tmin_nits", tmin_n), ("tmax_nits", tmax_n),
+                        ("trim_slope", slope), ("trim_offset", offset),
+                        ("trim_power", power), ("trim_saturation_gain", sat_gain)):
+        if not math.isfinite(_val):
+            raise ValueError(
+                "compute_cm_params: non-finite %s=%r "
+                "(l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r)"
+                % (_name, _val, l1_codes, source_min_pq, source_max_pq, trims)
+            )
+    # Source PQ endpoints: 0 <= source_min_pq < source_max_pq <= 4095.
+    # source_min_pq=0 is valid (R12-verified); the 4095 upper endpoint is
+    # sampled verification only, not a claim over the full range.
+    if not (0.0 <= src_min < src_max <= 4095.0):
+        raise ValueError(
+            "compute_cm_params: invalid source PQ endpoints "
+            "source_min_pq=%r, source_max_pq=%r (require 0 <= source_min_pq < "
+            "source_max_pq <= 4095; l1_codes=%r, trims=%r)"
+            % (source_min_pq, source_max_pq, l1_codes, trims)
+        )
+    if tmin_n <= 0.0 or tmax_n <= tmin_n:
+        raise ValueError(
+            "compute_cm_params: degenerate target PQ range tmin_nits=%r, tmax_nits=%r "
+            "(l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r)"
+            % (tmin_nits, tmax_nits, l1_codes, source_min_pq, source_max_pq, trims)
+        )
+    s_min, s_mid, s_max = [v / 4095.0 for v in l1_vals]
+    spq0 = src_min / 4095.0
+    spq1 = src_max / 4095.0
+    tpq0 = _cm_pq_oetf_nits(tmin_n)
+    tpq1 = _cm_pq_oetf_nits(tmax_n)
 
     # 1) DVTrim-style control points and base curve.
     r = math.sqrt((tpq0 + tpq1) / (spq0 + spq1))
@@ -1017,15 +1060,32 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
     TMid = min(max(s_mid - delta, TMin), TMax)
     c1, c2, c3 = _cm_solve_rat([s_min, s_mid, s_max], [TMin, TMid, TMax], SoR)
 
-    # 2) L2-trimmed target control points T' = clamp(trimmed(S), TPQ0, TPQ1).
-    tp = []
-    for s in (s_min, s_mid, s_max):
-        v = _cm_trim(s, c1, c2, c3, SoR, slope, offset, power)
-        tp.append(min(max(v, tpq0), tpq1))
+    # 2) L2-trimmed target control points T' = clamp(trimmed(x), TPQ0, TPQ1).
+    #    The top control point is the trimmed curve evaluated at the end of
+    #    the curve domain (x = 1.0), not at the L1 max code S[2]: the official
+    #    renderer's T1 table reaches the trimmed value at I = 1.0, which
+    #    differs from trimmed(S[2]) whenever trimmed(1.0) stays below TPQ1
+    #    (verified on official outputs for trim_offset 0..2049; for the
+    #    captured non-neutral L2/extra-L1/L2 cases trimmed(1.0) clamps to
+    #    TPQ1, identical to clamped trimmed(S[2])).
+    def _clamp_tp(v):
+        return min(max(v, tpq0), tpq1)
+
+    tp = [
+        _clamp_tp(_cm_trim(s_min, c1, c2, c3, SoR, slope, offset, power)),
+        _clamp_tp(_cm_trim(s_mid, c1, c2, c3, SoR, slope, offset, power)),
+        _clamp_tp(_cm_trim(1.0, c1, c2, c3, SoR, slope, offset, power)),
+    ]
     t_min_p, t_mid_p, t_max_p = tp
 
     # 3) T1 piecewise-cubic knots/values/slopes.
     rng = t_max_p - t_min_p
+    if rng <= 0.0:
+        raise ValueError(
+            "compute_cm_params: degenerate CM tone curve (TMax' <= TMin') for "
+            "l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r, "
+            "trimmed control points T'=%r" % (l1_codes, source_min_pq, source_max_pq, trims, tp)
+        )
     c0 = t_min_p + 0.05 * rng
     c2v = t_min_p + 0.97 * rng
     rr = rng / 0.9
@@ -1036,22 +1096,37 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
     else:
         f1 = 0.35 - 0.8 * (rr - 1.0) ** 3
     c1v = c0 + f1 * (c2v - c0)
-    x0 = _cm_inv(c0, c1, c2, c3, SoR, slope, offset, power)
-    x1 = _cm_inv(c1v, c1, c2, c3, SoR, slope, offset, power)
-    x2 = _cm_inv(c2v, c1, c2, c3, SoR, slope, offset, power)
-    D = rng / 1024.0
-    lin1 = D / (_cm_inv(c0 + D, c1, c2, c3, SoR, slope, offset, power) - x0)
-    lin2 = D / (_cm_inv(c1v + D, c1, c2, c3, SoR, slope, offset, power) - x1)
-    lin3 = (t_max_p - c2v) / (_cm_inv(t_max_p, c1, c2, c3, SoR, slope, offset, power) - x2)
-    h = x1 - x0
-    k = x2 - x1
-    L1f = float(F32(lin1))
-    L2f = float(F32(lin2))
-    L3f = float(F32(lin3))
-    quad1 = (-3.0 * (c0 - c1v) / h - 2.0 * L1f - L2f) / h
-    cubic1 = (L1f + 2.0 * (c0 - c1v) / h + L2f) / (h * h)
-    quad2 = (-3.0 * (c1v - c2v) / k - 2.0 * L2f - L3f) / k
-    cubic2 = (2.0 * (c1v - c2v) / k + L2f + L3f) / (k * k)
+    try:
+        x0 = _cm_inv(c0, c1, c2, c3, SoR, slope, offset, power)
+        x1 = _cm_inv(c1v, c1, c2, c3, SoR, slope, offset, power)
+        x2 = _cm_inv(c2v, c1, c2, c3, SoR, slope, offset, power)
+        D = rng / 1024.0
+        lin1 = D / (_cm_inv(c0 + D, c1, c2, c3, SoR, slope, offset, power) - x0)
+        lin2 = D / (_cm_inv(c1v + D, c1, c2, c3, SoR, slope, offset, power) - x1)
+        lin3 = (t_max_p - c2v) / (_cm_inv(t_max_p, c1, c2, c3, SoR, slope, offset, power) - x2)
+        h = x1 - x0
+        k = x2 - x1
+        L1f = float(F32(lin1))
+        L2f = float(F32(lin2))
+        L3f = float(F32(lin3))
+        quad1 = (-3.0 * (c0 - c1v) / h - 2.0 * L1f - L2f) / h
+        cubic1 = (L1f + 2.0 * (c0 - c1v) / h + L2f) / (h * h)
+        quad2 = (-3.0 * (c1v - c2v) / k - 2.0 * L2f - L3f) / k
+        cubic2 = (2.0 * (c1v - c2v) / k + L2f + L3f) / (k * k)
+    except ZeroDivisionError as exc:
+        raise ValueError(
+            "compute_cm_params: degenerate CM curve (zero knot spacing) for "
+            "l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r, "
+            "trimmed control points T'=%r" % (l1_codes, source_min_pq, source_max_pq, trims, tp)
+        ) from exc
+    if not all(math.isfinite(float(v)) for v in (x0, x1, x2, c0, c1v, c2v,
+                                                 lin1, lin2, lin3,
+                                                 quad1, cubic1, quad2, cubic2)):
+        raise ValueError(
+            "compute_cm_params: non-finite CM curve coefficients for "
+            "l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r, "
+            "trimmed control points T'=%r" % (l1_codes, source_min_pq, source_max_pq, trims, tp)
+        )
 
     # 4) Tone constants from the source/target radial IPT values.
     src_nits = max(5.0, _cm_pq_eotf_code(min(x2, 1.0)))
