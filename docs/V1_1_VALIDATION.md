@@ -14,6 +14,12 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 `python3 -B tests/reference/test_native12.py` 独立验收 12 项通过。色度渐变的 10 位样本扩位后从 `render_frame_12bit` 输入，与官方 10 位输出零差异。仅在扩位后的 U 加 1，604800 个样本变化（最大 8），与 R02 实验一致。支持偶数尺寸并不意味着 R07 的右缘差异已解决。
 
+## C++ 动态表（独立模块，尚未接入 VS）
+
+从仓库根目录构建：`g++ -std=c++20 -O3 -mavx2 -ffp-contract=off -fno-fast-math -Isrc tests/native/test_tables.cpp src/cm29_tables.cpp -o /tmp/test_tables`。159 项通过，独立探针另验 50 项（含多目标乱序、局部无 2081、重复目标、非有限输入与转换溢出）。
+
+与 Python 逐表和常量对照 5045 例：4452 例逐位一致、582 例双方拒绝、8 例 Python 产生非有限系数而 C++ 拒绝、3 例病态线性系统存在有限数值差异。已测常规 RPU、R12 和可计算的 Offset 扫描对齐参考，**不表示官方高 Offset 差异已解决**。保留非有限值拒绝；近奇异解须继续用官方输出裁定，不为追随某一 LAPACK 版本而放宽误差。
+
 ## 原生路径验收清单
 
 - 接口：仅接受 `(clip, rpu="RPU.bin")`，旧调用报错。
