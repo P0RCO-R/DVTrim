@@ -20,6 +20,12 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 与 Python 逐表和常量对照 5045 例：4452 例逐位一致、582 例双方拒绝、8 例 Python 产生非有限系数而 C++ 拒绝、3 例病态线性系统存在有限数值差异。已测常规 RPU、R12 和可计算的 Offset 扫描对齐参考，**不表示官方高 Offset 差异已解决**。保留非有限值拒绝；近奇异解须继续用官方输出裁定，不为追随某一 LAPACK 版本而放宽误差。
 
+## libdovi 与 RPU 时间线（独立模块）
+
+使用锁定的 `dolby_vision` 3.3.2 crate 构建 Rust 静态库，C++ 逐 NAL 调用扁平接口，不要求安装 dovi_tool。独立重建 `cargo build --offline --locked --release`，直链 `test_rpu.cpp`，配置 `DVTRIM_RPU_ASSETS_DIR`、`DVTRIM_R04_RPU_DIR` 和 `DVTRIM_R05_RPU_DIR` 后 141 项通过。合成测试包括 CRC、重复目标、动态 L5、空 NAL、尾帧补齐。
+
+初版另以两份真实 RPU 各取 191201 帧，与导出记录逐帧核对 L1/L2/L5 零差异，各 190 帧缺 2081。后续修订仅验证视频使用的前缀：被忽略尾部既不触发解析错误，也不能满足整片 2081 要求。独立与压缩 DM 缺 L1 均报帧号，避免以全零 L1 建表。无 DM 时使用前帧完整状态；压缩 DM 仅继承基础矩阵、偏置和源字段。空 NAL 不视作视频末尾，避免后续错位。
+
 ## 原生路径验收清单
 
 - 接口：仅接受 `(clip, rpu="RPU.bin")`，旧调用报错。
