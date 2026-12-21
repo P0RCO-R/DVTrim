@@ -1,0 +1,114 @@
+#pragma once
+
+// DVTrim 1.1 native core: CM 2.9 frame renderer (YUV420P12 -> YUV420P16).
+//
+// Pipeline of render_frame_12to16 (docs/V1_1_DECISIONS.md R02/R06/R07):
+//   1. Y12 is shifted left by 4 into the 16-bit intermediate (<<4, R02).
+//   2. U12/V12 enter the integer 4:2:0 -> 4:4:4 upsampler directly, without
+//      a >>2 truncation (R02).  Vertical first: even rows are
+//      (3a + prev + 2) >> 2 (row 0 passes through), odd rows are
+//      (3a + next + 2) >> 2 with the last row replicated.  Horizontal next:
+//      even columns pass through; odd columns use the 8-tap half-band
+//      [22,94,-524,2456,2456,-524,94,22] at (k-3..k+4) with edge column
+//      replication, (acc + 2048) >> 12, clamped to [0, 4095].  The result is
+//      then shifted left by 4 into the 16-bit left-justified 4:4:4 input of
+//      the colour kernel (R06).
+//   3. Each full-width row is processed by a colour row function (default
+//      color_row_scalar from cm29_color.hpp; injectable for a future AVX2
+//      row kernel), producing 10-bit 4:4:4 Y/U/V codes.
+//   4. U/V 4:4:4 -> 4:2:0: horizontal 9-tap [11,47,-262,1228,2048,1228,
+//      -262,47,11] at (2k-7,2k-5,2k-3,2k-1,2k,2k+1,2k+3,2k+5,2k+7) with edge
+//      column replication, arithmetic >>12 (truncation), clamped to
+//      [0,1023]; then vertical 12-tap [2,6,-16,-30,69,225,225,69,-30,-16,
+//      6,2] at rows (2r-5..2r+6) with edge row replication, (+256)>>9,
+//      clamped to [0,1023] (R06).
+//   5. All three output planes are shifted left by 6 (<<6) into YUV420P16.
+//
+// Memory: no full-frame intermediate is allocated.  Only width-sized row
+// buffers and 12-row ring buffers for the vertical chroma decimation are
+// used; output rows are written in place as soon as their window completes.
+//
+// Sizes: any even width/height >= 2 is accepted, including 2x2 (R07).  Edges
+// are handled by sample replication inside the filters.  Input padding is
+// never read and output padding beyond the active samples of a row is never
+// written.  Non-multiple-of-8 widths use the same scalar formulas as the
+// Python reference; the official renderer's right-edge difference described
+// in R07 is not reproduced and not claimed.
+//
+// L5: not implemented here.  An explicit L5 active area (frame.has_l5) with
+// all four offsets zero is equivalent to no margins and is accepted.  A
+// non-zero L5 offset is reserved for a later module and rejected with
+// std::invalid_argument.  When frame.has_l5 is false, frame.l5 is ignored.
+//
+// Floating point: the whole frame runs under ScopedFpEnv (round-to-nearest-
+// even, FTZ/DAZ off; caller's environment restored on exit or exception).
+// Compile with -ffp-contract=off -fno-fast-math.
+//
+// Errors are reported with std::invalid_argument (no silent fallback).
+
+#include <cstddef>
+#include <cstdint>
+
+#include "cm29_color.hpp"
+#include "cm29_types.hpp"
+
+namespace dvtrim::cm29 {
+
+// One YUV420P12 input frame.  Plane values must be in [0, 4095]; each plane
+// is row-major with its own byte stride between consecutive rows.  Every
+// plane pointer must be 2-byte aligned and every stride must be an even byte
+// count (>= width*2 for Y, >= (width/2)*2 for U/V) such that (rows - 1) *
+// stride + active row bytes does not overflow std::size_t.
+struct FrameInput {
+    const std::uint16_t *y = nullptr;  // height rows of width samples
+    const std::uint16_t *u = nullptr;  // height/2 rows of width/2 samples
+    const std::uint16_t *v = nullptr;  // height/2 rows of width/2 samples
+    std::size_t y_stride = 0;          // bytes
+    std::size_t u_stride = 0;          // bytes
+    std::size_t v_stride = 0;          // bytes
+};
+
+// One YUV420P16 output frame (10-bit codes << 6, low 6 bits zero).  Each
+// plane has its own byte stride; pointers must be 2-byte aligned and strides
+// must be even byte counts (>= width*2 for Y, >= (width/2)*2 for U/V) with
+// no row*stride overflow; only the active samples of each row are written.
+struct FrameOutput {
+    std::uint16_t *y = nullptr;  // height rows of width samples
+    std::uint16_t *u = nullptr;  // height/2 rows of width/2 samples
+    std::uint16_t *v = nullptr;  // height/2 rows of width/2 samples
+    std::size_t y_stride = 0;    // bytes
+    std::size_t u_stride = 0;    // bytes
+    std::size_t v_stride = 0;    // bytes
+};
+
+// Colour row function contract: processes `width` 16-bit left-justified
+// 4:4:4 samples per plane and writes `width` 10-bit (0..1023) codes per
+// plane.  color_row_scalar satisfies it; an AVX2 row kernel may be injected.
+using ColorRowFn = void (*)(const ColorTransform &ct, const ToneTables &tables,
+                            const std::uint16_t *y, const std::uint16_t *u,
+                            const std::uint16_t *v, std::uint16_t *yo,
+                            std::uint16_t *uo, std::uint16_t *vo, std::size_t width);
+
+// Render one native 12-bit YUV420P12 frame into YUV420P16.
+//
+//   width, height : even and >= 2 (minimum 2x2), each <= INT_MAX.
+//   in, out       : three 2-byte-aligned plane pointers and independent
+//                   even-byte strides without row*stride overflow.
+//   frame         : per-frame RPU metadata; ColorTransform (matrices and
+//                   input bias, R11) is built from it.  frame.has_l5 with all
+//                   four L5 offsets zero is accepted (equivalent to no
+//                   margins); a non-zero L5 offset is rejected (reserved for
+//                   a later module).
+//   tables        : dynamic T1/T2/T3 and tone constants for this frame.
+//   color_row     : row kernel; nullptr selects color_row_scalar.
+// Throws std::invalid_argument on invalid dimensions (including values above
+// INT_MAX), null or misaligned pointers, odd or too-small strides, row*stride
+// overflow, input samples outside [0, 4095], or a non-zero L5 active area;
+// exceptions from select_trims and the colour row function propagate
+// unchanged.  The caller's floating-point environment is restored in all
+// cases.
+void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput &in,
+                         const FrameOutput &out, const FrameMetadata &frame,
+                         const ToneTables &tables, ColorRowFn color_row = nullptr);
+
+}  // namespace dvtrim::cm29
