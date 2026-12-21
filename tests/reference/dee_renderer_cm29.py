@@ -135,9 +135,11 @@ __all__ = [
     "parse_rpu_file",
     "parse_rpu_bytes",
     "upsample_chroma_420_to_444",
+    "upsample_chroma_420_to_444_12bit",
     "downsample_chroma_444_to_420",
     "color_kernel_row",
     "render_frame",
+    "render_frame_12bit",
     "render_file",
 ]
 
@@ -1400,20 +1402,22 @@ _DOWN_V = np.array([2, 6, -16, -30, 69, 225, 225, 69, -30, -16, 6, 2], dtype=I64
 _DOWN_V_OFF = np.arange(-5, 7, dtype=I64)
 
 
-def upsample_chroma_420_to_444(u10):
-    """Exact 0xb63be0 chroma path: 10-bit 4:2:0 -> 16-bit left-justified 4:4:4.
+def _validate_chroma_plane(plane, max_value, label):
+    """Validate one 4:2:0 chroma plane and return it as int64."""
+    a = np.asarray(plane)
+    if a.ndim != 2:
+        raise ValueError("%s chroma plane must be 2-D" % label)
+    if a.dtype == np.bool_ or not np.issubdtype(a.dtype, np.integer):
+        raise ValueError("%s chroma plane must have an integer dtype" % label)
+    if a.size == 0:
+        raise ValueError("%s chroma plane must not be empty" % label)
+    if int(a.min()) < 0 or int(a.max()) > max_value:
+        raise ValueError("%s chroma plane values must be in [0, %d]" % (label, max_value))
+    return a.astype(I64)
 
-    Input: uint16/uint10 plane (Hc, Wc).  Output: uint16 (2*Hc, 2*Wc).
-    Values are first shifted to the internal 12-bit domain (<<2); a vertical
-    2-tap (3a+b+2)>>2 produces the even/odd rows, then a horizontal 8-tap
-    half-band [22,94,-524,2456,2456,-524,94,22]@(k-3..k+4) with +2048>>12 and
-    clamp [0,4095] produces the odd columns; even columns are passed through.
-    The result is shifted to 16-bit left-justified (<<4).
-    """
-    u10 = np.asarray(u10)
-    if u10.ndim != 2:
-        raise ValueError("chroma plane must be 2-D")
-    u12 = u10.astype(I64) << 2
+
+def _upsample_chroma_12bit_i64(u12):
+    """Native 12-bit 4:2:0 -> 16-bit left-justified 4:4:4 (validated int64)."""
     hc, wc = u12.shape
     v = np.empty((2 * hc, wc), dtype=I64)
     v[0] = u12[0]
@@ -1430,6 +1434,31 @@ def upsample_chroma_420_to_444(u10):
         acc += w * v[:, np.clip(cols + o, 0, wc - 1)]
     out[:, 1::2] = np.clip((acc + 2048) >> 12, 0, 4095)
     return (out << 4).astype(U16)
+
+
+def upsample_chroma_420_to_444_12bit(u12):
+    """Exact 0xb63be0 chroma path: native 12-bit 4:2:0 -> 16-bit 4:4:4.
+
+    Input: integer plane (Hc, Wc) with values in [0, 4095] (R02: no <<2
+    expansion).  Output: uint16 (2*Hc, 2*Wc), 16-bit left-justified (<<4).
+    A vertical 2-tap (3a+b+2)>>2 produces the even/odd rows, then a horizontal
+    8-tap half-band [22,94,-524,2456,2456,-524,94,22]@(k-3..k+4) with
+    +2048>>12 and clamp [0,4095] produces the odd columns; even columns are
+    passed through.  All edges are clamped, so 1x1 (a 2x2 frame) is valid.
+    """
+    return _upsample_chroma_12bit_i64(_validate_chroma_plane(u12, 4095, "12-bit"))
+
+
+def upsample_chroma_420_to_444(u10):
+    """Exact 0xb63be0 chroma path: 10-bit 4:2:0 -> 16-bit left-justified 4:4:4.
+
+    Input: uint16/uint10 plane (Hc, Wc) with values in [0, 1023].  Output:
+    uint16 (2*Hc, 2*Wc).  Values are first shifted to the internal 12-bit
+    domain (<<2) and then passed through the same core as
+    :func:`upsample_chroma_420_to_444_12bit`.
+    """
+    a = _validate_chroma_plane(u10, 1023, "10-bit")
+    return _upsample_chroma_12bit_i64(a << 2)
 
 
 def downsample_chroma_444_to_420(u444):
@@ -1678,24 +1707,42 @@ def color_kernel_row(Y16, U16, V16, t: KernelTables):
 # Frame / file level
 # ---------------------------------------------------------------------------
 
-def render_frame(y10, u10, v10, rpu: RpuFrame, tables: KernelTables):
-    """Render one YUV420P10 frame to (Y, U, V) 10-bit arrays.
+def _validate_luma_plane(plane, max_value, label):
+    """Validate a 4:2:0 luma plane (even size, at least 2x2) -> int64."""
+    a = np.asarray(plane)
+    if a.ndim != 2:
+        raise ValueError("%s luma plane must be 2-D" % label)
+    if a.dtype == np.bool_ or not np.issubdtype(a.dtype, np.integer):
+        raise ValueError("%s luma plane must have an integer dtype" % label)
+    if a.size == 0:
+        raise ValueError("%s luma plane must not be empty" % label)
+    h, w = a.shape
+    if h < 2 or w < 2:
+        raise ValueError("%s frame must be at least 2x2, got %dx%d" % (label, w, h))
+    if (h % 2) or (w % 2):
+        raise ValueError("%s frame width and height must be even, got %dx%d" % (label, w, h))
+    if int(a.min()) < 0 or int(a.max()) > max_value:
+        raise ValueError("%s luma plane values must be in [0, %d]" % (label, max_value))
+    return a.astype(I64)
 
-    ``tables`` must already carry the RPU-derived matrices for *rpu*
-    (see :meth:`KernelTables.with_rpu`).  The L1/L2-derived T1/T2/T3 tables
-    and the five L2 tone constants come from the kernel-object dump.
-    """
-    y10 = np.asarray(y10)
-    u10 = np.asarray(u10)
-    v10 = np.asarray(v10)
-    h, w = y10.shape
-    if u10.shape != (h // 2, w // 2) or v10.shape != (h // 2, w // 2):
-        raise ValueError("expected YUV420P10 planes")
-    if w % 8:
-        raise ValueError("width must be a multiple of 8 for the AVX2 kernel path")
-    y16 = (y10.astype(U16) << 6)
-    u16 = upsample_chroma_420_to_444(u10)
-    v16 = upsample_chroma_420_to_444(v10)
+
+def _validate_frame_planes(y, u, v, max_value, label):
+    """Validate one 4:2:0 frame of integer planes -> (y, u, v) int64."""
+    y = _validate_luma_plane(y, max_value, label)
+    u = _validate_chroma_plane(u, max_value, label)
+    v = _validate_chroma_plane(v, max_value, label)
+    h, w = y.shape
+    if u.shape != (h // 2, w // 2) or v.shape != (h // 2, w // 2):
+        raise ValueError("%s expected YUV420 planes" % label)
+    return y, u, v
+
+
+def _render_frame_core(y12, u12, v12, tables: KernelTables):
+    """Shared render core: 12-bit planes -> 10-bit (Y, U, V) 4:2:0 arrays."""
+    h, w = y12.shape
+    y16 = (y12 << 4).astype(U16)
+    u16 = _upsample_chroma_12bit_i64(u12)
+    v16 = _upsample_chroma_12bit_i64(v12)
     Y = np.empty((h, w), dtype=U16)
     U = np.empty((h, w), dtype=U16)
     V = np.empty((h, w), dtype=U16)
@@ -1704,6 +1751,33 @@ def render_frame(y10, u10, v10, rpu: RpuFrame, tables: KernelTables):
     Uo = downsample_chroma_444_to_420(U)
     Vo = downsample_chroma_444_to_420(V)
     return Y, Uo, Vo
+
+
+def render_frame_12bit(y12, u12, v12, rpu: RpuFrame, tables: KernelTables):
+    """Render one native 12-bit YUV420P12 frame to (Y, U, V) 10-bit arrays.
+
+    ``y12``/``u12``/``v12`` are integer planes with values in [0, 4095] and
+    any legal even size (minimum 2x2; chroma planes are half size).  Per R02
+    the 12-bit Y is shifted left by 4 into the 16-bit intermediate and the
+    12-bit chroma enters the integer upsampler directly, without a >>2
+    truncation.  ``rpu`` and ``tables`` follow the same contract as
+    :func:`render_frame`.
+    """
+    y12, u12, v12 = _validate_frame_planes(y12, u12, v12, 4095, "12-bit")
+    return _render_frame_core(y12, u12, v12, tables)
+
+
+def render_frame(y10, u10, v10, rpu: RpuFrame, tables: KernelTables):
+    """Render one YUV420P10 frame to (Y, U, V) 10-bit arrays.
+
+    ``tables`` must already carry the RPU-derived matrices for *rpu*
+    (see :meth:`KernelTables.with_rpu`).  The L1/L2-derived T1/T2/T3 tables
+    and the five L2 tone constants come from the kernel-object dump.
+    10-bit planes are expanded (<<2) to the 12-bit domain and run through
+    the same core as :func:`render_frame_12bit`; the output stays 10-bit.
+    """
+    y10, u10, v10 = _validate_frame_planes(y10, u10, v10, 1023, "10-bit")
+    return _render_frame_core(y10 << 2, u10 << 2, v10 << 2, tables)
 
 
 def _read_yuv420p10(path, frame_index=0):
