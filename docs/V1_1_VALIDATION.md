@@ -46,6 +46,10 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 `render_probe input.yuv rpu.bin output.yuv width height frames [10|12]` 贯通 libdovi、缓存、标量色彩与采样。探针检查全部低 6 位为零后还原 10 位。两组三帧缺失 L2、三个小数偏置用例和中性色块与官方逐字节一致，P3 色块 MD5 一致。单线程标量 1080p 色块约 319–340 ms/帧，作为优化前基线。探针的 10 位输入仅用于对照，不改变 VS 仅收 12 位的约定。
 
+## 共享库接口
+
+Linux 全新 Release 构建通过；`CARGO_NET_OFFLINE=true` 使用已缓存依赖。CMake 参数 `DVTRIM_KOBJ` 指定本地对象，`DVTRIM_OUTPUT_DIR` 指定库输出位置。Linux 限定四个导出 `dvt_version/create/destroy/render`。`tests/native/test_api.py` 10 项通过，包括逐帧错误、CRC、一次补齐警告、越界、8 线程请求、四个 clip 隔离和中性色块官方摘要。编译产物仅本地使用；本次未运行 Windows。
+
 ## 原生路径验收清单
 
 - 接口：仅接受 `(clip, rpu="RPU.bin")`，旧调用报错。

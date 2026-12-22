@@ -1,0 +1,9 @@
+{
+  global:
+    dvt_version;
+    dvt_create;
+    dvt_destroy;
+    dvt_render;
+  local:
+    *;
+};

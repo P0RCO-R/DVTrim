@@ -1,29 +1,28 @@
-CXX ?= g++
-CXXFLAGS ?= -std=c++20 -O3 -Wall -Wextra -fPIC -pthread -mavx2 -mno-avx512f -fno-fast-math -ffp-contract=off
-PYTHON ?= python3
+# DVTrim 1.1.0: the Makefile only delegates to CMake.
+# Example:
+#   make BUILD_DIR=/tmp/dvt-build-XXXXXX/build \
+#        DVTRIM_OUTPUT_DIR=/tmp/dvt-build-XXXXXX/out \
+#        DVTRIM_KOBJ=/path/to/kobj_baseline.bin
+BUILD_DIR ?= build/cmake
+DVTRIM_OUTPUT_DIR ?= build/out
+DVTRIM_KOBJ ?=
+CMAKE ?= cmake
+CMAKE_ARGS ?=
 
-TARGET := libdvtrim.so
-GEN_HEADER := build/generated/dvtrim_embedded_data.hpp
-GEN_SOURCE := build/generated/dvtrim_embedded_data.cpp
-GEN_SCRIPT := scripts/gen_embedded_data.py
-DATA_FILES := dv_cm29_data/builtin_lut_65.bin dv_cm29_data/lutobj_0x300.bin
+.PHONY: all configure build clean
+all: build
 
-all: $(TARGET)
+configure:
+	@if [ -z "$(strip $(DVTRIM_KOBJ))" ]; then \
+		echo "DVTRIM_KOBJ must name a local kernel-object dump (pass DVTRIM_KOBJ=...)" >&2; \
+		exit 1; \
+	fi
+	$(CMAKE) -S . -B "$(BUILD_DIR)" -DCMAKE_BUILD_TYPE=Release \
+		-DDVTRIM_OUTPUT_DIR="$(abspath $(DVTRIM_OUTPUT_DIR))" \
+		-DDVTRIM_KOBJ="$(abspath $(DVTRIM_KOBJ))" $(CMAKE_ARGS)
 
-$(GEN_HEADER) $(GEN_SOURCE): $(GEN_SCRIPT) $(DATA_FILES)
-	mkdir -p build/generated
-	PYTHONDONTWRITEBYTECODE=1 $(PYTHON) $(GEN_SCRIPT) \
-		--lut65 dv_cm29_data/builtin_lut_65.bin \
-		--ranges dv_cm29_data/lutobj_0x300.bin \
-		--header $(GEN_HEADER) --source $(GEN_SOURCE)
-
-$(TARGET): src/planes.cpp src/color.hpp src/export.hpp src/embedded.cpp $(GEN_HEADER) $(GEN_SOURCE) Makefile
-	$(CXX) $(CXXFLAGS) -Isrc -Ibuild/generated -shared \
-		src/planes.cpp src/embedded.cpp $(GEN_SOURCE) -o $@.tmp
-	mv -f $@.tmp $@
+build: configure
+	$(CMAKE) --build "$(BUILD_DIR)" --config Release
 
 clean:
-	rm -f $(TARGET) $(TARGET).tmp
-	rm -rf build/generated
-
-.PHONY: all clean
+	$(CMAKE) --build "$(BUILD_DIR)" --target clean
