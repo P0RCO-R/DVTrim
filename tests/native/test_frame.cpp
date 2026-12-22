@@ -31,6 +31,9 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#if defined(_MSC_VER)
+#include <float.h>
+#endif
 #include <limits>
 #include <stdexcept>
 #include <string>
@@ -55,6 +58,19 @@ void check(bool cond, const std::string &msg) {
         ++g_failures;
     }
 }
+
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+unsigned read_rounding_control() {
+    unsigned value = 0;
+    _controlfp_s(&value, 0, 0);
+    return value & _MCW_RC;
+}
+
+void set_rounding_toward_zero() {
+    unsigned unused = 0;
+    _controlfp_s(&unused, _RC_CHOP, _MCW_RC);
+}
+#endif
 
 struct Rng {
     std::uint64_t s;
@@ -682,23 +698,39 @@ void fpenv_tests(const FrameMetadata &frame, const ToneTables &tables) {
     out.y = oy.data(); out.u = ou.data(); out.v = ov.data();
     out.y_stride = W * 2; out.u_stride = cw * 2; out.v_stride = cw * 2;
 
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+    const unsigned saved_round = read_rounding_control();
+#else
     const int saved_round = std::fegetround();
+#endif
 #if TEST_HAS_MXCSR
     const unsigned saved_csr = _mm_getcsr();
     // FTZ | DAZ | round toward zero
     const unsigned dirty_csr = saved_csr | 0x8000u | 0x0040u | 0x6000u;
     _mm_setcsr(dirty_csr);
 #endif
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+    set_rounding_toward_zero();
+#else
     std::fesetround(FE_TOWARDZERO);
+#endif
 
     render_frame_12to16(W, H, in, out, frame, tables);
 
 #if TEST_HAS_MXCSR
     check(_mm_getcsr() == dirty_csr, "caller MXCSR restored after successful render");
-    _mm_setcsr(saved_csr);
 #endif
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+    check(read_rounding_control() == _RC_CHOP, "caller rounding mode restored after render");
+    unsigned unused_round_after_render = 0;
+    _controlfp_s(&unused_round_after_render, saved_round, _MCW_RC);
+#else
     check(std::fegetround() == FE_TOWARDZERO, "caller x87 rounding mode restored after render");
     std::fesetround(saved_round);
+#endif
+#if TEST_HAS_MXCSR
+    _mm_setcsr(saved_csr);
+#endif
 
     bool ok = (oy == ref.y) && (ou == ref.u) && (ov == ref.v);
     check(ok, "render under dirty caller FP env matches clean reference");
@@ -707,7 +739,11 @@ void fpenv_tests(const FrameMetadata &frame, const ToneTables &tables) {
 #if TEST_HAS_MXCSR
     _mm_setcsr(dirty_csr);
 #endif
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+    set_rounding_toward_zero();
+#else
     std::fesetround(FE_TOWARDZERO);
+#endif
     g_row_calls = 0;
     g_throw_on_call = 2;
     bool threw = false;
@@ -719,10 +755,18 @@ void fpenv_tests(const FrameMetadata &frame, const ToneTables &tables) {
     g_throw_on_call = -1;
 #if TEST_HAS_MXCSR
     check(_mm_getcsr() == dirty_csr, "caller MXCSR restored after exception");
-    _mm_setcsr(saved_csr);
 #endif
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+    check(read_rounding_control() == _RC_CHOP, "caller rounding mode restored after exception");
+    unsigned unused_round_after_exception = 0;
+    _controlfp_s(&unused_round_after_exception, saved_round, _MCW_RC);
+#else
     check(std::fegetround() == FE_TOWARDZERO, "caller x87 rounding mode restored after exception");
     std::fesetround(saved_round);
+#endif
+#if TEST_HAS_MXCSR
+    _mm_setcsr(saved_csr);
+#endif
     check(threw, "injected row exception propagates");
 }
 

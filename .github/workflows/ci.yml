@@ -1,9 +1,9 @@
-name: CI
+name: DVTrim v1.1.0
 
 # Continuous integration for DVTrim 1.1.0.
 #
 # 1. Native tests on Linux (GCC) and Windows (MSVC) using the four bundled
-#    fixed tables in cm29_data/ (no KOBJ required): the production shared
+#    LUT tables in cm29_data/: the production shared
 #    library and all cm29 translation units (including the AVX2/FMA/F16C
 #    kernel) are built, the Rust RPU bridge is linked, and CTest runs
 #    test_tables, test_cache, test_rpu, test_avx2 and test_frame.
@@ -71,6 +71,17 @@ jobs:
         with:
           arch: x64
 
+      - name: Select the MSVC linker for Rust
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $linker = Get-ChildItem "$env:ProgramFiles\Microsoft Visual Studio\2022" -Filter link.exe -Recurse -ErrorAction Stop |
+            Where-Object { $_.FullName -match '\\VC\\Tools\\MSVC\\[^\\]+\\bin\\Hostx64\\x64\\link\.exe$' } |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $linker) { throw 'MSVC x64 linker was not found' }
+          "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$linker" >> $env:GITHUB_ENV
+          "DVTRIM_MSVC_LINKER=$linker" >> $env:GITHUB_ENV
+
       - name: Show compiler versions
         shell: bash
         run: |
@@ -78,6 +89,8 @@ jobs:
           if [ "${{ matrix.platform }}" = "windows" ]; then
             command -v cl
             cl 2>&1 | head -n 3 || true
+            where.exe link
+            echo "Rust linker: ${DVTRIM_MSVC_LINKER:-unset}"
           else
             g++ --version | head -n 1
           fi
@@ -85,7 +98,7 @@ jobs:
           cargo --version
           python --version
 
-      - name: Configure full build with bundled fixed tables (no KOBJ)
+      - name: Configure full build with bundled LUT tables
         shell: bash
         run: |
           set -euo pipefail
@@ -94,10 +107,12 @@ jobs:
             cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release \
               -DCMAKE_CXX_COMPILER=g++ \
               -DDVTRIM_BUILD_TESTS=ON \
+              -DDVTRIM_DATA_DIR="$PWD/cm29_data" \
               -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/out"
           else
             cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release \
               -DDVTRIM_BUILD_TESTS=ON \
+              -DDVTRIM_DATA_DIR="$PWD/cm29_data" \
               -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/out"
           fi
 
@@ -171,7 +186,7 @@ jobs:
           set -euo pipefail
           echo "Platform: ${{ matrix.platform }}"
           echo "Compiler: $(sed -n 's/^set(CMAKE_CXX_COMPILER_ID "\(.*\)")$/\1/p' build/ci/CMakeFiles/*/CMakeCXXCompiler.cmake | head -n 1)"
-          echo "Mode: DVTRIM_BUILD_TESTS=ON with the bundled cm29_data fixed tables (no KOBJ required)."
+          echo "Mode: DVTRIM_BUILD_TESTS=ON with the four bundled cm29_data LUT tables."
           echo "NOTE: CI ran test_tables, test_cache, test_rpu (synthetic cases), test_avx2 and test_frame."
           echo "NOTE: It does NOT run the full asset/reference test suite (external RPU/media data is not in the repo)."
 
