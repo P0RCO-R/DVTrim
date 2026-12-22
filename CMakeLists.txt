@@ -94,6 +94,7 @@ add_custom_target(dvtrim_rpu_bridge DEPENDS "${DVTRIM_RPU_LIB}")
 # --- Native library ----------------------------------------------------------
 set(DVTRIM_CM29_SOURCES
   src/cm29_api.cpp
+  src/cm29_avx2.cpp
   src/cm29_cache.cpp
   src/cm29_color.cpp
   src/cm29_frame.cpp
@@ -149,6 +150,17 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
   endif()
 else()
   message(FATAL_ERROR "Unsupported C++ compiler: ${CMAKE_CXX_COMPILER_ID}")
+endif()
+
+# The AVX2 colour kernel is a separate translation unit with explicit FMA/F16C
+# code generation and strict floating-point flags; MSVC uses /arch:AVX2.
+if(MSVC)
+  set_source_files_properties(src/cm29_avx2.cpp PROPERTIES
+    COMPILE_OPTIONS "/arch:AVX2;/fp:precise")
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+  set_source_files_properties(src/cm29_avx2.cpp PROPERTIES
+    COMPILE_OPTIONS
+    "-mavx2;-mfma;-mf16c;-mno-avx512f;-fno-fast-math;-ffp-contract=off")
 endif()
 
 # Place the shared library (and DLL on Windows) in DVTRIM_OUTPUT_DIR.

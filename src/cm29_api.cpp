@@ -13,6 +13,7 @@
 #include <stdexcept>
 #include <string_view>
 
+#include "cm29_avx2.hpp"
 #include "cm29_cache.hpp"
 #include "cm29_frame.hpp"
 #include "cm29_rpu.hpp"
@@ -191,14 +192,19 @@ extern "C" DVT_API int dvt_render(dvt_clip *clip, std::uint64_t frame_index,
                                    "input/output plane struct is null");
             return DVT_E_ARG;
         }
+        dvtrim::cm29::ColorRowFn color_row = &dvtrim::cm29::color_row_avx2;
+        dvtrim::cm29::ColorRowFn color_row_bypass = &dvtrim::cm29::color_row_avx2_bypass;
         if (opts != nullptr) {
             if (opts->kernel != DVT_KERNEL_SCALAR || opts->reserved[0] != 0 ||
                 opts->reserved[1] != 0 || opts->reserved[2] != 0) {
                 set_error_frame_detail(
                     err_buf, err_cap, frame_index,
-                    "unsupported render options (only the scalar kernel is implemented)");
+                    "unsupported render options (kernel must be 0 (scalar) or opts NULL "
+                    "for the default AVX2 kernel)");
                 return DVT_E_ARG;
             }
+            color_row = &dvtrim::cm29::color_row_scalar;
+            color_row_bypass = &dvtrim::cm29::color_row_scalar_bypass;
         }
 
         const auto &frames = clip->timeline.frames;
@@ -228,10 +234,10 @@ extern "C" DVT_API int dvt_render(dvt_clip *clip, std::uint64_t frame_index,
         try {
             const std::shared_ptr<const dvtrim::cm29::ToneTables> tables =
                 clip->cache->get(frame);
-            // Current production kernel: scalar.  A future AVX2 row kernel can
-            // be selected here without changing this ABI.
+            // opts == NULL uses the AVX2 kernel and AVX2 bypass (with scalar
+            // runtime fallback); explicit kernel 0 uses the scalar reference.
             dvtrim::cm29::render_frame_12to16(width, height, fin, fout, frame, *tables,
-                                              nullptr);
+                                              color_row, color_row_bypass);
         } catch (const std::bad_alloc &) {
             set_error_frame_detail(err_buf, err_cap, frame_index, "out of memory");
             return DVT_E_NOMEM;

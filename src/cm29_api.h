@@ -18,8 +18,10 @@
  *   byte stride.  No C++ exception ever crosses this ABI; on failure a
  *   NUL-terminated message (containing the frame number when applicable) is
  *   written into err_buf.
- * - The current kernel is scalar; dvt_render_opts reserves the kernel selector
- *   for a future optimized (AVX2) path without changing the ABI.
+ * - opts == NULL selects the default AVX2 row kernel (and AVX2 L5 bypass
+ *   kernel); opts->kernel == DVT_KERNEL_SCALAR (0) selects the scalar
+ *   reference kernel.  Any other kernel value or non-zero reserved field is
+ *   rejected with DVT_E_ARG.
  */
 
 #include <stddef.h>
@@ -84,10 +86,12 @@ typedef struct dvt_frame_output {
 } dvt_frame_output;
 
 typedef enum dvt_kernel_mode {
-  DVT_KERNEL_SCALAR = 0 /* only implemented kernel; AVX2 reserved */
+  DVT_KERNEL_SCALAR = 0 /* explicit scalar reference kernel */
 } dvt_kernel_mode;
 
-/* Optional render options; NULL selects the default (scalar) kernel. */
+/* Optional render options; NULL selects the default AVX2 kernel (with AVX2
+ * bypass for L5 margins).  kernel = DVT_KERNEL_SCALAR (0) selects the scalar
+ * reference kernel; other values and non-zero reserved fields are invalid. */
 typedef struct dvt_render_opts {
   uint32_t kernel; /* dvt_kernel_mode */
   uint32_t reserved[3]; /* must be zero */

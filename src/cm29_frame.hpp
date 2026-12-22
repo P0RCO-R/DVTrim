@@ -41,7 +41,8 @@
 // auto-cropped).  Pixels inside the rectangle run the normal colour row
 // function (L2 tone map included); pixels outside it are NOT black-filled or
 // copied: they run the same colour transform with only the L2 tone-map step
-// bypassed (color_row_scalar_bypass), and the 4:4:4 -> 4:2:0 chroma
+// bypassed (color_row_scalar_bypass by default; injectable), and the
+// 4:4:4 -> 4:2:0 chroma
 // downsampler then processes the whole frame (inside and outside mixed), so
 // margin chroma bleeds into the active area through the shared filters.
 // Each row is split into up to three segments: left margin, active interior,
@@ -111,9 +112,10 @@ using ColorRowFn = void (*)(const ColorTransform &ct, const ToneTables &tables,
 //                   the L5 active area (dynamic per frame, R01); an all-zero
 //                   L5 equals no margins.
 //   tables        : dynamic T1/T2/T3 and tone constants for this frame.
-//   color_row     : row kernel for active-area pixels (and whole rows when
-//                   there are no margins); nullptr selects color_row_scalar.
-//                   L5 margin pixels always use color_row_scalar_bypass.
+//   color_row        : row kernel for active-area pixels (and whole rows when
+//                      there are no margins); nullptr selects color_row_scalar.
+//   color_row_bypass : row kernel for L5 margin pixels (L2 tone map bypassed);
+//                      nullptr selects color_row_scalar_bypass.
 // Throws std::invalid_argument on invalid dimensions (including values above
 // INT_MAX), null or misaligned pointers, odd or too-small strides, row*stride
 // overflow, input samples outside [0, 4095], or an L5 active area that is
@@ -123,6 +125,7 @@ using ColorRowFn = void (*)(const ColorTransform &ct, const ToneTables &tables,
 // cases.
 void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput &in,
                          const FrameOutput &out, const FrameMetadata &frame,
-                         const ToneTables &tables, ColorRowFn color_row = nullptr);
+                         const ToneTables &tables, ColorRowFn color_row = nullptr,
+                         ColorRowFn color_row_bypass = nullptr);
 
 }  // namespace dvtrim::cm29

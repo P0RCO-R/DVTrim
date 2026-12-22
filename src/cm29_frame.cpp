@@ -154,7 +154,8 @@ void downsample_horizontal(const std::uint16_t *src, std::size_t cw, std::uint16
 
 void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput &in,
                          const FrameOutput &out, const FrameMetadata &frame,
-                         const ToneTables &tables, ColorRowFn color_row) {
+                         const ToneTables &tables, ColorRowFn color_row,
+                         ColorRowFn color_row_bypass) {
     if (width < 2 || height < 2 || (width & 1u) != 0 || (height & 1u) != 0) {
         throw std::invalid_argument(
             "render_frame_12to16: width and height must be even and at least 2x2");
@@ -196,6 +197,8 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
     validate_plane_values(in.v, in.v_stride, cw, ch, "input V");
 
     const ColorRowFn row_fn = (color_row != nullptr) ? color_row : &color_row_scalar;
+    const ColorRowFn bypass_fn =
+        (color_row_bypass != nullptr) ? color_row_bypass : &color_row_scalar_bypass;
 
     // Everything floating point below (ColorTransform construction, scalar
     // or injected colour row kernel) runs with a clean FP environment.
@@ -251,17 +254,18 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
         // 3. Colour kernel row -> 10-bit 4:4:4.  Without L5 margins the whole
         // row is one injected call (no extra overhead).  With margins each
         // row is split into left margin / active interior / right margin:
-        // margins bypass only the L2 tone map, the interior uses row_fn.
+        // margins use bypass_fn (only the L2 tone map is bypassed), the
+        // interior uses row_fn.
         if (!has_margins) {
             row_fn(ct, tables, y16.data(), u16.data(), v16.data(), yo.data(), uo.data(),
                    vo.data(), width);
         } else if (lr < l5_top || lr >= height - l5_bottom) {
-            color_row_scalar_bypass(ct, tables, y16.data(), u16.data(), v16.data(),
+            bypass_fn(ct, tables, y16.data(), u16.data(), v16.data(),
                                     yo.data(), uo.data(), vo.data(), width);
         } else {
             const std::size_t inside_w = width - l5_left - l5_right;
             if (l5_left != 0) {
-                color_row_scalar_bypass(ct, tables, y16.data(), u16.data(), v16.data(),
+                bypass_fn(ct, tables, y16.data(), u16.data(), v16.data(),
                                         yo.data(), uo.data(), vo.data(), l5_left);
             }
             row_fn(ct, tables, y16.data() + l5_left, u16.data() + l5_left,
@@ -269,7 +273,7 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
                    vo.data() + l5_left, inside_w);
             if (l5_right != 0) {
                 const std::size_t r0 = width - l5_right;
-                color_row_scalar_bypass(ct, tables, y16.data() + r0, u16.data() + r0,
+                bypass_fn(ct, tables, y16.data() + r0, u16.data() + r0,
                                         v16.data() + r0, yo.data() + r0, uo.data() + r0,
                                         vo.data() + r0, l5_right);
             }
