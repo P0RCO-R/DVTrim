@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build-time generator for the fixed CM 2.9 kernel tables (docs/V1_1_DECISIONS.md R08/R14).
 
-Only the Python standard library is used.  Input is a kernel-object dump that
-the *user* supplies locally (``--kobj``); no dump, table image or media data
-is stored in this repository.  The script writes one C++ translation unit,
-``cm29_fixed_data.cpp``, for the read-only ``dvtrim::cm29::FixedTables``
+Only the Python standard library is used.  By default the four fixed tables
+are read from the bundled ``cm29_data/*.bin`` files (distributed under the
+project owner's LUT distribution rights; see NOTICE.md).  A local kernel-object
+dump can still be supplied with ``--kobj`` for research or custom builds; it
+is never stored in this repository.  The script writes one C++ translation
+unit, ``cm29_fixed_data.cpp``, for the read-only ``dvtrim::cm29::FixedTables``
 declared in ``src/cm29_fixed.hpp``.
 
 Fixed data extracted (byte-for-byte, little-endian float32, layout of
@@ -123,6 +125,32 @@ CANONICAL_FIXED_SHA256 = (
     'c0c852300aa5c837cfe030ad491cc5bc4cd8ed565030c434683f6bf8f9db67b3'
 )
 
+# Fixed matrices and scalars used when the four table files are bundled and no
+# kernel-object dump is supplied.  These are the same canonical values checked
+# by FIXED_MATRICES_SHA256 / FIXED_SCALARS_SHA256 below; matrices are stored as
+# 36 little-endian float32 bytes (hex), scalars as their uint32 bit patterns.
+FIXED_MATRICES_DATA = (
+    ('lms_to_ipt', '0000003f0000003f0000000000904e3f00b4d4bf00d85a3f001a8c4000dc87c000c007be'),
+    ('ipt_to_lms', '0000803feb0c8d3c8063e33d0000803feb0c8dbc8063e3bd0000803f375e8f3f3f29a4be'),
+    ('lms_to_rgb', 'f48dc540e744aac054de163e497aa9bf9fdb2340a8e771be53033ebce1a387beff64a33f'),
+    ('rgb_to_yuv', '30743a3e69c61c3f8b357d3dc78ccdbddcd4acbe0e38e03e0e38e03e1aa9cbbe9d7724bd'),
+)
+FIXED_SCALARS_DATA = (
+    ('rgb_min', 0x00000000), ('rgb_max', 0x3fc00000),
+    ('norm_off', 0x00000000), ('norm_scale', 0x37800080),
+    ('pq_in_scale', 0x462aa555), ('pq_in_off', 0x00000000),
+    ('lms_scale', 0x3e99999a), ('tone_prescale', 0x3f800000),
+    ('tone_preoff', 0x00000000), ('t1_scale', 0x447f8000),
+    ('t2_scale', 0x447f8000), ('t3_scale', 0x447f8000),
+    ('pq_out_scale', 0x46007ec1), ('pq_out_off', 0x00000000),
+    ('rgb_off', 0x00000000), ('rgb_lo', 0x3ba3d70a),
+    ('rgb_hi', 0x42c80000), ('bt1886_scale', 0x4323d404),
+    ('bt1886_off', 0x3ba3d70a), ('out_scale', 0x447fc000),
+    ('out_off', 0x00000000), ('y_off_out', 0x42800000),
+    ('u_off_out', 0x44000000), ('v_off_out', 0x44000000),
+    ('out_min', 0x00000000), ('out_max', 0x447fc000),
+)
+
 # Digests of the matrix and scalar groups (diagnostics / tests).
 FIXED_MATRICES_SHA256 = (
     '676ee9c4d0d2300aa8031cfa0384ea8728d11f61cb517853e2d6bc53793f18d8'
@@ -235,6 +263,57 @@ def _extract(raw):
     }
 
 
+def _extract_data_dir(data_dir):
+    """Validate the bundled four table files and return the fixed data."""
+    _check_manifest()
+    data_dir = Path(data_dir)
+    tables = []
+    for name, _offset, _count, length, digest in FIXED_TABLES:
+        path = data_dir / (name + '.bin')
+        if not path.is_file():
+            raise GenerationError('bundled fixed table is missing: %s' % path)
+        data = path.read_bytes()
+        if len(data) != length:
+            raise GenerationError(
+                'table %s has %d bytes, expected %d' % (path, len(data), length))
+        actual = _sha256(data)
+        if actual != digest:
+            raise GenerationError(
+                'table %s SHA-256 mismatch: got %s, expected %s'
+                % (path, actual, digest))
+        tables.append((name, data))
+
+    matrices = []
+    for name, hexdata in FIXED_MATRICES_DATA:
+        data = bytes.fromhex(hexdata)
+        if len(data) != 36:
+            raise GenerationError('embedded matrix %s has %d bytes, expected 36'
+                                  % (name, len(data)))
+        matrices.append((name, data))
+    if _sha256(b''.join(data for _name, data in matrices)) != FIXED_MATRICES_SHA256:
+        raise GenerationError('embedded fixed matrices do not match the canonical digest')
+
+    scalars = []
+    for name, word in FIXED_SCALARS_DATA:
+        scalars.append((name, struct.pack('<I', word)))
+    if _sha256(b''.join(data for _name, data in scalars)) != FIXED_SCALARS_SHA256:
+        raise GenerationError('embedded fixed scalars do not match the canonical digest')
+
+    stream = (b''.join(data for _name, data in tables) +
+              b''.join(data for _name, data in matrices) +
+              b''.join(data for _name, data in scalars))
+    if _sha256(stream) != CANONICAL_FIXED_SHA256:
+        raise GenerationError('fixed data does not match the canonical digest %s'
+                              % CANONICAL_FIXED_SHA256)
+
+    return {
+        'tables': tables,
+        'matrices': matrices,
+        'scalars': scalars,
+        'canonical': CANONICAL_FIXED_SHA256,
+    }
+
+
 def _words(data):
     if len(data) % 4:
         raise GenerationError('internal error: data length is not a multiple of 4')
@@ -266,9 +345,10 @@ def _generate_source(fixed):
     # source dump as a whole: dumps that differ only in dynamic or unrelated
     # bytes (and in size) generate byte-identical output.
     lines = [
-        '// Generated by scripts/gen_cm29_fixed.py from a locally supplied kernel object.',
-        '// Do not edit.  The fixed tables are third-party renderer data: this file is',
-        '// a local build artifact and must not be committed or redistributed.',
+        '// Generated by scripts/gen_cm29_fixed.py from the bundled fixed tables or a',
+        '// locally supplied kernel object.  Do not edit.  The fixed tables are',
+        '// third-party renderer data distributed under the project owner\'s LUT',
+        '// distribution rights; this generated file is a build artifact.',
         '// Canonical fixed-value SHA-256: %s' % fixed['canonical'],
         '#include "cm29_fixed.hpp"',
         '',
@@ -338,20 +418,28 @@ def _generate_source(fixed):
     return '\n'.join(lines)
 
 
-def generate(kobj_path):
-    raw = _read_kobj(kobj_path)
-    return _generate_source(_extract(raw))
+def generate(kobj_path=None, data_dir=None):
+    if kobj_path is not None:
+        raw = _read_kobj(kobj_path)
+        return _generate_source(_extract(raw))
+    if data_dir is None:
+        data_dir = Path(__file__).resolve().parent.parent / 'cm29_data'
+    return _generate_source(_extract_data_dir(data_dir))
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--kobj', required=True,
-                        help='locally supplied kernel-object dump (not stored in this repository)')
+    parser.add_argument('--kobj', default=None,
+                        help='optional locally supplied kernel-object dump (overrides the bundled tables)')
+    parser.add_argument('--data-dir', default=None,
+                        help='directory with the four bundled table files (default: ../cm29_data)')
     parser.add_argument('--output', required=True,
                         help='path of the generated cm29_fixed_data.cpp')
     args = parser.parse_args(argv)
+    if args.kobj is not None and args.data_dir is not None:
+        parser.error('--kobj and --data-dir are mutually exclusive')
     try:
-        text = generate(args.kobj)
+        text = generate(args.kobj, args.data_dir)
         output = Path(args.output)
         try:
             output.write_text(text, encoding='utf-8', newline='\n')

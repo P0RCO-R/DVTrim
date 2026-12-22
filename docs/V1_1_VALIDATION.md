@@ -4,7 +4,7 @@
 
 ## Linux 交付复测（代码 65d07ce）
 
-无固定数据 CTest 3/3、完整 CTest 5/5、VS R82 与 C ABI 各 10/10、颜色行 11/11、L5、12 位输入 13/13、Offset 12/12、逐帧参考 10/10 均通过。固定表 6 项在本轮曲线修正前已独立复测，生成器未改动。运行库复核 1074 组实际参数的合成图对照全部通过；另 63 组边界对照与退化分支修复后的结果相同，仍有 4 组失配。
+无固定数据 CTest 3/3、完整 CTest 5/5、VS R82 与 C ABI 各 10/10、颜色行 11/11、L5、12 位输入 13/13、Offset 12/12、逐帧参考 10/10 均通过。固定表测试在本轮曲线修正前已独立复测，生成器仅增加内置表读取路径。运行库复核 1074 组实际参数的合成图对照全部通过；另 63 组边界对照与退化分支修复后的结果相同，仍有 4 组失配。
 
 ## 真实影片抽样（eb3ea53，Linux / VS R82）
 
@@ -46,9 +46,11 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 `test_cache.cpp` 独立验收 80 项通过。真实 RPU 的 191201 帧全部成功取表，1074 个键共 13253160 字节。8 线程随机访问 200000 次与顺序表指纹零差异。这是参数表验证，不是整片渲染或吞吐测试。
 
-## 固定表（仅本地构建）
+## 固定表（随源码包分发）
 
-`python3 -I -B tests/native/test_fixed.py` 独立复测 6 项通过。`scripts/gen_cm29_fixed.py --kobj <本地对象> --output <构建目录>/cm29_fixed_data.cpp` 对五份对象生成相同代码，验证 R08 四表及固定矩阵、标量和目标标志。篡改、缺失和截断会失败。C++ 编译后复核位模式（含 OETF 表中的特殊值）。生成物不入库，输入矩阵、偏置、T1/T2/T3 和动态常量不从固定数据读取。
+`python3 -I -B tests/native/test_fixed.py` 独立复测通过。默认从 `cm29_data/` 的四张固定表生成，也保留 `--kobj <本地对象>` 入口；两者生成的代码逐字节相同，验证 R08 四表及固定矩阵、标量和目标标志。篡改、缺失和截断会失败。C++ 编译后复核位模式（含 OETF 表中的特殊值）。生成的 `cm29_fixed_data.cpp` 不入库；输入矩阵、偏置、T1/T2/T3 和动态常量不从固定数据读取。
+
+内置表构建复核（本轮）：不设置 `DVTRIM_KOBJ`，从仓库默认 CMake 构建完整库和 5 项 CTest，全部通过；生成的 `cm29_fixed_data.cpp` 包含规范摘要 `c0c85230…`，与 `--kobj kobj_baseline.bin` 生成的文件逐字节相同。内置库通过 VS 10/10、C ABI 10/10。`test_fixed.py` 11 项通过：5 项无需外部资产的内置表测试（清单、编译运行位模式、与 KOBJ 一致、篡改拒绝、缺失拒绝）和 6 项 KOBJ 测试。源码包 62 个文件，包含四张表；解压后在无 `DVTRIM_KOBJ`、`CARGO_NET_OFFLINE=true` 下用 `scripts/build-linux.sh` 构建成功。Windows 仍未实机验证。
 
 ## C++ 标量颜色行
 
@@ -62,7 +64,7 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 ## 共享库接口
 
-Linux 全新 Release 构建通过；`CARGO_NET_OFFLINE=true` 使用已缓存依赖。CMake 参数 `DVTRIM_KOBJ` 指定本地对象，`DVTRIM_OUTPUT_DIR` 指定库输出位置。Linux 限定四个导出 `dvt_version/create/destroy/render`。`tests/native/test_api.py` 10 项通过，包括逐帧错误、CRC、一次补齐警告、越界、8 线程请求、四个 clip 隔离和中性色块官方摘要。编译产物仅本地使用；本次未运行 Windows。
+Linux 全新 Release 构建通过；`CARGO_NET_OFFLINE=true` 使用已缓存依赖。默认使用内置四表；`DVTRIM_KOBJ` 可指定本地对象覆盖，`DVTRIM_OUTPUT_DIR` 指定库输出位置。Linux 限定四个导出 `dvt_version/create/destroy/render`。`tests/native/test_api.py` 10 项通过，包括逐帧错误、CRC、一次补齐警告、越界、8 线程请求、四个 clip 隔离和中性色块官方摘要。编译产物仅本地使用；本次未运行 Windows。
 
 ## VapourSynth R82（Linux x86-64）
 

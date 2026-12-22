@@ -82,6 +82,10 @@ SOURCE_FILES = (
     'src/cm29_tables.cpp',
     'src/cm29_tables.hpp',
     'src/cm29_types.hpp',
+    'cm29_data/t_pq_in.bin',
+    'cm29_data/t_oetf.bin',
+    'cm29_data/t_pq_out.bin',
+    'cm29_data/t_bt1886.bin',
     'rpu_bridge/Cargo.toml',
     'rpu_bridge/Cargo.lock',
     'rpu_bridge/src/lib.rs',
@@ -121,6 +125,15 @@ FORBIDDEN_SUFFIXES = (
     '.so', '.dll', '.dylib', '.pyd', '.exe', '.bin', '.yuv', '.mkv', '.hevc',
     '.264', '.lwi', '.ffindex', '.vpy', '.zip', '.tmp',
 )
+# The four fixed CM 2.9 tables are the only binary files allowed in the source
+# package.  They are distributed under the project owner's LUT distribution
+# rights (see NOTICE.md); every other .bin stays local.
+FIXED_DATA_FILES = {
+    'cm29_data/t_pq_in.bin',
+    'cm29_data/t_oetf.bin',
+    'cm29_data/t_pq_out.bin',
+    'cm29_data/t_bt1886.bin',
+}
 
 
 class PackagingError(Exception):
@@ -173,11 +186,12 @@ def _check_rel(rel, native_name=None):
     lower = name.lower()
     if name in FORBIDDEN_NAMES:
         raise PackagingError('old 1.0 or generated file is forbidden: %s' % rel)
-    if lower.endswith('.bin'):
+    is_fixed_data = rel in FIXED_DATA_FILES
+    if lower.endswith('.bin') and not is_fixed_data:
         raise PackagingError('binary data file is forbidden: %s' % rel)
     if native_name is not None and rel == native_name:
         return
-    if lower.endswith(FORBIDDEN_SUFFIXES):
+    if lower.endswith(FORBIDDEN_SUFFIXES) and not is_fixed_data:
         raise PackagingError('binary, build or media file is forbidden: %s' % rel)
 
 

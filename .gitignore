@@ -1,5 +1,6 @@
-# DVTrim 1.1.0: no binary data, generated tables or film media are tracked.
-# Everything below is local build/run output only.
+# DVTrim 1.1.0: the four fixed CM 2.9 table files under cm29_data/ are tracked
+# (distributed under the project owner's LUT distribution rights; see NOTICE.md).
+# Everything else below is local build/run output or local data only.
 
 # Build output and generated sources
 build/
@@ -35,6 +36,13 @@ dist/
 # Local data: kernel-object dumps, LUT/table dumps, RPU and metadata
 *.bin
 dv_cm29_data/
+
+# Bundled fixed CM 2.9 tables: the only tracked .bin files
+!cm29_data/
+!cm29_data/t_pq_in.bin
+!cm29_data/t_oetf.bin
+!cm29_data/t_pq_out.bin
+!cm29_data/t_bt1886.bin
 
 # Local media and metadata (never tracked)
 *.mkv

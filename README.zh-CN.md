@@ -36,6 +36,6 @@ sdr.set_output()
 
 ## 构建与限制
 
-源码包不含固定表。正式构建须提供有权使用且校验匹配的本地 `DVTRIM_KOBJ`；它与影片的 `RPU.bin` 是两种文件。详见[构建说明](docs/BUILD.md)和[数据声明](NOTICE.md)。
+源码包已包含 `cm29_data/` 下的四张固定 CM 2.9 表，正式构建不需要额外数据文件。仍可用 `DVTRIM_KOBJ` 指定本地对象覆盖这些表；它与影片的 `RPU.bin` 是两种文件。详见[构建说明](docs/BUILD.md)和[数据声明](NOTICE.md)。
 
 本地验证环境为 Linux x86-64、VapourSynth R82。Windows 配置尚未实机验证。官方工具只接受 10 位输入，原生 12 位是扩展路径。极端、近退化 Offset 仍有少量人工样本差异；当前实际影片参数范围已逐组合对齐，不保证任意素材逐位一致。见[已知问题](docs/V1_1_ISSUES.md)和[决策依据](docs/V1_1_DECISIONS.md)。

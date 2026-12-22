@@ -36,6 +36,6 @@ The only public call is `DVTrim.DVTrim(clip, rpu="RPU.bin")`. Relative paths res
 
 ## Building and limitations
 
-The source archive does not contain the fixed tables. A production build requires an authorized local `DVTRIM_KOBJ` matching the checksums. This is **not** the per-title `RPU.bin`. See the [build guide](docs/BUILD.md) and [data notice](NOTICE.md).
+The source archive includes the four fixed CM 2.9 tables under `cm29_data/`, so a production build works without an extra data file. A local kernel-object dump can still override them with `DVTRIM_KOBJ`. These tables are **not** the per-title `RPU.bin`. See the [build guide](docs/BUILD.md) and [data notice](NOTICE.md).
 
 Locally tested on Linux x86-64 with VapourSynth R82. Windows builds are configured but not verified locally. The comparison renderer only accepts 10-bit input; native 12-bit processing is an extension. A few deliberately near-degenerate extreme-offset probes still differ by 1–2 10-bit codes; all 1,074 independent parameter combinations found in the tested title match. No blanket bit-exactness claim is made. See [known issues](docs/V1_1_ISSUES.md) and [decisions](docs/V1_1_DECISIONS.md).

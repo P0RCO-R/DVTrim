@@ -10,7 +10,8 @@ project(DVTrim VERSION 1.1.0 LANGUAGES CXX)
 # the DVTRIM_OUTPUT_DIR destination semantics.
 #
 # Build modes:
-#   default: production shared library (requires DVTRIM_KOBJ).
+#   default: production shared library using the bundled cm29_data/ fixed
+#       tables (DVTRIM_KOBJ is optional and overrides them with a local dump).
 #   -DDVTRIM_BUILD_TESTS=ON: production library plus the full native CTest
 #       suite (test_tables, test_cache, test_rpu, test_avx2, test_frame).
 #   -DDVTRIM_CORE_TESTS_ONLY=ON: data-free core mode.  No production library
@@ -22,7 +23,7 @@ project(DVTrim VERSION 1.1.0 LANGUAGES CXX)
 #       test_rpu.  This option takes precedence over DVTRIM_BUILD_TESTS.
 
 option(DVTRIM_CORE_TESTS_ONLY
-  "Build only the data-free native core tests without the production library or DVTRIM_KOBJ" OFF)
+  "Build only the data-free native core tests without the production library or fixed tables" OFF)
 option(DVTRIM_BUILD_TESTS
   "Build the full native CTest suite alongside the production library" OFF)
 
@@ -48,26 +49,46 @@ set(DVTRIM_GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
 set(DVTRIM_GEN_SOURCE "${DVTRIM_GEN_DIR}/cm29_fixed_data.cpp")
 
 # --- Fixed CM 2.9 tables -----------------------------------------------------
-# The kernel-object dump is a local input supplied through -DDVTRIM_KOBJ=...
-# or the DVTRIM_KOBJ environment variable.  It is never stored in the repo;
-# scripts/gen_cm29_fixed.py validates it and writes cm29_fixed_data.cpp into
-# the build tree.  DVTRIM_CORE_TESTS_ONLY never generates or fakes this data.
+# The four fixed tables are bundled in cm29_data/ and are distributed under the
+# project owner's LUT distribution rights (see NOTICE.md).  A local
+# kernel-object dump can still be supplied with -DDVTRIM_KOBJ=... or the
+# DVTRIM_KOBJ environment variable; it overrides the bundled tables and is never
+# stored in the repo.  scripts/gen_cm29_fixed.py validates the inputs and writes
+# cm29_fixed_data.cpp into the build tree.  DVTRIM_CORE_TESTS_ONLY never
+# generates or fakes this data.
 if(NOT DVTRIM_CORE_TESTS_ONLY)
   set(DVTRIM_KOBJ "" CACHE FILEPATH
-      "Local kernel-object dump used by scripts/gen_cm29_fixed.py")
+      "Optional local kernel-object dump overriding the bundled fixed tables")
   if(NOT DVTRIM_KOBJ AND DEFINED ENV{DVTRIM_KOBJ} AND NOT "$ENV{DVTRIM_KOBJ}" STREQUAL "")
     # Persist the environment value so later reconfigures keep using it.
     set(DVTRIM_KOBJ "$ENV{DVTRIM_KOBJ}" CACHE FILEPATH
-        "Local kernel-object dump used by scripts/gen_cm29_fixed.py" FORCE)
+        "Optional local kernel-object dump overriding the bundled fixed tables" FORCE)
   endif()
-  if(NOT DVTRIM_KOBJ)
-    message(FATAL_ERROR
-      "DVTRIM_KOBJ is not set. Pass -DDVTRIM_KOBJ=/path/to/kobj.bin or set the "
-      "DVTRIM_KOBJ environment variable to a local kernel-object dump.")
-  endif()
-  get_filename_component(DVTRIM_KOBJ "${DVTRIM_KOBJ}" ABSOLUTE)
-  if(NOT EXISTS "${DVTRIM_KOBJ}" OR IS_DIRECTORY "${DVTRIM_KOBJ}")
-    message(FATAL_ERROR "DVTRIM_KOBJ does not name an existing file: ${DVTRIM_KOBJ}")
+  set(DVTRIM_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cm29_data" CACHE PATH
+      "Directory with the four bundled fixed table files")
+  if(DVTRIM_KOBJ)
+    get_filename_component(DVTRIM_KOBJ "${DVTRIM_KOBJ}" ABSOLUTE)
+    if(NOT EXISTS "${DVTRIM_KOBJ}" OR IS_DIRECTORY "${DVTRIM_KOBJ}")
+      message(FATAL_ERROR "DVTRIM_KOBJ does not name an existing file: ${DVTRIM_KOBJ}")
+    endif()
+    set(DVTRIM_FIXED_ARGS --kobj "${DVTRIM_KOBJ}")
+    set(DVTRIM_FIXED_DEPENDS "${DVTRIM_GEN_SCRIPT}" "${DVTRIM_KOBJ}")
+  else()
+    get_filename_component(DVTRIM_DATA_DIR "${DVTRIM_DATA_DIR}" ABSOLUTE)
+    set(DVTRIM_FIXED_FILES
+      "${DVTRIM_DATA_DIR}/t_pq_in.bin"
+      "${DVTRIM_DATA_DIR}/t_oetf.bin"
+      "${DVTRIM_DATA_DIR}/t_pq_out.bin"
+      "${DVTRIM_DATA_DIR}/t_bt1886.bin")
+    foreach(_fixed_file IN LISTS DVTRIM_FIXED_FILES)
+      if(NOT EXISTS "${_fixed_file}" OR IS_DIRECTORY "${_fixed_file}")
+        message(FATAL_ERROR
+          "Bundled fixed table is missing: ${_fixed_file}. Pass -DDVTRIM_DATA_DIR "
+          "or supply a local dump with -DDVTRIM_KOBJ.")
+      endif()
+    endforeach()
+    set(DVTRIM_FIXED_ARGS --data-dir "${DVTRIM_DATA_DIR}")
+    set(DVTRIM_FIXED_DEPENDS "${DVTRIM_GEN_SCRIPT}" ${DVTRIM_FIXED_FILES})
   endif()
 
   add_custom_command(
@@ -75,9 +96,9 @@ if(NOT DVTRIM_CORE_TESTS_ONLY)
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${DVTRIM_GEN_DIR}"
     COMMAND "${CMAKE_COMMAND}" -E env "PYTHONDONTWRITEBYTECODE=1"
             "${Python3_EXECUTABLE}" "${DVTRIM_GEN_SCRIPT}"
-            --kobj "${DVTRIM_KOBJ}"
+            ${DVTRIM_FIXED_ARGS}
             --output "${DVTRIM_GEN_SOURCE}"
-    DEPENDS "${DVTRIM_GEN_SCRIPT}" "${DVTRIM_KOBJ}"
+    DEPENDS ${DVTRIM_FIXED_DEPENDS}
     COMMENT "Generating fixed CM 2.9 tables (cm29_fixed_data.cpp)"
     VERBATIM)
 endif()

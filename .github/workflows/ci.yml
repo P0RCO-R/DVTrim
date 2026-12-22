@@ -2,22 +2,20 @@ name: CI
 
 # Continuous integration for DVTrim 1.1.0.
 #
-# 1. Native core tests on Linux (GCC) and Windows (MSVC) in
-#    DVTRIM_CORE_TESTS_ONLY mode: no KOBJ dump, no generated fixed tables and
-#    no production shared library.  All cm29 production translation units
-#    (including the AVX2/FMA/F16C kernel) are compiled as an object library,
-#    the Rust RPU bridge is built with cargo --locked --release and linked
-#    into test_rpu, and CTest runs the data-free native tests test_tables,
-#    test_cache and test_rpu.
+# 1. Native tests on Linux (GCC) and Windows (MSVC) using the four bundled
+#    fixed tables in cm29_data/ (no KOBJ required): the production shared
+#    library and all cm29 translation units (including the AVX2/FMA/F16C
+#    kernel) are built, the Rust RPU bridge is linked, and CTest runs
+#    test_tables, test_cache, test_rpu, test_avx2 and test_frame.
 # 2. Source packaging: py_compile of the tracked Python sources and a
 #    validation of the source archive produced by scripts/package.py.
 #
 # Explicit scope note: this CI does NOT run the full asset/reference test
-# suite.  Tests that need external data (kernel-object dumps, RPU asset
-# directories, reference media/YUV clips, VapourSynth runtime) are not
-# available in the repository and are not executed here; the RPU asset tests
-# inside test_rpu print SKIP and pass when their environment variables are
-# unset.  No conversion is run and nothing is published.
+# suite.  Tests that need external data (RPU asset directories, reference
+# media/YUV clips, VapourSynth runtime) are not available in the repository
+# and are not executed here; the RPU asset tests inside test_rpu print SKIP
+# and pass when their environment variables are unset.  No conversion is run
+# and nothing is published.
 
 on:
   push:
@@ -37,7 +35,7 @@ env:
   PYTHON_VERSION: '3.12'
 
 jobs:
-  core-native-tests:
+  native-tests:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
@@ -87,7 +85,7 @@ jobs:
           cargo --version
           python --version
 
-      - name: Configure core tests (no KOBJ, no production library)
+      - name: Configure full build with bundled fixed tables (no KOBJ)
         shell: bash
         run: |
           set -euo pipefail
@@ -95,12 +93,12 @@ jobs:
           if [ "${{ matrix.platform }}" = "linux" ]; then
             cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release \
               -DCMAKE_CXX_COMPILER=g++ \
-              -DDVTRIM_CORE_TESTS_ONLY=ON \
-              -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/no-output"
+              -DDVTRIM_BUILD_TESTS=ON \
+              -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/out"
           else
             cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release \
-              -DDVTRIM_CORE_TESTS_ONLY=ON \
-              -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/no-output"
+              -DDVTRIM_BUILD_TESTS=ON \
+              -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/out"
           fi
 
       - name: Build all cm29 production TUs and the core tests
@@ -135,27 +133,24 @@ jobs:
             test -n "$(find build/ci/CMakeFiles/dvtrim_cm29_objects.dir -type f \( -name "${tu}.cpp.o" -o -name "${tu}.cpp.obj" \) -print -quit)"
             echo "compiled production TU: ${tu}.cpp"
           done
-          # Core-only mode must not generate fake fixed tables.
-          if grep -F 'cm29_fixed_data.cpp' build/ci/build.ninja >/dev/null; then
-            echo "unexpected generated fixed-table source in core-only build" >&2
-            exit 1
-          fi
+          # The bundled fixed tables must be generated into the build tree.
+          test -f build/ci/generated/cm29_fixed_data.cpp
+          grep -F 'c0c852300aa5c837cfe030ad491cc5bc4cd8ed565030c434683f6bf8f9db67b3' build/ci/generated/cm29_fixed_data.cpp >/dev/null
 
-      - name: Verify no production library was produced and Rust bridge was linked
+      - name: Verify production library and Rust bridge were built
         shell: bash
         run: |
           set -euo pipefail
-          test ! -e build/ci/no-output/libdvtrim.so
-          test ! -e build/ci/no-output/dvtrim.dll
-          test ! -e build/ci/generated/cm29_fixed_data.cpp
           if [ "${{ matrix.platform }}" = "linux" ]; then
+            test -f build/ci/out/libdvtrim.so
             test -f build/ci/cargo-target/release/libdvt_rpu_bridge.a
           else
+            test -f build/ci/out/dvtrim.dll
             test -f build/ci/cargo-target/release/dvt_rpu_bridge.lib
           fi
-          echo "No production library or fixed tables were generated; Rust static bridge is present."
+          echo "Production library built from the bundled fixed tables; Rust static bridge is present."
 
-      - name: Run data-free native CTest suite
+      - name: Run bundled-data native CTest suite
         shell: bash
         env:
           # Keep the external-data RPU tests disabled: CI has no asset data.
@@ -166,8 +161,8 @@ jobs:
           set -euo pipefail
           unset DVTRIM_RPU_ASSETS_DIR DVTRIM_R04_RPU_DIR DVTRIM_R05_RPU_DIR || true
           ctest --test-dir build/ci -N
-          count="$(ctest --test-dir build/ci -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu)$' || true)"
-          test "$count" -eq 3
+          count="$(ctest --test-dir build/ci -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu|avx2|frame)$' || true)"
+          test "$count" -eq 5
           ctest --test-dir build/ci --output-on-failure -C Release -V
 
       - name: Final summary
@@ -176,9 +171,9 @@ jobs:
           set -euo pipefail
           echo "Platform: ${{ matrix.platform }}"
           echo "Compiler: $(sed -n 's/^set(CMAKE_CXX_COMPILER_ID "\(.*\)")$/\1/p' build/ci/CMakeFiles/*/CMakeCXXCompiler.cmake | head -n 1)"
-          echo "Mode: DVTRIM_CORE_TESTS_ONLY=ON (no KOBJ, no production library, no fake fixed data)"
-          echo "NOTE: CI ran only the data-free native tests (test_tables, test_cache, test_rpu synthetic cases)."
-          echo "NOTE: It does NOT run the full asset/reference test suite (external KOBJ/RPU/media data is not in the repo)."
+          echo "Mode: DVTRIM_BUILD_TESTS=ON with the bundled cm29_data fixed tables (no KOBJ required)."
+          echo "NOTE: CI ran test_tables, test_cache, test_rpu (synthetic cases), test_avx2 and test_frame."
+          echo "NOTE: It does NOT run the full asset/reference test suite (external RPU/media data is not in the repo)."
 
   source-package:
     name: Source package and py_compile
@@ -217,6 +212,12 @@ jobs:
             tests/reference/test_reference_cm29.py
           echo "py_compile passed"
 
+      - name: Run bundled fixed-table test (no external assets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tests/native/test_fixed.py
+
       - name: Build and validate source package
         shell: bash
         run: |
@@ -240,14 +241,19 @@ jobs:
               tops = {n.split('/', 1)[0] for n in names}
               assert len(tops) == 1, tops
               rels = {n.split('/', 1)[1] for n in names}
-              assert not [n for n in rels if n.endswith(('.bin', '.so', '.dll', '.o', '.obj', '.a', '.lib', '.zip'))], rels
+              fixed_tables = {
+                  'cm29_data/t_pq_in.bin', 'cm29_data/t_oetf.bin',
+                  'cm29_data/t_pq_out.bin', 'cm29_data/t_bt1886.bin',
+              }
+              assert not [n for n in rels if n.endswith(('.bin', '.so', '.dll', '.o', '.obj', '.a', '.lib', '.zip')) and n not in fixed_tables], rels
+              assert fixed_tables <= rels, sorted(fixed_tables - rels)
               assert not [n for n in rels if n.split('/')[0] in ('build', 'dist', '.github', 'dv_cm29_data')], rels
               for required in ('CMakeLists.txt', 'scripts/package.py', 'scripts/gen_cm29_fixed.py',
                                'rpu_bridge/Cargo.toml', 'rpu_bridge/Cargo.lock', 'rpu_bridge/src/lib.rs',
                                'tests/native/test_tables.cpp', 'tests/native/test_cache.cpp',
                                'tests/native/test_rpu.cpp'):
                   assert required in rels, required
-          print('Source package validated: %d files, no binaries or build outputs' % len(names))
+          print('Source package validated: %d files, four fixed tables, no other binaries or build outputs' % len(names))
           PY
           sha256sum "$OUT"/DVTrim-*-source.zip
 

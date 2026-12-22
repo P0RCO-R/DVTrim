@@ -5,7 +5,7 @@
 - **Breaking:** replace JSON paths and display knobs with `DVTrim.DVTrim(clip, rpu="RPU.bin")`. Input is YUV420P12 only. Rebuild the native library; the 1.0 ABI is incompatible.
 - Read external metadata with libdovi, apply per-frame source PQ, matrices, biases, L1, 100-nit L2 and dynamic L5. Warn and repeat final metadata on a short valid stream.
 - Replace the fixed 65³ pipeline with dynamic tone tables and an AVX2 colour kernel. Output 10-bit SDR codes left-aligned in YUV420P16. Preserve timing, remove stale HDR properties.
-- Build using a separately supplied local fixed-data source. Data-free CI and source-only packaging do not distribute third-party tables.
+- Bundle the four fixed CM 2.9 tables under `cm29_data/` (distributed under the project owner's LUT distribution rights; see `NOTICE.md`), so a default production build needs no extra data file. `DVTRIM_KOBJ` remains an optional local override. Data-free core tests and source-only packaging remain available.
 - See `docs/V1_1_ISSUES.md` for remaining extreme-input discrepancies and `docs/V1_1_VALIDATION.md` for scope.
 
 ## 1.0.0 — historical notes (not current usage)

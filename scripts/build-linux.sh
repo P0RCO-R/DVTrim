@@ -5,7 +5,8 @@
 #   output-dir  directory for libdvtrim.so and DVTrim.py (default: build/runtime)
 # The default output is independent of the build directory: the CMake tree
 # stays in build/linux while the runtime files go to build/runtime.
-# The local kernel-object dump must be supplied as DVTRIM_KOBJ=/path/to/kobj.bin.
+# The four fixed tables are bundled in cm29_data/.  A local kernel-object dump
+# can still override them with DVTRIM_KOBJ=/path/to/kobj.bin (optional).
 # The source root is never used as the default output, so an existing
 # libdvtrim.so there is left untouched.
 # Cargo is invoked by CMake; set CARGO_NET_OFFLINE=true to build offline.
@@ -20,7 +21,7 @@ CMAKE_ARGS=()
 while [ "$#" -gt 0 ]; do
     case "$1" in
         -h|--help)
-            echo "Usage: DVTRIM_KOBJ=/path/to/kobj.bin $0 [build-dir] [output-dir]"
+            echo "Usage: $0 [build-dir] [output-dir]"
             echo "  build-dir   default: build/linux"
             echo "  output-dir  default: build/runtime (receives libdvtrim.so and DVTrim.py)"
             exit 0
@@ -47,13 +48,13 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 
-if [ -z "${DVTRIM_KOBJ:-}" ]; then
-    echo "[DVTrim] DVTRIM_KOBJ is not set. Export DVTRIM_KOBJ=/path/to/kobj.bin." >&2
-    exit 1
-fi
-if [ ! -f "$DVTRIM_KOBJ" ]; then
-    echo "[DVTrim] DVTRIM_KOBJ does not name an existing file: $DVTRIM_KOBJ" >&2
-    exit 1
+KOBJ_ARGS=()
+if [ -n "${DVTRIM_KOBJ:-}" ]; then
+    if [ ! -f "$DVTRIM_KOBJ" ]; then
+        echo "[DVTrim] DVTRIM_KOBJ does not name an existing file: $DVTRIM_KOBJ" >&2
+        exit 1
+    fi
+    KOBJ_ARGS=(-DDVTRIM_KOBJ="$DVTRIM_KOBJ")
 fi
 
 if ! command -v cmake >/dev/null 2>&1; then
@@ -69,7 +70,7 @@ mkdir -p "$BUILD" "$OUT"
 
 echo "[DVTrim] Configuring in $BUILD (output: $OUT)"
 cmake -S "$ROOT" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release \
-    -DDVTRIM_KOBJ="$DVTRIM_KOBJ" \
+    "${KOBJ_ARGS[@]}" \
     -DDVTRIM_OUTPUT_DIR="$OUT"
 
 echo "[DVTrim] Building libdvtrim.so"

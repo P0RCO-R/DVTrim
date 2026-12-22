@@ -5,7 +5,8 @@ rem   build-dir   CMake binary directory (default: build\msvc)
 rem   output-dir  directory for dvtrim.dll and DVTrim.py (default: build\runtime)
 rem The default output is independent of the build directory: the CMake tree
 rem stays in build\msvc while the runtime files go to build\runtime.
-rem The local kernel-object dump must be supplied as DVTRIM_KOBJ=<file>.
+rem The four fixed tables are bundled in cm29_data\; a local kernel-object dump
+rem can override them with DVTRIM_KOBJ=<file> (optional).
 rem The source root is never used as the default output, so an existing
 rem dvtrim.dll there is left untouched.
 rem Rust note: CMake runs cargo for the host target.  The Rust staticlib must
@@ -60,19 +61,17 @@ echo [DVTrim] Too many positional arguments: %~1
 exit /b 2
 
 :usage
-echo Usage: set DVTRIM_KOBJ=path\to\kobj.bin ^&^& %~nx0 [build-dir] [output-dir]
+echo Usage: %~nx0 [build-dir] [output-dir]
 echo   build-dir   default: build\msvc
 echo   output-dir  default: build\runtime (receives dvtrim.dll and DVTrim.py)
 exit /b 0
 
 :parsed
-if "%DVTRIM_KOBJ%"=="" (
-    echo [DVTrim] DVTRIM_KOBJ is not set. Set DVTRIM_KOBJ=path\to\kobj.bin.
-    exit /b 1
-)
-if not exist "%DVTRIM_KOBJ%" (
-    echo [DVTrim] DVTRIM_KOBJ does not name an existing file: %DVTRIM_KOBJ%
-    exit /b 1
+if not "%DVTRIM_KOBJ%"=="" (
+    if not exist "%DVTRIM_KOBJ%" (
+        echo [DVTrim] DVTRIM_KOBJ does not name an existing file: %DVTRIM_KOBJ%
+        exit /b 1
+    )
 )
 
 where cmake >nul 2>nul

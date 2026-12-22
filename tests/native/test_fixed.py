@@ -5,13 +5,12 @@ Run with::
 
     python3 -B tests/native/test_fixed.py
 
-Standard library only (plus a C++20 compiler).  The sibling research assets
-(``dee_renderer_cm29/assets``) are read-only inputs: the five kernel-object
-dumps must all generate byte-identical output, tampered dumps must be
-rejected, and the generated ``cm29_fixed_data.cpp`` is compiled with
-``src/cm29_fixed.hpp`` and run to compare every fixed value against the
-reference values extracted independently from the dump (exact float32 bits,
-including NaN payload and zero signs).  All generated files go to a fresh
+Standard library only (plus a C++20 compiler).  The bundled ``cm29_data/``
+tables are tested unconditionally: the four files must match the R08 manifest,
+default generation must compile and reproduce every fixed float32 bit, and
+tampered or missing tables must be rejected.  When the sibling research assets
+(``dee_renderer_cm29/assets``) are present, the five kernel-object dumps must
+all generate byte-identical output and tampered dumps must be rejected.  All generated files go to a fresh
 ``mktemp -d /tmp/dvt-fixed-XXXXXX`` directory; nothing is written into the
 repository or the asset tree.
 """
@@ -77,6 +76,31 @@ FLAGS = (
 )
 KOBJ_MIN_BYTES = 0x120000
 
+# Fixed matrices and scalars used by the bundled-data path.  These are the
+# canonical values validated by the generator's SHA-256 checks; the test reads
+# them independently of the generator implementation.
+BUNDLED_MATRICES = {
+    "lms_to_ipt": "0000003f0000003f0000000000904e3f00b4d4bf00d85a3f001a8c4000dc87c000c007be",
+    "ipt_to_lms": "0000803feb0c8d3c8063e33d0000803feb0c8dbc8063e3bd0000803f375e8f3f3f29a4be",
+    "lms_to_rgb": "f48dc540e744aac054de163e497aa9bf9fdb2340a8e771be53033ebce1a387beff64a33f",
+    "rgb_to_yuv": "30743a3e69c61c3f8b357d3dc78ccdbddcd4acbe0e38e03e0e38e03e1aa9cbbe9d7724bd",
+}
+BUNDLED_SCALARS = {
+    "rgb_min": 0x00000000, "rgb_max": 0x3fc00000,
+    "norm_off": 0x00000000, "norm_scale": 0x37800080,
+    "pq_in_scale": 0x462aa555, "pq_in_off": 0x00000000,
+    "lms_scale": 0x3e99999a, "tone_prescale": 0x3f800000,
+    "tone_preoff": 0x00000000, "t1_scale": 0x447f8000,
+    "t2_scale": 0x447f8000, "t3_scale": 0x447f8000,
+    "pq_out_scale": 0x46007ec1, "pq_out_off": 0x00000000,
+    "rgb_off": 0x00000000, "rgb_lo": 0x3ba3d70a,
+    "rgb_hi": 0x42c80000, "bt1886_scale": 0x4323d404,
+    "bt1886_off": 0x3ba3d70a, "out_scale": 0x447fc000,
+    "out_off": 0x00000000, "y_off_out": 0x42800000,
+    "u_off_out": 0x44000000, "v_off_out": 0x44000000,
+    "out_min": 0x00000000, "out_max": 0x447fc000,
+}
+
 
 def _find_assets():
     env = os.environ.get("DVTRIM_KOBJ")
@@ -105,6 +129,58 @@ def _run_generator(kobj, output):
         [sys.executable, "-I", "-B", str(SCRIPT), "--kobj", str(kobj),
          "--output", str(output)],
         capture_output=True, text=True)
+
+
+def _run_generator_default(output, data_dir=None):
+    cmd = [sys.executable, "-I", "-B", str(SCRIPT)]
+    if data_dir is not None:
+        cmd += ["--data-dir", str(data_dir)]
+    cmd += ["--output", str(output)]
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def _run_generator_kobj(kobj, output):
+    return subprocess.run(
+        [sys.executable, "-I", "-B", str(SCRIPT), "--kobj", str(kobj),
+         "--output", str(output)],
+        capture_output=True, text=True)
+
+
+def _compile_and_run(gen_cpp, tmp):
+    harness = tmp / "harness.cpp"
+    harness.write_text(_HARNESS, encoding="utf-8")
+    exe = tmp / "test_fixed"
+    compile_cmd = [
+        COMPILER, "-std=c++20", "-O2", "-mavx2", "-fno-fast-math",
+        "-ffp-contract=off", "-Wall", "-Wextra", "-Werror",
+        "-I", str(ROOT / "src"),
+        str(harness), str(gen_cpp), "-o", str(exe),
+    ]
+    result = subprocess.run(compile_cmd, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    run = subprocess.run([str(exe)], capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    return run.stdout
+
+
+def _parse_harness_output(stdout):
+    got_tables, got_matrices, got_scalars, got_ints = {}, {}, {}, {}
+    for line in stdout.splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        kind = parts[0]
+        if kind == "T":
+            got_tables[parts[1]] = [int(x, 16) for x in parts[3:]]
+        elif kind == "M":
+            got_matrices[parts[1]] = [int(x, 16) for x in parts[2:]]
+        elif kind == "S":
+            got_scalars[parts[1]] = int(parts[2], 16)
+        elif kind == "I":
+            got_ints[parts[1]] = int(parts[2])
+        else:
+            raise AssertionError("unexpected harness line: %r" % line)
+    return got_tables, got_matrices, got_scalars, got_ints
 
 
 def _expected_values(raw):
@@ -343,6 +419,91 @@ class FixedTablesTest(unittest.TestCase):
         self.assertEqual(oetf[32767], 0x00000000)
         # The header exposes the single accessor with the expected type.
         self.assertTrue(HEADER.is_file())
+
+
+class BundledFixedTablesTest(unittest.TestCase):
+    """Runs without the external research assets; uses cm29_data/ in the repo."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = _make_tempdir()
+        cls.data_dir = ROOT / "cm29_data"
+        cls.out = cls.tmp / "bundled.cpp"
+        cls.result = _run_generator_default(cls.out)
+
+    def test_01_bundled_files_are_fixed_manifest(self):
+        self.assertTrue(self.data_dir.is_dir())
+        for name, _offset, _count, length, digest in TABLES:
+            path = self.data_dir / (name + ".bin")
+            self.assertTrue(path.is_file(), path)
+            data = path.read_bytes()
+            self.assertEqual(len(data), length, name)
+            self.assertEqual(hashlib.sha256(data).hexdigest(), digest, name)
+
+    def test_02_default_generation_and_runtime_bits(self):
+        self.assertEqual(self.result.returncode, 0, self.result.stderr)
+        self.assertIn(b"namespace dvtrim::cm29", self.out.read_bytes())
+        self.assertNotIn(b"ycc_to_rgb", self.out.read_bytes())
+        self.assertNotIn(b"rgb_to_lms", self.out.read_bytes())
+        stdout = _compile_and_run(self.out, self.tmp)
+        got_tables, got_matrices, got_scalars, got_ints = _parse_harness_output(stdout)
+        expected_tables = {}
+        for name, _offset, count, length, _digest in TABLES:
+            data = (self.data_dir / (name + ".bin")).read_bytes()
+            expected_tables[name] = list(struct.unpack("<%dI" % count, data))
+        self.assertEqual(set(got_tables), set(expected_tables))
+        for name, expected in expected_tables.items():
+            self.assertEqual(got_tables[name], expected, name)
+        expected_matrices = {
+            name: list(struct.unpack("<9I", bytes.fromhex(hexdata)))
+            for name, hexdata in BUNDLED_MATRICES.items()
+        }
+        self.assertEqual(set(got_matrices), set(expected_matrices))
+        for name, expected in expected_matrices.items():
+            self.assertEqual(got_matrices[name], expected, name)
+        self.assertEqual(set(got_scalars), set(BUNDLED_SCALARS) | {n for n, _ in IPT_CLAMPS})
+        for name, expected in BUNDLED_SCALARS.items():
+            self.assertEqual(got_scalars[name], expected, name)
+        for name, value in IPT_CLAMPS:
+            self.assertEqual(got_scalars[name],
+                             struct.unpack("<I", struct.pack("<f", value))[0], name)
+        for name, value in INTS:
+            self.assertEqual(got_ints[name], value, name)
+
+    def test_03_default_matches_kobj_when_assets_present(self):
+        if ASSETS is None:
+            self.skipTest("sibling research assets not present")
+        kout = self.tmp / "from_kobj.cpp"
+        result = _run_generator_kobj(ASSETS / "kobj_baseline.bin", kout)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(kout.read_bytes(), self.out.read_bytes())
+
+    def test_04_tampered_bundled_table_rejected(self):
+        for name, _offset, _count, _length, _digest in TABLES:
+            data = bytearray((self.data_dir / (name + ".bin")).read_bytes())
+            data[1000] ^= 0x01
+            d = self.tmp / ("bad_" + name)
+            d.mkdir(exist_ok=True)
+            for other, _o, _c, _l, _d in TABLES:
+                src = self.data_dir / (other + ".bin")
+                if other == name:
+                    (d / (other + ".bin")).write_bytes(bytes(data))
+                else:
+                    (d / (other + ".bin")).write_bytes(src.read_bytes())
+            out = self.tmp / ("bad_" + name + ".cpp")
+            result = _run_generator_default(out, data_dir=d)
+            self.assertNotEqual(result.returncode, 0, name)
+            self.assertFalse(out.exists(), name)
+
+    def test_05_missing_bundled_table_rejected(self):
+        d = self.tmp / "missing_table"
+        d.mkdir(exist_ok=True)
+        for name, _o, _c, _l, _d in TABLES[1:]:
+            (d / (name + ".bin")).write_bytes((self.data_dir / (name + ".bin")).read_bytes())
+        out = self.tmp / "missing_table.cpp"
+        result = _run_generator_default(out, data_dir=d)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(out.exists())
 
 
 if __name__ == "__main__":
