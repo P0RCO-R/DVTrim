@@ -237,6 +237,49 @@ def py_render(rpu, tables, y, u, v, l5):
     return D.render_frame_12bit(y, u, v, fr, tables)
 
 
+def effective_right_margin(w, right):
+    """R07 tail bypass: max(R, min(R + pad, 8)) for widths >= 8."""
+    if w < 8:
+        return right
+    pad = (-w) % 8
+    return max(right, min(right + pad, 8))
+
+
+def independent_render(rpu, tables, y, u, v, l5):
+    """Independent model of the R07/L5 row selection (uses the kernels)."""
+    y = np.asarray(y, dtype=np.int64)
+    u = np.asarray(u, dtype=np.int64)
+    v = np.asarray(v, dtype=np.int64)
+    h, w = y.shape
+    left, right, top, bottom = (0, 0, 0, 0) if l5 is None else tuple(l5)
+    reff = effective_right_margin(w, right)
+    y16 = (y << 4).astype(np.uint16)
+    u16 = D.upsample_chroma_420_to_444_12bit(u)
+    v16 = D.upsample_chroma_420_to_444_12bit(v)
+    Y = np.empty((h, w), dtype=np.uint16)
+    U = np.empty((h, w), dtype=np.uint16)
+    V = np.empty((h, w), dtype=np.uint16)
+    inside_end = w - reff
+    covered = left >= inside_end
+    for r in range(h):
+        if r < top or r >= h - bottom or covered:
+            Y[r], U[r], V[r] = D.color_kernel_row_bypass(
+                y16[r], u16[r], v16[r], tables)
+        else:
+            if left:
+                Y[r, :left], U[r, :left], V[r, :left] = D.color_kernel_row_bypass(
+                    y16[r, :left], u16[r, :left], v16[r, :left], tables)
+            Y[r, left:inside_end], U[r, left:inside_end], V[r, left:inside_end] = (
+                D.color_kernel_row(y16[r, left:inside_end], u16[r, left:inside_end],
+                                   v16[r, left:inside_end], tables))
+            if reff:
+                Y[r, inside_end:], U[r, inside_end:], V[r, inside_end:] = (
+                    D.color_kernel_row_bypass(
+                        y16[r, inside_end:], u16[r, inside_end:],
+                        v16[r, inside_end:], tables))
+    return (Y, D.downsample_chroma_444_to_420(U), D.downsample_chroma_444_to_420(V))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="L5 active-area acceptance test")
     ap.add_argument("fixed_obj", nargs="?")
@@ -345,14 +388,79 @@ def main(argv=None):
             assert np.array_equal(gv, wv.astype(np.uint16) << 6), (Wc, Hc, l5, "V")
             if l5 is not None and any(l5):
                 left, right, top, bottom = l5
+                reff = effective_right_margin(Wc, right)
                 iy = slice(top, Hc - bottom)
-                ix = slice(left, Wc - right)
+                ix = slice(left, Wc - reff)
                 assert np.array_equal(wy[iy, ix], out0p[0][iy, ix]), "inside Y differs"
                 margin_mask = np.ones((Hc, Wc), bool)
                 margin_mask[iy, ix] = False
                 assert np.any(wy[margin_mask] != 0), "margin Y black-filled"
                 assert np.any(wy[margin_mask] != out0p[0][margin_mask]), "margin Y unchanged"
         print("PASS: native vs Python L5 %dx%d (%d dynamic frames)" % (Wc, Hc, len(seq)))
+
+    # 2b. R07 right-edge tail: widths 130/132/134/136, R=0/1/3/7/8/12,
+    # extreme narrow active areas and no-L5 neutral, against an independent
+    # model and the native renderer.
+    r07_cases = []
+    for Wc in (130, 132, 134, 136):
+        r07_cases.append((Wc, None))
+        r07_cases.append((Wc, (0, 0, 0, 0)))
+        for rc in (0, 1, 3, 7, 8, 12):
+            r07_cases.append((Wc, (1, rc, 1, 1)))
+    r07_cases += [
+        (130, (124, 0, 1, 1)), (130, (125, 0, 1, 1)),
+        (130, (122, 6, 1, 1)), (130, (123, 6, 1, 1)),
+        (132, (124, 3, 1, 1)), (132, (125, 3, 1, 1)),
+        (134, (125, 7, 1, 1)), (134, (126, 7, 1, 1)),
+        (136, (123, 12, 1, 1)), (136, (1, 133, 1, 1)),
+        (136, (0, 135, 1, 1)),
+    ]
+    by_w = {}
+    for Wc, l5 in r07_cases:
+        by_w.setdefault(Wc, []).append(l5)
+    for Wc in (130, 132, 134, 136):
+        Hc = 8
+        y, u, v = make_planes(Wc, Hc, 9000 + Wc)
+        seq = by_w[Wc]
+        planes = [(y, u, v)] * len(seq)
+        req = tmp / ("req_r07_%dx%d.bin" % (Wc, Hc))
+        outp = tmp / ("out_r07_%dx%d.bin" % (Wc, Hc))
+        req.write_bytes(pack_request(Wc, Hc, rpu0, seq, planes))
+        r = subprocess.run([str(exe), str(req), str(outp)], capture_output=True, text=True)
+        assert r.returncode == 0, "r07 harness failed (%d): %s" % (r.returncode, r.stderr)
+        raw = np.frombuffer(outp.read_bytes(), dtype="<u2")
+        n = Wc * Hc
+        m = (Wc // 2) * (Hc // 2)
+        fsz = n + 2 * m
+        assert raw.size == fsz * len(seq)
+        u16 = D.upsample_chroma_420_to_444_12bit(u)
+        v16 = D.upsample_chroma_420_to_444_12bit(v)
+        for i, l5 in enumerate(seq):
+            got = raw[i * fsz:(i + 1) * fsz]
+            gy = got[:n].reshape(Hc, Wc)
+            gu = got[n:n + m].reshape(Hc // 2, Wc // 2)
+            gv = got[n + m:].reshape(Hc // 2, Wc // 2)
+            wy, wu, wv = independent_render(rpu0, tables0, y, u, v, l5)
+            py = py_render(rpu0, tables0, y, u, v, l5)
+            for a, b in zip(py, (wy, wu, wv)):
+                assert np.array_equal(a, b), ("py vs independent", Wc, l5)
+            assert np.array_equal(gy, wy.astype(np.uint16) << 6), (Wc, l5, "Y")
+            assert np.array_equal(gu, wu.astype(np.uint16) << 6), (Wc, l5, "U")
+            assert np.array_equal(gv, wv.astype(np.uint16) << 6), (Wc, l5, "V")
+            if l5 is None or not any(l5):
+                reff = effective_right_margin(Wc, 0)
+                assert reff == (-Wc) % 8
+                if reff:
+                    differs = False
+                    for rr in range(Hc):
+                        y16r = (y[rr].astype(np.int64) << 4).astype(np.uint16)
+                        full_y = D.color_kernel_row(
+                            y16r, u16[rr], v16[rr], tables0)[0]
+                        if not np.array_equal(wy[rr, Wc - reff:], full_y[Wc - reff:]):
+                            differs = True
+                            break
+                    assert differs, "no-L5 tail did not bypass (W=%d)" % Wc
+    print("PASS: R07 tail widths 130/132/134/136, R=0/1/3/7/8/12, narrow and no-L5 neutral")
 
     # 3. Invalid margins: Python ValueError; native rejects without touching input.
     Wc, Hc = 10, 6

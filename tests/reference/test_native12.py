@@ -15,6 +15,7 @@ asset tree.
 
 from __future__ import annotations
 
+import dataclasses
 import os
 import sys
 import unittest
@@ -264,16 +265,34 @@ class Native12AssetTest(unittest.TestCase):
         cls.rpu = D.load_rpu(cls.rpu_path)[0]
         cls.tables = D.KernelTables.from_kobj(cls.kobj, rpu=cls.rpu, check=True)
 
-    def _render_manual_12bit(self, y12, u12, v12):
+    def _render_manual_12bit(self, y12, u12, v12, l5=None):
         h, w = y12.shape
+        left, right, top, bottom = (0, 0, 0, 0) if l5 is None else tuple(l5)
+        reff = right if w < 8 else max(right, min(right + (-w) % 8, 8))
         y16 = (y12.astype(np.uint16) << 4)
         u16 = D.upsample_chroma_420_to_444_12bit(u12)
         v16 = D.upsample_chroma_420_to_444_12bit(v12)
         Y = np.empty((h, w), dtype=np.uint16)
         U = np.empty((h, w), dtype=np.uint16)
         V = np.empty((h, w), dtype=np.uint16)
+        inside_end = w - reff
+        covered = left >= inside_end
         for r in range(h):
-            Y[r], U[r], V[r] = D.color_kernel_row(y16[r], u16[r], v16[r], self.tables)
+            if r < top or r >= h - bottom or covered:
+                Y[r], U[r], V[r] = D.color_kernel_row_bypass(
+                    y16[r], u16[r], v16[r], self.tables)
+            else:
+                if left:
+                    Y[r, :left], U[r, :left], V[r, :left] = D.color_kernel_row_bypass(
+                        y16[r, :left], u16[r, :left], v16[r, :left], self.tables)
+                Y[r, left:inside_end], U[r, left:inside_end], V[r, left:inside_end] = (
+                    D.color_kernel_row(y16[r, left:inside_end], u16[r, left:inside_end],
+                                       v16[r, left:inside_end], self.tables))
+                if reff:
+                    Y[r, inside_end:], U[r, inside_end:], V[r, inside_end:] = (
+                        D.color_kernel_row_bypass(
+                            y16[r, inside_end:], u16[r, inside_end:],
+                            v16[r, inside_end:], self.tables))
         return Y, D.downsample_chroma_444_to_420(U), D.downsample_chroma_444_to_420(V)
 
     def test_10bit_expansion_matches_12bit_entry_and_original_pipeline(self):
@@ -301,9 +320,16 @@ class Native12AssetTest(unittest.TestCase):
                 Y = np.empty((h, w), dtype=np.uint16)
                 U = np.empty((h, w), dtype=np.uint16)
                 V = np.empty((h, w), dtype=np.uint16)
+                # R07: widths >= 8 bypass the tone map on the tail pad columns.
+                tail = (-w) % 8 if w >= 8 else 0
                 for r in range(h):
                     Y[r], U[r], V[r] = D.color_kernel_row(
                         y16[r], u16[r], v16[r], self.tables)
+                    if tail:
+                        Y[r, w - tail:], U[r, w - tail:], V[r, w - tail:] = (
+                            D.color_kernel_row_bypass(
+                                y16[r, w - tail:], u16[r, w - tail:],
+                                v16[r, w - tail:], self.tables))
                 want = (Y, D.downsample_chroma_444_to_420(U),
                         D.downsample_chroma_444_to_420(V))
                 for a, b in zip(got10, want):
@@ -354,6 +380,41 @@ class Native12AssetTest(unittest.TestCase):
                     (v10.astype(np.uint16) << 2), self.rpu, self.tables)
                 for a, b in zip(got10, got12_exp):
                     self.assertTrue(np.array_equal(a, b))
+
+    def test_r07_tail_bypass_widths_margins_narrow_and_no_l5(self):
+        narrow = {
+            130: [(124, 0, 1, 1), (125, 0, 1, 1), (122, 6, 1, 1), (123, 6, 1, 1)],
+            132: [(124, 3, 1, 1), (125, 3, 1, 1)],
+            134: [(125, 7, 1, 1), (126, 7, 1, 1)],
+            136: [(123, 12, 1, 1), (1, 133, 1, 1), (0, 135, 1, 1)],
+        }
+        for w in (130, 132, 134, 136):
+            h = 8
+            y10, u10, v10 = _make_frame10(h, w)
+            y12 = (y10.astype(np.uint16) << 2)
+            u12 = (u10.astype(np.uint16) << 2)
+            v12 = (v10.astype(np.uint16) << 2)
+            cases = [None, (0, 0, 0, 0)]
+            cases += [(1, r, 1, 1) for r in (0, 1, 3, 7, 8, 12)]
+            cases += narrow[w]
+            for l5 in cases:
+                with self.subTest(w=w, l5=l5):
+                    fr = dataclasses.replace(self.rpu, active_area=l5)
+                    got = D.render_frame_12bit(y12, u12, v12, fr, self.tables)
+                    want = self._render_manual_12bit(y12, u12, v12, l5)
+                    for a, b in zip(got, want):
+                        self.assertTrue(np.array_equal(a, b))
+                    if l5 is None or not any(l5):
+                        reff = (-w) % 8 if w >= 8 else 0
+                        y16 = (y12.astype(np.uint16) << 4)
+                        u16 = D.upsample_chroma_420_to_444_12bit(u12)
+                        v16 = D.upsample_chroma_420_to_444_12bit(v12)
+                        r = h // 2
+                        row_y = D.color_kernel_row(y16[r], u16[r], v16[r], self.tables)[0]
+                        byp_y = D.color_kernel_row_bypass(
+                            y16[r], u16[r], v16[r], self.tables)[0]
+                        self.assertTrue(np.array_equal(got[0][r, :w - reff], row_y[:w - reff]))
+                        self.assertTrue(np.array_equal(got[0][r, w - reff:], byp_y[w - reff:]))
 
     def test_non8_width_right_edge_chroma_column_is_used(self):
         h, w = 6, 14

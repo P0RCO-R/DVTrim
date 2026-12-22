@@ -12,8 +12,10 @@
 // row function, argument validation, and ScopedFpEnv restore on success and
 // exception.  L5 (R01) is tested absent (has_l5 == false, offsets ignored),
 // explicit all-zero (equivalent to no margins), even margins, odd offsets
-// (exact luma-pixel rectangle, never rounded to even), dynamic per-frame L5
-// sequences and injectable row calls; invalid (empty active area) margins are
+// (exact luma-pixel rectangle, never rounded to even), R07 right-edge tail
+// widths 130/132/134/136 with R = 0/1/3/7/8/12, extreme narrow active areas,
+// dynamic per-frame L5 sequences and injectable row calls; invalid (empty
+// active area) margins are
 // rejected without modifying input or output.  Also covers rejection of
 // odd-byte strides, misaligned pointers, row*stride overflow and dimensions
 // above INT_MAX.
@@ -183,13 +185,15 @@ RefOut ref_render(std::size_t W, std::size_t H, const FrameMetadata &frame,
         y16[i] = static_cast<std::uint16_t>(y12[i] << 4);
     }
     const ColorTransform ct(frame);
-    const bool has_margins = l5 != nullptr &&
-        (l5->offset_left != 0 || l5->offset_right != 0 || l5->offset_top != 0 ||
-         l5->offset_bottom != 0);
-    const std::size_t lt = has_margins ? l5->offset_top : 0;
-    const std::size_t lb = has_margins ? l5->offset_bottom : 0;
-    const std::size_t ll = has_margins ? l5->offset_left : 0;
-    const std::size_t lr = has_margins ? l5->offset_right : 0;
+    const std::size_t lt = (l5 != nullptr) ? l5->offset_top : 0;
+    const std::size_t lb = (l5 != nullptr) ? l5->offset_bottom : 0;
+    const std::size_t ll = (l5 != nullptr) ? l5->offset_left : 0;
+    std::size_t lr = (l5 != nullptr) ? l5->offset_right : 0;
+    if (W >= 8) {
+        const std::size_t pad = (8 - (W & 7u)) & 7u;
+        lr = std::max(lr, std::min(lr + pad, static_cast<std::size_t>(8)));
+    }
+    const bool has_margins = (lt | lb | ll | lr) != 0;
     std::vector<std::uint16_t> ti(W), tu(W), tv(W);
     for (std::size_t r = 0; r < H; ++r) {
         const std::uint16_t *ry = &y16[r * W];
@@ -200,7 +204,7 @@ RefOut ref_render(std::size_t W, std::size_t H, const FrameMetadata &frame,
         std::uint16_t *ov = &V10[r * W];
         if (!has_margins) {
             color_row_scalar(ct, tables, ry, ru, rv, oy, ou, ov, W);
-        } else if (r < lt || r >= H - lb) {
+        } else if (r < lt || r >= H - lb || ll >= W - lr) {
             color_row_scalar_bypass(ct, tables, ry, ru, rv, oy, ou, ov, W);
         } else if (ll == 0 && lr == 0) {
             color_row_scalar(ct, tables, ry, ru, rv, oy, ou, ov, W);
@@ -753,6 +757,37 @@ void l5_tests(const FrameMetadata &frame, const ToneTables &tables) {
         {"l5_odd_34x30", 34, 30, 0, 0x1Cu, {5, 7, 3, 1}},
     };
     for (const L5Case &c : cases) {
+        render_case(c.name, c.w, c.h, c.kind, c.seed, 6, 10, nullptr, &c.l5);
+    }
+    // R07 right-edge tail: widths 130/132/134/136 x R = 0/1/3/7/8/12,
+    // no-L5 neutral, all-zero L5 and extreme narrow active areas.
+    const std::size_t tail_widths[] = {130, 132, 134, 136};
+    const std::size_t tail_rights[] = {0, 1, 3, 7, 8, 12};
+    for (std::size_t w : tail_widths) {
+        render_case("r07_no_l5_" + std::to_string(w), w, 8, 0,
+                    0x7A110000u + w, 0, 0, nullptr, nullptr);
+        const L5ActiveArea zero{0, 0, 0, 0};
+        render_case("r07_zero_l5_" + std::to_string(w), w, 8, 0,
+                    0x7A120000u + w, 0, 0, nullptr, &zero);
+        for (std::size_t r : tail_rights) {
+            const L5ActiveArea l5{1, 1, 1, static_cast<std::uint16_t>(r)};
+            render_case("r07_tail_" + std::to_string(w) + "_r" + std::to_string(r),
+                        w, 8, 0, 0x7A200000u + w * 31 + r, 0, 0, nullptr, &l5);
+        }
+    }
+    const L5Case narrow[] = {
+        {"r07_narrow_1col_130", 130, 8, 0, 0x7B01u, {1, 1, 124, 0}},
+        {"r07_narrow_cover_130", 130, 8, 0, 0x7B02u, {1, 1, 125, 0}},
+        {"r07_narrow_1col_130_r6", 130, 8, 0, 0x7B03u, {1, 1, 122, 6}},
+        {"r07_narrow_cover_130_r6", 130, 8, 0, 0x7B04u, {1, 1, 123, 6}},
+        {"r07_narrow_1col_132", 132, 8, 0, 0x7B05u, {1, 1, 124, 3}},
+        {"r07_narrow_cover_132", 132, 8, 0, 0x7B06u, {1, 1, 125, 3}},
+        {"r07_narrow_1col_134", 134, 8, 0, 0x7B07u, {1, 1, 125, 7}},
+        {"r07_narrow_cover_134", 134, 8, 0, 0x7B08u, {1, 1, 126, 7}},
+        {"r07_narrow_1col_136", 136, 8, 0, 0x7B09u, {1, 1, 123, 12}},
+        {"r07_narrow_1col_136_r12b", 136, 8, 0, 0x7B0Cu, {1, 1, 1, 133}},
+    };
+    for (const L5Case &c : narrow) {
         render_case(c.name, c.w, c.h, c.kind, c.seed, 6, 10, nullptr, &c.l5);
     }
     // Dynamic L5: a changing sequence of L5 areas (zero, odd, even,

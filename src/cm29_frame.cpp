@@ -181,7 +181,19 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
                 "(offsets must leave at least one row and one column)");
         }
     }
-    const bool has_margins = (l5_top | l5_bottom | l5_left | l5_right) != 0;
+    // R07 right-edge tail: for widths >= 8 the official renderer bypasses
+    // the tone map on the last max(R, min(R + pad, 8)) luma columns, where R
+    // is the raw L5 right offset (0 without L5) and pad = (-width) % 8.
+    // Widths below 8 keep the raw right offset.  The raw geometry was
+    // validated above; the widened right margin is always < width.
+    std::size_t l5_right_eff = l5_right;
+    if (width >= 8) {
+        const std::size_t pad = (8 - (width & 7u)) & 7u;
+        const std::size_t widened = l5_right + pad;
+        const std::size_t capped = (widened < 8) ? widened : 8;
+        if (capped > l5_right_eff) l5_right_eff = capped;
+    }
+    const bool has_margins = (l5_top | l5_bottom | l5_left | l5_right_eff) != 0;
     const std::size_t cw = width / 2;
     const std::size_t ch = height / 2;
 
@@ -262,8 +274,13 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
         } else if (lr < l5_top || lr >= height - l5_bottom) {
             bypass_fn(ct, tables, y16.data(), u16.data(), v16.data(),
                                     yo.data(), uo.data(), vo.data(), width);
+        } else if (l5_left >= width - l5_right_eff) {
+            // Effective right margin covers the whole active width: bypass
+            // the full row (also avoids unsigned subtraction underflow).
+            bypass_fn(ct, tables, y16.data(), u16.data(), v16.data(),
+                                    yo.data(), uo.data(), vo.data(), width);
         } else {
-            const std::size_t inside_w = width - l5_left - l5_right;
+            const std::size_t inside_w = width - l5_left - l5_right_eff;
             if (l5_left != 0) {
                 bypass_fn(ct, tables, y16.data(), u16.data(), v16.data(),
                                         yo.data(), uo.data(), vo.data(), l5_left);
@@ -271,11 +288,11 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
             row_fn(ct, tables, y16.data() + l5_left, u16.data() + l5_left,
                    v16.data() + l5_left, yo.data() + l5_left, uo.data() + l5_left,
                    vo.data() + l5_left, inside_w);
-            if (l5_right != 0) {
-                const std::size_t r0 = width - l5_right;
+            if (l5_right_eff != 0) {
+                const std::size_t r0 = width - l5_right_eff;
                 bypass_fn(ct, tables, y16.data() + r0, u16.data() + r0,
                                         v16.data() + r0, yo.data() + r0, uo.data() + r0,
-                                        vo.data() + r0, l5_right);
+                                        vo.data() + r0, l5_right_eff);
             }
         }
 

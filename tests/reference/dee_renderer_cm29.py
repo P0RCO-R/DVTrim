@@ -1807,29 +1807,49 @@ def _validate_l5(l5, h, w):
     return (left, right, top, bottom)
 
 
+def _effective_right_margin(w, right):
+    """R07 right-edge tail margin for a frame width w.
+
+    Widths below 8 keep the raw right offset.  For widths >= 8 the official
+    renderer bypasses the tone map on the last max(R, min(R + pad, 8)) luma
+    columns, where R is the raw L5 right offset (0 without L5) and
+    pad = (-w) % 8.
+    """
+    if w < 8:
+        return right
+    pad = (-w) % 8
+    return max(right, min(right + pad, 8))
+
+
 def _render_frame_core(y12, u12, v12, tables: KernelTables, l5=None):
     """Shared render core: 12-bit planes -> 10-bit (Y, U, V) 4:2:0 arrays.
 
     ``l5`` is the raw L5 active area (left, right, top, bottom) or None.
-    Pixels outside the active rectangle run color_kernel_row_bypass (only the
-    L2 tone map skipped), inside pixels run color_kernel_row; the chroma
-    downsampler then filters the whole 4:4:4 frame.
+    The raw geometry is validated first; for widths >= 8 the effective right
+    margin is max(R, min(R + pad, 8)) (R07, pad = (-w) % 8), widths < 8 keep
+    the raw right margin.  Pixels outside the active rectangle run
+    color_kernel_row_bypass (only the L2 tone map skipped), inside pixels run
+    color_kernel_row; if the effective right margin covers the whole active
+    width, interior rows run one full-row bypass.  The chroma downsampler
+    then filters the whole 4:4:4 frame.
     """
     h, w = y12.shape
     left, right, top, bottom = _validate_l5(l5, h, w)
+    right_eff = _effective_right_margin(w, right)
     y16 = (y12 << 4).astype(U16)
     u16 = _upsample_chroma_12bit_i64(u12)
     v16 = _upsample_chroma_12bit_i64(v12)
     Y = np.empty((h, w), dtype=U16)
     U = np.empty((h, w), dtype=U16)
     V = np.empty((h, w), dtype=U16)
-    if left == 0 and right == 0 and top == 0 and bottom == 0:
+    if left == 0 and right_eff == 0 and top == 0 and bottom == 0:
         for r in range(h):
             Y[r], U[r], V[r] = color_kernel_row(y16[r], u16[r], v16[r], tables)
     else:
-        inside_end = w - right
+        inside_end = w - right_eff
+        covered = left >= inside_end
         for r in range(h):
-            if r < top or r >= h - bottom:
+            if r < top or r >= h - bottom or covered:
                 Y[r], U[r], V[r] = color_kernel_row_bypass(
                     y16[r], u16[r], v16[r], tables)
             else:
@@ -1839,7 +1859,7 @@ def _render_frame_core(y12, u12, v12, tables: KernelTables, l5=None):
                 Y[r, left:inside_end], U[r, left:inside_end], V[r, left:inside_end] = (
                     color_kernel_row(y16[r, left:inside_end], u16[r, left:inside_end],
                                      v16[r, left:inside_end], tables))
-                if right:
+                if right_eff:
                     Y[r, inside_end:], U[r, inside_end:], V[r, inside_end:] = (
                         color_kernel_row_bypass(
                             y16[r, inside_end:], u16[r, inside_end:],

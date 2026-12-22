@@ -32,26 +32,35 @@
 // are handled by sample replication inside the filters.  Input padding is
 // never read and output padding beyond the active samples of a row is never
 // written.  Non-multiple-of-8 widths use the same scalar formulas as the
-// Python reference; the official renderer's right-edge difference described
-// in R07 is not reproduced and not claimed.
+// Python reference; for widths >= 8 the official renderer's R07 right-edge
+// tail bypass is reproduced (see L5 below), while widths < 8 keep the plain
+// scalar formulas.
 //
 // L5 (R01): the active area is the exact luma-pixel rectangle
 //   rows [offset_top, height - offset_bottom), cols [offset_left, width - offset_right)
 // with the raw offsets used verbatim (never rounded to even, never clamped or
-// auto-cropped).  Pixels inside the rectangle run the normal colour row
-// function (L2 tone map included); pixels outside it are NOT black-filled or
-// copied: they run the same colour transform with only the L2 tone-map step
-// bypassed (color_row_scalar_bypass by default; injectable), and the
-// 4:4:4 -> 4:2:0 chroma
-// downsampler then processes the whole frame (inside and outside mixed), so
-// margin chroma bleeds into the active area through the shared filters.
-// Each row is split into up to three segments: left margin, active interior,
-// right margin; rows entirely outside are one bypass call.  An all-zero L5
-// (or has_l5 == false, in which case frame.l5 is ignored) takes the plain
-// full-row path with no extra per-row work.  Offsets that leave an empty
-// active area (top + bottom >= height or left + right >= width) are rejected
-// with std::invalid_argument before any output is written; the input is
-// never modified.
+// auto-cropped) for the left, top and bottom sides and for the initial
+// geometry check.  R07 right-edge tail (widths >= 8): the effective right
+// margin is max(R, min(R + pad, 8)) luma columns, where R is the raw right
+// offset (0 when there is no L5 or has_l5 == false) and pad = (-width) % 8;
+// widths below 8 keep the raw right offset.  The raw geometry is validated
+// first; if the effective right margin reaches the left margin (no active
+// column left on the row), interior rows run one full-row bypass call.
+// Pixels inside the active rectangle run the normal colour row function (L2
+// tone map included); pixels outside it are NOT black-filled or copied: they
+// run the same colour transform with only the L2 tone-map step bypassed
+// (color_row_scalar_bypass by default; injectable), and the 4:4:4 -> 4:2:0
+// chroma downsampler then processes the whole frame (inside and outside
+// mixed), so margin chroma bleeds into the active area through the shared
+// filters.  Each interior row is split into up to three segments: left
+// margin, active interior, effective right margin; rows entirely outside are
+// one bypass call.  An all-zero L5 (or has_l5 == false, in which case
+// frame.l5 is ignored) has R = 0: with width a multiple of 8 (or width < 8)
+// it takes the plain full-row path with no extra per-row work, otherwise the
+// R07 tail columns are bypassed.  Offsets that leave an empty active area
+// (top + bottom >= height or left + right >= width) are rejected with
+// std::invalid_argument before any output is written; the input is never
+// modified and the L5 data itself is never altered.
 //
 // Floating point: the whole frame runs under ScopedFpEnv (round-to-nearest-
 // even, FTZ/DAZ off; caller's environment restored on exit or exception).
