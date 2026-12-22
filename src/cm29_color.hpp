@@ -38,4 +38,18 @@ void color_row_scalar(const ColorTransform &ct, const ToneTables &tables,
                       const std::uint16_t *v, std::uint16_t *yo,
                       std::uint16_t *uo, std::uint16_t *vo, std::size_t width);
 
+// Same kernel with the L2 tone-map step bypassed (R01: L5 margins).  Inputs
+// and outputs have the same layout as color_row_scalar.  Every step is
+// identical to color_row_scalar -- YUV->RGB, normalize/clamp, PQ EOTF,
+// RGB->LMS, PQ OETF, LMS'->IPT, the I in [0,1] and P/T in [-0.5,0.5] clamps,
+// IPT->LMS', PQ EOTF, LMS->RGB, clamp, BT.1886, *1023, RGB->YUV, clamp,
+// +0.5/truncate/saturate -- except step 7 (T1/T2/T3 tone map and the
+// luma/chroma factors), which is replaced by If = I, Pf = P, Tf = T.  Both
+// entry points are instantiations of one implementation template, so the
+// shared steps are the same code.
+void color_row_scalar_bypass(const ColorTransform &ct, const ToneTables &tables,
+                             const std::uint16_t *y, const std::uint16_t *u,
+                             const std::uint16_t *v, std::uint16_t *yo,
+                             std::uint16_t *uo, std::uint16_t *vo, std::size_t width);
+
 }  // namespace dvtrim::cm29

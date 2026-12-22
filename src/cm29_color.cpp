@@ -149,10 +149,18 @@ ColorTransform::ColorTransform(const FrameMetadata &frame) {
     v_off = static_cast<float>(frame.ycc_to_rgb_offset[2]) / 4096.0f;
 }
 
-void color_row_scalar(const ColorTransform &ct, const ToneTables &tables,
-                      const std::uint16_t *y, const std::uint16_t *u,
-                      const std::uint16_t *v, std::uint16_t *yo,
-                      std::uint16_t *uo, std::uint16_t *vo, std::size_t width) {
+namespace {
+
+// Shared implementation of the CM 2.9 colour row kernel.  ToneMap == true is
+// color_row_scalar (full L2 tone map); ToneMap == false is the L5 margin
+// path that bypasses only step 7 (R01).  The compiler folds the constant
+// condition, so each entry point is a single specialised loop and the bypass
+// path carries no tone-map work at all.
+template <bool ToneMap>
+void color_row_impl(const ColorTransform &ct, const ToneTables &tables,
+                    const std::uint16_t *y, const std::uint16_t *u,
+                    const std::uint16_t *v, std::uint16_t *yo,
+                    std::uint16_t *uo, std::uint16_t *vo, std::size_t width) {
     const FixedTables &ft = fixed_tables();
     const FixedTables::Scalars &c = ft.c;
     const ToneConstants &k = tables.constants;
@@ -224,38 +232,49 @@ void color_row_scalar(const ColorTransform &ct, const ToneTables &tables,
         P = vmax(vmin(P, c.lms_to_ipt_pmax), c.lms_to_ipt_pmin);
         T = vmax(vmin(T, c.lms_to_ipt_pmax), c.lms_to_ipt_pmin);
 
-        // 7. L2 tone map
-        const float I1 = interp_lut(I * c.t1_scale, tables.t1.data(), c.idx1022);
-        const float I1p = std::fma(I1, c.tone_prescale, c.tone_preoff);
-        const float t2v = interp_lut(I1p * c.t2_scale, tables.t2.data(), c.idx1022);
-        const float t3v = interp_lut(I * c.t3_scale, tables.t3.data(), c.idx1022);
+        // 7. L2 tone map (bypassed for L5 margins: If = I, Pf = P, Tf = T)
+        float If;
+        float Pf;
+        float Tf;
+        if constexpr (ToneMap) {
+            const float I1 = interp_lut(I * c.t1_scale, tables.t1.data(), c.idx1022);
+            const float I1p = std::fma(I1, c.tone_prescale, c.tone_preoff);
+            const float t2v = interp_lut(I1p * c.t2_scale, tables.t2.data(), c.idx1022);
+            const float t3v = interp_lut(I * c.t3_scale, tables.t3.data(), c.idx1022);
 
-        const float p2 = P * P;
-        const float sum_r2 = std::fma(T, T, p2);
-        const float Rr = std::sqrt(sum_r2);
-        const float R3 = sum_r2 * Rr;
+            const float p2 = P * P;
+            const float sum_r2 = std::fma(T, T, p2);
+            const float Rr = std::sqrt(sum_r2);
+            const float R3 = sum_r2 * Rr;
 
-        const float t2c = vmax(vmin(t2v, 1.0f), 0.0f);
-        const float a = vmax(kInv4095, t2c) - 1.0f;
-        const float a3 = std::fma(a, a * a, 1.0f);
-        const float t3a3 = t3v * a3;
-        const float u_ = vmin(t3a3, 1.0f);
-        const float Ic = vmax(vmin(I, 1.0f), 0.0f);
-        const float s_ =
-            vmin(1.0f, vmax(0.0f, Ic - k.tone_s_off) * k.tone_s_slope);
-        const float Iout = vmax(u_, t3a3 * (s_ * (2.0f - s_)));
-        const float c_ =
-            vmin(1.0f, vmax(kInv4095, t2c - k.pq_tmin) * k.c4095);
-        const float c2 = c_ * (2.0f - c_);
-        const float cg = Iout * (c2 * k.sat_gain);
-        const float fac = vmax(
-            vmin(std::fma(k.chroma_slope, R3, 1.0f), k.tone_mul1), k.chroma_min);
-        const float chroma = cg * fac;
-        const float luma = vmax(
-            vmin(std::fma(k.luma_slope, R3, 1.0f), k.luma_max), k.luma_min);
-        const float If = luma * t2v;
-        const float Pf = chroma * P;
-        const float Tf = chroma * T;
+            const float t2c = vmax(vmin(t2v, 1.0f), 0.0f);
+            const float a = vmax(kInv4095, t2c) - 1.0f;
+            const float a3 = std::fma(a, a * a, 1.0f);
+            const float t3a3 = t3v * a3;
+            const float u_ = vmin(t3a3, 1.0f);
+            const float Ic = vmax(vmin(I, 1.0f), 0.0f);
+            const float s_ =
+                vmin(1.0f, vmax(0.0f, Ic - k.tone_s_off) * k.tone_s_slope);
+            const float Iout = vmax(u_, t3a3 * (s_ * (2.0f - s_)));
+            const float c_ =
+                vmin(1.0f, vmax(kInv4095, t2c - k.pq_tmin) * k.c4095);
+            const float c2 = c_ * (2.0f - c_);
+            const float cg = Iout * (c2 * k.sat_gain);
+            const float fac = vmax(
+                vmin(std::fma(k.chroma_slope, R3, 1.0f), k.tone_mul1), k.chroma_min);
+            const float chroma = cg * fac;
+            const float luma = vmax(
+                vmin(std::fma(k.luma_slope, R3, 1.0f), k.luma_max), k.luma_min);
+            If = luma * t2v;
+            Pf = chroma * P;
+            Tf = chroma * T;
+        } else {
+            (void)tables;
+            (void)k;
+            If = I;
+            Pf = P;
+            Tf = T;
+        }
 
         // 8. IPT -> LMS'
         const auto &MB = ft.ipt_to_lms;
@@ -326,6 +345,22 @@ void color_row_scalar(const ColorTransform &ct, const ToneTables &tables,
         uo[i] = quantize(Uf);
         vo[i] = quantize(Vf);
     }
+}
+
+}  // namespace
+
+void color_row_scalar(const ColorTransform &ct, const ToneTables &tables,
+                      const std::uint16_t *y, const std::uint16_t *u,
+                      const std::uint16_t *v, std::uint16_t *yo,
+                      std::uint16_t *uo, std::uint16_t *vo, std::size_t width) {
+    color_row_impl<true>(ct, tables, y, u, v, yo, uo, vo, width);
+}
+
+void color_row_scalar_bypass(const ColorTransform &ct, const ToneTables &tables,
+                             const std::uint16_t *y, const std::uint16_t *u,
+                             const std::uint16_t *v, std::uint16_t *yo,
+                             std::uint16_t *uo, std::uint16_t *vo, std::size_t width) {
+    color_row_impl<false>(ct, tables, y, u, v, yo, uo, vo, width);
 }
 
 }  // namespace dvtrim::cm29

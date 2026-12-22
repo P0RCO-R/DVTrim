@@ -138,6 +138,7 @@ __all__ = [
     "upsample_chroma_420_to_444_12bit",
     "downsample_chroma_444_to_420",
     "color_kernel_row",
+    "color_kernel_row_bypass",
     "render_frame",
     "render_frame_12bit",
     "render_file",
@@ -460,6 +461,14 @@ def _parse_cmv29_blocks(r: _BitReader) -> list:
             b["ms_weight"] = msw - 8192 if msw > 4095 else msw
             for _ in range(length * 8 - 85):
                 r.get(1)
+        elif level == 5:
+            # L5 active area: four 13-bit offsets (left, right, top, bottom).
+            b["left"] = r.get(13)
+            b["right"] = r.get(13)
+            b["top"] = r.get(13)
+            b["bottom"] = r.get(13)
+            for _ in range(length * 8 - 52):
+                r.get(1)
         else:
             for _ in range(length * 8):
                 r.get(1)
@@ -483,6 +492,13 @@ class RpuFrame:
     ycc_to_rgb_offset: list = dataclasses.field(
         default_factory=lambda: [16777216, 134217728, 134217728]
     )
+    # Raw L5 active area as (left, right, top, bottom) luma-pixel offsets
+    # (R01: used verbatim, never rounded or clamped), or None when absent.
+    active_area: tuple | None = None
+
+    @property
+    def has_l5(self):
+        return self.active_area is not None
 
     @property
     def target_max_pq(self):
@@ -526,6 +542,7 @@ def parse_rpu_bytes(data: bytes) -> list:
             blocks = _parse_cmv29_blocks(r)
         l1 = next((b for b in blocks if b["level"] == 1), None)
         l2s = [b for b in blocks if b["level"] == 2]
+        l5 = next((b for b in blocks if b["level"] == 5), None)
         if l1 is None:
             raise ValueError("RPU frame %d has no Level 1 metadata" % idx)
         # Select the L2 block for target_max_pq 2081 (100-nit target).
@@ -544,6 +561,8 @@ def parse_rpu_bytes(data: bytes) -> list:
                 source_max_pq=dm["source_max_pq"],
                 source_diagonal=dm["source_diagonal"],
                 ycc_to_rgb_offset=list(dm["ycc_to_rgb_offset"]),
+                active_area=None if l5 is None else (
+                    l5["left"], l5["right"], l5["top"], l5["bottom"]),
             )
         )
     return frames
@@ -571,6 +590,7 @@ def rpu_frames_from_json(obj) -> list:
         blocks = dm.get("cmv29_metadata", {}).get("ext_metadata_blocks", [])
         l1 = next((b["Level1"] for b in blocks if "Level1" in b), None)
         l2 = next((b["Level2"] for b in blocks if "Level2" in b and b["Level2"].get("target_max_pq") == 2081), None)
+        l5 = next((b["Level5"] for b in blocks if "Level5" in b), None)
         if l1 is None:
             raise ValueError("JSON row %d has no Level1" % i)
         out.append(
@@ -589,6 +609,12 @@ def rpu_frames_from_json(obj) -> list:
                            (16777216, 134217728, 134217728)[k])
                     for k in range(3)
                 ],
+                active_area=None if l5 is None else (
+                    int(l5["active_area_left_offset"]),
+                    int(l5["active_area_right_offset"]),
+                    int(l5["active_area_top_offset"]),
+                    int(l5["active_area_bottom_offset"]),
+                ),
             )
         )
     return out
@@ -1517,13 +1543,8 @@ def _pq_oetf_lookup(x, table):
     return table[idx]
 
 
-def color_kernel_row(Y16, U16, V16, t: KernelTables):
-    """Run the CM 2.9 colour kernel (0xb610c0) on one 4:4:4 row.
-
-    Inputs: 16-bit left-justified 4:4:4 planes (uint16, length W).
-    Returns: (Y, U, V) uint16 10-bit codes.  All arithmetic is binary32 with
-    the exact FMA / clamp order of the executed kernel copy.
-    """
+def _color_kernel_row_impl(Y16, U16, V16, t: KernelTables, tone_map):
+    """Shared CM 2.9 colour kernel; ``tone_map=False`` bypasses only step 7."""
     c = t.c
     Y16 = np.asarray(Y16, dtype=F32)
     U16 = np.asarray(U16, dtype=F32)
@@ -1594,40 +1615,43 @@ def color_kernel_row(Y16, U16, V16, t: KernelTables):
     P = _vmax(_vmin(P, c["lms_to_ipt_pmax"]), c["lms_to_ipt_pmin"])
     T = _vmax(_vmin(T, c["lms_to_ipt_pmax"]), c["lms_to_ipt_pmin"])
 
-    # 7. L2 tone map
-    I1 = _interp_lut((I * c["t1_scale"]).astype(F32), t.t1, c["idx1022"])
-    I1p = fma32(I1, c["tone_prescale"], c["tone_preoff"])
-    t2 = _interp_lut((I1p * c["t2_scale"]).astype(F32), t.t2, c["idx1022"])
-    t3 = _interp_lut((I * c["t3_scale"]).astype(F32), t.t3, c["idx1022"])
+    # 7. L2 tone map (bypassed for L5 margins: If = I, Pf = P, Tf = T)
+    if tone_map:
+        I1 = _interp_lut((I * c["t1_scale"]).astype(F32), t.t1, c["idx1022"])
+        I1p = fma32(I1, c["tone_prescale"], c["tone_preoff"])
+        t2 = _interp_lut((I1p * c["t2_scale"]).astype(F32), t.t2, c["idx1022"])
+        t3 = _interp_lut((I * c["t3_scale"]).astype(F32), t.t3, c["idx1022"])
 
-    p2 = (P * P).astype(F32)
-    sum_r2 = fma32(T, T, p2)                       # T*T + P*P, one rounding
-    Rr = np.sqrt(sum_r2).astype(F32)
-    R3 = (sum_r2 * Rr).astype(F32)
+        p2 = (P * P).astype(F32)
+        sum_r2 = fma32(T, T, p2)                       # T*T + P*P, one rounding
+        Rr = np.sqrt(sum_r2).astype(F32)
+        R3 = (sum_r2 * Rr).astype(F32)
 
-    t2c = _vmax(_vmin(t2, _C_ONE), F32(0.0))
-    a = (_vmax(_C_INV4095, t2c) - _C_ONE).astype(F32)
-    a3 = fma32(a, (a * a).astype(F32), _C_ONE)
-    t3a3 = (t3 * a3).astype(F32)
-    u_ = _vmin(t3a3, _C_ONE)
-    Ic = _vmax(_vmin(I, _C_ONE), F32(0.0))
-    s_ = _vmin(
-        _C_ONE,
-        (_vmax(F32(0.0), (Ic - c["tone_s_off"]).astype(F32)) * c["tone_s_slope"]).astype(F32),
-    )
-    Iout = _vmax(u_, (t3a3 * (s_ * (_C_TWO - s_)).astype(F32)).astype(F32))
-    c_ = _vmin(
-        _C_ONE,
-        (_vmax(_C_INV4095, (t2c - c["pq_tmin"]).astype(F32)) * c["c4095"]).astype(F32),
-    )
-    c2 = (c_ * (_C_TWO - c_)).astype(F32)
-    cg = (Iout * (c2 * c["sat_gain"]).astype(F32)).astype(F32)
-    fac = _vmax(_vmin(fma32(c["chroma_slope"], R3, _C_ONE), c["tone_mul1"]), c["chroma_min"])
-    chroma = (cg * fac).astype(F32)
-    luma = _vmax(_vmin(fma32(c["luma_slope"], R3, _C_ONE), c["luma_max"]), c["luma_min"])
-    If = (luma * t2).astype(F32)
-    Pf = (chroma * P).astype(F32)
-    Tf = (chroma * T).astype(F32)
+        t2c = _vmax(_vmin(t2, _C_ONE), F32(0.0))
+        a = (_vmax(_C_INV4095, t2c) - _C_ONE).astype(F32)
+        a3 = fma32(a, (a * a).astype(F32), _C_ONE)
+        t3a3 = (t3 * a3).astype(F32)
+        u_ = _vmin(t3a3, _C_ONE)
+        Ic = _vmax(_vmin(I, _C_ONE), F32(0.0))
+        s_ = _vmin(
+            _C_ONE,
+            (_vmax(F32(0.0), (Ic - c["tone_s_off"]).astype(F32)) * c["tone_s_slope"]).astype(F32),
+        )
+        Iout = _vmax(u_, (t3a3 * (s_ * (_C_TWO - s_)).astype(F32)).astype(F32))
+        c_ = _vmin(
+            _C_ONE,
+            (_vmax(_C_INV4095, (t2c - c["pq_tmin"]).astype(F32)) * c["c4095"]).astype(F32),
+        )
+        c2 = (c_ * (_C_TWO - c_)).astype(F32)
+        cg = (Iout * (c2 * c["sat_gain"]).astype(F32)).astype(F32)
+        fac = _vmax(_vmin(fma32(c["chroma_slope"], R3, _C_ONE), c["tone_mul1"]), c["chroma_min"])
+        chroma = (cg * fac).astype(F32)
+        luma = _vmax(_vmin(fma32(c["luma_slope"], R3, _C_ONE), c["luma_max"]), c["luma_min"])
+        If = (luma * t2).astype(F32)
+        Pf = (chroma * P).astype(F32)
+        Tf = (chroma * T).astype(F32)
+    else:
+        If, Pf, Tf = I, P, T
 
     # 8. IPT -> LMS'
     MB = t.ipt_to_lms
@@ -1703,6 +1727,23 @@ def color_kernel_row(Y16, U16, V16, t: KernelTables):
     return q(Yf), q(Uf), q(Vf)
 
 
+def color_kernel_row(Y16, U16, V16, t: KernelTables):
+    """Run the CM 2.9 colour kernel (0xb610c0) on one 4:4:4 row.
+
+    Inputs: 16-bit left-justified 4:4:4 planes (uint16, length W).
+    Returns: (Y, U, V) uint16 10-bit codes.  All arithmetic is binary32 with
+    the exact FMA / clamp order of the executed kernel copy.
+    """
+    return _color_kernel_row_impl(Y16, U16, V16, t, True)
+
+
+def color_kernel_row_bypass(Y16, U16, V16, t: KernelTables):
+    """L5 margin variant (R01): identical to color_kernel_row except that the
+    L2 tone-map step (step 7) is bypassed (If = I, Pf = P, Tf = T).  Every
+    other step, including the IPT clamps, is unchanged."""
+    return _color_kernel_row_impl(Y16, U16, V16, t, False)
+
+
 # ---------------------------------------------------------------------------
 # Frame / file level
 # ---------------------------------------------------------------------------
@@ -1737,17 +1778,72 @@ def _validate_frame_planes(y, u, v, max_value, label):
     return y, u, v
 
 
-def _render_frame_core(y12, u12, v12, tables: KernelTables):
-    """Shared render core: 12-bit planes -> 10-bit (Y, U, V) 4:2:0 arrays."""
+def _validate_l5(l5, h, w):
+    """Validate a raw L5 active area (left, right, top, bottom) for an h x w
+    luma frame.  Offsets are used verbatim (no even rounding, no clamping);
+    an empty active area is invalid.  Returns the tuple."""
+    if l5 is None:
+        return (0, 0, 0, 0)
+    vals = tuple(l5)
+    if len(vals) != 4:
+        raise ValueError("L5 active area must be (left, right, top, bottom)")
+    out = []
+    for name, v in zip(("left", "right", "top", "bottom"), vals):
+        if isinstance(v, bool) or not isinstance(v, (int, np.integer)):
+            raise ValueError("L5 %s offset must be an integer" % name)
+        v = int(v)
+        if v < 0:
+            raise ValueError("L5 %s offset must be non-negative, got %d" % (name, v))
+        out.append(v)
+    left, right, top, bottom = out
+    if left >= w or right >= w - left:
+        raise ValueError(
+            "L5 active area is empty horizontally (left=%d right=%d width=%d)"
+            % (left, right, w))
+    if top >= h or bottom >= h - top:
+        raise ValueError(
+            "L5 active area is empty vertically (top=%d bottom=%d height=%d)"
+            % (top, bottom, h))
+    return (left, right, top, bottom)
+
+
+def _render_frame_core(y12, u12, v12, tables: KernelTables, l5=None):
+    """Shared render core: 12-bit planes -> 10-bit (Y, U, V) 4:2:0 arrays.
+
+    ``l5`` is the raw L5 active area (left, right, top, bottom) or None.
+    Pixels outside the active rectangle run color_kernel_row_bypass (only the
+    L2 tone map skipped), inside pixels run color_kernel_row; the chroma
+    downsampler then filters the whole 4:4:4 frame.
+    """
     h, w = y12.shape
+    left, right, top, bottom = _validate_l5(l5, h, w)
     y16 = (y12 << 4).astype(U16)
     u16 = _upsample_chroma_12bit_i64(u12)
     v16 = _upsample_chroma_12bit_i64(v12)
     Y = np.empty((h, w), dtype=U16)
     U = np.empty((h, w), dtype=U16)
     V = np.empty((h, w), dtype=U16)
-    for r in range(h):
-        Y[r], U[r], V[r] = color_kernel_row(y16[r], u16[r], v16[r], tables)
+    if left == 0 and right == 0 and top == 0 and bottom == 0:
+        for r in range(h):
+            Y[r], U[r], V[r] = color_kernel_row(y16[r], u16[r], v16[r], tables)
+    else:
+        inside_end = w - right
+        for r in range(h):
+            if r < top or r >= h - bottom:
+                Y[r], U[r], V[r] = color_kernel_row_bypass(
+                    y16[r], u16[r], v16[r], tables)
+            else:
+                if left:
+                    Y[r, :left], U[r, :left], V[r, :left] = color_kernel_row_bypass(
+                        y16[r, :left], u16[r, :left], v16[r, :left], tables)
+                Y[r, left:inside_end], U[r, left:inside_end], V[r, left:inside_end] = (
+                    color_kernel_row(y16[r, left:inside_end], u16[r, left:inside_end],
+                                     v16[r, left:inside_end], tables))
+                if right:
+                    Y[r, inside_end:], U[r, inside_end:], V[r, inside_end:] = (
+                        color_kernel_row_bypass(
+                            y16[r, inside_end:], u16[r, inside_end:],
+                            v16[r, inside_end:], tables))
     Uo = downsample_chroma_444_to_420(U)
     Vo = downsample_chroma_444_to_420(V)
     return Y, Uo, Vo
@@ -1764,7 +1860,8 @@ def render_frame_12bit(y12, u12, v12, rpu: RpuFrame, tables: KernelTables):
     :func:`render_frame`.
     """
     y12, u12, v12 = _validate_frame_planes(y12, u12, v12, 4095, "12-bit")
-    return _render_frame_core(y12, u12, v12, tables)
+    l5 = getattr(rpu, "active_area", None) if rpu is not None else None
+    return _render_frame_core(y12, u12, v12, tables, l5)
 
 
 def render_frame(y10, u10, v10, rpu: RpuFrame, tables: KernelTables):
@@ -1777,7 +1874,8 @@ def render_frame(y10, u10, v10, rpu: RpuFrame, tables: KernelTables):
     the same core as :func:`render_frame_12bit`; the output stays 10-bit.
     """
     y10, u10, v10 = _validate_frame_planes(y10, u10, v10, 1023, "10-bit")
-    return _render_frame_core(y10 << 2, u10 << 2, v10 << 2, tables)
+    l5 = getattr(rpu, "active_area", None) if rpu is not None else None
+    return _render_frame_core(y10 << 2, u10 << 2, v10 << 2, tables, l5)
 
 
 def _read_yuv420p10(path, frame_index=0):

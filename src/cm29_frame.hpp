@@ -35,10 +35,22 @@
 // Python reference; the official renderer's right-edge difference described
 // in R07 is not reproduced and not claimed.
 //
-// L5: not implemented here.  An explicit L5 active area (frame.has_l5) with
-// all four offsets zero is equivalent to no margins and is accepted.  A
-// non-zero L5 offset is reserved for a later module and rejected with
-// std::invalid_argument.  When frame.has_l5 is false, frame.l5 is ignored.
+// L5 (R01): the active area is the exact luma-pixel rectangle
+//   rows [offset_top, height - offset_bottom), cols [offset_left, width - offset_right)
+// with the raw offsets used verbatim (never rounded to even, never clamped or
+// auto-cropped).  Pixels inside the rectangle run the normal colour row
+// function (L2 tone map included); pixels outside it are NOT black-filled or
+// copied: they run the same colour transform with only the L2 tone-map step
+// bypassed (color_row_scalar_bypass), and the 4:4:4 -> 4:2:0 chroma
+// downsampler then processes the whole frame (inside and outside mixed), so
+// margin chroma bleeds into the active area through the shared filters.
+// Each row is split into up to three segments: left margin, active interior,
+// right margin; rows entirely outside are one bypass call.  An all-zero L5
+// (or has_l5 == false, in which case frame.l5 is ignored) takes the plain
+// full-row path with no extra per-row work.  Offsets that leave an empty
+// active area (top + bottom >= height or left + right >= width) are rejected
+// with std::invalid_argument before any output is written; the input is
+// never modified.
 //
 // Floating point: the whole frame runs under ScopedFpEnv (round-to-nearest-
 // even, FTZ/DAZ off; caller's environment restored on exit or exception).
@@ -95,15 +107,17 @@ using ColorRowFn = void (*)(const ColorTransform &ct, const ToneTables &tables,
 //   in, out       : three 2-byte-aligned plane pointers and independent
 //                   even-byte strides without row*stride overflow.
 //   frame         : per-frame RPU metadata; ColorTransform (matrices and
-//                   input bias, R11) is built from it.  frame.has_l5 with all
-//                   four L5 offsets zero is accepted (equivalent to no
-//                   margins); a non-zero L5 offset is rejected (reserved for
-//                   a later module).
+//                   input bias, R11) is built from it.  frame.has_l5 enables
+//                   the L5 active area (dynamic per frame, R01); an all-zero
+//                   L5 equals no margins.
 //   tables        : dynamic T1/T2/T3 and tone constants for this frame.
-//   color_row     : row kernel; nullptr selects color_row_scalar.
+//   color_row     : row kernel for active-area pixels (and whole rows when
+//                   there are no margins); nullptr selects color_row_scalar.
+//                   L5 margin pixels always use color_row_scalar_bypass.
 // Throws std::invalid_argument on invalid dimensions (including values above
 // INT_MAX), null or misaligned pointers, odd or too-small strides, row*stride
-// overflow, input samples outside [0, 4095], or a non-zero L5 active area;
+// overflow, input samples outside [0, 4095], or an L5 active area that is
+// empty (top + bottom >= height or left + right >= width);
 // exceptions from select_trims and the colour row function propagate
 // unchanged.  The caller's floating-point environment is restored in all
 // cases.

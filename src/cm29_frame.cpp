@@ -165,14 +165,22 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
         throw std::invalid_argument(
             "render_frame_12to16: width and height must not exceed INT_MAX");
     }
-    // An explicit L5 active area with all four offsets zero is equivalent to
-    // no margins and is accepted; a non-zero L5 active area is reserved for a
-    // later module and rejected.
-    if (frame.has_l5 && (frame.l5.offset_top != 0 || frame.l5.offset_bottom != 0 ||
-                         frame.l5.offset_left != 0 || frame.l5.offset_right != 0)) {
-        throw std::invalid_argument(
-            "render_frame_12to16: non-zero L5 active area is reserved for a later module");
+    // L5 active area (R01): exact luma-pixel rectangle from the raw offsets.
+    // An empty active area is invalid and rejected before any work.
+    std::size_t l5_top = 0, l5_bottom = 0, l5_left = 0, l5_right = 0;
+    if (frame.has_l5) {
+        l5_top = frame.l5.offset_top;
+        l5_bottom = frame.l5.offset_bottom;
+        l5_left = frame.l5.offset_left;
+        l5_right = frame.l5.offset_right;
+        if (l5_top >= height || l5_bottom >= height - l5_top ||
+            l5_left >= width || l5_right >= width - l5_left) {
+            throw std::invalid_argument(
+                "render_frame_12to16: L5 active area is empty "
+                "(offsets must leave at least one row and one column)");
+        }
     }
+    const bool has_margins = (l5_top | l5_bottom | l5_left | l5_right) != 0;
     const std::size_t cw = width / 2;
     const std::size_t ch = height / 2;
 
@@ -240,9 +248,32 @@ void render_frame_12to16(std::size_t width, std::size_t height, const FrameInput
             y16[c] = static_cast<std::uint16_t>(ysrc[c] << 4);
         }
 
-        // 3. Colour kernel row -> 10-bit 4:4:4.
-        row_fn(ct, tables, y16.data(), u16.data(), v16.data(), yo.data(), uo.data(),
-               vo.data(), width);
+        // 3. Colour kernel row -> 10-bit 4:4:4.  Without L5 margins the whole
+        // row is one injected call (no extra overhead).  With margins each
+        // row is split into left margin / active interior / right margin:
+        // margins bypass only the L2 tone map, the interior uses row_fn.
+        if (!has_margins) {
+            row_fn(ct, tables, y16.data(), u16.data(), v16.data(), yo.data(), uo.data(),
+                   vo.data(), width);
+        } else if (lr < l5_top || lr >= height - l5_bottom) {
+            color_row_scalar_bypass(ct, tables, y16.data(), u16.data(), v16.data(),
+                                    yo.data(), uo.data(), vo.data(), width);
+        } else {
+            const std::size_t inside_w = width - l5_left - l5_right;
+            if (l5_left != 0) {
+                color_row_scalar_bypass(ct, tables, y16.data(), u16.data(), v16.data(),
+                                        yo.data(), uo.data(), vo.data(), l5_left);
+            }
+            row_fn(ct, tables, y16.data() + l5_left, u16.data() + l5_left,
+                   v16.data() + l5_left, yo.data() + l5_left, uo.data() + l5_left,
+                   vo.data() + l5_left, inside_w);
+            if (l5_right != 0) {
+                const std::size_t r0 = width - l5_right;
+                color_row_scalar_bypass(ct, tables, y16.data() + r0, u16.data() + r0,
+                                        v16.data() + r0, yo.data() + r0, uo.data() + r0,
+                                        vo.data() + r0, l5_right);
+            }
+        }
 
         // 4. Output luma row: 10-bit << 6.
         std::uint16_t *ydst = row_ptr(out.y, out.y_stride, lr);

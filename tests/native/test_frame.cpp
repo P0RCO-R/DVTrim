@@ -10,11 +10,13 @@
 // sizes down to 2x2 and non-multiple-of-8 widths, independent byte strides,
 // padding sentinels not overwritten, input not modified, injectable colour
 // row function, argument validation, and ScopedFpEnv restore on success and
-// exception.  L5 is tested absent (has_l5 == false, offsets ignored) and
-// explicit with all four offsets zero (accepted, equivalent to no margins);
-// non-zero L5 offsets are rejected and reserved for a later module.  Also
-// covers rejection of odd-byte strides, misaligned pointers, row*stride
-// overflow and dimensions above INT_MAX.
+// exception.  L5 (R01) is tested absent (has_l5 == false, offsets ignored),
+// explicit all-zero (equivalent to no margins), even margins, odd offsets
+// (exact luma-pixel rectangle, never rounded to even), dynamic per-frame L5
+// sequences and injectable row calls; invalid (empty active area) margins are
+// rejected without modifying input or output.  Also covers rejection of
+// odd-byte strides, misaligned pointers, row*stride overflow and dimensions
+// above INT_MAX.
 
 #include "cm29_frame.hpp"
 #include "cm29_color.hpp"
@@ -171,7 +173,8 @@ struct RefOut {
 
 RefOut ref_render(std::size_t W, std::size_t H, const FrameMetadata &frame,
                   const ToneTables &tables, const std::vector<std::uint16_t> &y12,
-                  const std::vector<std::uint16_t> &u12, const std::vector<std::uint16_t> &v12) {
+                  const std::vector<std::uint16_t> &u12, const std::vector<std::uint16_t> &v12,
+                  const L5ActiveArea *l5 = nullptr) {
     const std::size_t cw = W / 2, ch = H / 2;
     const std::vector<std::uint16_t> u16 = ref_upsample(u12, cw, ch, W, H);
     const std::vector<std::uint16_t> v16 = ref_upsample(v12, cw, ch, W, H);
@@ -180,9 +183,37 @@ RefOut ref_render(std::size_t W, std::size_t H, const FrameMetadata &frame,
         y16[i] = static_cast<std::uint16_t>(y12[i] << 4);
     }
     const ColorTransform ct(frame);
+    const bool has_margins = l5 != nullptr &&
+        (l5->offset_left != 0 || l5->offset_right != 0 || l5->offset_top != 0 ||
+         l5->offset_bottom != 0);
+    const std::size_t lt = has_margins ? l5->offset_top : 0;
+    const std::size_t lb = has_margins ? l5->offset_bottom : 0;
+    const std::size_t ll = has_margins ? l5->offset_left : 0;
+    const std::size_t lr = has_margins ? l5->offset_right : 0;
+    std::vector<std::uint16_t> ti(W), tu(W), tv(W);
     for (std::size_t r = 0; r < H; ++r) {
-        color_row_scalar(ct, tables, &y16[r * W], &u16[r * W], &v16[r * W], &Y10[r * W],
-                         &U10[r * W], &V10[r * W], W);
+        const std::uint16_t *ry = &y16[r * W];
+        const std::uint16_t *ru = &u16[r * W];
+        const std::uint16_t *rv = &v16[r * W];
+        std::uint16_t *oy = &Y10[r * W];
+        std::uint16_t *ou = &U10[r * W];
+        std::uint16_t *ov = &V10[r * W];
+        if (!has_margins) {
+            color_row_scalar(ct, tables, ry, ru, rv, oy, ou, ov, W);
+        } else if (r < lt || r >= H - lb) {
+            color_row_scalar_bypass(ct, tables, ry, ru, rv, oy, ou, ov, W);
+        } else if (ll == 0 && lr == 0) {
+            color_row_scalar(ct, tables, ry, ru, rv, oy, ou, ov, W);
+        } else {
+            // Independent per-pixel selection of inside/outside kernels.
+            color_row_scalar(ct, tables, ry, ru, rv, ti.data(), tu.data(), tv.data(), W);
+            color_row_scalar_bypass(ct, tables, ry, ru, rv, oy, ou, ov, W);
+            for (std::size_t c = ll; c < W - lr; ++c) {
+                oy[c] = ti[c];
+                ou[c] = tu[c];
+                ov[c] = tv[c];
+            }
+        }
     }
     const std::int64_t dh[9] = {11, 47, -262, 1228, 2048, 1228, -262, 47, 11};
     const std::int64_t dv[12] = {2, 6, -16, -30, 69, 225, 225, 69, -30, -16, 6, 2};
@@ -335,12 +366,16 @@ Pattern make_pattern(std::size_t W, std::size_t H, int kind, std::uint64_t seed)
 
 bool render_case(const std::string &name, std::size_t W, std::size_t H, int kind,
                  std::uint64_t seed, std::size_t pad_in, std::size_t pad_out,
-                 ColorRowFn row_fn = nullptr) {
-    const FrameMetadata frame = make_frame();
+                 ColorRowFn row_fn = nullptr, const L5ActiveArea *l5 = nullptr) {
+    FrameMetadata frame = make_frame();
+    if (l5 != nullptr) {
+        frame.has_l5 = true;
+        frame.l5 = *l5;
+    }
     const ToneTables tables = build_tone_tables(frame);
     const Pattern pat = make_pattern(W, H, kind, seed);
     const std::size_t cw = W / 2, ch = H / 2;
-    const RefOut ref = ref_render(W, H, frame, tables, pat.y, pat.u, pat.v);
+    const RefOut ref = ref_render(W, H, frame, tables, pat.y, pat.u, pat.v, l5);
 
     const std::uint8_t kInPadSentinel = 0x5Au;
     const std::uint8_t kOutPadSentinel = 0xA5u;
@@ -599,16 +634,30 @@ void validation_tests(const FrameMetadata &frame, const ToneTables &tables) {
         out_u = base_u;
         out_v = base_v;
     }
-    { FrameMetadata bad = frame; bad.has_l5 = true; bad.l5 = L5ActiveArea{1, 0, 0, 0};
-      expect_invalid("non-zero L5 top rejected", [&] { render_frame_12to16(W, H, in, out, bad, tables); }); }
-    { FrameMetadata bad = frame; bad.has_l5 = true; bad.l5 = L5ActiveArea{0, 1, 0, 0};
-      expect_invalid("non-zero L5 bottom rejected", [&] { render_frame_12to16(W, H, in, out, bad, tables); }); }
-    { FrameMetadata bad = frame; bad.has_l5 = true; bad.l5 = L5ActiveArea{0, 0, 1, 0};
-      expect_invalid("non-zero L5 left rejected", [&] { render_frame_12to16(W, H, in, out, bad, tables); }); }
-    { FrameMetadata bad = frame; bad.has_l5 = true; bad.l5 = L5ActiveArea{0, 0, 0, 1};
-      expect_invalid("non-zero L5 right rejected", [&] { render_frame_12to16(W, H, in, out, bad, tables); }); }
-    { FrameMetadata bad = frame; bad.has_l5 = true; bad.l5 = L5ActiveArea{1, 1, 1, 1};
-      expect_invalid("non-zero L5 all offsets rejected", [&] { render_frame_12to16(W, H, in, out, bad, tables); }); }
+    // Invalid L5 margins (empty active area) are rejected and leave both the
+    // input and the output buffers untouched.
+    const std::vector<std::uint16_t> keep_in_y = buf_y, keep_in_u = buf_u, keep_in_v = buf_v;
+    const L5ActiveArea bad_areas[] = {
+        {4, 4, 0, 0}, {5, 4, 0, 0}, {8, 0, 0, 0}, {0, 8, 0, 0}, {65535, 0, 0, 0},
+        {1, 7, 0, 0}, {0, 0, 4, 4}, {0, 0, 3, 5}, {0, 0, 8, 0}, {0, 0, 0, 8},
+        {0, 0, 0, 65535}, {0, 0, 1, 7}, {4, 4, 4, 4},
+    };
+    for (const L5ActiveArea &bad : bad_areas) {
+        FrameMetadata f = frame;
+        f.has_l5 = true;
+        f.l5 = bad;
+        std::fill(out_y.begin(), out_y.end(), 0xBEEFu);
+        std::fill(out_u.begin(), out_u.end(), 0xBEEFu);
+        std::fill(out_v.begin(), out_v.end(), 0xBEEFu);
+        expect_invalid("invalid L5 empty active area",
+                       [&] { render_frame_12to16(W, H, in, out, f, tables); });
+        const std::vector<std::uint16_t> sent_y(out_y.size(), 0xBEEFu),
+            sent_u(out_u.size(), 0xBEEFu), sent_v(out_v.size(), 0xBEEFu);
+        check(out_y == sent_y && out_u == sent_u && out_v == sent_v,
+              "invalid L5 leaves output untouched");
+        check(buf_y == keep_in_y && buf_u == keep_in_u && buf_v == keep_in_v,
+              "invalid L5 leaves input untouched");
+    }
 }
 
 void fpenv_tests(const FrameMetadata &frame, const ToneTables &tables) {
@@ -673,6 +722,86 @@ void fpenv_tests(const FrameMetadata &frame, const ToneTables &tables) {
     check(threw, "injected row exception propagates");
 }
 
+void l5_tests(const FrameMetadata &frame, const ToneTables &tables) {
+    (void)frame;
+    (void)tables;
+    // Even margins.
+    {
+        const L5ActiveArea l5{2, 2, 2, 2};
+        render_case("l5_even_22x18", 22, 18, 0, 0x51E1u, 0, 0, nullptr, &l5);
+    }
+    // Odd offsets: exact luma-pixel rectangle, never rounded to even.
+    struct L5Case {
+        const char *name;
+        std::size_t w, h;
+        int kind;
+        std::uint64_t seed;
+        L5ActiveArea l5;
+    };
+    const L5Case cases[] = {
+        {"l5_odd_l_10x6", 10, 6, 0, 0x11u, {1, 0, 0, 0}},
+        {"l5_odd_r_10x6", 10, 6, 0, 0x12u, {0, 1, 0, 0}},
+        {"l5_odd_t_10x6", 10, 6, 0, 0x13u, {0, 0, 1, 0}},
+        {"l5_odd_b_10x6", 10, 6, 0, 0x14u, {0, 0, 0, 1}},
+        {"l5_odd_all_14x10", 14, 10, 0, 0x15u, {3, 1, 1, 3}},
+        {"l5_odd_lr_18x6", 18, 6, 1, 0x16u, {1, 3, 0, 0}},
+        {"l5_odd_tb_6x14", 6, 14, 2, 0x17u, {0, 0, 3, 1}},
+        {"l5_odd_2x2", 2, 2, 3, 0x18u, {1, 0, 1, 0}},
+        {"l5_odd_1x1_active_8x8", 8, 8, 0, 0x19u, {1, 6, 1, 6}},
+        {"l5_odd_1x1_right_8x8", 8, 8, 0, 0x1Au, {0, 7, 0, 7}},
+        {"l5_padded_odd_30x4", 30, 4, 0, 0x1Bu, {1, 2, 1, 1}},
+        {"l5_odd_34x30", 34, 30, 0, 0x1Cu, {5, 7, 3, 1}},
+    };
+    for (const L5Case &c : cases) {
+        render_case(c.name, c.w, c.h, c.kind, c.seed, 6, 10, nullptr, &c.l5);
+    }
+    // Dynamic L5: a changing sequence of L5 areas (zero, odd, even,
+    // asymmetric, zero again), tightly packed and padded.
+    const L5ActiveArea dyn[] = {
+        {0, 0, 0, 0}, {1, 3, 1, 1}, {4, 2, 2, 2}, {0, 1, 0, 3}, {2, 0, 1, 0}, {0, 0, 0, 0},
+    };
+    int k = 0;
+    for (const L5ActiveArea &l5 : dyn) {
+        const std::string name = "l5_dynamic_" + std::to_string(k++);
+        render_case(name, 18, 10, 0, 0xD1A0u + static_cast<std::uint64_t>(k), 0, 0, nullptr, &l5);
+        render_case(name + "_padded", 18, 10, 3, 0xD1A0u + static_cast<std::uint64_t>(k), 4, 8,
+                    nullptr, &l5);
+    }
+    // has_l5 == false ignores even a non-zero stored l5.
+    {
+        const std::size_t W = 10, H = 6;
+        const Pattern pat = make_pattern(W, H, 0, 0x7777u);
+        FrameMetadata f = make_frame();
+        const ToneTables t = build_tone_tables(f);
+        const RefOut base = ref_render(W, H, f, t, pat.y, pat.u, pat.v, nullptr);
+        f.has_l5 = false;
+        f.l5 = L5ActiveArea{1, 2, 1, 2};
+        const std::size_t cw = W / 2, ch = H / 2;
+        std::vector<std::uint16_t> iy = pat.y, iu = pat.u, iv = pat.v;
+        std::vector<std::uint16_t> oy(W * H), ou(cw * ch), ov(cw * ch);
+        FrameInput in;
+        in.y = iy.data(); in.u = iu.data(); in.v = iv.data();
+        in.y_stride = W * 2; in.u_stride = cw * 2; in.v_stride = cw * 2;
+        FrameOutput out;
+        out.y = oy.data(); out.u = ou.data(); out.v = ov.data();
+        out.y_stride = W * 2; out.u_stride = cw * 2; out.v_stride = cw * 2;
+        render_frame_12to16(W, H, in, out, f, t);
+        check(oy == base.y && ou == base.u && ov == base.v,
+              "has_l5=false ignores non-zero l5 in render");
+    }
+    // Injectable row kernel with L5: called once per active interior row
+    // segment only; margin rows and margin segments use the bypass kernel.
+    {
+        g_row_calls = 0;
+        g_throw_on_call = -1;
+        const L5ActiveArea l5{1, 1, 1, 1};
+        const bool ok =
+            render_case("l5_injectable_12x8", 12, 8, 0, 0x1235u, 0, 0, &counting_row, &l5);
+        check(ok, "L5 injectable row output matches reference");
+        check(g_row_calls == 6, "L5 injectable row called once per interior row");
+    }
+}
+
 void injectable_row_tests(const FrameMetadata &frame, const ToneTables &tables) {
     const std::size_t W = 12, H = 8;
     g_row_calls = 0;
@@ -708,8 +837,11 @@ int main() {
         }
     }
 
-    // Validation of arguments and L5 reservation.
+    // Validation of arguments and invalid L5 margins.
     validation_tests(frame, tables);
+
+    // L5 active area: even, odd, dynamic, injectable row.
+    l5_tests(frame, tables);
 
     // Injectable colour row function (future AVX2 hook).
     injectable_row_tests(frame, tables);
@@ -722,7 +854,7 @@ int main() {
     render_case("explicit_scalar_row_22x18", 22, 18, 0, 0x7777u, 0, 0, &color_row_scalar);
 
     if (g_failures == 0) {
-        std::printf("PASS: test_frame (%d size/pattern cases + validation + fp env + injectable row)\n",
+        std::printf("PASS: test_frame (%d size/pattern cases + validation + L5 + fp env + injectable row)\n",
                     case_count);
         return 0;
     }
