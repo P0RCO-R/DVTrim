@@ -23,7 +23,5 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 
 Scope: this license applies to the DVTrim source code, scripts, and
-documentation. It does not apply to the two fixed LUT files
-(dv_cm29_data/builtin_lut_65.bin and dv_cm29_data/lutobj_0x300.bin) or to
-their copies embedded in the native library. Those are LUT data, are
-separately authorized, and are not licensed under this file. See NOTICE.md.
+documentation. It does not apply to separately supplied third-party LUT data
+or to their copies embedded in the native library. See NOTICE.md.

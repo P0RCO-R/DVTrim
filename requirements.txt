@@ -8,7 +8,6 @@
 #               tests/reference (and the external reference pipeline), not by
 #               DVTrim.py at runtime.
 #
-# No version pins are enforced here. Building the C++ kernel needs no pip
-# package: it only uses the C++20 standard library and platform threads.
+# Native build prerequisites (including Rust and fixed data): docs/BUILD.md.
 vapoursynth
 # numpy  # reference tests only: install separately when running tests/reference

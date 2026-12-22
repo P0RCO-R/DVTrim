@@ -1,69 +1,15 @@
-# DVTrim notices and LUT data authorization
+# DVTrim 1.1.0 notices
 
-## Project code
+DVTrim is an independent, AI-assisted project. It is not a Dolby product and makes no claim of certification, endorsement or universal bit-exactness. Product names identify formats and comparison tools.
 
-The DVTrim source code, scripts, and documentation are licensed under the MIT
-License (Copyright (c) 2026 P0RCO-R); see `LICENSE`. That license does not
-apply to the LUT data described below, including the copies embedded in the
-native library.
+## Source and data
 
-Third-party runtime dependencies (Python, NumPy, VapourSynth, the C++ runtime
-of the platform toolchain) are not included in the packages and remain under
-their respective licenses. VapourSynth is LGPL-2.1-or-later; NumPy uses the
-BSD-3-Clause license.
+The project code and documentation are covered by [LICENSE](LICENSE). That licence does not grant rights to third-party data, software, video or metadata.
 
-## Project status
+The source package contains no kernel-object files, LUT images, generated fixed tables, RPU streams, movie frames or external renderer. Production builds require a separately supplied, authorized local object. The resulting library embeds four float tables and fixed constants. The authorization described for the old 1.0 cube and range header does not establish permission to distribute these new data or a library containing them. A matching digest is an integrity check, not a licence. Confirm the relevant rights before redistributing any binary. No such authorization is asserted here.
 
-DVTrim is an unofficial, independent project. It has not been validated for
-consistency against official reference output and makes no certification
-claim.
+## Dependencies
 
-## LUT data: two fixed files
+The native library links the Rust `dolby_vision` crate (libdovi, quietvoid, MIT) and its dependencies statically. Versions are pinned by `rpu_bridge/Cargo.lock`. Retain the applicable licence and copyright notices for the exact dependencies and toolchain linked into a binary. The local packaging acknowledgement does not establish licence compliance or automatically obtain notices.
 
-DVTrim needs two fixed binary LUT files:
-
-```text
-dv_cm29_data/
-├── builtin_lut_65.bin   # 3 x 65 x 65 x 65 little-endian float32 cube (3,295,500 bytes)
-└── lutobj_0x300.bin     # header with 9 little-endian float32 range values at offset 0x80
-```
-
-These two files are the **only binary files tracked by git**, and they are the
-only `.bin` files allowed by `.gitignore`. Every other file under
-`dv_cm29_data/` and every other `.bin` file stays local.
-
-Where the bytes appear:
-
-- **Source package**: contains the original `dv_cm29_data/builtin_lut_65.bin`
-  and `dv_cm29_data/lutobj_0x300.bin` byte-for-byte, together with
-  `scripts/gen_embedded_data.py` and the build files needed to regenerate the
-  embedded C++ arrays. The source package is the complete source tree and can
-  be built without any additional LUT input.
-- **Platform packages** (`linux-x86_64`, `windows-x64`): contain exactly three
-  runtime files (`DVTrim.py`, `dv_cm29.py`, and `libdvtrim.so` or
-  `dvtrim.dll`)
-  plus the necessary documentation and licence notices. They contain no
-  external `.bin` file and no `dv_cm29_data/` directory; the two LUT images are
-  embedded inside the native library as copies of the LUT data and are
-  verified by size and SHA-256 when the library is built, packaged, and
-  loaded.
-
-The tone LUT is not a file: it is a 4096-entry table generated at runtime
-from L1/L2 metadata.
-
-## Authorization
-
-The two fixed LUT files, and the copies embedded in the native library, are
-distributed with the project on the basis of the project owner's own
-distribution rights for that LUT data. Nothing in this repository, the
-`LICENSE` file (including its MIT License), the packages, or the build scripts
-grants any additional right, license, or permission to the LUT data or to any
-other LUT data. The LUT files and their embedded copies are not licensed under
-the MIT License. Whether you may use, copy, forward, or redistribute a LUT
-file depends on its own source and on the authorization of its rights holder;
-confirm that authorization yourself before doing so.
-
-## Media and metadata
-
-No film, video, or per-title L1/L2 metadata is bundled. Users supply their
-own L1/L2 metadata JSON files.
+Python, VapourSynth, platform runtime libraries and optional test tools are separate dependencies. NumPy is for development tests only. No Dolby renderer is needed to run the filter.

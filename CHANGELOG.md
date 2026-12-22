@@ -1,11 +1,14 @@
 # Changelog
 
-All notable changes to DVTrim are recorded here. This file describes the
-current state of the project; no git history or release tags existed when it
-was written. DVTrim was developed with AI; verify the output on a short clip
-before processing a full title.
+## 1.1.0 — local build, not published
 
-## Unreleased - 1.0.0 (package version in CMakeLists.txt)
+- **Breaking:** replace JSON paths and display knobs with `DVTrim.DVTrim(clip, rpu="RPU.bin")`. Input is YUV420P12 only. Rebuild the native library; the 1.0 ABI is incompatible.
+- Read external metadata with libdovi, apply per-frame source PQ, matrices, biases, L1, 100-nit L2 and dynamic L5. Warn and repeat final metadata on a short valid stream.
+- Replace the fixed 65³ pipeline with dynamic tone tables and an AVX2 colour kernel. Output 10-bit SDR codes left-aligned in YUV420P16. Preserve timing, remove stale HDR properties.
+- Build using a separately supplied local fixed-data source. Data-free CI and source-only packaging do not distribute third-party tables.
+- See `docs/V1_1_ISSUES.md` for remaining extreme-input discrepancies and `docs/V1_1_VALIDATION.md` for scope.
+
+## 1.0.0 — historical notes (not current usage)
 
 ### Project and naming
 
