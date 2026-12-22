@@ -2,8 +2,8 @@
 // (DVTrim/src/cm29_types.hpp, cm29_tables.hpp, cm29_tables.cpp).
 //
 // Build and run directly:
-//   g++ -std=c++20 -O3 -mavx2 -ffp-contract=off -fno-fast-math \
-//       -I src tests/native/test_tables.cpp src/cm29_tables.cpp -o /tmp/test_tables
+//   cmake --build build/core --target test_tables
+//   ctest --test-dir build/core -R test_tables
 //
 // Every expected value below is derived from the mathematical definition
 // (or from the reference algorithm in tests/reference/dee_renderer_cm29.py);

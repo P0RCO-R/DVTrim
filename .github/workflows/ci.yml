@@ -1,15 +1,23 @@
 name: CI
 
-# Continuous integration for DVTrim: build the native kernel with real
-# compilers (Ubuntu GCC, Windows MSVC), verify strict floating-point flags,
-# the exported symbols and dynamic-library loading, verify that the embedded
-# LUT images match the two tracked LUT inputs (size and SHA-256), and validate
-# the release packaging script.
+# Continuous integration for DVTrim 1.1.0.
 #
-# LUT data: only the two fixed LUT inputs (dv_cm29_data/builtin_lut_65.bin and
-# dv_cm29_data/lutobj_0x300.bin) are tracked and allowed to be binary. Every
-# other .bin file and every other entry under dv_cm29_data/ stays local and is
-# rejected by the packaging script.
+# 1. Native core tests on Linux (GCC) and Windows (MSVC) in
+#    DVTRIM_CORE_TESTS_ONLY mode: no KOBJ dump, no generated fixed tables and
+#    no production shared library.  All cm29 production translation units
+#    (including the AVX2/FMA/F16C kernel) are compiled as an object library,
+#    the Rust RPU bridge is built with cargo --locked --release and linked
+#    into test_rpu, and CTest runs the data-free native tests test_tables,
+#    test_cache and test_rpu.
+# 2. Source packaging: py_compile of the tracked Python sources and a
+#    validation of the source archive produced by scripts/package.py.
+#
+# Explicit scope note: this CI does NOT run the full asset/reference test
+# suite.  Tests that need external data (kernel-object dumps, RPU asset
+# directories, reference media/YUV clips, VapourSynth runtime) are not
+# available in the repository and are not executed here; the RPU asset tests
+# inside test_rpu print SKIP and pass when their environment variables are
+# unset.  No conversion is run and nothing is published.
 
 on:
   push:
@@ -17,8 +25,6 @@ on:
     tags-ignore: ['v*']
   pull_request:
   workflow_dispatch:
-  # Reused by release.yml so a v* tag is only published after this matrix passes.
-  workflow_call:
 
 permissions:
   contents: read
@@ -29,11 +35,9 @@ concurrency:
 
 env:
   PYTHON_VERSION: '3.12'
-  # Opt-in hook used by the packaging script on tagged release builds only.
-  DVTRIM_PACKAGE_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
 
 jobs:
-  build-test:
+  core-native-tests:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
@@ -44,25 +48,24 @@ jobs:
           - name: Linux x86_64 GCC
             os: ubuntu-24.04
             platform: linux
-            package_suffix: linux-x86_64
-            native_lib: libdvtrim.so
           - name: Windows x64 MSVC
             os: windows-2022
             platform: windows
-            package_suffix: windows-x64
-            native_lib: dvtrim.dll
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           architecture: x64
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Install MSVC toolchain in PATH
         if: matrix.platform == 'windows'
@@ -77,45 +80,36 @@ jobs:
           if [ "${{ matrix.platform }}" = "windows" ]; then
             command -v cl
             cl 2>&1 | head -n 3 || true
-            cmake --version
           else
             g++ --version | head -n 1
-            cmake --version
+          fi
+          cmake --version
+          cargo --version
+          python --version
+
+      - name: Configure core tests (no KOBJ, no production library)
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset DVTRIM_KOBJ || true
+          if [ "${{ matrix.platform }}" = "linux" ]; then
+            cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_CXX_COMPILER=g++ \
+              -DDVTRIM_CORE_TESTS_ONLY=ON \
+              -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/no-output"
+          else
+            cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DDVTRIM_CORE_TESTS_ONLY=ON \
+              -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/no-output"
           fi
 
-      - name: Build native kernel (Linux GCC, CMake)
-        if: matrix.platform == 'linux'
+      - name: Build all cm29 production TUs and the core tests
         shell: bash
         run: |
           set -euo pipefail
-          cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
           cmake --build build/ci --parallel
-          test -f libdvtrim.so
-          nm -D --defined-only libdvtrim.so | grep -E ' T convert$'
-          for sym in dvtrim_verify_embedded dvtrim_lut65_data dvtrim_ranges_data; do
-            nm -D --defined-only libdvtrim.so | grep -E " T ${sym}$"
-          done
-          ls -l libdvtrim.so
 
-      - name: Build native kernel (Windows MSVC, CMake)
-        if: matrix.platform == 'windows'
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Ninja drives cl.exe directly; the compiler must be MSVC and the
-          # emitted command line must keep AVX2 and strict /fp:precise.
-          cmake -S . -B build/ci -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/ci --parallel
-          test -f dvtrim.dll
-          dumpbin -nologo -EXPORTS dvtrim.dll | grep -E '[[:space:]]convert([[:space:]]|$)'
-          for sym in dvtrim_verify_embedded dvtrim_lut65_data dvtrim_ranges_data; do
-            dumpbin -nologo -EXPORTS dvtrim.dll | grep -E "[[:space:]]${sym}([[:space:]]|$)"
-          done
-          grep -F '/fp:precise' build/ci/build.ninja
-          grep -F '/arch:AVX2' build/ci/build.ninja
-          ls -l dvtrim.dll
-
-      - name: Verify compiler identity and strict floating-point flags
+      - name: Verify compiler identity, all production TUs, AVX2 and strict FP flags
         shell: bash
         run: |
           set -euo pipefail
@@ -125,6 +119,8 @@ jobs:
             grep -F -- '-fno-fast-math' build/ci/build.ninja
             grep -F -- '-ffp-contract=off' build/ci/build.ninja
             grep -F -- '-mavx2' build/ci/build.ninja
+            grep -F -- '-mfma' build/ci/build.ninja
+            grep -F -- '-mf16c' build/ci/build.ninja
             grep -F -- '-mno-avx512f' build/ci/build.ninja
           else
             test "$(sed -n 's/^set(CMAKE_CXX_COMPILER_ID "\(.*\)")$/\1/p' build/ci/CMakeFiles/*/CMakeCXXCompiler.cmake | head -n 1)" = "MSVC"
@@ -132,139 +128,47 @@ jobs:
             grep -F '/fp:precise' build/ci/build.ninja
             grep -F '/arch:AVX2' build/ci/build.ninja
           fi
+          # Every cm29 production TU, including the AVX2 kernel, is compiled
+          # into the object library.
+          for tu in cm29_api cm29_avx2 cm29_cache cm29_color cm29_frame cm29_rpu cm29_tables; do
+            grep -F "${tu}.cpp" build/ci/build.ninja >/dev/null
+            test -n "$(find build/ci/CMakeFiles/dvtrim_cm29_objects.dir -type f \( -name "${tu}.cpp.o" -o -name "${tu}.cpp.obj" \) -print -quit)"
+            echo "compiled production TU: ${tu}.cpp"
+          done
+          # Core-only mode must not generate fake fixed tables.
+          if grep -F 'cm29_fixed_data.cpp' build/ci/build.ninja >/dev/null; then
+            echo "unexpected generated fixed-table source in core-only build" >&2
+            exit 1
+          fi
 
-      - name: Verify exported symbols and embedded LUT content
+      - name: Verify no production library was produced and Rust bridge was linked
         shell: bash
         run: |
           set -euo pipefail
-          python - "${{ matrix.native_lib }}" build/ci/generated/dvtrim_embedded_data.hpp <<'PY'
-          import ctypes
-          import hashlib
-          import re
-          import sys
-          from pathlib import Path
+          test ! -e build/ci/no-output/libdvtrim.so
+          test ! -e build/ci/no-output/dvtrim.dll
+          test ! -e build/ci/generated/cm29_fixed_data.cpp
+          if [ "${{ matrix.platform }}" = "linux" ]; then
+            test -f build/ci/cargo-target/release/libdvt_rpu_bridge.a
+          else
+            test -f build/ci/cargo-target/release/dvt_rpu_bridge.lib
+          fi
+          echo "No production library or fixed tables were generated; Rust static bridge is present."
 
-          lib_path = Path(sys.argv[1]).resolve()
-          header_path = Path(sys.argv[2]).resolve()
-          assert lib_path.is_file(), lib_path
-          assert header_path.is_file(), header_path
-
-          inputs = {
-              'builtin_lut_65.bin': (Path('dv_cm29_data/builtin_lut_65.bin').read_bytes(), 3 * 65 * 65 * 65 * 4, True),
-              'lutobj_0x300.bin': (Path('dv_cm29_data/lutobj_0x300.bin').read_bytes(), 0x80 + 9 * 4, False),
-          }
-          for name, (data, minimum, exact) in inputs.items():
-              assert (len(data) == minimum) if exact else (len(data) >= minimum), (name, len(data))
-
-          header = header_path.read_text(encoding='utf-8')
-          for name, size_name, sha_name in (('builtin_lut_65.bin', 'kLut65Size', 'kLut65Sha256'),
-                                             ('lutobj_0x300.bin', 'kRangesSize', 'kRangesSha256')):
-              data = inputs[name][0]
-              size_match = re.search(r'%s\s*=\s*(\d+)\s*;' % size_name, header)
-              sha_match = re.search(r'%s\[32\]\s*=\s*\{([^}]*)\}' % sha_name, header)
-              assert size_match and sha_match, 'generated header is missing %s metadata' % name
-              digest = hashlib.sha256(data).hexdigest()
-              assert int(size_match.group(1)) == len(data), (name, 'header size mismatch')
-              header_sha = ''.join(v.lower() for v in re.findall(r'0x([0-9a-fA-F]{2})', sha_match.group(1)))
-              assert header_sha == digest, (name, 'header SHA-256 mismatch', header_sha, digest)
-              print('%s: generated metadata matches tracked input (%d bytes, SHA-256 %s)' % (name, len(data), digest))
-
-          lib = ctypes.CDLL(str(lib_path))
-          assert hasattr(lib, 'convert'), 'missing exported symbol convert'
-          fn = lib.convert
-          fn.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_void_p,
-                         ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
-          fn.restype = ctypes.c_int
-          assert fn(0, 0, None, None, None, None) == -1
-
-          lib.dvtrim_verify_embedded.argtypes = []
-          lib.dvtrim_verify_embedded.restype = ctypes.c_int
-          for getter_name in ('dvtrim_lut65_data', 'dvtrim_ranges_data'):
-              getter = getattr(lib, getter_name)
-              getter.argtypes = [ctypes.POINTER(ctypes.c_size_t)]
-              getter.restype = ctypes.POINTER(ctypes.c_ubyte)
-          assert lib.dvtrim_verify_embedded() == 0, 'dvtrim_verify_embedded failed'
-
-          for getter_name, name in (('dvtrim_lut65_data', 'builtin_lut_65.bin'),
-                                    ('dvtrim_ranges_data', 'lutobj_0x300.bin')):
-              expected = inputs[name][0]
-              size = ctypes.c_size_t(0)
-              ptr = getattr(lib, getter_name)(ctypes.byref(size))
-              assert ptr, 'embedded %s accessor returned null' % name
-              assert size.value == len(expected), (name, size.value, len(expected))
-              got = ctypes.string_at(ptr, size.value)
-              assert hashlib.sha256(got).hexdigest() == hashlib.sha256(expected).hexdigest(), (name, 'SHA-256 mismatch')
-              print('%s: exported accessor returns %d bytes, SHA-256 %s' % (name, size.value, hashlib.sha256(got).hexdigest()))
-
-          image = lib_path.read_bytes()
-          for name, (data, _, _) in inputs.items():
-              assert image.find(data) >= 0, 'native library does not contain the raw bytes of %s' % name
-          print('%s contains the raw bytes of both LUT inputs' % lib_path.name)
-          PY
-
-      - name: Smoke-test packaging script (nothing is published)
+      - name: Run data-free native CTest suite
         shell: bash
+        env:
+          # Keep the external-data RPU tests disabled: CI has no asset data.
+          DVTRIM_RPU_ASSETS_DIR: ''
+          DVTRIM_R04_RPU_DIR: ''
+          DVTRIM_R05_RPU_DIR: ''
         run: |
           set -euo pipefail
-          OUT="$RUNNER_TEMP/dvtrim-package-smoke"
-          rm -rf "$OUT"
-          python scripts/package.py --platform source --out "$OUT"
-          python scripts/package.py --platform "${{ matrix.platform }}" --out "$OUT"
-          python scripts/package.py --checksums --out "$OUT"
-          cat "$OUT/SHA256SUMS"
-          python - "$OUT" "${{ matrix.platform }}" <<'PY'
-          import hashlib
-          import sys
-          import zipfile
-          from pathlib import Path
-
-          out = Path(sys.argv[1])
-          platform = sys.argv[2]
-          archives = sorted(out.glob('DVTrim-*.zip'))
-          assert len(archives) == 2, archives
-          source = [p for p in archives if p.name.endswith('-source.zip')]
-          binary = [p for p in archives if not p.name.endswith('-source.zip')]
-          assert len(source) == 1 and len(binary) == 1, archives
-
-          lut_inputs = {
-              rel: Path(rel).read_bytes()
-              for rel in ('dv_cm29_data/builtin_lut_65.bin', 'dv_cm29_data/lutobj_0x300.bin')
-          }
-          with zipfile.ZipFile(source[0]) as zf:
-              names = zf.namelist()
-              for rel, data in lut_inputs.items():
-                  entries = [n for n in names if n.endswith('/' + rel)]
-                  assert len(entries) == 1, (source[0], rel)
-                  assert zf.read(entries[0]) == data, (source[0], rel)
-              assert any(n.endswith('/scripts/gen_embedded_data.py') for n in names), source[0]
-              assert not [n for n in names if n.endswith(('.so', '.dll'))], source[0]
-
-          native_name = 'libdvtrim.so' if platform == 'linux' else 'dvtrim.dll'
-          with zipfile.ZipFile(binary[0]) as zf:
-              names = zf.namelist()
-              rels = sorted(n.split('/', 1)[1] for n in names)
-              assert not [n for n in rels if n.endswith('.bin')], (binary[0], rels)
-              assert not [n for n in rels if n.startswith('dv_cm29_data/')], (binary[0], rels)
-              runtime = [n for n in rels if n in ('DVTrim.py', 'dv_cm29.py', native_name)]
-              assert sorted(runtime) == sorted(['DVTrim.py', 'dv_cm29.py', native_name]), (binary[0], runtime)
-              natives = [n for n in rels if n.endswith(('.so', '.dll', '.pyd', '.exe', '.dylib'))]
-              assert natives == [native_name], (binary[0], natives)
-              image = zf.read([n for n in names if n.endswith('/' + native_name)][0])
-              for rel, data in lut_inputs.items():
-                  assert image.find(data) >= 0, (binary[0], rel)
-                  print('%s: embedded bytes of %s verified (SHA-256 %s)' % (binary[0].name, rel, hashlib.sha256(data).hexdigest()))
-          print('Packaging smoke test passed: source package carries both original LUT inputs; '
-                'platform package has three runtime files, no external .bin, no dv_cm29_data/, embedded LUT verified')
-          PY
-
-      - name: Upload release package for v* tags
-        if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v7
-        with:
-          name: dvtrim-package-${{ matrix.platform }}
-          path: ${{ runner.temp }}/dvtrim-package-smoke/DVTrim-*-${{ matrix.package_suffix }}.zip
-          if-no-files-found: error
-          retention-days: 7
+          unset DVTRIM_RPU_ASSETS_DIR DVTRIM_R04_RPU_DIR DVTRIM_R05_RPU_DIR || true
+          ctest --test-dir build/ci -N
+          count="$(ctest --test-dir build/ci -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu)$' || true)"
+          test "$count" -eq 3
+          ctest --test-dir build/ci --output-on-failure -C Release -V
 
       - name: Final summary
         shell: bash
@@ -272,5 +176,84 @@ jobs:
           set -euo pipefail
           echo "Platform: ${{ matrix.platform }}"
           echo "Compiler: $(sed -n 's/^set(CMAKE_CXX_COMPILER_ID "\(.*\)")$/\1/p' build/ci/CMakeFiles/*/CMakeCXXCompiler.cmake | head -n 1)"
-          echo "Native library: ${{ matrix.native_lib }}"
-          echo "NOTE: CI verified embedded LUT integrity (size and SHA-256) and packages only; no conversion was run."
+          echo "Mode: DVTRIM_CORE_TESTS_ONLY=ON (no KOBJ, no production library, no fake fixed data)"
+          echo "NOTE: CI ran only the data-free native tests (test_tables, test_cache, test_rpu synthetic cases)."
+          echo "NOTE: It does NOT run the full asset/reference test suite (external KOBJ/RPU/media data is not in the repo)."
+
+  source-package:
+    name: Source package and py_compile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          architecture: x64
+
+      - name: py_compile tracked Python sources
+        shell: bash
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            DVTrim.py \
+            scripts/package.py \
+            scripts/gen_cm29_fixed.py \
+            tests/test_vs.py \
+            tests/native/test_api.py \
+            tests/native/test_color.py \
+            tests/native/test_fixed.py \
+            tests/reference/dee_renderer_cm29.py \
+            tests/reference/test_l5.py \
+            tests/reference/test_native12.py \
+            tests/reference/test_offset.py \
+            tests/reference/test_reference_cm29.py
+          echo "py_compile passed"
+
+      - name: Build and validate source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/dvtrim-source-package"
+          python scripts/package.py --platform source --out "$OUT"
+          python scripts/package.py --inspect "$OUT"/DVTrim-*-source.zip
+          python - "$OUT" <<'PY'
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          out = Path(sys.argv[1])
+          archives = sorted(out.glob('DVTrim-*-source.zip'))
+          assert len(archives) == 1, archives
+          archive = archives[0]
+          with zipfile.ZipFile(archive) as zf:
+              assert zf.testzip() is None, 'corrupt source archive'
+              names = zf.namelist()
+              assert len(names) == len(set(names)), 'duplicate entries'
+              tops = {n.split('/', 1)[0] for n in names}
+              assert len(tops) == 1, tops
+              rels = {n.split('/', 1)[1] for n in names}
+              assert not [n for n in rels if n.endswith(('.bin', '.so', '.dll', '.o', '.obj', '.a', '.lib', '.zip'))], rels
+              assert not [n for n in rels if n.split('/')[0] in ('build', 'dist', '.github', 'dv_cm29_data')], rels
+              for required in ('CMakeLists.txt', 'scripts/package.py', 'scripts/gen_cm29_fixed.py',
+                               'rpu_bridge/Cargo.toml', 'rpu_bridge/Cargo.lock', 'rpu_bridge/src/lib.rs',
+                               'tests/native/test_tables.cpp', 'tests/native/test_cache.cpp',
+                               'tests/native/test_rpu.cpp'):
+                  assert required in rels, required
+          print('Source package validated: %d files, no binaries or build outputs' % len(names))
+          PY
+          sha256sum "$OUT"/DVTrim-*-source.zip
+
+      - name: Final summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Source packaging and py_compile passed."
+          echo "NOTE: CI does NOT include the full asset/reference test suite (external KOBJ, RPU and media data are not in the repo)."

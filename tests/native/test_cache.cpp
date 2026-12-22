@@ -2,9 +2,8 @@
 // (DVTrim/src/cm29_cache.hpp / cm29_cache.cpp).
 //
 // Build and run directly:
-//   g++ -std=c++20 -O3 -mavx2 -fno-fast-math -ffp-contract=off -I src \
-//       tests/native/test_cache.cpp src/cm29_tables.cpp src/cm29_cache.cpp \
-//       -pthread -o /tmp/test_cache && /tmp/test_cache
+//   cmake --build build/core --target test_cache
+//   ctest --test-dir build/core -R test_cache
 
 #include "cm29_cache.hpp"
 #include "cm29_tables.hpp"

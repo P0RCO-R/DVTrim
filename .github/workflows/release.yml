@@ -1,194 +1,62 @@
-name: Release
+name: Source Package
 
-# Tag-driven release for DVTrim. Pushing a v* tag (for example v1.0.0) runs
-# the complete CI matrix from ci.yml first; only when every platform job
-# passes are the Linux and Windows packages and SHA256SUMS published in a
-# GitHub Release. A failing build or packaging check blocks the release.
+# Manual source-package workflow for DVTrim 1.1.0.
 #
-# Packages: the source package contains the two original fixed LUT inputs
-# (dv_cm29_data/builtin_lut_65.bin and dv_cm29_data/lutobj_0x300.bin)
-# byte-for-byte. Platform packages contain three runtime files (DVTrim.py,
-# dv_cm29.py and the native library) plus documentation, with the LUT bytes
-# embedded inside the native library and no external .bin file or
-# dv_cm29_data/ directory. Project code, scripts, and documentation are under
-# the MIT License; the LUT data and its embedded copies are under separate
-# authorization and are not covered by the MIT License. DVTrim is an
-# unofficial, independent project, developed with AI, not validated for
-# consistency against official reference output, with no certification
-# claim. See NOTICE.md, LICENSE, and README.md.
+# workflow_dispatch only: runs scripts/package.py to build the whitelisted
+# source archive DVTrim-<version>-source.zip and uploads it as a workflow
+# artifact.  It does NOT create or update a GitHub Release, does NOT publish
+# platform packages and does NOT upload anything outside the workflow
+# artifact store.  The archive contains only the whitelisted source files
+# (no binaries, no build outputs, no LUT/kernel-object data).
 
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: source-package-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  ci:
-    name: CI matrix (build, native load check, package validation)
-    uses: ./.github/workflows/ci.yml
-    permissions:
-      contents: read
-
-  publish:
-    name: Publish GitHub Release
-    needs: ci
+  source-package:
+    name: Build source zip artifact
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    permissions:
-      contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           architecture: x64
 
-      - name: Download built packages
-        uses: actions/download-artifact@v8
+      - name: Build and inspect source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/dvtrim-source-package"
+          python scripts/package.py --platform source --out "$OUT"
+          python scripts/package.py --inspect "$OUT"/DVTrim-*-source.zip
+          test "$(find "$OUT" -maxdepth 1 -name 'DVTrim-*-source.zip' | wc -l)" -eq 1
+          sha256sum "$OUT"/DVTrim-*-source.zip
+
+      - name: Upload source zip artifact
+        uses: actions/upload-artifact@v4
         with:
-          pattern: dvtrim-package-*
-          path: release-assets
-          merge-multiple: true
+          name: dvtrim-source-package
+          path: ${{ runner.temp }}/dvtrim-source-package/DVTrim-*-source.zip
+          if-no-files-found: error
+          retention-days: 30
 
-      - name: Validate packages and write SHA256SUMS
+      - name: Summary
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME#v}"
-          test -n "$VERSION"
-          cmake_version="$(sed -n 's/^project(DVTrim VERSION \([^ )]*\).*/\1/p' CMakeLists.txt)"
-          if [ "$cmake_version" != "$VERSION" ]; then
-            echo "Tag version $VERSION does not match CMakeLists.txt project version $cmake_version" >&2
-            exit 1
-          fi
-          cd release-assets
-          ls -l
-          # The CI matrix uploads exactly one Linux and one Windows package per
-          # tag; the source package is rebuilt here from the tagged tree.
-          for expected in "DVTrim-${VERSION}-linux-x86_64.zip" "DVTrim-${VERSION}-windows-x64.zip"; do
-            test -f "$expected" || { echo "Missing release package $expected" >&2; exit 1; }
-          done
-          test "$(ls -1 DVTrim-*-linux-x86_64.zip | wc -l)" -eq 1
-          test "$(ls -1 DVTrim-*-windows-x64.zip | wc -l)" -eq 1
-          cd ..
-          python scripts/package.py --platform source --version "$VERSION" --out release-assets
-          for archive in release-assets/DVTrim-*.zip; do
-            python scripts/package.py --inspect "$archive"
-          done
-          # Source package: both original LUT inputs and the generator.
-          # Platform packages: three runtime files, no external .bin, no
-          # dv_cm29_data/ directory, raw LUT bytes embedded in the library.
-          python - release-assets <<'PY'
-          import hashlib
-          import sys
-          import zipfile
-          from pathlib import Path
-
-          assets = Path(sys.argv[1])
-          archives = sorted(assets.glob('DVTrim-*.zip'))
-          assert len(archives) == 3, archives
-          lut_inputs = {
-              rel: Path(rel).read_bytes()
-              for rel in ('dv_cm29_data/builtin_lut_65.bin', 'dv_cm29_data/lutobj_0x300.bin')
-          }
-          source = [p for p in archives if p.name.endswith('-source.zip')]
-          assert len(source) == 1, archives
-          with zipfile.ZipFile(source[0]) as zf:
-              names = zf.namelist()
-              for rel, data in lut_inputs.items():
-                  entries = [n for n in names if n.endswith('/' + rel)]
-                  assert len(entries) == 1, (source[0].name, rel)
-                  assert zf.read(entries[0]) == data, (source[0].name, rel)
-              assert any(n.endswith('/scripts/gen_embedded_data.py') for n in names), source[0].name
-              assert not [n for n in names if n.endswith(('.so', '.dll'))], source[0].name
-              print('%s: original LUT inputs verified (%s)' % (source[0].name, ', '.join(
-                  '%s SHA-256 %s' % (rel.rsplit('/', 1)[-1], hashlib.sha256(data).hexdigest())
-                  for rel, data in lut_inputs.items())))
-          for archive in archives:
-              if archive == source[0]:
-                  continue
-              native_name = 'libdvtrim.so' if archive.name.endswith('-linux-x86_64.zip') else 'dvtrim.dll'
-              with zipfile.ZipFile(archive) as zf:
-                  names = zf.namelist()
-                  rels = sorted(n.split('/', 1)[1] for n in names)
-                  bad = [n for n in rels if n.endswith('.bin') or n.startswith('dv_cm29_data/')]
-                  assert not bad, (archive.name, bad)
-                  runtime = sorted(n for n in rels if n in ('DVTrim.py', 'dv_cm29.py', native_name))
-                  assert runtime == sorted(['DVTrim.py', 'dv_cm29.py', native_name]), (archive.name, runtime)
-                  natives = [n for n in rels if n.endswith(('.so', '.dll', '.pyd', '.exe', '.dylib'))]
-                  assert natives == [native_name], (archive.name, natives)
-                  image = zf.read([n for n in names if n.endswith('/' + native_name)][0])
-                  for rel, data in lut_inputs.items():
-                      assert image.find(data) >= 0, (archive.name, rel)
-              print('%s: 3 runtime files, no external .bin, no dv_cm29_data/, embedded LUT verified' % archive.name)
-          print('Release asset content check passed: 3 archives')
-          PY
-          cd release-assets
-          sha256sum DVTrim-*.zip > SHA256SUMS
-          sha256sum -c SHA256SUMS
-          cat SHA256SUMS
-
-      - name: Create or update GitHub Release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          NUM_VERSION="${TAG#v}"
-          cat > release-notes.md <<EOF
-          DVTrim ${VERSION} prebuilt packages for Linux x86_64 and Windows x64.
-
-          DVTrim is an unofficial, independent project developed with AI. It
-          has not been validated for consistency against official reference
-          output and makes no certification claim. Verify the output on a short
-          clip before processing a full title.
-
-          ## Assets
-          - DVTrim-${NUM_VERSION}-linux-x86_64.zip: DVTrim.py, dv_cm29.py, libdvtrim.so, docs (embedded LUT)
-          - DVTrim-${NUM_VERSION}-windows-x64.zip: DVTrim.py, dv_cm29.py, dvtrim.dll, docs (embedded LUT)
-          - DVTrim-${NUM_VERSION}-source.zip: complete source tree, build scripts, and both original LUT files
-          - SHA256SUMS: SHA-256 digests of the archives above
-
-          ## License
-          The DVTrim source code, scripts, and documentation are licensed under
-          the MIT License (Copyright (c) 2026 P0RCO-R); see LICENSE. The MIT
-          License does not cover the LUT data or its embedded copies.
-
-          ## LUT data
-          The two fixed LUT inputs (dv_cm29_data/builtin_lut_65.bin and
-          dv_cm29_data/lutobj_0x300.bin) are included byte-for-byte in the
-          source package together with scripts/gen_embedded_data.py. The
-          platform packages contain no external .bin file and no
-          dv_cm29_data/ directory; they ship three runtime files plus the
-          necessary documentation and notices, with the LUT bytes embedded in
-          the native library (verified by size and SHA-256 at build, packaging,
-          and load time). The files and their embedded copies are distributed
-          on the basis of the project owner's own distribution rights for that
-          LUT data, under separate authorization; this release does not grant
-          you any additional right or license to the LUT data. Any use,
-          copying, forwarding, or redistribution depends on the LUT's own
-          source and on its rights holder's authorization. See NOTICE.md. The
-          tone LUT is generated dynamically in memory at runtime from the
-          metadata and is not a file.
-          EOF
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" release-assets/DVTrim-*.zip release-assets/SHA256SUMS --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit "$TAG" --title "DVTrim $VERSION" --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
-          else
-            gh release create "$TAG" release-assets/DVTrim-*.zip release-assets/SHA256SUMS \
-              --verify-tag --title "DVTrim $VERSION" --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
-          fi
+          echo "Uploaded the source zip as workflow artifact dvtrim-source-package."
+          echo "No GitHub Release was created and no platform package was built or uploaded."

@@ -8,6 +8,23 @@ project(DVTrim VERSION 1.1.0 LANGUAGES CXX)
 # cargo --locked --release into an external target directory).
 # The shared library keeps the 1.0.0 output name (dvtrim / dvtrim.dll) and
 # the DVTRIM_OUTPUT_DIR destination semantics.
+#
+# Build modes:
+#   default: production shared library (requires DVTRIM_KOBJ).
+#   -DDVTRIM_BUILD_TESTS=ON: production library plus the full native CTest
+#       suite (test_tables, test_cache, test_rpu, test_avx2, test_frame).
+#   -DDVTRIM_CORE_TESTS_ONLY=ON: data-free core mode.  No production library
+#       is generated, DVTRIM_KOBJ is not needed and no fixed tables are
+#       generated (no placeholder data is substituted for the real tables).
+#       All cm29 production translation units (including the AVX2 kernel) are
+#       compiled into an object library, the Rust bridge is built and linked
+#       into test_rpu, and CTest registers only test_tables, test_cache and
+#       test_rpu.  This option takes precedence over DVTRIM_BUILD_TESTS.
+
+option(DVTRIM_CORE_TESTS_ONLY
+  "Build only the data-free native core tests without the production library or DVTRIM_KOBJ" OFF)
+option(DVTRIM_BUILD_TESTS
+  "Build the full native CTest suite alongside the production library" OFF)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,48 +37,50 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 find_package(Threads REQUIRED)
-find_package(Python3 COMPONENTS Interpreter REQUIRED)
+find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
 find_program(DVTRIM_CARGO_EXECUTABLE NAMES cargo REQUIRED)
 
-set(DVTRIM_OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}" CACHE PATH
+set(DVTRIM_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/runtime" CACHE PATH
     "Directory that receives the runtime library (next to DVTrim.py)")
-
-# --- Fixed CM 2.9 tables -----------------------------------------------------
-# The kernel-object dump is a local input supplied through -DDVTRIM_KOBJ=...
-# or the DVTRIM_KOBJ environment variable.  It is never stored in the repo;
-# scripts/gen_cm29_fixed.py validates it and writes cm29_fixed_data.cpp into
-# the build tree.
-set(DVTRIM_KOBJ "" CACHE FILEPATH
-    "Local kernel-object dump used by scripts/gen_cm29_fixed.py")
-if(NOT DVTRIM_KOBJ AND DEFINED ENV{DVTRIM_KOBJ} AND NOT "$ENV{DVTRIM_KOBJ}" STREQUAL "")
-  # Persist the environment value so later reconfigures keep using it.
-  set(DVTRIM_KOBJ "$ENV{DVTRIM_KOBJ}" CACHE FILEPATH
-      "Local kernel-object dump used by scripts/gen_cm29_fixed.py" FORCE)
-endif()
-if(NOT DVTRIM_KOBJ)
-  message(FATAL_ERROR
-    "DVTRIM_KOBJ is not set. Pass -DDVTRIM_KOBJ=/path/to/kobj.bin or set the "
-    "DVTRIM_KOBJ environment variable to a local kernel-object dump.")
-endif()
-get_filename_component(DVTRIM_KOBJ "${DVTRIM_KOBJ}" ABSOLUTE)
-if(NOT EXISTS "${DVTRIM_KOBJ}" OR IS_DIRECTORY "${DVTRIM_KOBJ}")
-  message(FATAL_ERROR "DVTRIM_KOBJ does not name an existing file: ${DVTRIM_KOBJ}")
-endif()
 
 set(DVTRIM_GEN_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/scripts/gen_cm29_fixed.py")
 set(DVTRIM_GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
 set(DVTRIM_GEN_SOURCE "${DVTRIM_GEN_DIR}/cm29_fixed_data.cpp")
 
-add_custom_command(
-  OUTPUT "${DVTRIM_GEN_SOURCE}"
-  COMMAND "${CMAKE_COMMAND}" -E make_directory "${DVTRIM_GEN_DIR}"
-  COMMAND "${CMAKE_COMMAND}" -E env "PYTHONDONTWRITEBYTECODE=1"
-          "${Python3_EXECUTABLE}" "${DVTRIM_GEN_SCRIPT}"
-          --kobj "${DVTRIM_KOBJ}"
-          --output "${DVTRIM_GEN_SOURCE}"
-  DEPENDS "${DVTRIM_GEN_SCRIPT}" "${DVTRIM_KOBJ}"
-  COMMENT "Generating fixed CM 2.9 tables (cm29_fixed_data.cpp)"
-  VERBATIM)
+# --- Fixed CM 2.9 tables -----------------------------------------------------
+# The kernel-object dump is a local input supplied through -DDVTRIM_KOBJ=...
+# or the DVTRIM_KOBJ environment variable.  It is never stored in the repo;
+# scripts/gen_cm29_fixed.py validates it and writes cm29_fixed_data.cpp into
+# the build tree.  DVTRIM_CORE_TESTS_ONLY never generates or fakes this data.
+if(NOT DVTRIM_CORE_TESTS_ONLY)
+  set(DVTRIM_KOBJ "" CACHE FILEPATH
+      "Local kernel-object dump used by scripts/gen_cm29_fixed.py")
+  if(NOT DVTRIM_KOBJ AND DEFINED ENV{DVTRIM_KOBJ} AND NOT "$ENV{DVTRIM_KOBJ}" STREQUAL "")
+    # Persist the environment value so later reconfigures keep using it.
+    set(DVTRIM_KOBJ "$ENV{DVTRIM_KOBJ}" CACHE FILEPATH
+        "Local kernel-object dump used by scripts/gen_cm29_fixed.py" FORCE)
+  endif()
+  if(NOT DVTRIM_KOBJ)
+    message(FATAL_ERROR
+      "DVTRIM_KOBJ is not set. Pass -DDVTRIM_KOBJ=/path/to/kobj.bin or set the "
+      "DVTRIM_KOBJ environment variable to a local kernel-object dump.")
+  endif()
+  get_filename_component(DVTRIM_KOBJ "${DVTRIM_KOBJ}" ABSOLUTE)
+  if(NOT EXISTS "${DVTRIM_KOBJ}" OR IS_DIRECTORY "${DVTRIM_KOBJ}")
+    message(FATAL_ERROR "DVTRIM_KOBJ does not name an existing file: ${DVTRIM_KOBJ}")
+  endif()
+
+  add_custom_command(
+    OUTPUT "${DVTRIM_GEN_SOURCE}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${DVTRIM_GEN_DIR}"
+    COMMAND "${CMAKE_COMMAND}" -E env "PYTHONDONTWRITEBYTECODE=1"
+            "${Python3_EXECUTABLE}" "${DVTRIM_GEN_SCRIPT}"
+            --kobj "${DVTRIM_KOBJ}"
+            --output "${DVTRIM_GEN_SOURCE}"
+    DEPENDS "${DVTRIM_GEN_SCRIPT}" "${DVTRIM_KOBJ}"
+    COMMENT "Generating fixed CM 2.9 tables (cm29_fixed_data.cpp)"
+    VERBATIM)
+endif()
 
 # --- Rust RPU bridge (libdovi) -----------------------------------------------
 # cargo always writes to the build-tree target directory (never into
@@ -91,7 +110,7 @@ add_custom_command(
   VERBATIM)
 add_custom_target(dvtrim_rpu_bridge DEPENDS "${DVTRIM_RPU_LIB}")
 
-# --- Native library ----------------------------------------------------------
+# --- Native production translation units -------------------------------------
 set(DVTRIM_CM29_SOURCES
   src/cm29_api.cpp
   src/cm29_avx2.cpp
@@ -101,52 +120,28 @@ set(DVTRIM_CM29_SOURCES
   src/cm29_rpu.cpp
   src/cm29_tables.cpp)
 
-add_library(dvtrim SHARED
-  ${DVTRIM_CM29_SOURCES}
-  "${DVTRIM_GEN_SOURCE}")
-add_library(DVTrim::dvtrim ALIAS dvtrim)
-add_dependencies(dvtrim dvtrim_rpu_bridge)
-
-target_include_directories(dvtrim PRIVATE
+# All production TUs are always compiled, in every mode, with the strict
+# floating-point and AVX2 flags below.  In DVTRIM_CORE_TESTS_ONLY mode this
+# object library is only compiled (never linked into a shared library).
+add_library(dvtrim_cm29_objects OBJECT ${DVTRIM_CM29_SOURCES})
+target_include_directories(dvtrim_cm29_objects PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
   "${DVTRIM_GEN_DIR}")
-target_compile_definitions(dvtrim PRIVATE DVTRIM_BUILDING_LIBRARY)
-target_link_libraries(dvtrim PRIVATE Threads::Threads "${DVTRIM_RPU_LIB}")
-
-if(UNIX AND NOT APPLE)
-  target_link_libraries(dvtrim PRIVATE ${CMAKE_DL_LIBS} m)
-endif()
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-  # Anonymous version script: export only the public C ABI on Linux and hide
-  # symbols pulled in from the static Rust bridge.  LINK_DEPENDS makes the map
-  # file part of link dependency tracking.
-  set(DVTRIM_EXPORTS_MAP "${CMAKE_CURRENT_SOURCE_DIR}/src/cm29_exports.map")
-  target_link_options(dvtrim PRIVATE "LINKER:--version-script=${DVTRIM_EXPORTS_MAP}")
-  set_property(TARGET dvtrim APPEND PROPERTY LINK_DEPENDS "${DVTRIM_EXPORTS_MAP}")
-endif()
-if(WIN32)
-  target_compile_definitions(dvtrim PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
-  # Static Rust std + libdovi on Windows requires the Winsock/BCrypt/NT libs.
-  target_link_libraries(dvtrim PRIVATE ws2_32 userenv bcrypt ntdll advapi32)
-endif()
+target_compile_definitions(dvtrim_cm29_objects PRIVATE DVTRIM_BUILDING_LIBRARY)
 
 # Strict floating point: no fast-math, no FP contraction, no AVX-512.
 if(MSVC)
-  target_compile_options(dvtrim PRIVATE
+  target_compile_options(dvtrim_cm29_objects PRIVATE
     /std:c++20 /O2 /EHsc /arch:AVX2 /fp:precise /permissive- /W4 /utf-8 /bigobj)
   # Repeat /fp:precise last so no later default can relax the FP model.
-  target_compile_options(dvtrim PRIVATE /fp:precise)
+  target_compile_options(dvtrim_cm29_objects PRIVATE /fp:precise)
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
-  target_compile_options(dvtrim PRIVATE
+  target_compile_options(dvtrim_cm29_objects PRIVATE
     -O3 -mavx2 -mno-avx512f -fno-fast-math -ffp-contract=off -Wall -Wextra)
   # Repeat the strict floating-point flags last so they always win over -O3.
-  target_compile_options(dvtrim PRIVATE -fno-fast-math -ffp-contract=off)
+  target_compile_options(dvtrim_cm29_objects PRIVATE -fno-fast-math -ffp-contract=off)
   if(NOT WIN32)
-    target_compile_options(dvtrim PRIVATE -fvisibility=hidden)
-  endif()
-  if(MINGW)
-    # Make the DLL independent of MinGW runtime DLLs.
-    target_link_options(dvtrim PRIVATE -static)
+    target_compile_options(dvtrim_cm29_objects PRIVATE -fvisibility=hidden)
   endif()
 else()
   message(FATAL_ERROR "Unsupported C++ compiler: ${CMAKE_CXX_COMPILER_ID}")
@@ -163,24 +158,115 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
     "-mavx2;-mfma;-mf16c;-mno-avx512f;-fno-fast-math;-ffp-contract=off")
 endif()
 
-# Place the shared library (and DLL on Windows) in DVTRIM_OUTPUT_DIR.
-# Per-configuration variables prevent multi-config generators from adding a
-# configuration subdirectory. Import libraries and PDBs stay in the build tree.
-foreach(config DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+# --- Production shared library -----------------------------------------------
+if(NOT DVTRIM_CORE_TESTS_ONLY)
+  add_library(dvtrim_fixed OBJECT "${DVTRIM_GEN_SOURCE}")
+  target_include_directories(dvtrim_fixed PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+  add_library(dvtrim SHARED
+    $<TARGET_OBJECTS:dvtrim_cm29_objects>
+    $<TARGET_OBJECTS:dvtrim_fixed>)
+  add_library(DVTrim::dvtrim ALIAS dvtrim)
+  add_dependencies(dvtrim dvtrim_rpu_bridge)
+  add_custom_target(dvtrim_runtime ALL
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/DVTrim.py" "$<TARGET_FILE_DIR:dvtrim>/DVTrim.py"
+    DEPENDS dvtrim
+    VERBATIM)
+
+  target_include_directories(dvtrim PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${DVTRIM_GEN_DIR}")
+  target_link_libraries(dvtrim PRIVATE Threads::Threads "${DVTRIM_RPU_LIB}")
+
+  if(UNIX AND NOT APPLE)
+    target_link_libraries(dvtrim PRIVATE ${CMAKE_DL_LIBS} m)
+  endif()
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # Anonymous version script: export only the public C ABI on Linux and hide
+    # symbols pulled in from the static Rust bridge.  LINK_DEPENDS makes the map
+    # file part of link dependency tracking.
+    set(DVTRIM_EXPORTS_MAP "${CMAKE_CURRENT_SOURCE_DIR}/src/cm29_exports.map")
+    target_link_options(dvtrim PRIVATE "LINKER:--version-script=${DVTRIM_EXPORTS_MAP}")
+    set_property(TARGET dvtrim APPEND PROPERTY LINK_DEPENDS "${DVTRIM_EXPORTS_MAP}")
+  endif()
+  if(WIN32)
+    target_compile_definitions(dvtrim_cm29_objects PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    # Static Rust std + libdovi on Windows requires the Winsock/BCrypt/NT libs.
+    target_link_libraries(dvtrim PRIVATE ws2_32 userenv bcrypt ntdll advapi32)
+  endif()
+  if(MINGW)
+    # Make the DLL independent of MinGW runtime DLLs.
+    target_link_options(dvtrim PRIVATE -static)
+  endif()
+
+  # Place the shared library (and DLL on Windows) in DVTRIM_OUTPUT_DIR.
+  # Per-configuration variables prevent multi-config generators from adding a
+  # configuration subdirectory. Import libraries and PDBs stay in the build tree.
+  foreach(config DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+    set_target_properties(dvtrim PROPERTIES
+      "RUNTIME_OUTPUT_DIRECTORY_${config}" "${DVTRIM_OUTPUT_DIR}"
+      "LIBRARY_OUTPUT_DIRECTORY_${config}" "${DVTRIM_OUTPUT_DIR}")
+  endforeach()
+
   set_target_properties(dvtrim PROPERTIES
-    "RUNTIME_OUTPUT_DIRECTORY_${config}" "${DVTRIM_OUTPUT_DIR}"
-    "LIBRARY_OUTPUT_DIRECTORY_${config}" "${DVTRIM_OUTPUT_DIR}")
-endforeach()
+    OUTPUT_NAME dvtrim
+    RUNTIME_OUTPUT_DIRECTORY "${DVTRIM_OUTPUT_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY "${DVTRIM_OUTPUT_DIR}"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 
-set_target_properties(dvtrim PROPERTIES
-  OUTPUT_NAME dvtrim
-  RUNTIME_OUTPUT_DIRECTORY "${DVTRIM_OUTPUT_DIR}"
-  LIBRARY_OUTPUT_DIRECTORY "${DVTRIM_OUTPUT_DIR}"
-  ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+  if(WIN32)
+    # Both MSVC and MinGW produce dvtrim.dll without the lib prefix.
+    set_target_properties(dvtrim PROPERTIES PREFIX "")
+  endif()
+endif()
 
-if(WIN32)
-  # Both MSVC and MinGW produce dvtrim.dll without the lib prefix.
-  set_target_properties(dvtrim PROPERTIES PREFIX "")
+# --- Native unit tests -------------------------------------------------------
+function(dvtrim_add_native_test name)
+  add_executable(${name} ${ARGN})
+  target_include_directories(${name} PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${DVTRIM_GEN_DIR}")
+  target_link_libraries(${name} PRIVATE Threads::Threads)
+  if(MSVC)
+    target_compile_options(${name} PRIVATE
+      /std:c++20 /O2 /EHsc /arch:AVX2 /fp:precise /permissive- /W4 /utf-8 /bigobj)
+    target_compile_options(${name} PRIVATE /fp:precise)
+    target_compile_definitions(${name} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+    target_compile_options(${name} PRIVATE
+      -O3 -mavx2 -mno-avx512f -fno-fast-math -ffp-contract=off -Wall -Wextra)
+    target_compile_options(${name} PRIVATE -fno-fast-math -ffp-contract=off)
+  endif()
+  if(UNIX AND NOT APPLE)
+    target_link_libraries(${name} PRIVATE ${CMAKE_DL_LIBS} m)
+  endif()
+endfunction()
+
+function(dvtrim_link_rpu_bridge name)
+  target_link_libraries(${name} PRIVATE "${DVTRIM_RPU_LIB}")
+  if(WIN32)
+    target_link_libraries(${name} PRIVATE ws2_32 userenv bcrypt ntdll advapi32)
+  endif()
+  add_dependencies(${name} dvtrim_rpu_bridge)
+endfunction()
+
+if(DVTRIM_CORE_TESTS_ONLY OR DVTRIM_BUILD_TESTS)
+  enable_testing()
+  dvtrim_add_native_test(test_tables tests/native/test_tables.cpp src/cm29_tables.cpp)
+  dvtrim_add_native_test(test_cache tests/native/test_cache.cpp src/cm29_tables.cpp src/cm29_cache.cpp)
+  dvtrim_add_native_test(test_rpu tests/native/test_rpu.cpp src/cm29_rpu.cpp)
+  dvtrim_link_rpu_bridge(test_rpu)
+  add_test(NAME test_tables COMMAND test_tables)
+  add_test(NAME test_cache COMMAND test_cache)
+  add_test(NAME test_rpu COMMAND test_rpu)
+  if(NOT DVTRIM_CORE_TESTS_ONLY)
+    dvtrim_add_native_test(test_avx2 tests/native/test_avx2.cpp src/cm29_avx2.cpp
+      src/cm29_color.cpp src/cm29_tables.cpp $<TARGET_OBJECTS:dvtrim_fixed>)
+    dvtrim_add_native_test(test_frame tests/native/test_frame.cpp src/cm29_frame.cpp
+      src/cm29_color.cpp src/cm29_cache.cpp src/cm29_tables.cpp $<TARGET_OBJECTS:dvtrim_fixed>)
+    add_test(NAME test_avx2 COMMAND test_avx2)
+    add_test(NAME test_frame COMMAND test_frame)
+  endif()
 endif()
