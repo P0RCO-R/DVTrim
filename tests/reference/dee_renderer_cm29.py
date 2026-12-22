@@ -1012,9 +1012,11 @@ def _cm_b37ed0(x0, x1, x2, sat_gain):
     x1 = min(max(float(F32(x1)), 0.0), 1.0)
     x2 = float(F32(x2))
     v = 4095.0 * max(1.0 / 4095.0, x1 - 0.015076399042367938)
-    s1 = (1.0 - v) * v if 1.0 >= v else 1.0
+    vv = min(1.0, v)
+    s1 = vv * (2.0 - vv)
     u = max(0.0, x0 - _CM_B37_X0) * _CM_B37_K
-    s2 = (1.0 - u) * u if 1.0 >= u else 1.0
+    uu = min(1.0, u)
+    s2 = uu * (2.0 - uu)
     w = s2 * x2
     if w > 1.0:
         s3 = float(F32(w))

@@ -259,9 +259,11 @@ double cm_b37ed0(double x0, double x1, double x2, double sat_gain) {
     x1 = py_min(py_max(static_cast<double>(static_cast<float>(x1)), 0.0), 1.0);
     x2 = static_cast<double>(static_cast<float>(x2));
     const double v = 4095.0 * py_max(1.0 / 4095.0, x1 - 0.015076399042367938);
-    const double s1 = 1.0 >= v ? (1.0 - v) * v : 1.0;
+    const double vv = py_min(1.0, v);
+    const double s1 = vv * (2.0 - vv);
     const double u = py_max(0.0, x0 - kDbB37X0) * kDbB37K;
-    const double s2 = 1.0 >= u ? (1.0 - u) * u : 1.0;
+    const double uu = py_min(1.0, u);
+    const double s2 = uu * (2.0 - uu);
     const double w = s2 * x2;
     double s3;
     if (w > 1.0) {

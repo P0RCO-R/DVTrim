@@ -633,6 +633,33 @@ void test_determinism_and_aliasing() {
     check(std::memcmp(&a.constants, &b.constants, sizeof a.constants) == 0, "constants deterministic");
 }
 
+void test_b37_smoothstep_continuity() {
+    // Regression: the old s1/s2 used (1-t)*t for t<=1 and 1 above it, which
+    // jumped when u crossed 1 (trim_offset 2931 -> 2932 made chroma_min jump
+    // from ~0.756 to 1.0).  The smoothstep t=min(1,v or u), t*(2-t) keeps
+    // chroma_min continuous across that boundary.
+    FrameMetadata base = neutral_frame();
+    auto chroma_at = [&](int off) {
+        FrameMetadata f = base;
+        f.l2_blocks[0].trim_offset = static_cast<std::uint16_t>(off);
+        return compute_cm_params(f).chroma_min;
+    };
+    const float c2931 = chroma_at(2931);
+    const float c2932 = chroma_at(2932);
+    check(std::fabs(c2932 - c2931) < 0.01f,
+          "b37 chroma_min continuous across trim_offset 2931 -> 2932");
+    check(c2932 < 0.99f, "b37 chroma_min at 2932 is not the old 1.0 jump");
+    check(std::fabs(c2931 - 0.7561187f) < 1e-5f, "b37 chroma_min at 2931");
+    check(std::fabs(c2932 - 0.7559950f) < 1e-5f, "b37 chroma_min at 2932");
+    float prev = chroma_at(2925);
+    for (int off = 2926; off <= 2940; ++off) {
+        const float cur = chroma_at(off);
+        check(std::isfinite(cur) && std::fabs(cur - prev) < 0.01f,
+              "b37 chroma_min continuous near 2931 (offset " + std::to_string(off) + ")");
+        prev = cur;
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -643,6 +670,7 @@ int main() {
     test_l2_selection();
     test_no_l5_trim_offset_policy();
     test_zero_offset_and_extremes();
+    test_b37_smoothstep_continuity();
     test_source_pq_and_validation();
     test_float32_overflow_and_param_injection();
     test_curve_and_t2_helpers();

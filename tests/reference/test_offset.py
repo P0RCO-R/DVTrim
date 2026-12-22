@@ -133,6 +133,32 @@ class OffsetCurveTests(unittest.TestCase):
         for name, tab in (("t1", t1), ("t2", t2), ("t3", t3)):
             self.assertTrue(np.all(np.isfinite(tab)), name)
 
+    def test_b37_smoothstep_continuity_at_2931_to_2932(self):
+        # Regression: s1/s2 must be t=min(1,v or u), t*(2-t).  The old
+        # (1-t)*t / 1 branch jumped when u crossed 1, making chroma_min jump
+        # from ~0.756 at trim_offset 2931 to 1.0 at 2932.
+        c2931 = float(D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(2931)).chroma_min)
+        c2932 = float(D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(2932)).chroma_min)
+        self.assertLess(abs(c2932 - c2931), 0.01, (c2931, c2932))
+        self.assertAlmostEqual(c2931, 0.756118655204773, places=6)
+        self.assertAlmostEqual(c2932, 0.755994975566864, places=6)
+        self.assertLess(c2932, 0.99)
+        prev = float(D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(2925)).chroma_min)
+        for off in range(2926, 2941):
+            cur = float(D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(off)).chroma_min)
+            self.assertLess(abs(cur - prev), 0.01, (off, prev, cur))
+            prev = cur
+
+    def test_b37_smoothstep_continuous_across_unit_u(self):
+        # At x1=0 (s1=1), x2=1 (s3=1), sat_gain=1 the helper returns s2:
+        # smoothstep min(1,u)*(2-min(1,u)) approaches 1 continuously at u=1.
+        x0_unit = D._CM_B37_X0 + 1.0 / D._CM_B37_K
+        lo = D._cm_b37ed0(x0_unit - 1e-6, 0.0, 1.0, 1.0)
+        hi = D._cm_b37ed0(x0_unit + 1e-6, 0.0, 1.0, 1.0)
+        self.assertLess(abs(hi - lo), 1e-4, (lo, hi))
+        self.assertGreater(lo, 0.999)
+        self.assertGreater(hi, 0.999)
+
     @unittest.skipIf(ASSETS is None, "research assets not found")
     def test_captured_blocks_match(self):
         for name, rpu_name in (
