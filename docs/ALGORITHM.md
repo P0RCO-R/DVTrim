@@ -12,7 +12,7 @@ For each resolved frame choose exactly one CM 2.9 block with `target_max_pq=2081
 
 Normalize source and L1 PQ codes by 4095. The rational base curve is constrained at L1 min, average and max. For its output `p`, the trimmed curve is `max(0, p*slope+offset)^power`, where slope, power and saturation use `code/4096+0.5`, and offset uses `code/4096-0.5`. These are not nit adjustments. The upper spline bound comes from the domain end at 1, not the L1 maximum. When all control points hit the top and the raw black mapping is already at or above it, use that unbounded black mapping for T1 and recompute radial constants. Other unsupported degeneracies return errors.
 
-`cm29_tables.cpp` builds three 1024-entry float tables and radial constants. A 32 MiB per-clip LRU bounds retained table payload, not total memory. The key includes source PQ endpoints, L1 and effective slope, offset, power and saturation. Concurrent callers share a pending computation. Input matrices, fractional biases and geometry remain per-frame. `ms_weight` and `trim_chroma_weight` are not applied on this path.
+The corresponding lower bound uses `trimmed(0)`, not `trimmed(L1.min)`. L1 min and max still determine the base curve. `cm29_tables.cpp` builds three 1024-entry float tables and radial constants. A 32 MiB per-clip LRU bounds retained table payload, not total memory. The key includes source PQ endpoints, L1 and effective slope, offset, power and saturation. Concurrent callers share a pending computation. Input matrices, fractional biases and geometry remain per-frame. `ms_weight` and `trim_chroma_weight` are not applied on this path.
 
 ## Pixel pipeline
 

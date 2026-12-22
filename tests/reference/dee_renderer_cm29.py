@@ -889,7 +889,7 @@ def _t2_eval(x, p: CM29Params):
 #       base(t) = ((c1+c2*t^SoR)/(1+c3*t^SoR))^(1/3).
 #  3. L2 trims: slope = trim_slope/4096+0.5, offset = trim_offset/4096-0.5,
 #     power = trim_power/4096+0.5; trimmed(t) = (base(t)*slope+offset)^power.
-#     T' = clamp(trimmed(S[i]), TPQ0, TPQ1).
+#     T' = clamp(trimmed(x), TPQ0, TPQ1) at x = 0, S[1], 1.
 #  4. T1 spline: c0 = TMin'+0.05*range, c2 = TMin'+0.97*range,
 #     f1 = 0.55-0.8*r^3 (r<=0.5) or 0.35-0.8*(r-1)^3 (r>0.5), r = range/0.9,
 #     c1 = c0 + f1*(c2-c0); x_i = inv_trimmed(c_i);
@@ -1114,8 +1114,9 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
     def _clamp_tp(v):
         return min(max(v, tpq0), tpq1)
 
+    _raw0 = _cm_trim(0.0, c1, c2, c3, SoR, slope, offset, power)
     tp = [
-        _clamp_tp(_cm_trim(s_min, c1, c2, c3, SoR, slope, offset, power)),
+        _clamp_tp(_raw0),
         _clamp_tp(_cm_trim(s_mid, c1, c2, c3, SoR, slope, offset, power)),
         _clamp_tp(_cm_trim(1.0, c1, c2, c3, SoR, slope, offset, power)),
     ]
@@ -1123,7 +1124,6 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
 
     # 3) T1 piecewise-cubic knots/values/slopes.
     rng = t_max_p - t_min_p
-    _raw0 = _cm_trim(0.0, c1, c2, c3, SoR, slope, offset, power)
     if (rng <= 0.0 and t_min_p == t_max_p and t_mid_p == t_max_p
             and t_max_p == tpq1 and _raw0 >= tpq1):
         # Validated flat-top degenerate curve (official zero-diff

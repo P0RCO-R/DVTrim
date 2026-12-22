@@ -548,16 +548,16 @@ Cm29Params compute_cm_params(const std::array<double, 3> &l1, double source_min_
     const double c1 = c[0], c2 = c[1], c3 = c[2];
 
     // 2) L2-trimmed target control points T' = clamp(trimmed(x), TPQ0, TPQ1).
-    //    The top control point is trimmed(1.0), not trimmed(S[2]) (R03).
+    //    L1 min/max constrain the base solve, not the domain of the spline.
     const auto clamp_tp = [&](double v) { return py_min(py_max(v, tpq0), tpq1); };
-    double t_min_p = clamp_tp(cm_trim(s_min, c1, c2, c3, SoR, slope, offset, power));
+    const double raw_trim0 = cm_trim(0.0, c1, c2, c3, SoR, slope, offset, power);
+    double t_min_p = clamp_tp(raw_trim0);
     double t_mid_p = clamp_tp(cm_trim(s_mid, c1, c2, c3, SoR, slope, offset, power));
     double t_max_p = clamp_tp(cm_trim(1.0, c1, c2, c3, SoR, slope, offset, power));
 
     // 3) T1 piecewise-cubic knots/values/slopes.
     const double rng = t_max_p - t_min_p;
     double x0, x1, x2, c0, c1v, c2v, lin1, lin2, lin3, quad1, cubic1, quad2, cubic2;
-    const double raw_trim0 = cm_trim(0.0, c1, c2, c3, SoR, slope, offset, power);
     if (rng <= 0.0 && t_min_p == t_max_p && t_mid_p == t_max_p && t_max_p == tpq1 &&
         raw_trim0 >= tpq1) {
         // Validated flat-top degenerate curve (official zero-diff run_flat.py):

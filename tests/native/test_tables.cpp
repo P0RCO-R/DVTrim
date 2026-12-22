@@ -589,9 +589,8 @@ void test_source_pq_and_validation() {
 }
 
 void test_float32_overflow_and_param_injection() {
-    // Finite binary64 coefficients can overflow to +/-inf when cast to
-    // float32; compute_cm_params must reject them instead of returning
-    // non-finite parameters.
+    // The full-domain lower knot exposes this collapsed range before the
+    // former float32 coefficient overflow. Never return a corrupt table.
     TrimInputs tr;
     tr.trim_slope = 0;
     tr.trim_offset = 2048;
@@ -599,11 +598,25 @@ void test_float32_overflow_and_param_injection() {
     tr.trim_saturation_gain = 0;
     check_throws(
         [&] { compute_cm_params({1272.0, 1542.0, 2989.0}, 1957.0, 2520.0, tr); },
-        "float32 overflow coefficients rejected", "non-finite");
+        "collapsed control points rejected", "degenerate");
+
+    TrimInputs positive;
+    positive.trim_offset = 2160;
+    const auto lifted = compute_cm_params({12, 1200, 2500}, 7, 3079, positive);
+    check(fbits(lifted.curve2[0]) == fbits(0.042413373f),
+          "domain starts at zero even when L1 min is nonzero");
+    check(fbits(lifted.t1_coef[3]) == fbits(0.06569663f),
+          "first spline ordinate uses full-domain range");
 
     FrameMetadata base = neutral_frame();
     const Cm29Params p = compute_cm_params(base);
 
+    {
+        auto bad = p;
+        bad.t1_coef[5] = bad.t1_coef[8] = std::numeric_limits<float>::max();
+        check_throws([&] { build_t1(bad); }, "finite coefficients overflow in T1",
+                     "non-finite table entry");
+    }
     // Injected non-finite parameters must be rejected by the builders and
     // t2_eval (no silent NaN/inf propagation).
     {

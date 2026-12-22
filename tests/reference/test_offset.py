@@ -58,6 +58,11 @@ def _trims(offset, slope=2048, power=2048, sat=2048):
 
 
 class OffsetCurveTests(unittest.TestCase):
+    def test_nonzero_minimum_uses_full_domain(self):
+        p = D.compute_cm_params((12, 1200, 2500), 7, 3079, _trims(2160))
+        self.assertEqual(p.curve2[0], np.float32(0.042413373))
+        self.assertEqual(p.t1_coef[3], np.float32(0.06569663))
+
     def test_finite_curve_across_offsets(self):
         for off in (0, 1, 27, 28, 29, 30, 1042, 2047, 2048, 2049, 3061, 4066, 4067):
             p = D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(off))
