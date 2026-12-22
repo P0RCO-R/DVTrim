@@ -680,10 +680,11 @@ Cm29Params compute_cm_params(const std::array<double, 3> &l1, double source_min_
     const double b37 = cm_b37ed0(x_s, t2v, ratio, sat_gain);
     const double chroma_min = py_min(1.0, r_t / py_max(b37 * r_max, 1.0 / 4095.0));
     const double luma_slope = -(1.0 - luma_min) / powd(r_max, 3.0);
+    const double luma_slope_limited = py_max(luma_slope, -60.0);
     const double chroma_slope = -(1.0 - chroma_min) / powd(r_max, 3.0);
 
     params.luma_min = static_cast<float>(luma_min);
-    params.luma_slope = static_cast<float>(luma_slope);
+    params.luma_slope = static_cast<float>(luma_slope_limited);
     params.chroma_min = static_cast<float>(chroma_min);
     params.chroma_slope = static_cast<float>(chroma_slope);
     validate_all_params_finite(params, "compute_cm_params");

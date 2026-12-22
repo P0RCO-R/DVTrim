@@ -1218,7 +1218,7 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
     ratio = (1.0 + (float(t2_val) - 1.0) ** 3) / (1.0 + (max(x_s, 1.0 / 4095.0) - 1.0) ** 3)
     b37 = _cm_b37ed0(x_s, float(t2_val), ratio, sat_gain)
     chroma_min = min(1.0, r_t / max(b37 * r_max, 1.0 / 4095.0))
-    luma_slope = -(1.0 - luma_min) / (r_max ** 3)
+    luma_slope = max(-60.0, -(1.0 - luma_min) / (r_max ** 3))
     chroma_slope = -(1.0 - chroma_min) / (r_max ** 3)
 
     return dataclasses.replace(
