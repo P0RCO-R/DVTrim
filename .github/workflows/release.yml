@@ -57,9 +57,9 @@ jobs:
         if: matrix.platform == 'windows'
         shell: pwsh
         run: |
-          $linker = Get-Command link.exe -All |
-            Where-Object { $_.FullName -match [regex]::Escape('\VC\Tools\MSVC\') -and $_.FullName -match '\\bin\\Hostx64\\x64\\link\.exe$' } |
-            Select-Object -First 1 -ExpandProperty Source
+          $linker = Get-ChildItem "$env:ProgramFiles\Microsoft Visual Studio\2022" -Filter link.exe -Recurse -ErrorAction Stop |
+            Where-Object { $_.FullName -like '*\VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe' } |
+            Select-Object -First 1 -ExpandProperty FullName
           if (-not $linker) { throw 'MSVC x64 linker was not found' }
           "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$linker" >> $env:GITHUB_ENV
 
