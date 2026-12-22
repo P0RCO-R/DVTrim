@@ -182,6 +182,76 @@ void test_saturation_only_change() {
     check(pd == pa, "unused chroma_weight/ms_weight do not change key");
 }
 
+
+void test_no_l5_effective_offset_cache_isolation() {
+    ToneCache cache;
+    FrameMetadata raw = base_frame();
+    add_2081(raw, 3000, 2500, 2000, 2500);
+    raw.has_l5 = true;
+    raw.l5 = L5ActiveArea{0, 0, 0, 0};
+
+    FrameMetadata no_l5 = raw;
+    no_l5.has_l5 = false;
+
+    const ToneCache::Key k_l5 = ToneCache::make_key(raw);
+    const ToneCache::Key k_no = ToneCache::make_key(no_l5);
+    check(k_l5.trim_offset == 2500, "cache key keeps raw positive offset with L5");
+    check(k_no.trim_offset == 2048, "cache key clamps positive offset without L5");
+    check(!(k_l5 == k_no), "cache key differs for same raw L2 with/without L5");
+    check(raw.l2_blocks[0].trim_offset == 2500 && no_l5.l2_blocks[0].trim_offset == 2500,
+          "cache key extraction leaves raw L2 unchanged");
+
+    auto p_l5 = cache.get(raw);
+    auto p_no = cache.get(no_l5);
+    check(p_l5 != p_no, "same raw L2 with/without L5 are isolated cache entries");
+    check(cache.size() == 2 && cache.payload_bytes() == 2 * sizeof(ToneTables),
+          "both L5/no-L5 variants cached separately");
+    check(tables_equal(*p_l5, build_tone_tables(raw)), "L5 variant matches direct build");
+    check(tables_equal(*p_no, build_tone_tables(no_l5)), "no-L5 variant matches direct build");
+    check(!tables_equal(*p_l5, *p_no), "L5/no-L5 tables differ for positive offset");
+    check(raw.has_l5 && raw.l5.offset_top == 0 && raw.l5.offset_bottom == 0 &&
+              raw.l5.offset_left == 0 && raw.l5.offset_right == 0 &&
+              raw.l2_blocks[0].trim_offset == 2500 && !no_l5.has_l5 &&
+              no_l5.l2_blocks[0].trim_offset == 2500,
+          "cache get/make_key leaves raw frame unchanged");
+
+    // no-L5 raw 2500 shares effective key with explicit L5 2048.
+    FrameMetadata l5_2048 = raw;
+    l5_2048.l2_blocks[0].trim_offset = 2048;
+    auto p_2048 = cache.get(l5_2048);
+    check(p_2048 == p_no, "effective 2048 shares cache entry regardless of L5");
+    check(cache.size() == 2, "effective-key alias does not add an entry");
+
+    // Has -> no-L5 -> has returns to the original pointer.
+    auto p_back = cache.get(raw);
+    check(p_back == p_l5, "has->no->has returns to original cache entry");
+    check(cache.size() == 2, "has->no->has keeps two effective keys");
+
+    // Negative offset (raw < 2048) is identical with and without L5.
+    FrameMetadata neg = raw;
+    neg.l2_blocks[0].trim_offset = 1500;
+    FrameMetadata neg_no = neg;
+    neg_no.has_l5 = false;
+    const ToneCache::Key kn1 = ToneCache::make_key(neg);
+    const ToneCache::Key kn2 = ToneCache::make_key(neg_no);
+    check(kn1.trim_offset == 1500 && kn2.trim_offset == 1500,
+          "negative offset unchanged with/without L5");
+    check(kn1 == kn2, "negative offset key identical with/without L5");
+    auto pn1 = cache.get(neg);
+    auto pn2 = cache.get(neg_no);
+    check(pn1 == pn2, "negative offset shares cache entry with/without L5");
+    check(cache.size() == 3, "negative-offset entry adds one key");
+    check(neg.l2_blocks[0].trim_offset == 1500 && neg_no.l2_blocks[0].trim_offset == 1500,
+          "negative raw offsets unchanged");
+
+    // Explicit all-zero L5 with raw 2500 stays distinct from no-L5.
+    FrameMetadata l5z = raw;
+    l5z.has_l5 = true;
+    l5z.l5 = L5ActiveArea{0, 0, 0, 0};
+    auto p_l5z = cache.get(l5z);
+    check(p_l5z == p_l5, "explicit zero L5 uses raw positive offset entry");
+}
+
 void test_exceptions() {
     ToneCache cache;
     FrameMetadata good = base_frame();
@@ -464,6 +534,7 @@ void test_concurrency() {
 int main() {
     test_basic_and_key_scope();
     test_saturation_only_change();
+    test_no_l5_effective_offset_cache_isolation();
     test_exceptions();
     test_multi_clip();
     test_capacity_eviction();

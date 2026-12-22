@@ -88,6 +88,9 @@ class FrameSpec:
             source_max_pq=self.source_max,
             source_diagonal=self.source_diag,
             ycc_to_rgb_offset=list(self.off),
+            # Explicit all-zero L5 keeps positive L2 trim offsets raw, matching
+            # the native harness frame.has_l5 = true.
+            active_area=(0, 0, 0, 0),
         )
 
 

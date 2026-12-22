@@ -54,6 +54,8 @@ ScopedFpEnv::~ScopedFpEnv() {
 // ---------------------------------------------------------------------------
 
 ToneCache::Key ToneCache::make_key(const FrameMetadata &frame) {
+    // select_trims() applies the no-L5 trim_offset clamp, so the cache key and
+    // build_tone_tables(frame) share the same effective trims.
     const TrimInputs trims = select_trims(frame);
     Key k;
     k.l1_min_pq = frame.l1_min_pq;

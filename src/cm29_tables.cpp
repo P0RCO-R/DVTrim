@@ -472,8 +472,16 @@ TrimInputs select_trims(const FrameMetadata &frame) {
         return TrimInputs{};
     }
     const L2Block &b = frame.l2_blocks[static_cast<std::size_t>(found)];
-    return TrimInputs{b.trim_slope,        b.trim_offset, b.trim_power,
-                      b.trim_chroma_weight, b.trim_saturation_gain, b.ms_weight};
+    TrimInputs trims{b.trim_slope,        b.trim_offset, b.trim_power,
+                     b.trim_chroma_weight, b.trim_saturation_gain, b.ms_weight};
+    // Effective trim_offset policy: an L5 block (even all-zero geometry)
+    // keeps the raw offset; without L5, positive offsets above neutral 2048
+    // clamp to 2048 while negative offsets (raw < 2048) are unchanged.  Only
+    // the returned effective trims are adjusted; frame and b stay untouched.
+    if (!frame.has_l5 && trims.trim_offset > 2048) {
+        trims.trim_offset = 2048;
+    }
+    return trims;
 }
 
 Cm29Params compute_cm_params(const std::array<double, 3> &l1, double source_min_pq,

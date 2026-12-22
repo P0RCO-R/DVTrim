@@ -449,6 +449,88 @@ class ReferenceCM29Test(unittest.TestCase):
         exp0 = D.render_frame(*self.frame, fa, tt)
         self.assertTrue(_frames_equal(got_cap[0], exp0))
 
+    # ---- no-L5 trim_offset policy and L5 presence distinction -------------
+    def test_no_l5_trim_offset_policy_and_l5_distinction(self):
+        def row_with_l5(row, offsets):
+            out = copy.deepcopy(row)
+            blocks = out["vdr_dm_data"]["cmv29_metadata"]["ext_metadata_blocks"]
+            blocks[:] = [b for b in blocks if "Level5" not in b]
+            if offsets is not None:
+                left, right, top, bottom = offsets
+                blocks.append({
+                    "Level5": {
+                        "active_area_left_offset": left,
+                        "active_area_right_offset": right,
+                        "active_area_top_offset": top,
+                        "active_area_bottom_offset": bottom,
+                    }
+                })
+            return out
+
+        row_2500 = _row_with_edit(self.base_row, "L2", "trim_offset", 2500)
+        row_2500_no_l5 = row_with_l5(row_2500, None)
+        row_2500_l5z = row_with_l5(row_2500, (0, 0, 0, 0))
+        frames = D.rpu_frames_from_json([row_2500_l5z, row_2500_no_l5, row_2500_l5z])
+        f_l5a, f_no, f_l5b = frames
+        self.assertIsNone(f_no.active_area)
+        self.assertFalse(f_no.has_l5)
+        self.assertEqual(f_l5a.active_area, (0, 0, 0, 0))
+        self.assertTrue(f_l5a.has_l5)
+        for fr in frames:
+            self.assertEqual(fr.l2["trim_offset"], 2500)
+        self.assertEqual([fr.trims["trim_offset"] for fr in frames], [2500, 2048, 2500])
+
+        # Has -> no-L5 -> has enters CM computation as 2500 -> 2048 -> 2500.
+        p_l5a = D.CM29Params.from_rpu(f_l5a)
+        p_no = D.CM29Params.from_rpu(f_no)
+        p_l5b = D.CM29Params.from_rpu(f_l5b)
+        self.assertEqual(_f32bits(p_l5a.t1_coef), _f32bits(p_l5b.t1_coef))
+        self.assertNotEqual(_f32bits(p_l5a.t1_coef), _f32bits(p_no.t1_coef))
+        self.assertEqual(f_l5a.l2["trim_offset"], 2500)
+        self.assertEqual(f_no.l2["trim_offset"], 2500)
+        self.assertEqual(f_l5b.l2["trim_offset"], 2500)
+
+        # Direct compute_cm_params treats passed trims as already effective.
+        trims_2500 = dict(f_l5a.trims)
+        trims_2048 = dict(trims_2500, trim_offset=2048)
+        direct_2500 = D.compute_cm_params(
+            f_no.l1_codes, f_no.source_min_pq, f_no.source_max_pq, trims_2500)
+        direct_2048 = D.compute_cm_params(
+            f_no.l1_codes, f_no.source_min_pq, f_no.source_max_pq, trims_2048)
+        self.assertEqual(_f32bits(direct_2500.t1_coef), _f32bits(p_l5a.t1_coef))
+        self.assertEqual(_f32bits(direct_2048.t1_coef), _f32bits(p_no.t1_coef))
+
+        # Boundary 2049: raw with explicit zero L5, clamped to 2048 without L5.
+        row_2049_l5z = _row_with_edit(row_2500_l5z, "L2", "trim_offset", 2049)
+        row_2049_no = _row_with_edit(row_2500_no_l5, "L2", "trim_offset", 2049)
+        f2049_l5, f2049_no = D.rpu_frames_from_json([row_2049_l5z, row_2049_no])
+        self.assertEqual(f2049_l5.trims["trim_offset"], 2049)
+        self.assertEqual(f2049_no.trims["trim_offset"], 2048)
+        self.assertEqual(f2049_l5.l2["trim_offset"], 2049)
+        self.assertEqual(f2049_no.l2["trim_offset"], 2049)
+
+        # Negative offsets (raw < 2048) are unchanged with or without L5.
+        row_1500_l5z = _row_with_edit(row_2500_l5z, "L2", "trim_offset", 1500)
+        row_1500_no = _row_with_edit(row_2500_no_l5, "L2", "trim_offset", 1500)
+        f_neg_l5, f_neg_no = D.rpu_frames_from_json([row_1500_l5z, row_1500_no])
+        self.assertEqual(f_neg_l5.l2["trim_offset"], 1500)
+        self.assertEqual(f_neg_no.l2["trim_offset"], 1500)
+        self.assertEqual(f_neg_l5.trims["trim_offset"], 1500)
+        self.assertEqual(f_neg_no.trims["trim_offset"], 1500)
+        p_neg_l5 = D.CM29Params.from_rpu(f_neg_l5)
+        p_neg_no = D.CM29Params.from_rpu(f_neg_no)
+        self.assertEqual(_f32bits(p_neg_l5.t1_coef), _f32bits(p_neg_no.t1_coef))
+
+        # Binary and JSON parsing distinguish None from an explicit all-zero L5.
+        bin_frames = D.load_rpu(RPU_NEUTRAL)
+        self.assertEqual(bin_frames[0].active_area, (0, 0, 0, 0))
+        self.assertTrue(bin_frames[0].has_l5)
+        self.assertEqual(bin_frames[0].l2["trim_offset"], 2048)
+        self.assertIsNone(f_no.active_area)
+        self.assertFalse(f_no.has_l5)
+        self.assertEqual(f_l5a.active_area, (0, 0, 0, 0))
+        self.assertTrue(f_l5a.has_l5)
+
     # ---- JSON and binary ycc_to_rgb_offset parsing / per-frame bias ------
     def test_json_offsets_override_bias_per_frame(self):
         offs = [16779264, 134220800, 134221808]  # fractional /4096 values

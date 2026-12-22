@@ -520,7 +520,20 @@ class RpuFrame:
                 trim_saturation_gain=2048,
                 ms_weight=2048,
             )
-        return dict(self.l2)
+        trims = dict(self.l2)
+        # Effective trim_offset when this RpuFrame enters CM computation:
+        # without an L5 block (active_area is None) positive offsets above the
+        # neutral 2048 clamp to 2048; negative offsets (raw < 2048) are
+        # unchanged.  An explicit all-zero L5 block still counts as L5 and
+        # keeps the raw value.  self.l2 itself is never modified.
+        if not self.has_l5 and "trim_offset" in trims:
+            try:
+                raw_offset = float(trims["trim_offset"])
+            except (TypeError, ValueError):
+                raw_offset = None
+            if raw_offset is not None and math.isfinite(raw_offset) and raw_offset > 2048.0:
+                trims["trim_offset"] = 2048
+        return trims
 
 
 def parse_rpu_bytes(data: bytes) -> list:

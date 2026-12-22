@@ -103,6 +103,9 @@ int run(const std::string &req_path, const std::string &out_path) {
     FrameMetadata frame;
     frame.has_dm = true;
     frame.has_l1 = true;
+    // The color cases exercise explicit positive L2 trim offsets; an explicit
+    // zero L5 block keeps them raw, matching the Python reference FrameSpec.
+    frame.has_l5 = true;
     frame.l1_min_pq = r.u16();
     frame.l1_avg_pq = r.u16();
     frame.l1_max_pq = r.u16();

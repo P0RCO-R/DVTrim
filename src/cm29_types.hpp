@@ -170,6 +170,16 @@ struct TrimInputs {
 // (including an empty list), neutral defaults are returned; duplicate 2081
 // blocks are rejected.  Frame-level L2 policy checks are left to the upper
 // layer; there is no fixed limit on the number of L2 blocks.
+//
+// Effective trim_offset policy (matches the official renderer):
+//   * with an L5 block (frame.has_l5 == true, even if all four L5 offsets
+//     are zero) the raw trim_offset is used unchanged;
+//   * without an L5 block (frame.has_l5 == false) the effective offset is
+//     min(raw trim_offset, 2048): negative offsets (raw < 2048) are unchanged
+//     and positive offsets above 2048 clamp to the neutral 2048.
+// The raw L2 block and FrameMetadata are never modified; the returned
+// TrimInputs carries the effective value so compute_cm_params() and the tone
+// cache share the same selection.
 TrimInputs select_trims(const FrameMetadata &frame);
 
 // Raw L1 codes as (min, avg, max), the order used by compute_cm_params.

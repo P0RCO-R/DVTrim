@@ -98,6 +98,10 @@ FrameMetadata neutral_frame() {
     f.frame_index = 0;
     f.has_dm = true;
     f.has_l1 = true;
+    // Existing explicit L2 cases exercise positive trim offsets (and mirror
+    // the RPU assets, which carry an explicit all-zero L5 block); no-L5
+    // clamping has dedicated coverage in test_no_l5_trim_offset_policy.
+    f.has_l5 = true;
     f.l1_min_pq = 0;
     f.l1_avg_pq = 1229;
     f.l1_max_pq = 3079;
@@ -289,6 +293,117 @@ void test_l2_selection() {
     }
     const TrimInputs tm = select_trims(many);
     check(tm.trim_slope == 3456, "selects 2081 among more than four blocks");
+}
+
+
+void test_no_l5_trim_offset_policy() {
+    FrameMetadata base = neutral_frame();
+    base.l2_blocks[0].trim_slope = 3000;
+    base.l2_blocks[0].trim_offset = 2500;
+    base.l2_blocks[0].trim_power = 2000;
+    base.l2_blocks[0].trim_saturation_gain = 2500;
+
+    // With an explicit L5 block (even all-zero geometry), raw 2500 is used.
+    FrameMetadata with_l5 = base;
+    with_l5.has_l5 = true;
+    with_l5.l5 = L5ActiveArea{0, 0, 0, 0};
+    const TrimInputs tw = select_trims(with_l5);
+    check(tw.trim_offset == 2500, "L5 present keeps explicit positive offset");
+    check(with_l5.l2_blocks[0].trim_offset == 2500, "L5 raw L2 unchanged");
+
+    // Without an L5 block, positive offsets clamp to neutral 2048.
+    FrameMetadata no_l5 = base;
+    no_l5.has_l5 = false;
+    const TrimInputs tn = select_trims(no_l5);
+    check(tn.trim_offset == 2048, "no L5 clamps positive offset to 2048");
+    check(no_l5.l2_blocks[0].trim_offset == 2500, "no-L5 raw L2 unchanged");
+    check(tn.trim_slope == 3000 && tn.trim_power == 2000 && tn.trim_saturation_gain == 2500,
+          "no L5 only clamps trim_offset");
+
+    // Effective offset 2048 without L5 matches an explicit 2048 L5 frame.
+    FrameMetadata l5_2048 = base;
+    l5_2048.has_l5 = true;
+    l5_2048.l2_blocks[0].trim_offset = 2048;
+    const ToneTables t_with = build_tone_tables(with_l5);
+    const ToneTables t_no = build_tone_tables(no_l5);
+    const ToneTables t_2048 = build_tone_tables(l5_2048);
+    check(!same_float_array(t_with.t1.data(), t_no.t1.data(), kToneTableSize),
+          "no L5 changes positive-offset T1");
+    check(same_float_array(t_no.t1.data(), t_2048.t1.data(), kToneTableSize),
+          "no-L5 positive offset matches effective 2048");
+    check(same_float_array(t_no.t2.data(), t_2048.t2.data(), kToneTableSize),
+          "no-L5 positive offset T2 matches effective 2048");
+
+    // Negative offsets (raw < 2048) are unchanged without L5.
+    FrameMetadata neg = no_l5;
+    neg.l2_blocks[0].trim_offset = 1500;
+    const TrimInputs tneg = select_trims(neg);
+    check(tneg.trim_offset == 1500, "no L5 keeps negative offset 1500");
+    check(neg.l2_blocks[0].trim_offset == 1500, "no-L5 negative raw unchanged");
+    FrameMetadata neg_l5 = neg;
+    neg_l5.has_l5 = true;
+    const ToneTables tneg_no = build_tone_tables(neg);
+    const ToneTables tneg_l5 = build_tone_tables(neg_l5);
+    check(same_float_array(tneg_no.t1.data(), tneg_l5.t1.data(), kToneTableSize),
+          "negative offset same with/without L5");
+
+    // Boundaries: 0 stays 0, 2048 neutral, 2049 clamps without L5, 4095
+    // clamps without L5 (so it never reaches the degenerate curve path).
+    for (auto [off, expected] : {std::pair{0, 0}, std::pair{2048, 2048},
+                                 std::pair{2049, 2048}, std::pair{4095, 2048}}) {
+        FrameMetadata f = base;
+        f.has_l5 = false;
+        f.l2_blocks[0].trim_offset = static_cast<std::uint16_t>(off);
+        const TrimInputs t = select_trims(f);
+        check(t.trim_offset == expected,
+              "no-L5 boundary offset " + std::to_string(off) + " -> " +
+                  std::to_string(expected));
+        check(f.l2_blocks[0].trim_offset == static_cast<std::uint16_t>(off),
+              "no-L5 boundary raw unchanged " + std::to_string(off));
+    }
+    {
+        FrameMetadata deg = base;
+        deg.has_l5 = false;
+        deg.l2_blocks[0].trim_offset = 4095;
+        const Cm29Params pd = compute_cm_params(deg);
+        check(std::isfinite(pd.t1_coef[0]), "no-L5 4095 clamps to usable 2048");
+    }
+
+    // Direct compute_cm_params treats passed trims as already effective.
+    TrimInputs direct;
+    direct.trim_slope = 3000;
+    direct.trim_offset = 2500;
+    direct.trim_power = 2000;
+    direct.trim_saturation_gain = 2500;
+    const Cm29Params p_direct = compute_cm_params(l1_codes(base), 7.0, 3079.0, direct);
+    const Cm29Params p_with = compute_cm_params(with_l5);
+    const Cm29Params p_no = compute_cm_params(no_l5);
+    check(std::memcmp(&p_direct, &p_with, sizeof p_direct) == 0,
+          "direct compute_cm_params treats passed trim as effective");
+    check(std::memcmp(&p_direct, &p_no, sizeof p_direct) != 0,
+          "no-L5 frame effective params differ from direct 2500");
+
+    // Has -> no-L5 -> has sequence: effective 2500 -> 2048 -> 2500, raw unchanged.
+    FrameMetadata seq1 = base;
+    seq1.has_l5 = true;
+    FrameMetadata seq2 = base;
+    seq2.has_l5 = false;
+    FrameMetadata seq3 = base;
+    seq3.has_l5 = true;
+    check(select_trims(seq1).trim_offset == 2500 &&
+              select_trims(seq2).trim_offset == 2048 &&
+              select_trims(seq3).trim_offset == 2500,
+          "has->no->has effective offsets");
+    const ToneTables s1 = build_tone_tables(seq1);
+    const ToneTables s2 = build_tone_tables(seq2);
+    const ToneTables s3 = build_tone_tables(seq3);
+    check(same_float_array(s1.t1.data(), s3.t1.data(), kToneTableSize),
+          "has->no->has returns to L5 tables");
+    check(!same_float_array(s1.t1.data(), s2.t1.data(), kToneTableSize),
+          "has->no->has no-L5 middle differs");
+    check(seq1.l2_blocks[0].trim_offset == 2500 && seq2.l2_blocks[0].trim_offset == 2500 &&
+              seq3.l2_blocks[0].trim_offset == 2500,
+          "has->no->has raw RPU unchanged");
 }
 
 void test_zero_offset_and_extremes() {
@@ -526,6 +641,7 @@ int main() {
     test_neutral_and_frames();
     test_non_neutral_and_p3();
     test_l2_selection();
+    test_no_l5_trim_offset_policy();
     test_zero_offset_and_extremes();
     test_source_pq_and_validation();
     test_float32_overflow_and_param_injection();
