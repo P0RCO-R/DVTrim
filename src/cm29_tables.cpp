@@ -550,59 +550,74 @@ Cm29Params compute_cm_params(const std::array<double, 3> &l1, double source_min_
     // 2) L2-trimmed target control points T' = clamp(trimmed(x), TPQ0, TPQ1).
     //    The top control point is trimmed(1.0), not trimmed(S[2]) (R03).
     const auto clamp_tp = [&](double v) { return py_min(py_max(v, tpq0), tpq1); };
-    const double t_min_p = clamp_tp(cm_trim(s_min, c1, c2, c3, SoR, slope, offset, power));
-    const double t_mid_p = clamp_tp(cm_trim(s_mid, c1, c2, c3, SoR, slope, offset, power));
-    const double t_max_p = clamp_tp(cm_trim(1.0, c1, c2, c3, SoR, slope, offset, power));
+    double t_min_p = clamp_tp(cm_trim(s_min, c1, c2, c3, SoR, slope, offset, power));
+    double t_mid_p = clamp_tp(cm_trim(s_mid, c1, c2, c3, SoR, slope, offset, power));
+    double t_max_p = clamp_tp(cm_trim(1.0, c1, c2, c3, SoR, slope, offset, power));
 
     // 3) T1 piecewise-cubic knots/values/slopes.
     const double rng = t_max_p - t_min_p;
-    if (rng <= 0.0) {
+    double x0, x1, x2, c0, c1v, c2v, lin1, lin2, lin3, quad1, cubic1, quad2, cubic2;
+    const double raw_trim0 = cm_trim(0.0, c1, c2, c3, SoR, slope, offset, power);
+    if (rng <= 0.0 && t_min_p == t_max_p && t_mid_p == t_max_p && t_max_p == tpq1 &&
+        raw_trim0 >= tpq1) {
+        // Validated flat-top degenerate curve (official zero-diff run_flat.py):
+        // all clamped control points coincide at TPQ1 and the unclamped
+        // trim(0) is >= TPQ1.  T1 is identically raw trim(0), x2 = 0, T2 keeps
+        // the identity curve built from the same constant knots, and the
+        // radial tone constants are still computed below.
+        t_min_p = t_mid_p = t_max_p = raw_trim0;
+        x0 = x1 = x2 = 0.0;
+        c0 = c1v = c2v = raw_trim0;
+        lin1 = lin2 = lin3 = 0.0;
+        quad1 = cubic1 = quad2 = cubic2 = 0.0;
+    } else if (rng <= 0.0) {
         throw std::invalid_argument(
             "compute_cm_params: degenerate CM tone curve (TMax' <= TMin') for trim_offset=" +
             std::to_string(trims.trim_offset) + " (T'=" + fmt_double(t_min_p) + ", " +
             fmt_double(t_mid_p) + ", " + fmt_double(t_max_p) + ")");
-    }
-    const double c0 = t_min_p + 0.05 * rng;
-    const double c2v = t_min_p + 0.97 * rng;
-    const double rr = rng / 0.9;
-    double f1;
-    if (rng < 0.0) {
-        f1 = 0.55;
-    } else if (rr <= 0.5) {
-        f1 = 0.55 - 0.8 * powd(rr, 3.0);
     } else {
-        f1 = 0.35 - 0.8 * powd(rr - 1.0, 3.0);
+        c0 = t_min_p + 0.05 * rng;
+        c2v = t_min_p + 0.97 * rng;
+        const double rr = rng / 0.9;
+        double f1;
+        if (rng < 0.0) {
+            f1 = 0.55;
+        } else if (rr <= 0.5) {
+            f1 = 0.55 - 0.8 * powd(rr, 3.0);
+        } else {
+            f1 = 0.35 - 0.8 * powd(rr - 1.0, 3.0);
+        }
+        c1v = c0 + f1 * (c2v - c0);
+        x0 = cm_inv(c0, c1, c2, c3, SoR, slope, offset, power);
+        x1 = cm_inv(c1v, c1, c2, c3, SoR, slope, offset, power);
+        x2 = cm_inv(c2v, c1, c2, c3, SoR, slope, offset, power);
+        const double D = rng / 1024.0;
+        const double den1 = cm_inv(c0 + D, c1, c2, c3, SoR, slope, offset, power) - x0;
+        const double den2 = cm_inv(c1v + D, c1, c2, c3, SoR, slope, offset, power) - x1;
+        const double den3 = cm_inv(t_max_p, c1, c2, c3, SoR, slope, offset, power) - x2;
+        if (den1 == 0.0 || den2 == 0.0 || den3 == 0.0) {
+            throw std::invalid_argument(
+                "compute_cm_params: degenerate CM curve (zero knot spacing) for trim_offset=" +
+                std::to_string(trims.trim_offset));
+        }
+        lin1 = D / den1;
+        lin2 = D / den2;
+        lin3 = (t_max_p - c2v) / den3;
+        const double h = x1 - x0;
+        const double k = x2 - x1;
+        if (h == 0.0 || k == 0.0) {
+            throw std::invalid_argument(
+                "compute_cm_params: degenerate CM curve (zero knot spacing) for trim_offset=" +
+                std::to_string(trims.trim_offset));
+        }
+        const double L1f = static_cast<double>(static_cast<float>(lin1));
+        const double L2f = static_cast<double>(static_cast<float>(lin2));
+        const double L3f = static_cast<double>(static_cast<float>(lin3));
+        quad1 = (-3.0 * (c0 - c1v) / h - 2.0 * L1f - L2f) / h;
+        cubic1 = (L1f + 2.0 * (c0 - c1v) / h + L2f) / (h * h);
+        quad2 = (-3.0 * (c1v - c2v) / k - 2.0 * L2f - L3f) / k;
+        cubic2 = (2.0 * (c1v - c2v) / k + L2f + L3f) / (k * k);
     }
-    const double c1v = c0 + f1 * (c2v - c0);
-    const double x0 = cm_inv(c0, c1, c2, c3, SoR, slope, offset, power);
-    const double x1 = cm_inv(c1v, c1, c2, c3, SoR, slope, offset, power);
-    const double x2 = cm_inv(c2v, c1, c2, c3, SoR, slope, offset, power);
-    const double D = rng / 1024.0;
-    const double den1 = cm_inv(c0 + D, c1, c2, c3, SoR, slope, offset, power) - x0;
-    const double den2 = cm_inv(c1v + D, c1, c2, c3, SoR, slope, offset, power) - x1;
-    const double den3 = cm_inv(t_max_p, c1, c2, c3, SoR, slope, offset, power) - x2;
-    if (den1 == 0.0 || den2 == 0.0 || den3 == 0.0) {
-        throw std::invalid_argument(
-            "compute_cm_params: degenerate CM curve (zero knot spacing) for trim_offset=" +
-            std::to_string(trims.trim_offset));
-    }
-    const double lin1 = D / den1;
-    const double lin2 = D / den2;
-    const double lin3 = (t_max_p - c2v) / den3;
-    const double h = x1 - x0;
-    const double k = x2 - x1;
-    if (h == 0.0 || k == 0.0) {
-        throw std::invalid_argument(
-            "compute_cm_params: degenerate CM curve (zero knot spacing) for trim_offset=" +
-            std::to_string(trims.trim_offset));
-    }
-    const double L1f = static_cast<double>(static_cast<float>(lin1));
-    const double L2f = static_cast<double>(static_cast<float>(lin2));
-    const double L3f = static_cast<double>(static_cast<float>(lin3));
-    const double quad1 = (-3.0 * (c0 - c1v) / h - 2.0 * L1f - L2f) / h;
-    const double cubic1 = (L1f + 2.0 * (c0 - c1v) / h + L2f) / (h * h);
-    const double quad2 = (-3.0 * (c1v - c2v) / k - 2.0 * L2f - L3f) / k;
-    const double cubic2 = (2.0 * (c1v - c2v) / k + L2f + L3f) / (k * k);
     for (double v : {x0, x1, x2, c0, c1v, c2v, lin1, lin2, lin3, quad1, cubic1, quad2, cubic2}) {
         if (!std::isfinite(v)) {
             throw std::invalid_argument(

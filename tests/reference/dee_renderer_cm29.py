@@ -1123,45 +1123,59 @@ def compute_cm_params(l1_codes, source_min_pq, source_max_pq, trims,
 
     # 3) T1 piecewise-cubic knots/values/slopes.
     rng = t_max_p - t_min_p
-    if rng <= 0.0:
+    _raw0 = _cm_trim(0.0, c1, c2, c3, SoR, slope, offset, power)
+    if (rng <= 0.0 and t_min_p == t_max_p and t_mid_p == t_max_p
+            and t_max_p == tpq1 and _raw0 >= tpq1):
+        # Validated flat-top degenerate curve (official zero-diff
+        # run_flat.py): all clamped control points coincide at TPQ1 and the
+        # unclamped trim(0) is >= TPQ1.  T1 is identically raw trim(0),
+        # x2 = 0, T2 keeps the identity curve built from the same constant
+        # knots, and the radial tone constants are still computed below.
+        t_min_p = t_mid_p = t_max_p = _raw0
+        x0 = x1 = x2 = 0.0
+        c0 = c1v = c2v = _raw0
+        lin1 = lin2 = lin3 = 0.0
+        quad1 = cubic1 = quad2 = cubic2 = 0.0
+    elif rng <= 0.0:
         raise ValueError(
             "compute_cm_params: degenerate CM tone curve (TMax' <= TMin') for "
             "l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r, "
             "trimmed control points T'=%r" % (l1_codes, source_min_pq, source_max_pq, trims, tp)
         )
-    c0 = t_min_p + 0.05 * rng
-    c2v = t_min_p + 0.97 * rng
-    rr = rng / 0.9
-    if rng < 0.0:
-        f1 = 0.55
-    elif rr <= 0.5:
-        f1 = 0.55 - 0.8 * rr ** 3
     else:
-        f1 = 0.35 - 0.8 * (rr - 1.0) ** 3
-    c1v = c0 + f1 * (c2v - c0)
-    try:
-        x0 = _cm_inv(c0, c1, c2, c3, SoR, slope, offset, power)
-        x1 = _cm_inv(c1v, c1, c2, c3, SoR, slope, offset, power)
-        x2 = _cm_inv(c2v, c1, c2, c3, SoR, slope, offset, power)
-        D = rng / 1024.0
-        lin1 = D / (_cm_inv(c0 + D, c1, c2, c3, SoR, slope, offset, power) - x0)
-        lin2 = D / (_cm_inv(c1v + D, c1, c2, c3, SoR, slope, offset, power) - x1)
-        lin3 = (t_max_p - c2v) / (_cm_inv(t_max_p, c1, c2, c3, SoR, slope, offset, power) - x2)
-        h = x1 - x0
-        k = x2 - x1
-        L1f = float(F32(lin1))
-        L2f = float(F32(lin2))
-        L3f = float(F32(lin3))
-        quad1 = (-3.0 * (c0 - c1v) / h - 2.0 * L1f - L2f) / h
-        cubic1 = (L1f + 2.0 * (c0 - c1v) / h + L2f) / (h * h)
-        quad2 = (-3.0 * (c1v - c2v) / k - 2.0 * L2f - L3f) / k
-        cubic2 = (2.0 * (c1v - c2v) / k + L2f + L3f) / (k * k)
-    except ZeroDivisionError as exc:
-        raise ValueError(
-            "compute_cm_params: degenerate CM curve (zero knot spacing) for "
-            "l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r, "
-            "trimmed control points T'=%r" % (l1_codes, source_min_pq, source_max_pq, trims, tp)
-        ) from exc
+        c0 = t_min_p + 0.05 * rng
+        c2v = t_min_p + 0.97 * rng
+        rr = rng / 0.9
+        if rng < 0.0:
+            f1 = 0.55
+        elif rr <= 0.5:
+            f1 = 0.55 - 0.8 * rr ** 3
+        else:
+            f1 = 0.35 - 0.8 * (rr - 1.0) ** 3
+        c1v = c0 + f1 * (c2v - c0)
+        try:
+            x0 = _cm_inv(c0, c1, c2, c3, SoR, slope, offset, power)
+            x1 = _cm_inv(c1v, c1, c2, c3, SoR, slope, offset, power)
+            x2 = _cm_inv(c2v, c1, c2, c3, SoR, slope, offset, power)
+            D = rng / 1024.0
+            lin1 = D / (_cm_inv(c0 + D, c1, c2, c3, SoR, slope, offset, power) - x0)
+            lin2 = D / (_cm_inv(c1v + D, c1, c2, c3, SoR, slope, offset, power) - x1)
+            lin3 = (t_max_p - c2v) / (_cm_inv(t_max_p, c1, c2, c3, SoR, slope, offset, power) - x2)
+            h = x1 - x0
+            k = x2 - x1
+            L1f = float(F32(lin1))
+            L2f = float(F32(lin2))
+            L3f = float(F32(lin3))
+            quad1 = (-3.0 * (c0 - c1v) / h - 2.0 * L1f - L2f) / h
+            cubic1 = (L1f + 2.0 * (c0 - c1v) / h + L2f) / (h * h)
+            quad2 = (-3.0 * (c1v - c2v) / k - 2.0 * L2f - L3f) / k
+            cubic2 = (2.0 * (c1v - c2v) / k + L2f + L3f) / (k * k)
+        except ZeroDivisionError as exc:
+            raise ValueError(
+                "compute_cm_params: degenerate CM curve (zero knot spacing) for "
+                "l1_codes=%r, source_min_pq=%r, source_max_pq=%r, trims=%r, "
+                "trimmed control points T'=%r" % (l1_codes, source_min_pq, source_max_pq, trims, tp)
+            ) from exc
     if not all(math.isfinite(float(v)) for v in (x0, x1, x2, c0, c1v, c2v,
                                                  lin1, lin2, lin3,
                                                  quad1, cubic1, quad2, cubic2)):

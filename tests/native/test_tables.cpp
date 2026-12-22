@@ -408,7 +408,7 @@ void test_no_l5_trim_offset_policy() {
 
 void test_zero_offset_and_extremes() {
     // R03 offsets: 0, 1, 2047, 2048, 2049, 3061, 4066, 4067 are finite and
-    // produce distinct tables; 4068..4095 are degenerate and must report it.
+    // produce distinct tables; 4068..4095 follow the validated flat-top path.
     FrameMetadata base = neutral_frame();
     auto with_offset = [&](int off) {
         FrameMetadata f = base;
@@ -447,10 +447,70 @@ void test_zero_offset_and_extremes() {
     check(mx - mn > 0.01f, "offset 0 T1 spans a range");
     check(mx > 0.04f && mx < 0.06f, "offset 0 T1 top near trimmed(1.0)");
 
-    // Degenerate high offsets report an error (no silent zero/fallback).
-    for (int off : {4068, 4094, 4095}) {
-        check_throws([&] { compute_cm_params(with_offset(off)); },
-                     "offset " + std::to_string(off) + " degenerate rejected", "trim_offset");
+    // Flat-top degenerate high offsets (official zero-diff verification in
+    // /tmp/dvt-flat-dFAmQ7/run_flat.py): all clamped control points coincide
+    // at TPQ1 and unclamped trim(0) >= TPQ1.  T1 is identically raw trim(0)
+    // (x2 = 0), so the constant changes with the raw offset; radial tone
+    // constants stay finite; the non-degenerate control (4067) still spans.
+    float prev_raw_t1 = 0.0f;
+    bool have_prev = false;
+    for (int off : {4068, 4069, 4094, 4095}) {
+        const Cm29Params p = compute_cm_params(with_offset(off));
+        check(p.t1_coef[2] == 0.0f, "offset " + std::to_string(off) + " flat-top x2 == 0");
+        bool coef_finite = true;
+        for (float v : p.t1_coef) coef_finite = coef_finite && std::isfinite(v);
+        for (float v : p.curve2) coef_finite = coef_finite && std::isfinite(v);
+        check(coef_finite, "offset " + std::to_string(off) + " flat-top finite coefficients");
+        for (float v : {p.luma_min, p.luma_slope, p.chroma_min, p.chroma_slope}) {
+            check(std::isfinite(v), "offset " + std::to_string(off) + " flat-top finite constants");
+        }
+        check(p.luma_min >= 0.0f && p.luma_min <= 1.0f &&
+                  p.chroma_min >= 0.0f && p.chroma_min <= 1.0f &&
+                  p.luma_slope <= 0.0f && p.chroma_slope <= 0.0f,
+              "offset " + std::to_string(off) + " flat-top radial constants in range");
+        const ToneTables t = build_tone_tables(p);
+        bool constant = true;
+        for (int i = 0; i < kToneTableSize; ++i) {
+            if (fbits(t.t1[static_cast<std::size_t>(i)]) != fbits(t.t1[0])) constant = false;
+            if (!std::isfinite(t.t1[static_cast<std::size_t>(i)]) ||
+                !std::isfinite(t.t2[static_cast<std::size_t>(i)]))
+                constant = false;
+        }
+        check(constant, "offset " + std::to_string(off) + " flat-top T1 constant and finite");
+        check(t.t1[0] > p.t2_tmax,
+              "offset " + std::to_string(off) + " flat-top T1 == raw trim(0) above TPQ1");
+        check(t.t2[0] == 0.0f && t.t2[1023] == 1.0f,
+              "offset " + std::to_string(off) + " flat-top T2 identity");
+        if (have_prev) {
+            check(t.t1[0] > prev_raw_t1,
+                  "offset " + std::to_string(off) + " flat-top T1 increases with raw offset");
+        }
+        prev_raw_t1 = t.t1[0];
+        have_prev = true;
+        check(!same_float_array(t.t1.data(), t2048.t1.data(), kToneTableSize),
+              "offset " + std::to_string(off) + " flat-top T1 differs from 2048");
+    }
+    // Non-degenerate control remains: 4067 produces a varying T1.
+    {
+        const Cm29Params p = compute_cm_params(with_offset(4067));
+        const ToneTables t = build_tone_tables(p);
+        float lo = t.t1[0], hi = t.t1[0];
+        for (float v : t.t1) {
+            if (v < lo) lo = v;
+            if (v > hi) hi = v;
+        }
+        check(hi - lo > 0.0f, "offset 4067 non-degenerate T1 spans a range");
+        check(t.t1[0] != prev_raw_t1, "offset 4067 non-degenerate T1 differs from flat-top");
+    }
+    // Other unsupported degeneracies are still rejected: all clamped control
+    // points collapse at TPQ0 with unclamped trim(0) < TPQ1.
+    {
+        FrameMetadata low = base;
+        low.l2_blocks[0].trim_slope = 0;
+        low.l2_blocks[0].trim_offset = 0;
+        low.l2_blocks[0].trim_power = 0;
+        check_throws([&] { compute_cm_params(low); },
+                     "TPQ0-collapsed degenerate rejected", "trim_offset");
     }
 }
 

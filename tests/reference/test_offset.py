@@ -79,13 +79,45 @@ class OffsetCurveTests(unittest.TestCase):
         self.assertGreater(float(t1.max()), float(t1.min()))
         self.assertTrue(0.04 < float(t1.max()) < 0.06, float(t1.max()))
 
-    def test_degenerate_curve_raises_valueerror_with_params(self):
-        for off in (4068, 4094, 4095):
-            with self.assertRaises(ValueError) as cm:
-                D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(off))
-            msg = str(cm.exception)
-            self.assertIn("trim_offset", msg)
-            self.assertIn(str(off), msg)
+    def test_flat_top_degenerate_uses_raw_trim0(self):
+        # Official zero-diff verification (/tmp/dvt-flat-dFAmQ7/run_flat.py):
+        # at the flat-top endpoint all clamped control points coincide at
+        # TPQ1 and unclamped trim(0) >= TPQ1.  T1 is the constant raw trim(0)
+        # (x2 = 0), which changes with the raw offset; radial constants stay
+        # finite; T2 keeps the identity curve; non-degenerate controls stay.
+        prev = None
+        for off in (4068, 4069, 4094, 4095):
+            p = D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(off))
+            self.assertEqual(len(p.t1_coef), 13)
+            self.assertEqual(float(p.t1_coef[2]), 0.0, off)
+            for v in (*p.t1_coef, *p.curve2):
+                self.assertTrue(math.isfinite(float(v)), (off, v))
+            for v in (p.luma_min, p.luma_slope, p.chroma_min, p.chroma_slope):
+                self.assertTrue(math.isfinite(float(v)), (off, v))
+            self.assertTrue(0.0 <= float(p.luma_min) <= 1.0, off)
+            self.assertTrue(0.0 <= float(p.chroma_min) <= 1.0, off)
+            self.assertLessEqual(float(p.luma_slope), 0.0, off)
+            self.assertLessEqual(float(p.chroma_slope), 0.0, off)
+            t1, t2, t3 = D.build_tone_tables(p)
+            self.assertTrue(np.all(t1 == t1[0]), off)
+            self.assertTrue(np.all(np.isfinite(t1)) and np.all(np.isfinite(t2)), off)
+            self.assertGreater(float(t1[0]), float(p.t2_tmax), off)
+            self.assertEqual(float(t2[0]), 0.0, off)
+            self.assertEqual(float(t2[1023]), 1.0, off)
+            if prev is not None:
+                self.assertGreater(float(t1[0]), prev, off)
+            prev = float(t1[0])
+        p4067 = D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(4067))
+        t1_4067, _, _ = D.build_tone_tables(p4067)
+        self.assertGreater(float(t1_4067.max()), float(t1_4067.min()))
+        self.assertNotEqual(float(t1_4067[0]), prev)
+
+    def test_other_degenerate_curve_still_raises(self):
+        # Collapse at TPQ0 with unclamped trim(0) < TPQ1 is not the verified
+        # flat-top path and must still raise.
+        with self.assertRaises(ValueError) as cm:
+            D.compute_cm_params(L1, SRC_MIN, SRC_MAX, _trims(0, slope=0, power=0))
+        self.assertIn("degenerate", str(cm.exception))
 
     def test_non_finite_inputs_raise_valueerror(self):
         bad = [
