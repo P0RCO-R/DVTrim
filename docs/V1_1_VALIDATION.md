@@ -50,6 +50,10 @@ T1 上端改用 `trimmed(1)` 而非 `trimmed(L1.max)`。R03 的 0、2047、2048 
 
 Linux 全新 Release 构建通过；`CARGO_NET_OFFLINE=true` 使用已缓存依赖。CMake 参数 `DVTRIM_KOBJ` 指定本地对象，`DVTRIM_OUTPUT_DIR` 指定库输出位置。Linux 限定四个导出 `dvt_version/create/destroy/render`。`tests/native/test_api.py` 10 项通过，包括逐帧错误、CRC、一次补齐警告、越界、8 线程请求、四个 clip 隔离和中性色块官方摘要。编译产物仅本地使用；本次未运行 Windows。
 
+## VapourSynth R82（Linux x86-64）
+
+`python3 -B tests/test_vs.py --lib build/v110-runtime/libdvtrim.so --assets ../dee_renderer_cm29/assets`：10 / 10 项通过。验证无 NumPy 导入与渲染、仅收 YUV420P12、PathLike、官方色块摘要、帧属性、短 RPU 警告、逐帧错误、步幅及低位、生命周期与版本，以及 8 线程乱序访问 4 个 clip。VS 调度帧级并行，回调不嵌套请求帧。封装与原生库须放在同一目录，不能混用 1.0 库。
+
 ## 原生路径验收清单
 
 - 接口：仅接受 `(clip, rpu="RPU.bin")`，旧调用报错。
