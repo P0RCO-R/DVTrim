@@ -1,33 +1,40 @@
-# Native build artifacts
-*.dll
-*.so
-*.dylib
-*.pdb
-*.lib
-*.exp
-*.obj
-*.o
-*.ilk
+# DVTrim 1.1.0: no binary data, generated tables or film media are tracked.
+# Everything below is local build/run output only.
+
+# Build output and generated sources
 build/
 *.tmp
+*.log
+compile_commands.json
+
+# Native artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.pyd
+*.exe
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# Rust bridge build output
+rpu_bridge/target/
 
 # Python caches
 __pycache__/
 *.py[cod]
-
-# Fixed LUT inputs: the only binary files tracked by git.
-# Everything else under dv_cm29_data/ stays local.
-dv_cm29_data/*
-!dv_cm29_data/builtin_lut_65.bin
-!dv_cm29_data/lutobj_0x300.bin
-
-# Other binary data is local only
-*.bin
-!dv_cm29_data/builtin_lut_65.bin
-!dv_cm29_data/lutobj_0x300.bin
+.pytest_cache/
 
 # Release output
 dist/
+
+# Local data: kernel-object dumps, LUT/table dumps, RPU and metadata
+*.bin
+dv_cm29_data/
 
 # Local media and metadata (never tracked)
 *.mkv
@@ -35,7 +42,8 @@ dist/
 *.264
 *.lwi
 *.ffindex
+*.yuv
+*.vpy
 L1.json
 L2.json
 RPU*.bin
-*.vpy

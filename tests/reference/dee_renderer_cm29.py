@@ -6,8 +6,8 @@ Scope
 * Dolby Vision CM 2.9 (``cmv29_metadata``), L2 only, target ``sdr_100_10``
   (100 nits, BT.709, BT.1886, tminPQ 0.005, tmaxPQ 100).
 * Input: raw YUV420P10LE (10-bit codes) + RPU.
-* Output: raw YUV420P10LE, byte-identical to
-  ``/mnt/data/temp/DEE_full/dee/dee_dv_renderer --target sdr_100_10``.
+* Output: raw YUV420P10LE, byte-identical to the official
+  ``dee_dv_renderer --target sdr_100_10`` output.
 
 The pipeline implemented here is the one measured from the renderer (see
 ``research/bitexact/report.md`` and ``REPORT.md`` in this directory):
