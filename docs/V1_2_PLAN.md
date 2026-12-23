@@ -67,22 +67,44 @@
 - L2 trim：`(base·slope + offset)^power`；色度：`E = C + chromaWeight·radial`，`gain = clamp(I_post(0.5E+1)/(E(0.5I_post+1)), 0.5, 2)·edgeWeight`，再按 `32/targetMax` 或饱和分支缩放 P/T。
 - 65³ LUT：`[R/G/B][T][P][I]`，axis0=T、axis1=P、axis2=I；三线性；输出 `trunc(max(0,v)·65535+0.5)`。
 
-### 3.2 RPU L1/L2 → cm_offline CM29Params（阶段 0 验证）
+### 3.2 RPU L1/L2 → cm_offline CM29Params（P0-2 已独立复核）
 
-- **L1**：RPU `min_pq/avg_pq/max_pq` → cm_offline 使用的 L1 归一化值。cm_offline 的 XML 路径通常把 `code/4095` 写成有限小数（如 6 位）；1.2.0 需要确定是否模拟该 XML 舍入。若参考 XML 由 RPU 生成，应按同一约定生成 L1。
-- **源范围**：RPU `source_min_pq/source_max_pq` → mastering display nits（inverse PQ）或直接使用 PQ 码。cm_offline 的 XML 路径使用 nits；1.2.0 从 RPU 输入时需要定义反量化规则。该差异会影响 `sor/c1/c2/c3/targetMid`。
-- **L2**：1.1.0 直接使用 RPU 的 slope/offset/power 码；cm_offline 的 CM29Params 使用 XML lift/gain/gamma 转换后的参数。由 `dovi_tool` 的 XML→RPU 编码公式可反解出 cm_offline 参数：
+**L1 / source 锚点**
+- 原始 L1：XML 顺序 `min,avg,max`；RPU JSON 顺序 `min_pq,max_pq,avg_pq`（`max_pq` 在 `avg_pq` 前）。`raw_L1 = [f32(min_pq/4095), f32(avg_pq/4095), f32(max_pq/4095)]`，**全精度**（不要 6 位小数；6 位可造成 ≤1 LSB 差异）。
+- CM29Params 原始 L1 存于 idx8–10（`+0x20/+0x24/+0x28`）。
+- base curve 使用的 source 锚点 idx5–7（`+0x14/+0x18/+0x1c`）：
+  - `sourceMin = raw_L1.min`
+  - `sourceMax = raw_L1.max`
+  - `sourceMid = clamp(raw_L1.avg, raw_L1.min + 0.25*(raw_L1.max-raw_L1.min), raw_L1.min + 0.75*(raw_L1.max-raw_L1.min))`
+- 中性 L1 时 sourceMid = raw avg；非中性 L1 且 avg 超出 25–75% 带时会被夹取。idx5/idx7 从不调整。
+- 原始 L1 与 source 锚点均按 float32 存储。
+
+**source range / target / base curve**
+- `spq0 = source_min_pq/4095`、`spq1 = source_max_pq/4095`；`tpq0 = PQ(0.005)`、`tpq1 = PQ(100)`。参考 XML 的 mastering nits = `PQ_EOTF(code/4095)`；cm_offline 读入后与直接用 `code/4095` 等价。
+- `r = sqrt((tpq0+tpq1)/(spq0+spq1))`、`sor = 3*sqrt(1/r)`、`delta = 2*((sourceMid-spq0)/(spq1-spq0))*(1-r)*sourceMid`。
+- `targetMin=max(tpq0, sourceMin-delta)`、`targetMid=clamp(sourceMid-delta,targetMin,targetMax)`、`targetMax=max(tpq0,min(tpq1,sourceMax-delta))`。
+- 解 `(c1+c2*X)/(1+c3*X)=T^3`，`X=S^sor`，`S=sourceMin/Mid/Max`（idx5–7），`T=targetMin/Mid/Max`。
+- 已复核：L1 中性及非中性 L1 均可用 idx5–7 复现 target/c1/c2/c3（c3 残差受条件数影响，约 1e-6 量级；不要用 2e-7 作硬阈值）。
+
+**L2**
+- 直接公式（P0-2 复核逐字段 0 差）：
   ```
-  slope_cm  = (trim_slope  / 2048 + 1) / 2
+  slope_cm  = (trim_slope / 2048 + 1) / 2
   offset_cm = (trim_offset / 2048 - 1) / 2
-  power_cm  = (trim_power  / 2048 + 1) / 2
+  power_cm  = (trim_power / 2048 + 1) / 2
   chromaWeight = (trim_chroma_weight - 2048) / 4096
   edgeWeight   = 1 + (trim_saturation_gain - 2048) / 4096
   ms_weight    = (ms_weight - 2048) / 2048      # CM 2.9 SDR target 上惰性
   ```
-  这些公式是 `dovi_tool` 的 lift/gain/gamma→RPU 编码公式在 cm_offline CM29Params 下的逆变换；与 meta 报告示例一致，差值来自 RPU 12-bit 量化。阶段 0 需要用 GDB/XML 对照逐项验证。
-- **1.1.0 的 `trim_chroma_weight`/`ms_weight` 不应用**；1.2.0 若采用 cm_offline 数学，`chromaWeight`（来自 `trim_chroma_weight`）和 `edgeWeight`（来自 `trim_saturation_gain`）会生效。这是彩色输出的显著变化。
-- **L8 fallback（CM2.9，待确认边界）**：当完全没有 L2 时，cm_offline 用 L8[TID1] 的 `L8Trim[0:6]`（lift,gain,gamma,chroma,sat,ms）1:1 映射到 L2 pos3-8；L8 的 `MidContrastBias`/`HighlightClipping`/vector 字段忽略。L8 TID 缺失时按 cm_offline 规则使用中性；1.2.0 是否在“无 L2 且无 L8”时报错待确认。
+- 反解 XML（用于参考 XML）：`S=trim_slope/2048-1, O=trim_offset/2048-1, P=trim_power/2048-1`；`gain=S+O`、`lift=2O/(S+2+O)`、`gamma=2*(2/(P+2)-1)`；chroma/sat/ms 用 `(code-2048)/2048`；写全精度。
+- 1.1.0 的 `trim_chroma_weight`/`ms_weight` 不应用；1.2.0 采用 cm_offline 数学后 `chromaWeight`/`edgeWeight` 会生效（`ms_weight` 在 CM2.9 SDR 仍惰性）。
+
+**参考 XML 与验收**
+- L1/L2-only 参考 XML：推荐 **v2.0.5**（验证干净）；v5.1.0 + `<L254><CMVersion>2 2</CMVersion>` 输出等价（4/4 bit-identical），但 validation 需 `--disable-validation`。L8 只能由 v5.1.0+L254 2 2 承载。
+- L1 全精度、L2 反解全精度、mastering nits 用 inverse PQ。
+- **dovi_tool 2.3.4 的 L1 clamp**：v5.1.0 XML 被按 CM4.0 解析，`min_pq=clamp(...,0,12)`、`max_pq=clamp(...,2081,4095)`、`avg_pq` 下限 1229；v2.0.5（CM2.9）avg 下限 819。用 dovi_tool 生成测试 RPU 时，非中性/极端 L1 可能被夹取，不能把差异都归因于 12-bit 量化。
+- **验收口径**：比较 DVTrim vs **cm_offline(RPU 重建参考 XML)**；不要比较原始 XML 输出。原始 XML 的十进制 L1/L2/MD 经 12-bit RPU 量化后不可精确恢复（非中性 L1/极端值下差异可远大于 1 LSB）。
+- L8 fallback / TID 回退 / 按帧作用域 / 重复 L2 的**产品规则 A/B/C 仍待用户决策**；官方实测语义见 P0-1b 复核与 P0-2 复核报告。在决策前不实现元数据选择层。
 
 ### 3.3 输入 stage 的 0 LSB 问题
 
