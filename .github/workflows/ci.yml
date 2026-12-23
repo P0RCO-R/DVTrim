@@ -1,21 +1,28 @@
-name: DVTrim v1.1.0
+name: DVTrim v1.2.0
 
-# Continuous integration for DVTrim 1.1.0.
+# Continuous integration for DVTrim 1.2.0.
 #
-# 1. Native tests on Linux (GCC) and Windows (MSVC) using the four bundled
-#    LUT tables in cm29_data/: the production shared
-#    library and all cm29 translation units (including the AVX2/FMA/F16C
-#    kernel) are built, the Rust RPU bridge is linked, and CTest runs
-#    test_tables, test_cache, test_rpu, test_avx2 and test_frame.
-# 2. Source packaging: py_compile of the tracked Python sources and a
-#    validation of the source archive produced by scripts/package.py.
+# 1. Native tests on Linux (GCC) and Windows (MSVC) using the bundled data in
+#    cm29_data/: the production shared library and all cm29 and cm_offline
+#    translation units (including the AVX2/FMA/F16C kernels) are built, the
+#    Rust RPU bridge is linked, the generated fixed/offline data digests are
+#    checked, and CTest runs the 12 full tests: test_tables, test_cache,
+#    test_rpu, test_offline_params, test_offline_core, test_offline_meta,
+#    test_offline_rpu, test_offline_frame, test_offline_avx2, test_avx2,
+#    test_frame and test_offline_api.
+# 2. On Linux, the DVTRIM_CORE_TESTS_ONLY mode is also configured and run:
+#    9 tests (no DEE fixed tables, no shared library, offline data still built).
+# 3. Source packaging: py_compile of the tracked Python sources, test_fixed.py,
+#    and validation of the source archive produced by scripts/package.py
+#    (including the offline data, the tests/native/data golden files and
+#    docs/V1_2_*).
 #
 # Explicit scope note: this CI does NOT run the full asset/reference test
 # suite.  Tests that need external data (RPU asset directories, reference
 # media/YUV clips, VapourSynth runtime) are not available in the repository
-# and are not executed here; the RPU asset tests inside test_rpu print SKIP
-# and pass when their environment variables are unset.  No conversion is run
-# and nothing is published.
+# and are not executed here; the DEE RPU asset tests inside test_rpu print
+# SKIP and pass when their environment variables are unset.  No conversion is
+# run and nothing is published.
 
 on:
   push:
@@ -38,7 +45,7 @@ jobs:
   native-tests:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -98,7 +105,7 @@ jobs:
           cargo --version
           python --version
 
-      - name: Configure full build with bundled LUT tables
+      - name: Configure full build with bundled data
         shell: bash
         run: |
           set -euo pipefail
@@ -116,7 +123,7 @@ jobs:
               -DDVTRIM_OUTPUT_DIR="$PWD/build/ci/out"
           fi
 
-      - name: Build all cm29 production TUs and the core tests
+      - name: Build all cm29 and cm_offline production TUs and the tests
         shell: bash
         run: |
           set -euo pipefail
@@ -141,16 +148,46 @@ jobs:
             grep -F '/fp:precise' build/ci/build.ninja
             grep -F '/arch:AVX2' build/ci/build.ninja
           fi
-          # Every cm29 production TU, including the AVX2 kernel, is compiled
-          # into the object library.
+          # Every DEE cm29 production TU is compiled into its object library.
           for tu in cm29_api cm29_avx2 cm29_cache cm29_color cm29_frame cm29_rpu cm29_tables; do
             grep -F "${tu}.cpp" build/ci/build.ninja >/dev/null
             test -n "$(find build/ci/CMakeFiles/dvtrim_cm29_objects.dir -type f \( -name "${tu}.cpp.o" -o -name "${tu}.cpp.obj" \) -print -quit)"
             echo "compiled production TU: ${tu}.cpp"
           done
-          # The bundled fixed tables must be generated into the build tree.
+          # Every cm_offline production TU is compiled into its object library.
+          for tu in cm_offline_avx2 cm_offline_clip cm_offline_frame cm_offline_kernels cm_offline_lut cm_offline_meta cm_offline_params cm_offline_rpu; do
+            grep -F "${tu}.cpp" build/ci/build.ninja >/dev/null
+            test -n "$(find build/ci/CMakeFiles/dvtrim_offline_objects.dir -type f \( -name "${tu}.cpp.o" -o -name "${tu}.cpp.obj" \) -print -quit)"
+            echo "compiled production TU: ${tu}.cpp"
+          done
+          # The four DEE fixed tables must be generated from the bundled data.
           test -f build/ci/generated/cm29_fixed_data.cpp
           grep -F 'c0c852300aa5c837cfe030ad491cc5bc4cd8ed565030c434683f6bf8f9db67b3' build/ci/generated/cm29_fixed_data.cpp >/dev/null
+          # The offline LUT/PQ/matrix data must be generated from the bundled files.
+          test -f build/ci/generated/cm_offline_data.cpp
+          grep -F 'c0ecf235609165ca7593c7f33b324c0f1cf943f260b23de1a27b33406576bdb3' build/ci/generated/cm_offline_data.cpp >/dev/null
+          grep -F 'a733db889997860b9383f93f1d72fa056d086d0ffa9130027dd57a8fc79e08e1' build/ci/generated/cm_offline_data.cpp >/dev/null
+          grep -F '3565ea6bda01bd5fc8aec1fed6bec36aca0ac17baadb8e2a892192f01719dc56' build/ci/generated/cm_offline_data.cpp >/dev/null
+
+      - name: Verify bundled offline test data
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          root = Path('tests/native/data')
+          lines = (root / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()
+          assert lines, 'empty SHA256SUMS'
+          for line in lines:
+              digest, name = line.split(None, 1)
+              path = root / name.strip()
+              assert path.is_file(), 'missing test data file: %s' % path
+              actual = hashlib.sha256(path.read_bytes()).hexdigest()
+              assert actual == digest, 'sha256 mismatch for %s' % name
+          print('Verified %d bundled offline test data files' % len(lines))
+          PY
 
       - name: Verify production library and Rust bridge were built
         shell: bash
@@ -163,9 +200,9 @@ jobs:
             test -f build/ci/out/dvtrim.dll
             test -f build/ci/cargo-target/release/dvt_rpu_bridge.lib
           fi
-          echo "Production library built from the bundled fixed tables; Rust static bridge is present."
+          echo "Production library built from the bundled data; Rust static bridge is present."
 
-      - name: Run bundled-data native CTest suite
+      - name: Run bundled-data native CTest suite (12 tests)
         shell: bash
         env:
           # Keep the external-data RPU tests disabled: CI has no asset data.
@@ -176,9 +213,30 @@ jobs:
           set -euo pipefail
           unset DVTRIM_RPU_ASSETS_DIR DVTRIM_R04_RPU_DIR DVTRIM_R05_RPU_DIR || true
           ctest --test-dir build/ci -N
-          count="$(ctest --test-dir build/ci -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu|avx2|frame)$' || true)"
-          test "$count" -eq 5
+          count="$(ctest --test-dir build/ci -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu|offline_params|offline_core|offline_meta|offline_rpu|offline_frame|offline_avx2|avx2|frame|offline_api)$' || true)"
+          test "$count" -eq 12
           ctest --test-dir build/ci --output-on-failure -C Release -V
+
+      - name: Verify DVTRIM_CORE_TESTS_ONLY mode (9 tests, Linux)
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S . -B build/ci-core -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DDVTRIM_CORE_TESTS_ONLY=ON \
+            -DDVTRIM_DATA_DIR="$PWD/cm29_data" \
+            -DDVTRIM_OUTPUT_DIR="$PWD/build/ci-core/out"
+          cmake --build build/ci-core --parallel
+          # Core-only mode never generates or fakes the DEE fixed tables and
+          # never builds the shared library, but it does build the offline data
+          # and the offline tests from the repository files.
+          test ! -f build/ci-core/generated/cm29_fixed_data.cpp
+          test -f build/ci-core/generated/cm_offline_data.cpp
+          test ! -f build/ci-core/out/libdvtrim.so
+          count="$(ctest --test-dir build/ci-core -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu|offline_params|offline_core|offline_meta|offline_rpu|offline_frame|offline_avx2)$' || true)"
+          test "$count" -eq 9
+          ctest --test-dir build/ci-core --output-on-failure -C Release
 
       - name: Final summary
         shell: bash
@@ -186,14 +244,14 @@ jobs:
           set -euo pipefail
           echo "Platform: ${{ matrix.platform }}"
           echo "Compiler: $(sed -n 's/^set(CMAKE_CXX_COMPILER_ID "\(.*\)")$/\1/p' build/ci/CMakeFiles/*/CMakeCXXCompiler.cmake | head -n 1)"
-          echo "Mode: DVTRIM_BUILD_TESTS=ON with the four bundled cm29_data LUT tables."
-          echo "NOTE: CI ran test_tables, test_cache, test_rpu (synthetic cases), test_avx2 and test_frame."
+          echo "Mode: DVTRIM_BUILD_TESTS=ON with the bundled cm29_data DEE tables and offline data."
+          echo "NOTE: CI ran the 12 full tests: test_tables, test_cache, test_rpu, test_offline_params, test_offline_core, test_offline_meta, test_offline_rpu, test_offline_frame, test_offline_avx2, test_avx2, test_frame and test_offline_api."
           echo "NOTE: It does NOT run the full asset/reference test suite (external RPU/media data is not in the repo)."
 
   source-package:
     name: Source package and py_compile
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -216,6 +274,7 @@ jobs:
             DVTrim.py \
             scripts/package.py \
             scripts/gen_cm29_fixed.py \
+            scripts/gen_cm_offline_data.py \
             tests/test_vs.py \
             tests/native/test_api.py \
             tests/native/test_color.py \
@@ -260,15 +319,38 @@ jobs:
                   'cm29_data/t_pq_in.bin', 'cm29_data/t_oetf.bin',
                   'cm29_data/t_pq_out.bin', 'cm29_data/t_bt1886.bin',
               }
-              assert not [n for n in rels if n.endswith(('.bin', '.so', '.dll', '.o', '.obj', '.a', '.lib', '.zip')) and n not in fixed_tables], rels
+              offline_data = {
+                  'cm29_data/offline_lut4.u16', 'cm29_data/offline_pq.bin',
+                  'cm29_data/offline_mats.bin',
+              }
+              golden = {n for n in rels if n.startswith('tests/native/data/')
+                        and n.endswith(('.bin', '.rpu'))}
+              allowed_binaries = fixed_tables | offline_data | golden
               assert fixed_tables <= rels, sorted(fixed_tables - rels)
+              assert offline_data <= rels, sorted(offline_data - rels)
+              assert len(golden) == 22, sorted(golden)  # 10 core + 8 frame .bin + 4 RPU
+              other = [n for n in rels
+                       if n.endswith(('.bin', '.u16', '.rpu', '.so', '.dll', '.o',
+                                      '.obj', '.a', '.lib', '.zip'))
+                       and n not in allowed_binaries]
+              assert not other, other
               assert not [n for n in rels if n.split('/')[0] in ('build', 'dist', '.github', 'dv_cm29_data')], rels
-              for required in ('CMakeLists.txt', 'scripts/package.py', 'scripts/gen_cm29_fixed.py',
-                               'rpu_bridge/Cargo.toml', 'rpu_bridge/Cargo.lock', 'rpu_bridge/src/lib.rs',
+              for required in ('CMakeLists.txt', 'scripts/package.py',
+                               'scripts/gen_cm29_fixed.py', 'scripts/gen_cm_offline_data.py',
+                               'src/cm_offline_frame.cpp', 'src/cm_offline_avx2.cpp',
+                               'src/cm_offline_meta.cpp', 'src/cm29_api.cpp',
+                               'rpu_bridge/Cargo.toml', 'rpu_bridge/Cargo.lock',
+                               'rpu_bridge/src/lib.rs',
                                'tests/native/test_tables.cpp', 'tests/native/test_cache.cpp',
-                               'tests/native/test_rpu.cpp'):
+                               'tests/native/test_rpu.cpp', 'tests/native/test_offline_core.cpp',
+                               'tests/native/test_offline_api.cpp',
+                               'tests/native/data/SHA256SUMS',
+                               'tests/native/data/rpu/rv_l2_allfields.rpu',
+                               'docs/ALGORITHM.md', 'docs/BUILD.md',
+                               'docs/V1_2_ISSUES.md', 'docs/V1_2_PLAN.md',
+                               'docs/v1_2/P1_design.md', 'NOTICE.md', 'LICENSE'):
                   assert required in rels, required
-          print('Source package validated: %d files, four fixed tables, no other binaries or build outputs' % len(names))
+          print('Source package validated: %d files, bundled data, offline golden, docs/V1_2_*' % len(names))
           PY
           sha256sum "$OUT"/DVTrim-*-source.zip
 

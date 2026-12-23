@@ -1,6 +1,6 @@
 # DVTrim 1.2.0
 
-[English](README.md) · [构建](docs/BUILD.md) · [算法](docs/ALGORITHM.md) · [验证记录](docs/V1_1_VALIDATION.md) · [1.2.0 计划](docs/V1_2_PLAN.md)
+[English](README.md) · [构建](docs/BUILD.md) · [算法](docs/ALGORITHM.md) · [1.2.0 已知限制](docs/V1_2_ISSUES.md) · [1.2.0 计划](docs/V1_2_PLAN.md) · [1.1.0 验证记录](docs/V1_1_VALIDATION.md)
 
 DVTrim 是 VapourSynth 的 SDR 显示映射滤镜。它读取外部 Dolby Vision RPU，将已重建的 PQ 视频映射到 BT.709 SDR。**1.2.0 不兼容 1.0 的 JSON 接口。**
 
@@ -32,7 +32,7 @@ sdr.set_output()
 
 - 一帧中只要有 L2，该帧的 L8 就被禁用。
 - L2 只识别 target_max_pq 2081、2851、3079（TID 1 > 28 > 49，同一 TID 取最后一个）；即使已知目标胜出，非白名单 L2 目标仍会发出 warning。
-- 没有可用 L2 时，按 RPU 顺序第一个 L8 块的 TID 锁定选择：同 TID 取最后一个，其 6 个 trim 字段对任意 TID 都 1:1 使用。无 L2 且无 L8 时使用中性 trim。
+- 没有 L2 块时，按 RPU 顺序第一个 L8 块的 TID 锁定选择：同 TID 取最后一个，其 6 个 trim 字段对任意 TID 都 1:1 使用。无 L2 且无 L8 时使用中性 trim。
 - 缺失、重复、回退和未知目标都只是 warning，不会报错；warning 在创建 clip 时（默认聚合模式）发出，不影响渲染。1.1.0 的重复 2081 / 无 2081 报错已取消。
 - `dvt_create` / `DVTrim`（聚合模式）通过 Python `warnings.warn` 发出元数据 warning；旧的 C `dvt_warning` 回调仍只接收短 RPU warning。
 
@@ -40,6 +40,7 @@ sdr.set_output()
 
 - 固定目标 0.005–100 nit、BT.709/BT.1886。L5 边距只旁路 L2 trim（改用中性 trim），仍执行 base curve 与 LUT；L5 几何、空有效区报错和 R07 右缘沿用 1.1.0。
 - cm_offline 引擎内部先算 RGB16：YUV420P12 → RGB16（DVTrim 约定）、kernel A/B 与 65³ LUT，再用 1.1.0 的 RGB→YUV 矩阵/偏置、色度下采样与 `<< 6` 输出 YUV420P16。低 6 位为零，无抖动或范围拉伸。
+- cm_offline 引擎的 YUV→RGB 使用 RPU `ycc_to_rgb`，但 RGB→XYZ→Dolby LMS 使用 cm_offline 固定的 BT.2020/Dolby 矩阵；RPU 的 `rgb_to_lms` 只被 DEE 使用。因此仅 primaries 不同（如 P3）而 L1/L2 相同的 RPU，在默认引擎下输出与 BT.2020 相同；需要按 RPU LMS 矩阵处理时请用 `engine="dee"`。
 - 输出标记为 BT.709、Limited、Chroma Left。清除过时的 HDR、HDR10+ 和 Dolby Vision 属性，保留时序、SAR 等。由 VS 调度帧级并发。
 - offline 引擎提供 AVX2 行内核（kernel A/B、65³ LUT 采样、YUV↔RGB16 行；每次 8 像素 + 标量尾部），并作为默认路径（`opts == NULL`）；`opts->kernel == 0`（`DVT_KERNEL_SCALAR`）选择标量参考内核。两条路径逐位一致（RGB16 与 YUV 输出均 0 LSB）。L5 行分段与 1.1.0 整数色度上/下采样仍为标量。
 
@@ -47,4 +48,4 @@ sdr.set_output()
 
 源码包已包含 `cm29_data/` 下的四张固定 CM 2.9 表以及 offline 65³ LUT/PQ/矩阵数据，正式构建不需要额外数据文件。仍可用 `DVTRIM_KOBJ` 覆盖四张 DEE 固定表；它与影片的 `RPU.bin` 是两种文件。详见[构建说明](docs/BUILD.md)和[数据声明](NOTICE.md)。
 
-本地验证环境为 Linux x86-64、VapourSynth R82。Windows 配置尚未实机验证。RGB16 验收对比的是 cm_offline 对 RPU 重建参考 XML 的输出（P0-6 验收集 0 LSB）；YUV 路径是 DVTrim 自身约定，不声称与 cm_offline 的 YUV420 输出一致。不声称与外部 cm_offline 输出逐位一致；AVX2 与标量内核之间逐位一致（0 LSB）。见[已知问题](docs/V1_1_ISSUES.md)、[1.1.0 决策](docs/V1_1_DECISIONS.md)和 [1.2.0 计划](docs/V1_2_PLAN.md)。
+本地验证环境为 Linux x86-64、VapourSynth R82。Windows 配置尚未实机验证。RGB16 验收对比的是 cm_offline 对 RPU 重建参考 XML 的输出（P0-6 验收集 0 LSB）；YUV 路径是 DVTrim 自身约定，不声称与 cm_offline 的 YUV420 输出一致。不声称与外部 cm_offline 输出逐位一致；AVX2 与标量内核之间逐位一致（0 LSB）。1.2.0 的已知限制与非声明见 [docs/V1_2_ISSUES.md](docs/V1_2_ISSUES.md)；1.1.0 DEE 的历史限制见 [docs/V1_1_ISSUES.md](docs/V1_1_ISSUES.md)。1.1.0 的 `test_api.py`/`test_vs.py` 已更新为 1.2.0 用法（默认 cm_offline，DEE legacy 用 `engine="dee"`）；`test_fixed.py`、`test_color.py` 与 `tests/reference/*` 仍是 DEE 参考脚本。见[1.1.0 决策](docs/V1_1_DECISIONS.md)和 [1.2.0 计划](docs/V1_2_PLAN.md)。

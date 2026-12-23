@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent ctypes acceptance test for the DVTrim 1.1.0 native C ABI.
+"""Independent ctypes acceptance test for the DVTrim 1.2.0 native C ABI.
 
 Usage::
 
@@ -14,10 +14,17 @@ and ``colorpatches.yuv`` (default: sibling ``../dee_renderer_cm29/assets``).
 Nothing is written into the repository or the asset tree: every generated
 file goes into a fresh ``tempfile.mkdtemp(prefix="dvt-apiqa-", dir="/tmp")``.
 
-Covered: version/exports, short-RPU single warning, out-of-range frames and
-ignored RPU tail, CRC errors naming the frame, create/render error paths,
-per-clip isolation, destroy/NULL handling, low-6-bit zero output, the
-official neutral color-patches MD5, padded strides and random concurrency.
+Covered (1.2.0): version/exports and ABI struct sizes, `dvt_create` default
+cm_offline + old short-RPU callback, `dvt_create_ex` engine selection
+(cm_offline/DEE), warning modes (aggregate/per-frame/verbose/none) and event
+fields, short-RPU events, the DEE legacy metadata policy, the official DEE
+color-patches MD5 through `engine="dee"`, an offline determinism/regression
+MD5 (DVTrim convention, not an official reference), create/render error paths,
+per-clip isolation, destroy/NULL handling, low-6-bit zero output, padded
+strides, default-vs-scalar kernel parity and random concurrency.
+
+The small RPU files under ``tests/native/data/rpu/`` are used for the engine
+and warning tests; they are part of the repository, not external assets.
 """
 from __future__ import annotations
 
@@ -44,14 +51,38 @@ except ImportError as exc:  # pragma: no cover
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SIBLING_ASSETS = ROOT.parent / "dee_renderer_cm29" / "assets"
+REPO_RPU_DIR = HERE / "data" / "rpu"
 
 DVT_OK, DVT_E_ARG, DVT_E_RPU, DVT_E_FRAME_INDEX, DVT_E_RENDER, DVT_E_NOMEM, DVT_E_INTERNAL = range(7)
-EXPECTED_VERSION = b"1.1.0"
+EXPECTED_VERSION = b"1.2.0"
+
 # Official dee_dv_renderer output for colorpatches.yuv + rpu_l2_neutral.bin
 # (10-bit YUV420P, 1920x1080), from dee_renderer_cm29/out/parity_results.json.
+# This applies to the DEE engine only (engine="dee" / DVT_ENGINE_DEE).
 OFFICIAL_COLORPATCHES_NEUTRAL_MD5 = "17833e085b47bfb2c5329f8ebd06c5a4"
+# DVTrim 1.2.0 cm_offline output for the same input, 10-bit YUV420P.  This is
+# a DVTrim regression value, NOT an official reference: the YUV420 path is
+# DVTrim's own output convention.  The 0-LSB acceptance target is RGB16 against
+# the P0-6 cm_offline reference.
+OFFLINE_COLORPATCHES_NEUTRAL_MD5 = "7b1d3e2b4b708c70c562c3716d582313"
+
 REQUIRED_ASSETS = ("rpu_l2_neutral.bin", "rpu_l2.bin", "rpu_p3.bin",
                    "rpu_extra_l1.bin", "colorpatches.yuv")
+REQUIRED_REPO_RPUS = ("rv_l2_allfields.rpu", "rv_l8_order_t49_t28_t1.rpu",
+                      "rv_l2_t42_l8_t1.rpu", "rv_shot2_l8_t28.rpu")
+
+DVT_ENGINE_CM_OFFLINE = 0
+DVT_ENGINE_DEE = 1
+DVT_WARN_MODE_AGGREGATE = 0
+DVT_WARN_MODE_PER_FRAME = 1
+DVT_WARN_MODE_VERBOSE = 2
+DVT_WARN_MODE_NONE = 4
+DVT_WARN_SHORT_RPU = 1
+DVT_WARN_L8_TID_FALLBACK = 3
+DVT_WARN_L8_FALLBACK = 6
+DVT_WARN_L8_MULTIPLE = 8
+DVT_WARN_L2_UNKNOWN_TARGET = 10
+DVT_WARN_L8_IGNORED_BY_L2 = 12
 
 PU16 = ctypes.POINTER(ctypes.c_uint16)
 
@@ -62,6 +93,31 @@ class Warning(ctypes.Structure):
         ("rpu_frames", ctypes.c_uint64),
         ("padded_frames", ctypes.c_uint64),
         ("message", ctypes.c_char_p),
+    ]
+
+
+class WarningEvent(ctypes.Structure):
+    _fields_ = [
+        ("code", ctypes.c_uint32),
+        ("flags", ctypes.c_uint32),
+        ("frame_index", ctypes.c_uint64),
+        ("frame_end", ctypes.c_uint64),
+        ("tid", ctypes.c_uint32),
+        ("block_count", ctypes.c_uint32),
+        ("count", ctypes.c_uint64),
+        ("value0", ctypes.c_uint64),
+        ("value1", ctypes.c_uint64),
+        ("value2", ctypes.c_uint64),
+        ("message", ctypes.c_char_p),
+    ]
+
+
+class CreateOpts(ctypes.Structure):
+    _fields_ = [
+        ("struct_size", ctypes.c_uint32),
+        ("engine", ctypes.c_uint32),
+        ("warning_mode", ctypes.c_uint32),
+        ("reserved", ctypes.c_uint32 * 5),
     ]
 
 
@@ -91,6 +147,7 @@ class RenderOpts(ctypes.Structure):
 
 
 WARN_FN = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.POINTER(Warning))
+WARN2_FN = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.POINTER(WarningEvent))
 
 
 class Ctx:
@@ -111,6 +168,12 @@ def load_lib(path: Path):
         ctypes.POINTER(ctypes.c_void_p), ctypes.c_char_p, ctypes.c_size_t,
     ]
     lib.dvt_create.restype = ctypes.c_int
+    lib.dvt_create_ex.argtypes = [
+        ctypes.c_char_p, ctypes.c_uint64, ctypes.POINTER(CreateOpts), WARN2_FN,
+        ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p), ctypes.c_char_p,
+        ctypes.c_size_t,
+    ]
+    lib.dvt_create_ex.restype = ctypes.c_int
     lib.dvt_destroy.argtypes = [ctypes.c_void_p]
     lib.dvt_destroy.restype = None
     lib.dvt_render.argtypes = [
@@ -122,18 +185,40 @@ def load_lib(path: Path):
     return lib
 
 
+def _path_bytes(rpu_path):
+    if rpu_path is None:
+        return None
+    if isinstance(rpu_path, bytes):
+        return rpu_path
+    return str(rpu_path).encode("utf-8")
+
+
 def do_create(ctx, rpu_path, frames, warn=None, user=None, err_cap=1024):
+    """Create through the legacy dvt_create entry (default cm_offline)."""
     err = ctypes.create_string_buffer(max(err_cap, 1))
     clip = ctypes.c_void_p(0xDEAD)
-    if rpu_path is None:
-        p = None
-    elif isinstance(rpu_path, bytes):
-        p = rpu_path
-    else:
-        p = str(rpu_path).encode("utf-8")
     # ctypes rejects None for a CFUNCTYPE parameter; WARN_FN() is a NULL pointer.
     warn_arg = warn if warn is not None else WARN_FN()
-    rc = ctx.lib.dvt_create(p, frames, warn_arg, user, ctypes.byref(clip), err, err_cap)
+    rc = ctx.lib.dvt_create(_path_bytes(rpu_path), frames, warn_arg, user,
+                            ctypes.byref(clip), err, err_cap)
+    msg = err.value.decode("utf-8", "replace") if err_cap > 0 else ""
+    return rc, msg, clip.value
+
+
+def do_create_ex(ctx, rpu_path, frames, engine=DVT_ENGINE_CM_OFFLINE,
+                 warning_mode=DVT_WARN_MODE_AGGREGATE, warn=None, user=None,
+                 opts=None, err_cap=1024):
+    """Create through dvt_create_ex; ``opts`` overrides engine/warning_mode."""
+    err = ctypes.create_string_buffer(max(err_cap, 1))
+    clip = ctypes.c_void_p(0xDEAD)
+    if opts is None:
+        opts = CreateOpts()
+        opts.struct_size = ctypes.sizeof(CreateOpts)
+        opts.engine = engine
+        opts.warning_mode = warning_mode
+    warn_arg = warn if warn is not None else WARN2_FN()
+    rc = ctx.lib.dvt_create_ex(_path_bytes(rpu_path), frames, ctypes.byref(opts),
+                               warn_arg, user, ctypes.byref(clip), err, err_cap)
     msg = err.value.decode("utf-8", "replace") if err_cap > 0 else ""
     return rc, msg, clip.value
 
@@ -148,6 +233,25 @@ def make_warn(records):
             "padded": ww.padded_frames, "message": msg,
         })
     return cb
+
+
+def make_warn2(records):
+    @WARN2_FN
+    def cb(user, event):
+        e = event.contents
+        msg = ctypes.string_at(e.message).decode("utf-8", "replace") if e.message else None
+        records.append({
+            "user": user, "code": e.code, "flags": e.flags,
+            "frame_index": e.frame_index, "frame_end": e.frame_end,
+            "tid": e.tid, "block_count": e.block_count, "count": e.count,
+            "value0": e.value0, "value1": e.value1, "value2": e.value2,
+            "message": msg,
+        })
+    return cb
+
+
+def codes(records):
+    return [r["code"] for r in records]
 
 
 def split_nals(data: bytes):
@@ -208,6 +312,13 @@ def make_pattern(w, h, seed):
             rng.integers(0, 4096, size=(h // 2, w // 2), dtype=np.uint16))
 
 
+def digest_planes(planes):
+    h = hashlib.md5()
+    for p in planes:
+        h.update((p >> 6).astype("<u2").tobytes())
+    return h.hexdigest()
+
+
 # ---------------------------------------------------------------------------
 # Tests
 # ---------------------------------------------------------------------------
@@ -216,6 +327,10 @@ def test_version_and_exports(ctx):
     notes = []
     v = ctx.lib.dvt_version()
     check(v == EXPECTED_VERSION, "dvt_version() = %r, expected %r" % (v, EXPECTED_VERSION))
+    check(ctypes.sizeof(WarningEvent) == 72, "dvt_warning_event size %d != 72"
+          % ctypes.sizeof(WarningEvent))
+    check(ctypes.sizeof(CreateOpts) == 32, "dvt_create_opts size %d != 32"
+          % ctypes.sizeof(CreateOpts))
     nm = shutil.which("nm")
     if nm is None:
         return ["nm not found; export table check skipped"]
@@ -227,7 +342,7 @@ def test_version_and_exports(ctx):
         parts = line.split()
         if len(parts) >= 3:
             syms[parts[2]] = parts[1]
-    for name in ("dvt_version", "dvt_create", "dvt_destroy", "dvt_render"):
+    for name in ("dvt_version", "dvt_create", "dvt_create_ex", "dvt_destroy", "dvt_render"):
         check(syms.get(name) == "T", "missing exported symbol %s (got %r)" % (name, syms.get(name)))
     for old in ("convert", "dvtrim_verify_embedded", "dvtrim_lut65_data", "dvtrim_ranges_data"):
         check(old not in syms, "stale 1.0.0 export still present: %s" % old)
@@ -271,11 +386,25 @@ def test_create_errors(ctx):
         check(clip is None, "%s: *out_clip not cleared on failure (%r)" % (name, clip))
         check(needle in msg, "%s: message %r lacks %r" % (name, msg, needle))
 
+    # The same validation through dvt_create_ex (offline default).
+    rc, msg, clip = do_create_ex(ctx, None, 1)
+    check(rc == DVT_E_ARG and "dvt_create_ex" in msg and "RPU path" in msg,
+          "create_ex null path: rc=%d msg=%r" % (rc, msg))
+    rc, msg, clip = do_create_ex(ctx, assets / "rpu_l2_neutral.bin", 0)
+    check(rc == DVT_E_ARG and "video_frames" in msg, "create_ex frames=0: rc=%d msg=%r" % (rc, msg))
+    rc, msg, clip = do_create_ex(ctx, tmp / "nope.bin", 1)
+    check(rc == DVT_E_RPU and "cannot open" in msg, "create_ex missing: rc=%d msg=%r" % (rc, msg))
+
     # out_clip == NULL
     err = ctypes.create_string_buffer(256)
     rc = ctx.lib.dvt_create(str(assets / "rpu_l2_neutral.bin").encode(), 1, WARN_FN(), None,
                             None, err, 256)
     check(rc == DVT_E_ARG and b"out_clip" in err.value, "out_clip NULL: rc=%d msg=%r" % (rc, err.value))
+    err2 = ctypes.create_string_buffer(256)
+    rc = ctx.lib.dvt_create_ex(str(assets / "rpu_l2_neutral.bin").encode(), 1, None,
+                               WARN2_FN(), None, None, err2, 256)
+    check(rc == DVT_E_ARG and b"out_clip" in err2.value,
+          "create_ex out_clip NULL: rc=%d msg=%r" % (rc, err2.value))
 
     # err_buf NULL / cap 0 must not crash; cap 1 yields an empty string.
     clip = ctypes.c_void_p(0xDEAD)
@@ -287,6 +416,35 @@ def test_create_errors(ctx):
     check(rc == DVT_E_ARG and 0 < len(msg) <= 15, "err_cap=16: rc=%d msg=%r" % (rc, msg))
 
 
+def test_create_opts_validation(ctx):
+    rpu = ctx.assets / "rpu_l2_neutral.bin"
+
+    def try_opts(mutate):
+        o = CreateOpts()
+        o.struct_size = ctypes.sizeof(CreateOpts)
+        mutate(o)
+        return do_create_ex(ctx, rpu, 1, opts=o)
+
+    rc, msg, clip = try_opts(lambda o: setattr(o, "struct_size", 4))
+    check(rc == DVT_E_ARG and "struct_size" in msg, "small struct_size: %d %r" % (rc, msg))
+    rc, msg, clip = try_opts(lambda o: setattr(o, "engine", 2))
+    check(rc == DVT_E_ARG and "unknown engine" in msg, "unknown engine: %d %r" % (rc, msg))
+    rc, msg, clip = try_opts(lambda o: setattr(o, "warning_mode", 8))
+    check(rc == DVT_E_ARG and "warning_mode" in msg, "unknown mode bits: %d %r" % (rc, msg))
+    rc, msg, clip = try_opts(lambda o: setattr(o, "warning_mode", 5))
+    check(rc == DVT_E_ARG and "mutually exclusive" in msg, "per_frame+none: %d %r" % (rc, msg))
+    rc, msg, clip = try_opts(lambda o: o.reserved.__setitem__(0, 1))
+    check(rc == DVT_E_ARG and "reserved" in msg, "reserved: %d %r" % (rc, msg))
+
+    # opts == NULL selects cm_offline + aggregate.
+    err = ctypes.create_string_buffer(1024)
+    clip = ctypes.c_void_p()
+    rc = ctx.lib.dvt_create_ex(str(rpu).encode(), 1, None, WARN2_FN(), None,
+                               ctypes.byref(clip), err, 1024)
+    check(rc == DVT_OK and clip.value, "opts==NULL create failed: %d %r" % (rc, err.value))
+    ctx.lib.dvt_destroy(clip)
+
+
 def test_short_rpu_warning(ctx):
     assets = ctx.assets
     rpu = assets / "rpu_l2_neutral.bin"
@@ -294,6 +452,7 @@ def test_short_rpu_warning(ctx):
     check(rpu_frames >= 2, "expected >= 2 RPU frames, got %d" % rpu_frames)
     video_frames = rpu_frames + 3
 
+    # Legacy dvt_create: old callback receives the short-RPU warning only.
     records = []
     cb = make_warn(records)
     rc, msg, clip = do_create(ctx, rpu, video_frames, cb, ctypes.c_void_p(0x1234))
@@ -328,6 +487,33 @@ def test_short_rpu_warning(ctx):
     rc, msg, c = do_create(ctx, rpu, video_frames, None)
     check(rc == DVT_OK and c, "create with NULL warn callback failed: %s" % msg)
     ctx.lib.dvt_destroy(c)
+
+    # dvt_create_ex: the SHORT_RPU event carries the structured fields.
+    events = []
+    cb2 = make_warn2(events)
+    rc, msg, clip = do_create_ex(ctx, rpu, video_frames, warn=cb2, user=ctypes.c_void_p(0x55))
+    check(rc == DVT_OK and clip, "create_ex short RPU failed: %s" % msg)
+    short = [e for e in events if e["code"] == DVT_WARN_SHORT_RPU]
+    check(len(short) == 1, "expected one SHORT_RPU event, got %r" % codes(events))
+    ev = short[0]
+    check(ev["user"] == 0x55, "warn2 user not passed through: %r" % ev["user"])
+    check((ev["frame_index"], ev["frame_end"], ev["count"]) == (rpu_frames, video_frames - 1, 3),
+          "SHORT_RPU frame/count fields wrong: %r" % ev)
+    check((ev["value0"], ev["value1"], ev["value2"]) == (video_frames, rpu_frames, 3),
+          "SHORT_RPU value fields wrong: %r" % ev)
+    check(ev["message"] and all(str(n) in ev["message"] for n in (video_frames, rpu_frames, 3)),
+          "SHORT_RPU message missing counts: %r" % ev["message"])
+    ctx.lib.dvt_destroy(clip)
+
+    # DEE short RPU: only SHORT_RPU, and none mode suppresses it.
+    for mode, want in ((DVT_WARN_MODE_AGGREGATE, 1), (DVT_WARN_MODE_NONE, 0)):
+        evs = []
+        rc, msg, c = do_create_ex(ctx, rpu, video_frames, engine=DVT_ENGINE_DEE,
+                                  warning_mode=mode, warn=make_warn2(evs))
+        check(rc == DVT_OK and c, "DEE create_ex short RPU failed: %s" % msg)
+        check(len(evs) == want and all(e["code"] == DVT_WARN_SHORT_RPU for e in evs),
+              "DEE mode=%d events: %r" % (mode, codes(evs)))
+        ctx.lib.dvt_destroy(c)
 
 
 def test_out_of_range_and_tail(ctx):
@@ -533,6 +719,14 @@ def test_render_error_paths(ctx):
     check(np.all(Yp[:, W:] == 0xFFFF) and np.all(Up[:, W // 2:] == 0xFFFF) and
           np.all(Vp[:, W // 2:] == 0xFFFF), "render modified input padding")
 
+    # Default (AVX2) and scalar kernels must agree exactly.
+    _, _, dflt = render_np(ctx, clip, 0, Y, U, V)
+    sc = RenderOpts()
+    sc.kernel = 0
+    _, _, scal = render_np(ctx, clip, 0, Y, U, V, opts=sc)
+    check(all(np.array_equal(a, b) for a, b in zip(dflt, scal)),
+          "default (AVX2) and scalar outputs differ on the offline engine")
+
     ctx.lib.dvt_destroy(clip)
 
 
@@ -565,24 +759,40 @@ def test_clip_isolation(ctx):
     ys = np.linspace(64, 960, 64).astype(np.uint16)[None, :].repeat(48, 0)
     us = np.linspace(200, 800, 32).astype(np.uint16)[None, :].repeat(24, 0)
     vs = np.linspace(800, 200, 32).astype(np.uint16)[None, :].repeat(24, 0)
-    for tag, planes in (("random", (Y, U, V)), ("ramp", (ys, us, vs))):
+
+    def hashes(engine):
         outs = {}
         for name in names:
             rpu = assets / name
-            rc, msg, clip = do_create(ctx, rpu, len(split_nals(rpu.read_bytes())))
-            check(rc == DVT_OK and clip, "create %s failed: %s" % (name, msg))
-            rc, msg, out = render_np(ctx, clip, 0, *planes)
+            rc, msg, clip = do_create_ex(ctx, rpu, len(split_nals(rpu.read_bytes())), engine=engine)
+            check(rc == DVT_OK and clip, "create %s (engine=%d) failed: %s" % (name, engine, msg))
+            rc, msg, out = render_np(ctx, clip, 0, ys, us, vs)
             check(rc == DVT_OK, "render %s failed: %s" % (name, msg))
             check(low6_ok(out), "%s low 6 bits nonzero" % name)
             outs[name] = tuple(a.tobytes() for a in out)
             ctx.lib.dvt_destroy(clip)
-        check(outs[names[0]] != outs[names[1]], "%s: neutral and non-neutral L2 outputs identical" % tag)
-        check(outs[names[0]] != outs[names[2]], "%s: neutral and P3 outputs identical" % tag)
-        check(outs[names[0]] != outs[names[3]], "%s: neutral and extra-L1 outputs identical" % tag)
-        check(outs[names[1]] != outs[names[2]], "%s: non-neutral L2 and P3 outputs identical" % tag)
+        return outs
+
+    off = hashes(DVT_ENGINE_CM_OFFLINE)
+    check(off[names[0]] != off[names[1]], "offline: neutral and non-neutral L2 outputs identical")
+    check(off[names[0]] != off[names[3]], "offline: neutral and extra-L1 outputs identical")
+    # rpu_p3.bin differs from rpu_l2_neutral.bin only in rgb_to_lms; the
+    # cm_offline engine uses fixed BT.2020/Dolby matrices and ignores it.
+    check(off[names[0]] == off[names[2]],
+          "offline: P3-primaries RPU changed the output (rgb_to_lms should be ignored)")
+    check(off[names[1]] != off[names[2]], "offline: non-neutral L2 and P3 outputs identical")
+    check(off[names[3]] != off[names[2]], "offline: extra-L1 and P3 outputs identical")
+
+    dee = hashes(DVT_ENGINE_DEE)
+    check(dee[names[0]] != dee[names[1]], "DEE: neutral and non-neutral L2 outputs identical")
+    check(dee[names[0]] != dee[names[2]],
+          "DEE: neutral and P3 outputs identical (rgb_to_lms is used by DEE)")
+    check(dee[names[0]] != dee[names[3]], "DEE: neutral and extra-L1 outputs identical")
+    check(dee[names[1]] != dee[names[2]], "DEE: non-neutral L2 and P3 outputs identical")
+    return ["offline ignores rgb_to_lms (P3 == neutral); DEE uses it (P3 != neutral)"]
 
 
-def test_official_neutral_colorpatches_digest(ctx):
+def test_official_and_offline_colorpatches(ctx):
     path = ctx.assets / "colorpatches.yuv"
     W, H = 1920, 1080
     raw = path.read_bytes()
@@ -599,21 +809,200 @@ def test_official_neutral_colorpatches_digest(ctx):
     U = (U10.astype(np.uint16) << 2)
     V = (V10.astype(np.uint16) << 2)
     rpu = ctx.assets / "rpu_l2_neutral.bin"
-    rc, msg, clip = do_create(ctx, rpu, 1)
-    check(rc == DVT_OK and clip, "create failed: %s" % msg)
-    rc, msg, out = render_np(ctx, clip, 0, Y, U, V)
+
+    def render_digest(engine):
+        rc, msg, clip = do_create_ex(ctx, rpu, 1, engine=engine)
+        check(rc == DVT_OK and clip, "create engine=%d failed: %s" % (engine, msg))
+        rc, msg, out = render_np(ctx, clip, 0, Y, U, V)
+        ctx.lib.dvt_destroy(clip)
+        check(rc == DVT_OK, "colorpatches render (engine=%d) failed: %s" % (engine, msg))
+        for name, p in zip(("Y", "U", "V"), out):
+            check(p.shape == ((H, W) if name == "Y" else (H // 2, W // 2)), "plane %s shape" % name)
+            check(not np.any(p & np.uint16(0x3F)), "low 6 bits nonzero in plane %s" % name)
+        return digest_planes(out)
+
+    # DEE legacy: the official dee_dv_renderer MD5 still applies.
+    dee = render_digest(DVT_ENGINE_DEE)
+    check(dee == OFFICIAL_COLORPATCHES_NEUTRAL_MD5,
+          "DEE neutral colorpatches MD5 %s != official %s" % (dee, OFFICIAL_COLORPATCHES_NEUTRAL_MD5))
+
+    # Offline: deterministic, distinct from DEE, and a DVTrim-only regression value.
+    off1 = render_digest(DVT_ENGINE_CM_OFFLINE)
+    off2 = render_digest(DVT_ENGINE_CM_OFFLINE)
+    check(off1 == off2, "offline colorpatches output is not deterministic")
+    check(off1 == OFFLINE_COLORPATCHES_NEUTRAL_MD5,
+          "offline neutral colorpatches MD5 %s != recorded %s (DVTrim convention, not official)"
+          % (off1, OFFLINE_COLORPATCHES_NEUTRAL_MD5))
+    check(off1 != dee, "offline and DEE outputs are identical (engine selection did not take effect)")
+    return ["DEE md5=%s (official); offline md5=%s (DVTrim regression, not official)" % (dee, off1)]
+
+
+def test_engine_selection_and_dee_policy(ctx):
+    neutral = ctx.assets / "rpu_l2_neutral.bin"
+    Y, U, V = make_pattern(24, 16, 606)
+
+    # dvt_create uses cm_offline; compare it with an explicit offline clip and
+    # with a DEE clip.
+    rc, msg, legacy = do_create(ctx, neutral, 2)
+    check(rc == DVT_OK and legacy, "legacy create failed: %s" % msg)
+    rc, msg, off = do_create_ex(ctx, neutral, 2, engine=DVT_ENGINE_CM_OFFLINE)
+    check(rc == DVT_OK and off, "offline create failed: %s" % msg)
+    rc, msg, dee = do_create_ex(ctx, neutral, 2, engine=DVT_ENGINE_DEE)
+    check(rc == DVT_OK and dee, "DEE create failed: %s" % msg)
+    _, _, a = render_np(ctx, legacy, 0, Y, U, V)
+    _, _, b = render_np(ctx, off, 0, Y, U, V)
+    _, _, c = render_np(ctx, dee, 0, Y, U, V)
+    check(all(np.array_equal(x, y) for x, y in zip(a, b)),
+          "dvt_create output differs from dvt_create_ex(cm_offline)")
+    check(not all(np.array_equal(x, y) for x, y in zip(a, c)),
+          "dvt_create output equals DEE output (default engine is not cm_offline)")
+    for clip in (legacy, off, dee):
+        ctx.lib.dvt_destroy(clip)
+
+    # DEE keeps the 1.1.0 metadata policy: only L2 target 2081, no 2081 -> error.
+    # These repository RPUs are accepted by cm_offline (decision C) and rejected
+    # by DEE.
+    for name in ("rv_l2_t42_l8_t1.rpu", "rv_l8_order_t49_t28_t1.rpu", "rv_shot2_l8_t28.rpu"):
+        rpu = REPO_RPU_DIR / name
+        frames = 2 if name == "rv_shot2_l8_t28.rpu" else 1
+        rc, msg, clip = do_create_ex(ctx, rpu, frames, engine=DVT_ENGINE_DEE)
+        check(rc == DVT_E_RPU and clip is None,
+              "DEE accepted %s (expected no-2081 error): rc=%d msg=%r" % (name, rc, msg))
+        check("no effective L2 block with target_max_pq 2081" in msg,
+              "DEE %s error text: %r" % (name, msg))
+        rc, msg, clip = do_create_ex(ctx, rpu, frames, engine=DVT_ENGINE_CM_OFFLINE)
+        check(rc == DVT_OK and clip, "offline rejected %s: rc=%d msg=%r" % (name, rc, msg))
+        ctx.lib.dvt_destroy(clip)
+
+    # A target-1 L2 RPU is accepted by both engines.
+    allfields = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    for engine in (DVT_ENGINE_CM_OFFLINE, DVT_ENGINE_DEE):
+        rc, msg, clip = do_create_ex(ctx, allfields, 1, engine=engine)
+        check(rc == DVT_OK and clip, "engine=%d rejected rv_l2_allfields: %r" % (engine, msg))
+        ctx.lib.dvt_destroy(clip)
+    return ["dvt_create == cm_offline; DEE rejects non-2081 RPUs, cm_offline accepts them"]
+
+
+def test_warning_modes(ctx):
+    # rv_l8_order_t49_t28_t1: one frame, no L2, three L8 blocks (TID 1, 28, 49).
+    rpu = REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu"
+    expect = {
+        DVT_WARN_MODE_AGGREGATE: [DVT_WARN_L8_FALLBACK, DVT_WARN_L8_MULTIPLE],
+        DVT_WARN_MODE_PER_FRAME: [DVT_WARN_L8_FALLBACK, DVT_WARN_L8_MULTIPLE],
+        DVT_WARN_MODE_VERBOSE: [DVT_WARN_L8_FALLBACK, DVT_WARN_L8_MULTIPLE],
+        DVT_WARN_MODE_NONE: [],
+    }
+    for mode, want in expect.items():
+        evs = []
+        rc, msg, clip = do_create_ex(ctx, rpu, 1, warning_mode=mode, warn=make_warn2(evs))
+        check(rc == DVT_OK and clip, "mode %d create failed: %s" % (mode, msg))
+        check(codes(evs) == want, "rv_l8_order mode %d: %r, expected %r" % (mode, codes(evs), want))
+        if mode != DVT_WARN_MODE_NONE:
+            by_code = {e["code"]: e for e in evs}
+            check(by_code[DVT_WARN_L8_MULTIPLE]["tid"] == 1
+                  and by_code[DVT_WARN_L8_MULTIPLE]["block_count"] == 3,
+                  "L8_MULTIPLE fields: %r" % by_code[DVT_WARN_L8_MULTIPLE])
+            check(by_code[DVT_WARN_L8_FALLBACK]["tid"] == 1
+                  and by_code[DVT_WARN_L8_FALLBACK]["count"] == 1,
+                  "L8_FALLBACK fields: %r" % by_code[DVT_WARN_L8_FALLBACK])
+            check(all(e["message"] for e in evs), "empty warning message: %r" % evs)
+        ctx.lib.dvt_destroy(clip)
+
+    # rv_shot2_l8_t28: two frames, L8 TID 28 only -> TID fallback + L8 fallback.
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    evs = []
+    rc, msg, clip = do_create_ex(ctx, rpu, 2, warning_mode=DVT_WARN_MODE_AGGREGATE,
+                                 warn=make_warn2(evs))
+    check(rc == DVT_OK and clip, "shot2 create failed: %s" % msg)
+    check(codes(evs) == [DVT_WARN_L8_TID_FALLBACK, DVT_WARN_L8_FALLBACK],
+          "shot2 aggregate codes: %r" % codes(evs))
+    check(all((e["frame_index"], e["frame_end"], e["count"]) == (0, 1, 2) for e in evs),
+          "shot2 aggregate frames/counts: %r" % evs)
+    check(all(e["tid"] == 28 for e in evs), "shot2 tid: %r" % evs)
     ctx.lib.dvt_destroy(clip)
-    check(rc == DVT_OK, "colorpatches render failed: %s" % msg)
-    for name, p in zip(("Y", "U", "V"), out):
-        check(p.shape == ((H, W) if name == "Y" else (H // 2, W // 2)), "plane %s shape" % name)
-        check(not np.any(p & np.uint16(0x3F)), "low 6 bits nonzero in plane %s" % name)
-    h = hashlib.md5()
-    for p in out:
-        h.update((p >> 6).astype("<u2").tobytes())
-    digest = h.hexdigest()
-    check(digest == OFFICIAL_COLORPATCHES_NEUTRAL_MD5,
-          "neutral colorpatches MD5 %s != official %s" % (digest, OFFICIAL_COLORPATCHES_NEUTRAL_MD5))
-    return ["colorpatches_neutral md5=%s (matches official)" % digest]
+
+    evs = []
+    rc, msg, clip = do_create_ex(ctx, rpu, 2, warning_mode=DVT_WARN_MODE_PER_FRAME,
+                                 warn=make_warn2(evs))
+    check(rc == DVT_OK and clip, "shot2 per-frame create failed: %s" % msg)
+    check(codes(evs) == [DVT_WARN_L8_TID_FALLBACK, DVT_WARN_L8_FALLBACK,
+                         DVT_WARN_L8_TID_FALLBACK, DVT_WARN_L8_FALLBACK],
+          "shot2 per-frame codes: %r" % codes(evs))
+    check(all(e["count"] == 1 for e in evs), "shot2 per-frame count: %r" % evs)
+    check([e["frame_index"] for e in evs] == [0, 0, 1, 1],
+          "shot2 per-frame frame_index: %r" % evs)
+    ctx.lib.dvt_destroy(clip)
+
+    # rv_l2_t42_l8_t1: L2 target 2112 + L8 T1.  Any L2 disables L8 and no known
+    # L2 exists -> neutral + L2_UNKNOWN_TARGET; verbose adds L8_IGNORED_BY_L2.
+    rpu = REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu"
+    evs = []
+    rc, msg, clip = do_create_ex(ctx, rpu, 1, warning_mode=DVT_WARN_MODE_AGGREGATE,
+                                 warn=make_warn2(evs))
+    check(rc == DVT_OK and clip, "t42 create failed: %s" % msg)
+    check(codes(evs) == [DVT_WARN_L2_UNKNOWN_TARGET], "t42 aggregate codes: %r" % codes(evs))
+    ev = evs[0]
+    check((ev["tid"], ev["block_count"], ev["value0"]) == (0, 1, 2112),
+          "L2_UNKNOWN_TARGET fields: %r" % ev)
+    ctx.lib.dvt_destroy(clip)
+
+    evs = []
+    rc, msg, clip = do_create_ex(ctx, rpu, 1, warning_mode=DVT_WARN_MODE_VERBOSE,
+                                 warn=make_warn2(evs))
+    check(rc == DVT_OK and clip, "t42 verbose create failed: %s" % msg)
+    check(codes(evs) == [DVT_WARN_L2_UNKNOWN_TARGET, DVT_WARN_L8_IGNORED_BY_L2],
+          "t42 verbose codes: %r" % codes(evs))
+    ctx.lib.dvt_destroy(clip)
+
+    # rv_l2_allfields: known target 1, no warnings in any mode.
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    for mode in (DVT_WARN_MODE_AGGREGATE, DVT_WARN_MODE_PER_FRAME, DVT_WARN_MODE_VERBOSE):
+        evs = []
+        rc, msg, clip = do_create_ex(ctx, rpu, 1, warning_mode=mode, warn=make_warn2(evs))
+        check(rc == DVT_OK and clip, "allfields create failed: %s" % msg)
+        check(evs == [], "allfields mode %d emitted %r" % (mode, codes(evs)))
+        ctx.lib.dvt_destroy(clip)
+
+    # Short RPU in aggregate mode: metadata events are aggregated over the two
+    # RPU frames and the clip-level SHORT_RPU event follows.
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    evs = []
+    rc, msg, clip = do_create_ex(ctx, rpu, 5, warning_mode=DVT_WARN_MODE_AGGREGATE,
+                                 warn=make_warn2(evs))
+    check(rc == DVT_OK and clip, "short aggregate create failed: %s" % msg)
+    check(codes(evs) == [DVT_WARN_L8_TID_FALLBACK, DVT_WARN_L8_FALLBACK, DVT_WARN_SHORT_RPU],
+          "short aggregate codes: %r" % codes(evs))
+    short = evs[-1]
+    check((short["frame_index"], short["frame_end"], short["count"]) == (2, 4, 3),
+          "SHORT_RPU aggregate frame/count: %r" % short)
+    check((short["value0"], short["value1"], short["value2"]) == (5, 2, 3),
+          "SHORT_RPU aggregate values: %r" % short)
+    # Warning mode must not change rendering.
+    _, _, out_agg = render_np(ctx, clip, 2, *make_pattern(16, 12, 707))
+    ctx.lib.dvt_destroy(clip)
+    evs = []
+    rc, msg, clip = do_create_ex(ctx, rpu, 5, warning_mode=DVT_WARN_MODE_NONE,
+                                 warn=make_warn2(evs))
+    check(rc == DVT_OK and clip and evs == [], "none-mode create failed: %s" % msg)
+    _, _, out_none = render_np(ctx, clip, 2, *make_pattern(16, 12, 707))
+    ctx.lib.dvt_destroy(clip)
+    check(all(np.array_equal(a, b) for a, b in zip(out_agg, out_none)),
+          "warning mode changed the rendered output")
+
+    # The old dvt_create callback receives no metadata warnings, only short RPU.
+    recs = []
+    cb = make_warn(recs)
+    rc, msg, clip = do_create(ctx, REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu", 1, cb)
+    check(rc == DVT_OK and clip, "old create on L8-only failed: %s" % msg)
+    check(recs == [], "old callback received metadata warnings: %r" % recs)
+    ctx.lib.dvt_destroy(clip)
+    recs.clear()
+    rc, msg, clip = do_create(ctx, REPO_RPU_DIR / "rv_shot2_l8_t28.rpu", 5, cb)
+    check(rc == DVT_OK and clip, "old create short RPU failed: %s" % msg)
+    check(len(recs) == 1 and (recs[0]["video"], recs[0]["rpu"], recs[0]["padded"]) == (5, 2, 3),
+          "old callback short RPU records: %r" % recs)
+    ctx.lib.dvt_destroy(clip)
+    return ["aggregate/per-frame/verbose/none codes and fields; old callback is short-RPU only"]
 
 
 def test_random_concurrency(ctx):
@@ -644,8 +1033,10 @@ def test_random_concurrency(ctx):
                 expected[(name, fi, pi)] = tuple(a.tobytes() for a in out)
     check(expected[("neutral", 0, 0)] != expected[("l2", 0, 0)],
           "neutral and l2 expected outputs are identical")
-    check(expected[("neutral", 0, 0)] != expected[("p3", 0, 0)],
-          "neutral and p3 expected outputs are identical")
+    check(expected[("neutral", 0, 0)] == expected[("p3", 0, 0)],
+          "offline: neutral and P3 outputs differ (rgb_to_lms should be ignored)")
+    check(expected[("neutral", 0, 0)] != expected[("extra_l1", 0, 0)],
+          "neutral and extra_l1 expected outputs are identical")
 
     n_threads = 8
     iters = 60
@@ -703,19 +1094,22 @@ def test_random_concurrency(ctx):
 TESTS = [
     ("version_and_exports", test_version_and_exports),
     ("create_errors", test_create_errors),
+    ("create_opts_validation", test_create_opts_validation),
     ("short_rpu_warning_once", test_short_rpu_warning),
     ("out_of_range_and_tail", test_out_of_range_and_tail),
     ("crc_errors_with_frame", test_crc_errors),
     ("render_error_paths_and_strides", test_render_error_paths),
     ("destroy_lifecycle", test_destroy_and_lifecycle),
     ("clip_isolation", test_clip_isolation),
-    ("official_neutral_colorpatches_md5", test_official_neutral_colorpatches_digest),
+    ("official_and_offline_colorpatches_md5", test_official_and_offline_colorpatches),
+    ("engine_selection_and_dee_policy", test_engine_selection_and_dee_policy),
+    ("warning_modes_and_events", test_warning_modes),
     ("random_concurrency", test_random_concurrency),
 ]
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DVTrim 1.1.0 ctypes C ABI acceptance test")
+    ap = argparse.ArgumentParser(description="DVTrim 1.2.0 ctypes C ABI acceptance test")
     ap.add_argument("--lib", default=os.environ.get("DVTRIM_LIB") or str(ROOT / "libdvtrim.so"),
                     help="path to libdvtrim.so built from this repo")
     ap.add_argument("--assets", default=os.environ.get("DVTRIM_ASSETS") or str(SIBLING_ASSETS),
@@ -733,6 +1127,10 @@ def main(argv=None):
             sys.stderr.write("ERROR: missing asset %s in %s (use --assets or DVTRIM_ASSETS)\n"
                              % (name, assets))
             return 2
+    for name in REQUIRED_REPO_RPUS:
+        if not (REPO_RPU_DIR / name).is_file():
+            sys.stderr.write("ERROR: missing repository RPU %s\n" % (REPO_RPU_DIR / name))
+            return 2
 
     ctx = Ctx()
     ctx.lib_path = lib_path
@@ -740,13 +1138,14 @@ def main(argv=None):
     try:
         ctx.lib = load_lib(lib_path)
     except AttributeError as exc:
-        sys.stderr.write("ERROR: %s does not export the DVTrim 1.1.0 C ABI (%s); "
+        sys.stderr.write("ERROR: %s does not export the DVTrim 1.2.0 C ABI (%s); "
                          "build it from this repo (CMake target dvtrim)\n" % (lib_path, exc))
         return 2
     ctx.tmp = Path(tempfile.mkdtemp(prefix="dvt-apiqa-", dir="/tmp"))
 
     print("info: lib=%s" % lib_path)
     print("info: assets=%s" % assets)
+    print("info: repo_rpu=%s" % REPO_RPU_DIR)
     print("info: tmp=%s" % ctx.tmp)
     print("info: dvt_version=%s" % ctx.lib.dvt_version().decode("ascii", "replace"))
 

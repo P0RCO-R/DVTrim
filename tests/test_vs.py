@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real VapourSynth acceptance test for the DVTrim 1.1.0 Python wrapper.
+"""Real VapourSynth acceptance test for the DVTrim 1.2.0 Python wrapper.
 
 Usage::
 
@@ -36,7 +36,14 @@ sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 SIBLING_ASSETS = ROOT.parent / "dee_renderer_cm29" / "assets"
+REPO_RPU_DIR = ROOT / "tests" / "native" / "data" / "rpu"
+# Official dee_dv_renderer output for colorpatches.yuv + rpu_l2_neutral.bin
+# (10-bit YUV420P, 1920x1080).  This applies to the DEE engine only.
 OFFICIAL_COLORPATCHES_NEUTRAL_MD5 = "17833e085b47bfb2c5329f8ebd06c5a4"
+# DVTrim 1.2.0 cm_offline output for the same input (10-bit YUV420P).  This is
+# a DVTrim regression value, NOT an official reference: the YUV420 path is
+# DVTrim's own output convention.
+OFFLINE_COLORPATCHES_NEUTRAL_MD5 = "7b1d3e2b4b708c70c562c3716d582313"
 
 try:
     import vapoursynth as vs
@@ -169,7 +176,7 @@ def test_import_without_numpy(ctx):
     ) % (str(ctx.module_dir), str(ctx.assets / "rpu_l2_neutral.bin"))
     r = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True)
     check(r.returncode == 0, "no-numpy subprocess failed: %s" % (r.stderr or r.stdout))
-    check("OK 1.1.0" in r.stdout, "unexpected subprocess output: %r" % r.stdout)
+    check("OK 1.2.0" in r.stdout, "unexpected subprocess output: %r" % r.stdout)
     return ["wrapper imported and rendered with numpy blocked"]
 
 
@@ -240,6 +247,13 @@ def test_input_validation(ctx):
         raise AssertionError("accepted legacy l2_path argument")
     except TypeError:
         pass
+    # Only the two documented engine names are accepted.
+    for bad_engine in ("offline", "DEE", "", None, 0):
+        try:
+            D.DVTrim(good, rpu, engine=bad_engine)
+            raise AssertionError("accepted engine %r" % (bad_engine,))
+        except ValueError as exc:
+            check("engine" in str(exc), "engine error unclear: %s" % exc)
     # Odd/too-small dimensions: VS may itself refuse to build such clips.
     for w, h in ((3, 2), (2, 3), (1, 1)):
         try:
@@ -273,30 +287,60 @@ def test_pathlike_rpu(ctx):
     return ["str, Path, custom PathLike and bytes accepted"]
 
 
-def test_colorpatches_digest(ctx):
-    D = ctx.module
-    W, H = 1920, 1080
-    y, u, v = ctx.colorpatches
-    src = make_src_clip(W, H, lambda n: (y, u, v), 1)
-    out = D.DVTrim(src, ctx.assets / "rpu_l2_neutral.bin")
-    check(out.format.id == vs.YUV420P16, "output format %s" % out.format.name)
-    check(out.width == W and out.height == H, "output dimensions changed")
-    frame = out.get_frame(0)
+def _low6_zero(frame):
+    """Check every output sample has its low six bits clear (no dithering)."""
     for plane in range(3):
-        w = W if plane == 0 else W // 2
-        h = H if plane == 0 else H // 2
+        w = frame.width if plane == 0 else frame.width // 2
+        h = frame.height if plane == 0 else frame.height // 2
         stride = frame.get_stride(plane)
         ptr = frame.get_read_ptr(plane).value
         buf = (ctypes.c_uint16 * (stride // 2 * h)).from_address(ptr)
         for r in range(h):
-            for c in range(w):
-                check(buf[r * (stride // 2) + c] & 0x3F == 0,
-                      "low 6 bits nonzero at plane %d row %d col %d" % (plane, r, c))
+            base = r * (stride // 2)
+            if any(buf[base + c] & 0x3F for c in range(w)):
+                return False
+    return True
+
+
+def _colorpatches_frame(ctx, engine):
+    D = ctx.module
+    W, H = 1920, 1080
+    y, u, v = ctx.colorpatches
+    src = make_src_clip(W, H, lambda n: (y, u, v), 1)
+    out = D.DVTrim(src, ctx.assets / "rpu_l2_neutral.bin", engine=engine)
+    check(out.format.id == vs.YUV420P16, "output format %s" % out.format.name)
+    check(out.width == W and out.height == H, "output dimensions changed")
+    frame = out.get_frame(0)
+    check(_low6_zero(frame), "low 6 bits nonzero in the %s colorpatches output" % engine)
+    return frame
+
+
+def test_dee_official_colorpatches_md5(ctx):
+    """The official dee_dv_renderer MD5 still applies to the legacy DEE engine."""
+    frame = _colorpatches_frame(ctx, "dee")
     digest = md5_from_frame(frame)
     check(digest == OFFICIAL_COLORPATCHES_NEUTRAL_MD5,
-          "neutral colorpatches MD5 %s != official %s" %
+          "DEE neutral colorpatches MD5 %s != official %s" %
           (digest, OFFICIAL_COLORPATCHES_NEUTRAL_MD5))
-    return ["colorpatches_neutral md5=%s (matches official)" % digest]
+    return ["DEE colorpatches_neutral md5=%s (matches official)" % digest]
+
+
+def test_offline_colorpatches_digest(ctx):
+    """Default cm_offline: deterministic DVTrim regression value, not official."""
+    f1 = _colorpatches_frame(ctx, "cm_offline")
+    f2 = _colorpatches_frame(ctx, "cm_offline")
+    d1 = md5_from_frame(f1)
+    d2 = md5_from_frame(f2)
+    check(d1 == d2, "offline colorpatches output is not deterministic")
+    check(d1 == OFFLINE_COLORPATCHES_NEUTRAL_MD5,
+          "offline neutral colorpatches MD5 %s != recorded %s (DVTrim convention, not official)" %
+          (d1, OFFLINE_COLORPATCHES_NEUTRAL_MD5))
+    dee = _colorpatches_frame(ctx, "dee")
+    check(md5_from_frame(dee) == OFFICIAL_COLORPATCHES_NEUTRAL_MD5,
+          "DEE official MD5 changed while checking the offline digest")
+    check(d1 != OFFICIAL_COLORPATCHES_NEUTRAL_MD5,
+          "offline and DEE outputs are identical (engine selection did not take effect)")
+    return ["offline colorpatches md5=%s (DVTrim regression, not official)" % d1]
 
 
 def test_properties(ctx):
@@ -531,8 +575,10 @@ def test_concurrency_and_isolation(ctx):
                 expected[(name, n, pi)] = tuple(_tight_bytes(frame, p) for p in range(3))
     check(expected[("neutral", 0, 0)] != expected[("l2", 0, 0)],
           "neutral and l2 outputs identical")
-    check(expected[("neutral", 0, 0)] != expected[("p3", 0, 0)],
-          "neutral and p3 outputs identical")
+    # The cm_offline engine uses fixed BT.2020/Dolby matrices and ignores the
+    # RPU rgb_to_lms; rpu_p3.bin differs from rpu_l2_neutral.bin only there.
+    check(expected[("neutral", 0, 0)] == expected[("p3", 0, 0)],
+          "offline: P3-primaries RPU changed the output (rgb_to_lms should be ignored)")
     check(expected[("neutral", 0, 0)] != expected[("extra_l1", 0, 0)],
           "neutral and extra_l1 outputs identical")
     for pi in range(1, len(patterns)):
@@ -587,7 +633,7 @@ def test_lifecycle_and_version(ctx):
     rpu = ctx.assets / "rpu_l2_neutral.bin"
     lib = D._load_library()
     version = lib.dvt_version()
-    check(version == b"1.1.0", "dvt_version=%r" % (version,))
+    check(version == b"1.2.0", "dvt_version=%r" % (version,))
     # Repeated create/release and independent clip destruction.
     src = make_src_clip(16, 12, lambda n: ([[1] * 16] * 12, [[2] * 8] * 6,
                                            [[3] * 8] * 6), 1)
@@ -617,19 +663,89 @@ def test_lifecycle_and_version(ctx):
     finally:
         D.EXPECTED_VERSION = saved_version
         D._lib = saved_lib
-    return ["version 1.1.0 checked; 32 create/release cycles; independent clip lifetime"]
+    return ["version 1.2.0 checked; 32 create/release cycles; independent clip lifetime"]
+
+
+def test_engine_selection_and_warnings(ctx):
+    """Default cm_offline vs legacy DEE, and aggregate metadata warnings."""
+    D = ctx.module
+    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    src = ctx.src16
+    off = D.DVTrim(src, rpu)
+    off2 = D.DVTrim(src, rpu, engine="cm_offline")
+    dee = D.DVTrim(src, rpu, engine="dee")
+    fo, fo2, fd = off.get_frame(0), off2.get_frame(0), dee.get_frame(0)
+    check(all(_tight_bytes(fo, p) == _tight_bytes(fo2, p) for p in range(3)),
+          "default and engine='cm_offline' outputs differ")
+    check(not all(_tight_bytes(fo, p) == _tight_bytes(fd, p) for p in range(3)),
+          "default cm_offline output equals engine='dee' output")
+    del off, off2, dee, fo, fo2, fd
+
+    def frame_data(n):
+        return ([[(n * 7 + r * 3 + c) % 4096 for c in range(16)] for r in range(12)],
+                [[(n * 11 + r * 5 + c) % 4096 for c in range(8)] for r in range(6)],
+                [[(n * 13 + r * 7 + c) % 4096 for c in range(8)] for r in range(6)])
+
+    # The 1.1.0 DEE metadata policy is kept: only L2 target 2081 is accepted,
+    # so these repository RPUs raise for DEE but work for cm_offline.
+    cases = (
+        ("rv_l2_t42_l8_t1.rpu", 1, 1, "unknown target_max_pq=2112"),
+        ("rv_l8_order_t49_t28_t1.rpu", 1, 2, "L8 TID1"),
+        ("rv_shot2_l8_t28.rpu", 2, 2, "L8 TID28"),
+    )
+    for name, frames, nwarn, needle in cases:
+        path = REPO_RPU_DIR / name
+        clip = make_src_clip(16, 12, frame_data, frames)
+        try:
+            D.DVTrim(clip, path, engine="dee")
+            raise AssertionError("DEE accepted %s (expected no-2081 error)" % name)
+        except RuntimeError as exc:
+            check("no effective L2 block with target_max_pq 2081" in str(exc),
+                  "DEE %s error unclear: %s" % (name, exc))
+        with warnings.catch_warnings(record=True) as rec:
+            warnings.simplefilter("always")
+            node = D.DVTrim(clip, path)
+            check(len(rec) == nwarn, "%s: %d warnings, expected %d: %s" %
+                  (name, len(rec), nwarn, [str(w.message) for w in rec]))
+            check(all(issubclass(w.category, UserWarning) for w in rec),
+                  "%s: warnings are not UserWarning" % name)
+            messages = " | ".join(str(w.message) for w in rec)
+            check(needle in messages, "%s: warning text lacks %r: %s" % (name, needle, messages))
+            check(all(str(w.message).startswith("DVTrim: ") for w in rec),
+                  "%s: warning text lacks the DVTrim prefix: %s" % (name, messages))
+        node.get_frame(0)
+        del node, rec
+
+    # Turning a metadata warning into an exception must not corrupt the ABI or
+    # poison later graph construction.
+    clip = make_src_clip(16, 12, frame_data, 1)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        try:
+            D.DVTrim(clip, REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu")
+            raise AssertionError("expected the metadata warning as an error")
+        except UserWarning:
+            pass
+    with warnings.catch_warnings(record=True) as rec:
+        warnings.simplefilter("always")
+        node = D.DVTrim(clip, REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu")
+    check(len(rec) == 1, "warning count after a warning-as-error call: %d" % len(rec))
+    check(node.get_frame(0).format.id == vs.YUV420P16, "render after warning-as-error failed")
+    return ["default == cm_offline != DEE; DEE rejects non-2081 RPUs; aggregate warnings via warnings.warn"]
 
 
 TESTS = [
     ("import_without_numpy", test_import_without_numpy),
     ("input_validation", test_input_validation),
     ("pathlike_rpu", test_pathlike_rpu),
-    ("official_colorpatches_md5", test_colorpatches_digest),
+    ("dee_official_colorpatches_md5", test_dee_official_colorpatches_md5),
+    ("offline_colorpatches_digest", test_offline_colorpatches_digest),
     ("properties", test_properties),
     ("short_rpu_warning_once", test_short_rpu_warning),
     ("per_frame_errors", test_per_frame_errors),
     ("sizes_strides_low6", test_sizes_strides_low6),
     ("concurrency_and_isolation", test_concurrency_and_isolation),
+    ("engine_selection_and_warnings", test_engine_selection_and_warnings),
     ("lifecycle_and_version", test_lifecycle_and_version),
 ]
 
@@ -639,7 +755,7 @@ class Ctx:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DVTrim 1.1.0 real VapourSynth wrapper test")
+    ap = argparse.ArgumentParser(description="DVTrim 1.2.0 real VapourSynth wrapper test")
     ap.add_argument("--lib", default=os.environ.get("DVTRIM_LIB"),
                     help="path to the libdvtrim.so built from this repo (required)")
     ap.add_argument("--assets", default=os.environ.get("DVTRIM_ASSETS") or str(SIBLING_ASSETS),

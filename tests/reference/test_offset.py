@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Self-contained regression tests for CM 2.9 L2 trim_offset handling.
 
+DEE/1.1.0 legacy test: exercises the DEE reference implementation; the default
+DVTrim 1.2.0 engine is cm_offline.
+
+
 Run with::
 
     python3 -B tests/reference/test_offset.py

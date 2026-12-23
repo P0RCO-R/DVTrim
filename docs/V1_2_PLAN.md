@@ -242,7 +242,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 11. P1 设计（P1-A，2026-12-23，独立复核完成；用户决策已确认，部分待修订）
 
-设计报告：[P1_design.md](P1_design.md)；材料 `experiments/v1_2/p1_design/`。核心设计：
+设计报告：[P1_design.md](v1_2/P1_design.md)；材料 `experiments/v1_2/p1_design/`。核心设计：
 
 - **并行 cm_offline 路径**：新增 `cm_offline_*` 模块；`dvt_create` 默认 cm_offline，`dvt_create_ex(engine=1)` 保留 1.1.0 DEE；旧 `cm29_rpu`/`cm29_tables`/四张固定 LUT/`select_trims` 不动。
 - **RPU 是逐帧的**：libdovi/RPU 没有 shot/frame 作用域；shot 级元数据由编码器铺到每帧，frame 级同 TID 通过替换覆盖。DVTrim 按该帧 RPU 块列表选择。
@@ -266,7 +266,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 7. CM29Params C++ 求解器：与 Python 参考网格对照；c3 条件数 260–1120；实现时验证。
 8. 构建模式：`DVTRIM_CORE_TESTS_ONLY` 下 offline 数据/测试的处理在 P1-B 实现时确定。
 
-**P1-A 独立复核（2026-12-23，`p1-design-review`）**：10 条关键事实性声明全部 **confirmed**；详见 [P1_design_review.md](P1_design_review.md)。需修正/补充：
+**P1-A 独立复核（2026-12-23，`p1-design-review`）**：10 条关键事实性声明全部 **confirmed**；详见 [P1_design_review.md](v1_2/P1_design_review.md)。需修正/补充：
 1. 65³ LUT：`0x11c44a0` 是**含 31 字节头的块起点**；payload 在 `0x11c44bf`，1,647,750 B 的 sha256 `c0ecf235…` 才匹配。
 2. 参考 XML 重建必须把 **shot/frame 扁平化到同一作用域** 并保留 RPU 顺序；原始 XML 对 shot+frame 混合 TID 会与 DVTrim 不一致（如 shot T28 + frame T1：原始 XML→0.4，RPU 顺序→0.2）。验收不能用原始 XML。
 3. 官方对非 `{1,28,49}` target 并不视为“不可用”：L2 T42/T37/T16、L8 TID16/27/37/42/48 都会被使用；L2 近似“较小 target 优先”，T16 组合可能插值（`[尚未确认]`）；任何 L2（含未知 target）都禁用 L8。用户决策 ② 的“未知→中性”是**有意偏差**；L8 白名单 `{1,28,49}` 会误伤标准 TID27/48。建议 L8 至少纳入标准 TID27/48（或首块 TID 一律使用）；L2 对任何非 `{1,28,49}` target 发 warning（不仅无已知 TID 时）。
@@ -286,7 +286,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 12. P0-5 输出阶段与 L5 审计（2026-12-23，另一会话 spec-only）
 
-报告：[P0_5_output_L5.md](P0_5_output_L5.md)；材料 `experiments/v1_2/p0_5/`；只读审计，未改生产源码。
+报告：[P0_5_output_L5.md](v1_2/P0_5_output_L5.md)；材料 `experiments/v1_2/p0_5/`；只读审计，未改生产源码。
 
 关键事实：
 - 1.1.0 的 RGB→YUV 矩阵/量化/4:2:0 下采样嵌在 `color_row` + `render_frame` 中，无独立 output-stage 函数；新路径应从 step 12 开始，不能整行复用旧 `color_row`（会重复 BT.1886）。
@@ -305,7 +305,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 13. P1-B1 C++ 标量核心原型（2026-12-23，已完成）
 
-报告：[P1_core_prototype.md](P1_core_prototype.md)；材料 `experiments/v1_2/p1_core/`；未改生产源码。
+报告：[P1_core_prototype.md](v1_2/P1_core_prototype.md)；材料 `experiments/v1_2/p1_core/`；未改生产源码。
 
 结果：
 - CM29Params：17/17 XML 逐位一致；Python JSON 网格 1018 case 中 1004/1018 逐位一致（14 个 target==source 恒等映射仅 c1/c3 ~1e-19/~1e-15 double 求解噪声，base curve 差 ≤1.8e-15，1080 行 ramp 0 LSB）；P0-2 GDB 10 case 与 Python 一致（继承 Python 对 GDB 1–21 ULP 残差，非移植引入）。
@@ -325,7 +325,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 14. P1-B2a Bridge v2 原型（2026-12-23，已完成，待集成）
 
-报告：[P1_bridge_v2.md](P1_bridge_v2.md)；材料 `experiments/v1_2/p1_bridge_v2/`；未改正式源码。
+报告：[P1_bridge_v2.md](v1_2/P1_bridge_v2.md)；材料 `experiments/v1_2/p1_bridge_v2/`；未改正式源码。
 
 - `DvtRpuInfoV2` 444 B；`DvtL2BlockV2` 20 B×8；`DvtL8BlockV2` 36 B×5；上限 **L2=8/L8=5**（与 libdovi validate 一致）；旧 `DvtRpuInfo` 96 B / `dvt_rpu_parse_nal` 未改（前 184 行逐字节一致）。
 - v29 全量 L2、v40 全量 L8，**保持位流顺序不排序**；`has_v29/v40`、`l1_count/l5_count`、DM ids/scene、counts/overflow；`has_dm==0` → default。
@@ -336,7 +336,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 15. P1-B2b 离线时间线 + 选择层 + warning（2026-12-23，已完成）
 
-报告：[P1_b2b_meta.md](P1_b2b_meta.md)；材料 `experiments/v1_2/p1_b2b_meta/`；未改正式源码。
+报告：[P1_b2b_meta.md](v1_2/P1_b2b_meta.md)；材料 `experiments/v1_2/p1_b2b_meta/`；未改正式源码。
 
 - **时间线**：短 RPU 补齐（复制最后有效帧完整元数据 + 一次 `SHORT_RPU`）、长 RPU 尾部忽略、no-DM 继承、compressed DM（base 继承，扩展本帧）、缺 L1/首帧无 DM 报错；1.1.0 的重复 2081/无 2081 报错按决策 C 取消。
 - **选择**：任何 L2 禁用 L8；L2 只认 {2081,2851,3079}，TID1>TID28>TID49、同 TID 取最后；**任何非白名单 L2 target 都发 `L2_UNKNOWN_TARGET`**；无已知 L2 → neutral；无 L2 → L8 首块 TID 锁定（任意 TID 一律使用）、同 TID 取最后；无 L2/L8 → neutral。
@@ -355,7 +355,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 16. P0-6 RPU→cm_offline 参考 XML 重建（2026-12-23，另一会话，已完成）
 
-报告：[P0_6_refxml.md](P0_6_refxml.md)；材料 `experiments/v1_2/p0_6/`；未改生产源码。
+报告：[P0_6_refxml.md](v1_2/P0_6_refxml.md)；材料 `experiments/v1_2/p0_6/`；未改生产源码。
 
 - **重建规则**：每帧一个 `<Shot>`（无 `<Frame>`）扁平化 shot/frame；L2/L8 按 RPU 位流顺序写出（不排序、不合并）；L1=`%.12g` 的 `code/4095`（float32 等价）；L2/L8 trim 用 cm_offline 参数化反解（gain=S+O、lift=2O/(S+2+O)、gamma=2(2/(P+2)-1)、chroma/sat/ms=(code-2048)/2048）；mastering nits=PQ_EOTF(source code/4095)；L2 target→TID `{2081→1,2851→28,3079→49}`（多对一；非标准 target 仅 research TID 并排除）；含 L8 → v5.1.0+L254 2 2，仅 L1/L2 → v2.0.5；L8 extras 四子节点必写（缺省 2048/128）。
 - **验证**：69/69 cm_offline 运行成功、69/69 RPU↔XML roundtrip；31 个 acceptance-eligible case 与 Python 参考 0 LSB；**29 个可作 1.2.0 RGB16 0-LSB 夹具候选**（16 id_accept、5 flatten_accept、3 rpu_order_accept、5 extras）；2 个 dedup DOC-ONLY；**26 个 unknown_target 排除**（L2 1787/2112/3388 或 L8 TID 16/27/37/42/48）。
@@ -366,7 +366,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 17. P1-B3a 生产集成（2026-12-23，已完成并合入）
 
-报告：[P1_b3a_integration.md](P1_b3a_integration.md)；材料 `experiments/v1_2/p1_b3a/`。
+报告：[P1_b3a_integration.md](v1_2/P1_b3a_integration.md)；材料 `experiments/v1_2/p1_b3a/`。
 
 - **生产代码**：`rpu_bridge/src/lib.rs` 追加 v2；`src/cm_offline_{constants,data,params,lut,kernels,meta,rpu,frame,clip,warning}`；`src/cm29_api.{h,cpp}`（`dvt_create` 默认 cm_offline、`dvt_create_ex` engine/warning、`dvt_render` 分发、`dvt_version` 1.2.0）；`cm29_exports.map`；`DVTrim.py` 1.2.0（`engine="cm_offline"|"dee"`、事件 warning）；`CMakeLists.txt` 1.2.0；`NOTICE.md`/`CHANGELOG.md`/`README*`；`cm29_data/offline_lut4.u16`（1,647,750 B）、`offline_pq.bin`（11,604 B）、`offline_mats.bin`（108 B）；`scripts/gen_cm_offline_data.py`。
 - **YUV 输入**：1.1.0 整数上采样 + RPU ycc 矩阵 + `(R-0)*f32(1/65535)` + clamp [0,1.5] + `trunc(R*65535+0.5)` → RGB16（DVTrim 输入约定）。
@@ -380,7 +380,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 ## 18. P1-B3b offline AVX2（2026-12-23，已完成并合入）
 
-报告：[P1_b3b_avx2.md](P1_b3b_avx2.md)；材料 `experiments/v1_2/p1_b3b/`。
+报告：[P1_b3b_avx2.md](v1_2/P1_b3b_avx2.md)；材料 `experiments/v1_2/p1_b3b/`。
 
 - **AVX2 覆盖**：kernel A、kernel B、65³ LUT 采样（gather，R/G 与 B 的 FMA 顺序）、YUV→RGB16 行、RGB16→YUV 行、融合 core row；8 像素/迭代 + 标量尾；无近似指令。
 - **保持标量**：L5 行分段、1.1.0 整数色度上/下采样、`<<6`。
@@ -391,3 +391,13 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - **编译选项**：`cm_offline_avx2.cpp` 用 `-mavx2 -mfma -mf16c -mno-avx512f -fno-fast-math -ffp-contract=off`；**标量 offline TU 增加 `-mfma`**（`std::fma` → `vfmadd`，单舍入，符合“统一硬件 FMA”决策；全部黄金仍 0 LSB）。
 - **测试钩子**：`DVTRIM_OFFLINE_TEST_HOOKS` 分支计数器仅在 `test_offline_avx2` 编译；生产库无计数器。
 - **风险**：无 CPUID 运行时回退（库按 `-mavx2` 构建，与 1.1.0 一致）；MSVC 配置已改但未在本机验证；性能受负载影响 ±10%。
+
+
+## 19. P1-B3c 文档/打包/CI/Python 集成测试与收尾验证（2026-12-23，完成）
+
+- **文档**：`docs/ALGORITHM.md`、`docs/BUILD.md` 更新为 1.2.0；新增 `docs/V1_2_ISSUES.md`（有意偏差、非声明、平台/数据/测试状态）；`README.md`/`README.zh-CN.md`/`CHANGELOG.md` 与最终决策核对；本节记录收尾状态。
+- **打包/CI**：`scripts/package.py` 升到 1.2.0（offline 源码/数据、`tests/native/data/` golden、`docs/V1_2_*` 与 `docs/v1_2/*.md`；二进制白名单同步）；`.github/workflows/ci.yml` 检查 offline 生产 TU、`cm_offline_data.cpp` 摘要、完整 12 项 / Linux core-only 9 项 CTest、源码包内容与 `py_compile`；`build-linux.sh`/`build-msvc.bat`/`build-mingw.bat`/`Makefile` 仅更新版本注释。
+- **Python 集成测试**：`tests/native/test_api.py`、`tests/test_vs.py` 更新为 1.2.0（默认 cm_offline；DEE legacy 经 `engine="dee"` 保留官方 `colorpatches` MD5；新增 `dvt_create_ex` 引擎/警告模式、短 RPU 事件、offline 确定性/回归检查）；`test_fixed.py`/`test_color.py`/`tests/reference/*` 保留为 DEE 参考测试。
+- **验收状态**：实现完成；全新完整构建 12/12、core-only 9/9、官方 `scripts/build-linux.sh`、P0-6 43 case × 2 内核 0 LSB、源码包 `--inspect`、`test_api.py`/`test_vs.py`/`test_fixed.py` 均已运行。逐项命令、结果与风险见 [P1_b3c_finalize.md](v1_2/P1_b3c_finalize.md)（`experiments/v1_2/p1_b3c/`）。
+- **lead 复核（2026-12-23 22:50）**：全新构建 CTest 12/12；`test_api.py` 13/0；`test_vs.py` 12/0；`test_fixed.py` 11 OK；源码包 133 文件/1,677,514 B `--inspect` OK；RGB16 43 case × 2 内核 0 LSB；CI YAML 可解析。
+- **已知限制/未完成**：见 `docs/V1_2_ISSUES.md`；Windows 构建与 GitHub Actions 未在本机实机运行；65³ LUT/PQ 数据分发需项目所有者最终确认。

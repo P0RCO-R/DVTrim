@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Acceptance test: native CM 2.9 scalar colour kernel vs Python reference.
 
+DEE/1.1.0 legacy: compares the DEE colour kernel with the 1.1.0 Python
+reference.  The default DVTrim 1.2.0 engine is cm_offline.
+
+
 Run with::
 
     python3 -B tests/native/test_color.py [FIXED_DATA_OBJECT] [--kobj KOBJ]

@@ -168,6 +168,11 @@ def _default_kobj_path():
         cand = base / "dee_renderer_cm29" / "assets" / "kobj_baseline.bin"
         if cand.is_file():
             return cand
+        # Some workspaces keep the research tree under a sibling DVTrim/
+        # directory next to the repository; accept that layout as well.
+        cand = base / "DVTrim" / "dee_renderer_cm29" / "assets" / "kobj_baseline.bin"
+        if cand.is_file():
+            return cand
     # Keep a stable relative path for error messages when no asset is present.
     for base in (_HERE.parents):
         cand = base / "dee_renderer_cm29" / "assets" / "kobj_baseline.bin"

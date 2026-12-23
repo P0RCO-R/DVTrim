@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""DVTrim 1.1.0 packaging tool (Python standard library only).
+"""DVTrim 1.2.0 packaging tool (Python standard library only).
 
 Default action: create the distributable source archive
-``DVTrim-<version>-source.zip`` from an exact whitelist of the 1.1.0 sources,
-Rust lockfile, tests, the 1.1 Python reference module and documentation. The
-whitelist never includes binary data, generated files, the old 1.0 code,
-film/media files, caches or paths outside the archive.
+``DVTrim-<version>-source.zip`` from an exact whitelist of the 1.2.0 sources
+(cm_offline and DEE), the bundled fixed/offline data, the Rust lockfile,
+tests, the DEE Python reference module and documentation.  The only binary
+files allowed are the bundled data under ``cm29_data/`` and the small test
+golden/RPU files under ``tests/native/data/``.  The whitelist never includes
+generated files, the old 1.0 code, film/media files, caches or paths outside
+the archive.
 
 Platform archives (``linux-x86_64`` / ``windows-x64``) contain only
 ``DVTrim.py``, the freshly built native library, the documentation set and
@@ -42,6 +45,7 @@ DOC_FILES = (
     'CHANGELOG.md',
     'docs/ALGORITHM.md',
     'docs/BUILD.md',
+    'docs/V1_2_ISSUES.md',
 )
 SOURCE_DOCS = DOC_FILES + (
     'docs/V1_1_DECISIONS.md',
@@ -49,12 +53,14 @@ SOURCE_DOCS = DOC_FILES + (
     'docs/V1_1_SPECIFICATION.md',
     'docs/V1_1_TASKS.md',
     'docs/V1_1_VALIDATION.md',
+    'docs/V1_2_PLAN.md',
 )
-# Exact source whitelist: 1.1.0 CMake code, build/package scripts, the new
-# table generator, the locked Rust bridge, the tests and the current 1.1
-# Python reference module tests/reference/dee_renderer_cm29.py.  Everything
-# else in the working tree (old 1.0 sources, dv_cm29.py, dv_cm29_data,
-# build/, dist/, .github/, caches, media) is excluded.
+# Exact source whitelist: 1.2.0 CMake code for both engines (cm29_* and
+# cm_offline_*), build/package scripts, the table/offline-data generators, the
+# locked Rust bridge, the tests and the DEE Python reference module
+# tests/reference/dee_renderer_cm29.py.  Everything else in the working tree
+# (old 1.0 sources, dv_cm29.py, dv_cm29_data, build/, dist/, .github/, caches,
+# media) is excluded.
 SOURCE_FILES = (
     'CMakeLists.txt',
     'Makefile',
@@ -64,6 +70,7 @@ SOURCE_FILES = (
     'scripts/build-msvc.bat',
     'scripts/build-mingw.bat',
     'scripts/gen_cm29_fixed.py',
+    'scripts/gen_cm_offline_data.py',
     'scripts/package.py',
     'src/cm29_api.cpp',
     'src/cm29_api.h',
@@ -82,15 +89,39 @@ SOURCE_FILES = (
     'src/cm29_tables.cpp',
     'src/cm29_tables.hpp',
     'src/cm29_types.hpp',
+    'src/cm_offline_avx2.cpp',
+    'src/cm_offline_avx2.hpp',
+    'src/cm_offline_clip.cpp',
+    'src/cm_offline_clip.hpp',
+    'src/cm_offline_constants.hpp',
+    'src/cm_offline_data.hpp',
+    'src/cm_offline_frame.cpp',
+    'src/cm_offline_frame.hpp',
+    'src/cm_offline_kernels.cpp',
+    'src/cm_offline_kernels.hpp',
+    'src/cm_offline_lut.cpp',
+    'src/cm_offline_lut.hpp',
+    'src/cm_offline_meta.cpp',
+    'src/cm_offline_meta.hpp',
+    'src/cm_offline_params.cpp',
+    'src/cm_offline_params.hpp',
+    'src/cm_offline_rpu.cpp',
+    'src/cm_offline_rpu.hpp',
+    'src/cm_offline_warning.hpp',
     'cm29_data/t_pq_in.bin',
     'cm29_data/t_oetf.bin',
     'cm29_data/t_pq_out.bin',
     'cm29_data/t_bt1886.bin',
+    'cm29_data/offline_lut4.u16',
+    'cm29_data/offline_pq.bin',
+    'cm29_data/offline_mats.bin',
     'rpu_bridge/Cargo.toml',
     'rpu_bridge/Cargo.lock',
     'rpu_bridge/src/lib.rs',
     'tests/test_vs.py',
     'tests/native/render_probe.cpp',
+    'tests/native/render_rgb16_cli.cpp',
+    'tests/native/offline_json_helpers.hpp',
     'tests/native/test_api.py',
     'tests/native/test_avx2.cpp',
     'tests/native/test_cache.cpp',
@@ -98,6 +129,13 @@ SOURCE_FILES = (
     'tests/native/test_color.py',
     'tests/native/test_fixed.py',
     'tests/native/test_frame.cpp',
+    'tests/native/test_offline_api.cpp',
+    'tests/native/test_offline_avx2.cpp',
+    'tests/native/test_offline_core.cpp',
+    'tests/native/test_offline_frame.cpp',
+    'tests/native/test_offline_meta.cpp',
+    'tests/native/test_offline_params.cpp',
+    'tests/native/test_offline_rpu.cpp',
     'tests/native/test_rpu.cpp',
     'tests/native/test_tables.cpp',
     'tests/reference/dee_renderer_cm29.py',
@@ -105,6 +143,40 @@ SOURCE_FILES = (
     'tests/reference/test_native12.py',
     'tests/reference/test_offset.py',
     'tests/reference/test_reference_cm29.py',
+)
+
+# Small native-test golden/RPU files (P1-B3a).  They are needed by the CTest
+# binaries in tests/native/ and are the only files allowed below
+# tests/native/data/.  SHA256SUMS lists every one of them.
+TEST_DATA_FILES = (
+    'tests/native/data/README.md',
+    'tests/native/data/SHA256SUMS',
+    'tests/native/data/offline_core_cases.h',
+    'tests/native/data/offline_core_newcases_lift_gamma_in.bin',
+    'tests/native/data/offline_core_newcases_lift_gamma_out.bin',
+    'tests/native/data/offline_core_pat_field6_in.bin',
+    'tests/native/data/offline_core_pat_field6_out.bin',
+    'tests/native/data/offline_core_ramp_neutral_in.bin',
+    'tests/native/data/offline_core_ramp_neutral_out.bin',
+    'tests/native/data/offline_core_review_lift_in.bin',
+    'tests/native/data/offline_core_review_lift_out.bin',
+    'tests/native/data/offline_core_sat_field6_in.bin',
+    'tests/native/data/offline_core_sat_field6_out.bin',
+    'tests/native/data/offline_frame_golden.h',
+    'tests/native/data/offline_frame_l5_16x8_in.bin',
+    'tests/native/data/offline_frame_l5_16x8_out.bin',
+    'tests/native/data/offline_frame_l5_r07_12x8_in.bin',
+    'tests/native/data/offline_frame_l5_r07_12x8_out.bin',
+    'tests/native/data/offline_frame_r07_10x6_in.bin',
+    'tests/native/data/offline_frame_r07_10x6_out.bin',
+    'tests/native/data/offline_frame_small_neutral_16x8_in.bin',
+    'tests/native/data/offline_frame_small_neutral_16x8_out.bin',
+    'tests/native/data/offline_params_golden.h',
+    'tests/native/data/offline_rpu_golden.h',
+    'tests/native/data/rpu/rv_l2_allfields.rpu',
+    'tests/native/data/rpu/rv_l2_t42_l8_t1.rpu',
+    'tests/native/data/rpu/rv_l8_order_t49_t28_t1.rpu',
+    'tests/native/data/rpu/rv_shot2_l8_t28.rpu',
 )
 
 NATIVE_BINARIES = {'linux': 'libdvtrim.so', 'windows': 'dvtrim.dll'}
@@ -123,17 +195,25 @@ FORBIDDEN_NAMES = {
 FORBIDDEN_SUFFIXES = (
     '.pyc', '.pyo', '.pdb', '.lib', '.exp', '.obj', '.o', '.ilk', '.a',
     '.so', '.dll', '.dylib', '.pyd', '.exe', '.bin', '.yuv', '.mkv', '.hevc',
-    '.264', '.lwi', '.ffindex', '.vpy', '.zip', '.tmp',
+    '.264', '.lwi', '.ffindex', '.vpy', '.zip', '.tmp', '.u16', '.rpu',
 )
-# The four fixed CM 2.9 tables are the only binary files allowed in the source
-# package.  They are distributed under the project owner's LUT distribution
-# rights (see NOTICE.md); every other .bin stays local.
+# The four fixed CM 2.9 tables plus the offline LUT/PQ/matrix data are the
+# bundled binary data files; they are distributed under the project owner's
+# LUT distribution rights (see NOTICE.md).  The only other binary files
+# allowed are the small CTest golden/RPU files under tests/native/data/.
+# Every other .bin/.u16/.rpu stays local.
 FIXED_DATA_FILES = {
     'cm29_data/t_pq_in.bin',
     'cm29_data/t_oetf.bin',
     'cm29_data/t_pq_out.bin',
     'cm29_data/t_bt1886.bin',
 }
+OFFLINE_DATA_FILES = {
+    'cm29_data/offline_lut4.u16',
+    'cm29_data/offline_pq.bin',
+    'cm29_data/offline_mats.bin',
+}
+ALLOWED_DATA_FILES = FIXED_DATA_FILES | OFFLINE_DATA_FILES | set(TEST_DATA_FILES)
 
 
 class PackagingError(Exception):
@@ -186,12 +266,12 @@ def _check_rel(rel, native_name=None):
     lower = name.lower()
     if name in FORBIDDEN_NAMES:
         raise PackagingError('old 1.0 or generated file is forbidden: %s' % rel)
-    is_fixed_data = rel in FIXED_DATA_FILES
-    if lower.endswith('.bin') and not is_fixed_data:
+    is_allowed_data = rel in ALLOWED_DATA_FILES
+    if lower.endswith('.bin') and not is_allowed_data:
         raise PackagingError('binary data file is forbidden: %s' % rel)
     if native_name is not None and rel == native_name:
         return
-    if lower.endswith(FORBIDDEN_SUFFIXES) and not is_fixed_data:
+    if lower.endswith(FORBIDDEN_SUFFIXES) and not is_allowed_data:
         raise PackagingError('binary, build or media file is forbidden: %s' % rel)
 
 
@@ -203,7 +283,22 @@ def _read(rel):
 
 
 def _source_expected_files():
-    return set(SOURCE_FILES) | set(SOURCE_DOCS) | set(RUNTIME_FILES)
+    return (set(SOURCE_FILES) | set(SOURCE_DOCS) | set(RUNTIME_FILES)
+            | set(TEST_DATA_FILES) | set(_v12_docs()))
+
+
+def _v12_docs():
+    """docs/v1_2/*.md (reports and design notes), never docs/v1_2/experiments."""
+    directory = ROOT / 'docs' / 'v1_2'
+    docs = []
+    if directory.is_dir():
+        for path in sorted(directory.glob('*.md')):
+            if path.is_symlink() or not path.is_file():
+                raise PackagingError('docs/v1_2 entry is not a regular file: %s' % path)
+            docs.append('docs/v1_2/' + path.name)
+    if not docs:
+        raise PackagingError('docs/v1_2 has no Markdown reports to package')
+    return tuple(docs)
 
 
 def _zip_date_time():
@@ -434,7 +529,7 @@ def write_checksums(out_dir):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='DVTrim 1.1.0 source/platform packaging (local only)')
+    parser = argparse.ArgumentParser(description='DVTrim 1.2.0 source/platform packaging (local only)')
     parser.add_argument('--platform', choices=('source', 'linux', 'windows'), default=None,
                         help='package kind (default: source)')
     parser.add_argument('--version', default=None,

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """L5 active-area acceptance test (R01): Python reference and native renderer.
 
+DEE/1.1.0 legacy test: exercises the DEE reference pipeline and the four fixed
+tables; the default DVTrim 1.2.0 engine is cm_offline.
+
+
 Run with::
 
     python3 -B tests/reference/test_l5.py [FIXED_DATA_OBJECT]

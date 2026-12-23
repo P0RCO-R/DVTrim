@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Tests for the native 12-bit reference entry points (R02/R06/R07).
 
+DEE/1.1.0 legacy test: exercises the DEE reference pipeline; the default
+DVTrim 1.2.0 engine is cm_offline.
+
+
 Run with::
 
     python3 -B tests/reference/test_native12.py

@@ -1,0 +1,443 @@
+{
+ "colorpatches_cm_offline": {
+  "create_rc": 0,
+  "render_rc": 0,
+  "md5": "7b1d3e2b4b708c70c562c3716d582313",
+  "err": "",
+  "err2": ""
+ },
+ "colorpatches_dee": {
+  "create_rc": 0,
+  "render_rc": 0,
+  "md5": "17833e085b47bfb2c5329f8ebd06c5a4",
+  "err": "",
+  "err2": ""
+ },
+ "assets_cm_offline": {
+  "rpu_l2_neutral.bin": "b44086f59710a908644f6282e63b45b7",
+  "rpu_l2.bin": "8cf40d892db2f818360432c0525eb922",
+  "rpu_p3.bin": "b44086f59710a908644f6282e63b45b7",
+  "rpu_extra_l1.bin": "babee917709cd70a63d81fbdbf1e5f86"
+ },
+ "assets_dee": {
+  "rpu_l2_neutral.bin": "f5b035519aa43c72c084d007fec52522",
+  "rpu_l2.bin": "8008a05327b07255d33345ecc521113d",
+  "rpu_p3.bin": "184d0f8e79bfc2b330623791019183a4",
+  "rpu_extra_l1.bin": "7a3912036f4e406313259dc9810b39f7"
+ },
+ "warn_rv_l8_order_t49_t28_t1_aggregate": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 0,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID1 fallback in 1 frame(s) (frames 0..0)"
+   },
+   {
+    "code": 8,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 3,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: multiple L8 blocks (3); first L8 TID1 locks the selection in 1 frame(s) (frames 0..0)"
+   }
+  ]
+ },
+ "warn_rv_l8_order_t49_t28_t1_per_frame": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 0,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID1 fallback in 1 frame(s) (frames 0..0)"
+   },
+   {
+    "code": 8,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 3,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: multiple L8 blocks (3); first L8 TID1 locks the selection in 1 frame(s) (frames 0..0)"
+   }
+  ]
+ },
+ "warn_rv_l8_order_t49_t28_t1_verbose": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 0,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID1 fallback in 1 frame(s) (frames 0..0)"
+   },
+   {
+    "code": 8,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 3,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: multiple L8 blocks (3); first L8 TID1 locks the selection in 1 frame(s) (frames 0..0)"
+   }
+  ]
+ },
+ "warn_rv_l8_order_t49_t28_t1_none": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_l8_order_t49_t28_t1_dee": {
+  "rc": 2,
+  "err": "dvt_create_ex: RPU has no effective L2 block with target_max_pq 2081",
+  "events": []
+ },
+ "warn_rv_shot2_l8_t28_aggregate": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 3,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 1,
+    "tid": 28,
+    "block_count": 1,
+    "count": 2,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: using L8 TID28 fallback trim in 2 frame(s) (frames 0..1)"
+   },
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 1,
+    "tid": 28,
+    "block_count": 0,
+    "count": 2,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID28 fallback in 2 frame(s) (frames 0..1)"
+   }
+  ]
+ },
+ "warn_rv_shot2_l8_t28_per_frame": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 3,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 28,
+    "block_count": 1,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: using L8 TID28 fallback trim in 1 frame(s) (frames 0..0)"
+   },
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 28,
+    "block_count": 0,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID28 fallback in 1 frame(s) (frames 0..0)"
+   },
+   {
+    "code": 3,
+    "flags": 0,
+    "frame_index": 1,
+    "frame_end": 1,
+    "tid": 28,
+    "block_count": 1,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: using L8 TID28 fallback trim in 1 frame(s) (frames 1..1)"
+   },
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 1,
+    "frame_end": 1,
+    "tid": 28,
+    "block_count": 0,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID28 fallback in 1 frame(s) (frames 1..1)"
+   }
+  ]
+ },
+ "warn_rv_shot2_l8_t28_verbose": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 3,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 1,
+    "tid": 28,
+    "block_count": 1,
+    "count": 2,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: using L8 TID28 fallback trim in 2 frame(s) (frames 0..1)"
+   },
+   {
+    "code": 6,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 1,
+    "tid": 28,
+    "block_count": 0,
+    "count": 2,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: frame(s) have no L2 block; using L8 TID28 fallback in 2 frame(s) (frames 0..1)"
+   }
+  ]
+ },
+ "warn_rv_shot2_l8_t28_none": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_shot2_l8_t28_dee": {
+  "rc": 2,
+  "err": "dvt_create_ex: RPU has no effective L2 block with target_max_pq 2081",
+  "events": []
+ },
+ "warn_rv_l2_t42_l8_t1_aggregate": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 0,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112; no usable L2 TID1/28/49; using neutral trim in 1 frame(s) (frames 0..0)"
+   }
+  ]
+ },
+ "warn_rv_l2_t42_l8_t1_per_frame": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 0,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112; no usable L2 TID1/28/49; using neutral trim in 1 frame(s) (frames 0..0)"
+   }
+  ]
+ },
+ "warn_rv_l2_t42_l8_t1_verbose": {
+  "rc": 0,
+  "err": "",
+  "events": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 0,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112; no usable L2 TID1/28/49; using neutral trim in 1 frame(s) (frames 0..0)"
+   },
+   {
+    "code": 12,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 0,
+    "block_count": 0,
+    "count": 1,
+    "value0": 0,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L8 blocks ignored because L2 is present in 1 frame(s) (frames 0..0)"
+   }
+  ]
+ },
+ "warn_rv_l2_t42_l8_t1_none": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_l2_t42_l8_t1_dee": {
+  "rc": 2,
+  "err": "dvt_create_ex: RPU has no effective L2 block with target_max_pq 2081",
+  "events": []
+ },
+ "warn_rv_l2_allfields_aggregate": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_l2_allfields_per_frame": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_l2_allfields_verbose": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_l2_allfields_none": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "warn_rv_l2_allfields_dee": {
+  "rc": 0,
+  "err": "",
+  "events": []
+ },
+ "old_create": {
+  "rc": 0,
+  "records": [
+   [
+    5,
+    2,
+    3,
+    "RPU shorter than video: video frames=5, RPU frames=2, padded frames=3"
+   ]
+  ]
+ },
+ "short_rpu_events": [
+  {
+   "code": 3,
+   "flags": 0,
+   "frame_index": 0,
+   "frame_end": 1,
+   "tid": 28,
+   "block_count": 1,
+   "count": 2,
+   "value0": 0,
+   "value1": 0,
+   "value2": 0,
+   "message": "target 1: using L8 TID28 fallback trim in 2 frame(s) (frames 0..1)"
+  },
+  {
+   "code": 6,
+   "flags": 0,
+   "frame_index": 0,
+   "frame_end": 1,
+   "tid": 28,
+   "block_count": 0,
+   "count": 2,
+   "value0": 0,
+   "value1": 0,
+   "value2": 0,
+   "message": "target 1: frame(s) have no L2 block; using L8 TID28 fallback in 2 frame(s) (frames 0..1)"
+  },
+  {
+   "code": 1,
+   "flags": 0,
+   "frame_index": 2,
+   "frame_end": 4,
+   "tid": 0,
+   "block_count": 0,
+   "count": 3,
+   "value0": 5,
+   "value1": 2,
+   "value2": 3,
+   "message": "RPU shorter than video: video frames=5, RPU frames=2, padded frames=3"
+  }
+ ],
+ "opts_struct_size small": {
+  "rc": 1,
+  "err": "dvt_create_ex: opts->struct_size is smaller than sizeof(dvt_create_opts)"
+ },
+ "opts_unknown engine": {
+  "rc": 1,
+  "err": "dvt_create_ex: unknown engine"
+ },
+ "opts_unknown mode bit": {
+  "rc": 1,
+  "err": "dvt_create_ex: unknown warning_mode bits"
+ },
+ "opts_per_frame+none": {
+  "rc": 1,
+  "err": "dvt_create_ex: warning_mode PER_FRAME and NONE are mutually exclusive"
+ },
+ "opts_reserved": {
+  "rc": 1,
+  "err": "dvt_create_ex: opts->reserved must be zero"
+ }
+}

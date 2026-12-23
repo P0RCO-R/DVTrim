@@ -1,0 +1,259 @@
+{
+ "point": "P1-B3c",
+ "title": "Docs / packaging / CI / Python integration tests + final verification",
+ "date": "2026-12-23",
+ "repo": "/mnt/data/DV/DVTrim",
+ "branch": "v1.2.0",
+ "head": "81e5cb6",
+ "committed": false,
+ "environment": {
+  "os": "Linux x86-64",
+  "gcc": "16.2.1",
+  "cmake": "4.3.0",
+  "ninja": "1.13.2",
+  "python": "3.14.10",
+  "vapoursynth": "R82",
+  "cargo": "1.99.0",
+  "rust_host": "x86_64-unknown-linux-gnu"
+ },
+ "builds": {
+  "full": {
+   "configure": "cmake -S . -B <work>/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDVTRIM_BUILD_TESTS=ON",
+   "ctest": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "seconds": 3.74,
+    "log": "logs/ctest_full.log"
+   },
+   "lib_sha256": "cb228ab484ae4732f646117d62236b5e492eda17c1574c8326f2e9c1758a5706",
+   "lib_bytes": 4398000
+  },
+  "core_only": {
+   "configure": "cmake -S . -B <work>/build_core -G Ninja -DCMAKE_BUILD_TYPE=Release -DDVTRIM_CORE_TESTS_ONLY=ON",
+   "ctest": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "seconds": 4.09,
+    "log": "logs/ctest_core.log"
+   }
+  },
+  "official_script": {
+   "cmd": "bash scripts/build-linux.sh --build-dir <work>/build_script --output-dir <work>/out_script",
+   "exit": 0,
+   "lib_sha256": "cb228ab484ae4732f646117d62236b5e492eda17c1574c8326f2e9c1758a5706",
+   "lib_bytes": 4398000,
+   "version": "1.2.0",
+   "exports": [
+    "dvt_version",
+    "dvt_create",
+    "dvt_create_ex",
+    "dvt_destroy",
+    "dvt_render"
+   ],
+   "log": "logs/build_linux_script.log"
+  }
+ },
+ "rgb16_e2e": {
+  "cmd": "python3 -B work/v1_2/p1_b3c/scripts/e2e_rgb16.py",
+  "reference": "P0-6 cm_offline from RPU-reconstructed XML",
+  "cases": 43,
+  "kernels": [
+   "default (AVX2)",
+   "scalar"
+  ],
+  "pixels": 385024,
+  "bad": 0,
+  "maxdiff": 0,
+  "skipped_unknown_target": 26,
+  "yuv_structure_ok": true,
+  "passed": true,
+  "log": "logs/e2e_rgb16.log",
+  "result": "results_e2e_rgb16.json"
+ },
+ "package": {
+  "cmd": "python3 scripts/package.py --platform source --out <work>/pkg",
+  "file": "DVTrim-1.2.0-source.zip",
+  "files": 133,
+  "bytes": 1677514,
+  "sha256": "177fd989c91ca6041def8205b3348242613c932fcd390476215a6027ac8e6891",
+  "inspect": "OK (source 1.2.0, 133 files)",
+  "data_binary_files": 29,
+  "fixed_tables": 4,
+  "offline_data": 3,
+  "test_golden_bin": 18,
+  "test_rpu": 4,
+  "docs_v1_2": 9,
+  "checksums": "pkg/SHA256SUMS",
+  "logs": [
+   "logs/package_source.log",
+   "logs/package_inspect.log",
+   "logs/package_checksums.log"
+  ]
+ },
+ "python_tests": {
+  "test_api": {
+   "cmd": "python3 -B tests/native/test_api.py --lib <build>/runtime/libdvtrim.so --assets /mnt/data/DVTrim/dee_renderer_cm29/assets",
+   "result": "13 passed, 0 failed",
+   "log": "logs/test_api.log"
+  },
+  "test_vs": {
+   "cmd": "python3 -B tests/test_vs.py --lib <build>/runtime/libdvtrim.so --assets /mnt/data/DVTrim/dee_renderer_cm29/assets",
+   "result": "12 passed, 0 failed",
+   "log": "logs/test_vs.log"
+  },
+  "test_fixed": {
+   "cmd": "python3 -B tests/native/test_fixed.py",
+   "result": "Ran 11 tests, OK",
+   "log": "logs/test_fixed.log"
+  },
+  "test_color": {
+   "cmd": "python3 -B tests/native/test_color.py <build>/CMakeFiles/dvtrim_fixed.dir/generated/cm29_fixed_data.cpp.o",
+   "result": "11 cases, 0 failures",
+   "log": "logs/test_color_final.log"
+  },
+  "test_l5": {
+   "cmd": "python3 -B tests/reference/test_l5.py <fixed obj>",
+   "result": "PASS (JSON parse, binary parse, odd/dynamic parity, invalid margins)",
+   "log": "logs/test_l5_final.log"
+  },
+  "test_offset": {
+   "cmd": "python3 -B tests/reference/test_offset.py",
+   "result": "Ran 12 tests, OK",
+   "log": "logs/test_offset_final.log"
+  },
+  "test_native12": {
+   "cmd": "python3 -B tests/reference/test_native12.py",
+   "result": "Ran 13 tests, OK",
+   "log": "logs/test_native12_final.log"
+  },
+  "test_reference_cm29": {
+   "cmd": "python3 -B tests/reference/test_reference_cm29.py",
+   "result": "Ran 10 tests, OK",
+   "log": "logs/test_reference_cm29.log",
+   "note": "The DEE reference module now also accepts the sibling DVTrim/dee_renderer_cm29/assets layout, so the local asset tree is found without DVTRIM_KOBJ."
+  },
+  "script_build_subsets": {
+   "test_api": "4 passed, 0 failed (version/exports, short RPU, render errors, warning modes)",
+   "test_vs": "4 passed, 0 failed (import, input validation, engine/warnings, lifecycle)",
+   "logs": [
+    "logs/test_api_scriptbuild.log",
+    "logs/test_vs_scriptbuild.log"
+   ]
+  }
+ },
+ "skips": [
+  {
+   "test": "test_rpu (CTest)",
+   "skip": "optional external RPU fixtures (DVTRIM_RPU_ASSETS_DIR, DVTRIM_R04_RPU_DIR, DVTRIM_R05_RPU_DIR unset)",
+   "detail": "99 checks, 0 failures; 3 SKIP lines",
+   "note": "same as CI; a skipped fixture is not an accuracy pass"
+  }
+ ],
+ "docs": {
+  "relative_links_checked": 64,
+  "missing": 0,
+  "new": "docs/V1_2_ISSUES.md",
+  "updated": [
+   "docs/ALGORITHM.md",
+   "docs/BUILD.md",
+   "docs/V1_2_PLAN.md",
+   "README.md",
+   "README.zh-CN.md",
+   "CHANGELOG.md"
+  ],
+  "plan_links_fixed": 9
+ },
+ "ci": {
+  "yaml_valid": true,
+  "jobs": [
+   "native-tests",
+   "source-package"
+  ],
+  "full_ctest_count": 12,
+  "core_only_ctest_count": 9,
+  "github_triggered": false,
+  "note": "Windows job and GitHub Actions were not executed locally; YAML parsed and Linux commands replicated."
+ },
+ "packaging_ci_changes": {
+  "package_py": "1.2.0 whitelist + binary allowlist (fixed tables, offline data, tests/native/data golden/RPU) + docs/v1_2/*.md",
+  "ci": "offline production TUs, offline data digests, 12/9 tests, source-package checks, py_compile",
+  "build_scripts": "version comments only"
+ },
+ "git": {
+  "diff_stat": [
+   ".github/workflows/ci.yml               | 142 ++++++++--",
+   " CHANGELOG.md                           |   7 +-",
+   " Makefile                               |   2 +-",
+   " README.md                              |   7 +-",
+   " README.zh-CN.md                        |   7 +-",
+   " docs/ALGORITHM.md                      | 218 ++++++++++++++-",
+   " docs/BUILD.md                          | 175 +++++++++---",
+   " docs/V1_2_PLAN.md                      |  27 +-",
+   " scripts/build-linux.sh                 |   2 +-",
+   " scripts/build-mingw.bat                |   2 +-",
+   " scripts/build-msvc.bat                 |   2 +-",
+   " scripts/package.py                     | 133 +++++++--",
+   " tests/native/test_api.py               | 487 ++++++++++++++++++++++++++++++---",
+   " tests/native/test_color.py             |   4 +",
+   " tests/native/test_fixed.py             |   4 +",
+   " tests/reference/dee_renderer_cm29.py   |   5 +",
+   " tests/reference/test_l5.py             |   4 +",
+   " tests/reference/test_native12.py       |   4 +",
+   " tests/reference/test_offset.py         |   4 +",
+   " tests/reference/test_reference_cm29.py |   4 +",
+   " tests/test_vs.py                       | 160 +++++++++--",
+   " 21 files changed, 1216 insertions(+), 184 deletions(-)"
+  ],
+  "status": [
+   " M .github/workflows/ci.yml",
+   " M CHANGELOG.md",
+   " M Makefile",
+   " M README.md",
+   " M README.zh-CN.md",
+   " M docs/ALGORITHM.md",
+   " M docs/BUILD.md",
+   " M docs/V1_2_PLAN.md",
+   " M scripts/build-linux.sh",
+   " M scripts/build-mingw.bat",
+   " M scripts/build-msvc.bat",
+   " M scripts/package.py",
+   " M tests/native/test_api.py",
+   " M tests/native/test_color.py",
+   " M tests/native/test_fixed.py",
+   " M tests/reference/dee_renderer_cm29.py",
+   " M tests/reference/test_l5.py",
+   " M tests/reference/test_native12.py",
+   " M tests/reference/test_offset.py",
+   " M tests/reference/test_reference_cm29.py",
+   " M tests/test_vs.py",
+   "?? docs/V1_2_ISSUES.md"
+  ],
+  "untracked": [
+   "docs/V1_2_ISSUES.md"
+  ]
+ },
+ "risks": [
+  "Windows MSVC/MinGW builds configured but not verified on this machine.",
+  "GitHub Actions workflow not triggered; only YAML syntax and Linux commands were validated locally.",
+  "65^3 LUT/PQ/matrix data distribution still needs the project owner's final confirmation.",
+  "No CPUID runtime fallback; library requires AVX2/FMA (AVX2 TU also F16C), same as 1.1.0.",
+  "Offline engine ignores RPU rgb_to_lms (fixed BT.2020/Dolby matrices); P3-primaries RPU with the same L1/L2 renders like BT.2020 in the default engine.",
+  "YUV420 output is DVTrim's own convention and is not claimed to match cm_offline; RGB16 acceptance uses P0-6 references.",
+  "Non-standard L2 targets / unknown L8 TIDs are intentional deviations under decision C and are excluded from 0-LSB acceptance.",
+  "test_api/test_vs need the external research assets (not shipped); CI does not run them."
+ ],
+ "deliverables": {
+  "report": "work/v1_2/p1_b3c/REPORT_p1_b3c.md",
+  "results": "work/v1_2/p1_b3c/results_p1_b3c.json",
+  "logs": "work/v1_2/p1_b3c/logs/",
+  "scripts": [
+   "work/v1_2/p1_b3c/scripts/e2e_rgb16.py",
+   "work/v1_2/p1_b3c/scripts/probe_1_2.py"
+  ],
+  "package": "work/v1_2/p1_b3c/pkg/DVTrim-1.2.0-source.zip",
+  "e2e_result": "work/v1_2/p1_b3c/results_e2e_rgb16.json",
+  "probe": "work/v1_2/p1_b3c/probe_1_2.json"
+ }
+}

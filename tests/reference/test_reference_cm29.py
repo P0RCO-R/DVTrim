@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Independent unittest suite for the fixed CM 2.9 Python reference copy.
 
+DEE/1.1.0 legacy test: exercises the DEE reference implementation; the default
+DVTrim 1.2.0 engine is cm_offline.
+
+
 Run with::
 
     python3 -B tests/reference/test_reference_cm29.py

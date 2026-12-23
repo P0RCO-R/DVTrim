@@ -1,26 +1,214 @@
-# CM 2.9 display mapping in DVTrim 1.1.0
+# CM 2.9 display mapping in DVTrim 1.2.0
 
-This is a description of DVTrim, not a Dolby specification. The comparison target is `dee_dv_renderer --target sdr_100_10`. See [experimental decisions](V1_1_DECISIONS.md) and [open discrepancies](V1_1_ISSUES.md).
+This is a description of DVTrim, not a Dolby specification. DVTrim 1.2.0 has two
+engines:
+
+- **cm_offline** (default): the cm_offline 6.0.0-alpha1 CM 2.9 target-1 path
+  (100-nit BT.709 / BT.1886, 65³ LUT). It is selected by `dvt_create()`,
+  `dvt_create_ex(engine = DVT_ENGINE_CM_OFFLINE)` and
+  `DVTrim(clip, rpu, engine="cm_offline")`.
+- **DEE** (legacy): the 1.1.0 DEE math and metadata policy. It is selected only
+  through `dvt_create_ex(engine = DVT_ENGINE_DEE)` or `DVTrim(..., engine="dee")`;
+  see [the DEE section](#dee-legacy-engine-110) below and the
+  [1.1.0 specification](V1_1_SPECIFICATION.md),
+  [decisions](V1_1_DECISIONS.md) and [validation](V1_1_VALIDATION.md).
+
+The acceptance target for the cm_offline engine is RGB16 output against
+cm_offline run on RPU-reconstructed reference XML (P0-6). YUV420 output is
+DVTrim's own output convention and is not claimed to match cm_offline's YUV420
+output. See [known issues and non-claims](V1_2_ISSUES.md) for the full list.
 
 ## One timeline per clip
 
-The Rust bridge decodes a NAL at a time using `dolby_vision`. C++ resolves metadata before frame requests. Without DM it uses the previous resolved frame. Compressed DM takes the preceding base fields but supplies its own extension blocks. Independent or compressed DM requires L1. The clip and RPU start at index zero. Only the used prefix is validated. A shorter valid RPU extends the final resolved state and produces one warning. This is distinct from a present frame without L2.
+The RPU is parsed once when the clip is created; rendering is read-only and may
+run concurrently. Video frame zero maps to RPU frame zero. The RPU is read
+through the libdovi bridge v2 (all L2 and L8 blocks in bitstream order, plus the
+per-frame matrices, L1, L5 and source PQ). Only the active prefix
+`min(NALs, video_frames)` is parsed; errors in a longer tail are ignored.
 
-For each resolved frame choose exactly one CM 2.9 block with `target_max_pq=2081`. Ignore other targets and L8. Reject duplicates and a used timeline with no 2081 anywhere. A local gap uses neutral trims, not the previous scene's. Without an L5 block clamp positive Offset to neutral; explicit zero margins preserve the raw trim. This distinction does not modify the RPU. No BL/EL reconstruction or reshaping occurs here.
+- A shorter valid RPU extends the last fully resolved metadata (including L5)
+  over the remaining frames and emits one clip-level `SHORT_RPU` warning. It
+  does not repeat the last picture.
+- A frame without DM inherits the previous fully resolved frame (base fields and
+  extension blocks). Compressed DM inherits the preceding base fields and uses
+  its own extension blocks. Independent DM and compressed DM require L1.
+- First frame without DM, compressed DM without a previous frame, missing L1,
+  empty NALs and CRC/parse errors in the used prefix are errors with the 1.1.0
+  wording (`RPU frame N: ...`).
+- L5 is taken as supplied per frame. The geometry, empty-active-area error and
+  the R07 right-edge tail follow 1.1.0.
 
-## Tone tables
+## Metadata selection (cm_offline, decision C)
 
-Normalize source and L1 PQ codes by 4095. The rational base curve is constrained at L1 min, average and max. For its output `p`, the trimmed curve is `max(0, p*slope+offset)^power`, where slope, power and saturation use `code/4096+0.5`, and offset uses `code/4096-0.5`. These are not nit adjustments. The upper spline bound comes from the domain end at 1, not the L1 maximum. When all control points hit the top and the raw black mapping is already at or above it, use that unbounded black mapping for T1 and recompute radial constants. Other unsupported degeneracies return errors.
+For each resolved frame:
 
-The corresponding lower bound uses `trimmed(0)`, not `trimmed(L1.min)`. L1 min and max still determine the base curve. `cm29_tables.cpp` builds three 1024-entry float tables and radial constants. A 32 MiB per-clip LRU bounds retained table payload, not total memory. The key includes source PQ endpoints, L1 and effective slope, offset, power and saturation. Concurrent callers share a pending computation. Input matrices, fractional biases and geometry remain per-frame. `ms_weight` and `trim_chroma_weight` are not applied on this path.
+1. **Any L2 block disables L8 for that frame** (including L2 blocks with
+   non-whitelisted targets).
+2. L2 recognises only `target_max_pq` **2081, 2851 and 3079** (TID 1, 28 and 49).
+   Priority is TID 1 > TID 28 > TID 49; among blocks of the selected TID the
+   last one wins. Its six trim fields map 1:1:
+   `slope = code/4096 + 0.5`, `offset = code/4096 - 0.5`,
+   `power = code/4096 + 0.5`, `chromaWeight = (chroma - 2048)/4096`,
+   `edgeWeight = 1 + (saturation - 2048)/4096`; `ms_weight` is inert on the
+   CM 2.9 SDR target.
+3. **Any non-whitelisted L2 target emits `L2_UNKNOWN_TARGET`**, even when a
+   known target wins in the same frame. Non-whitelisted targets are never used
+   for trim; if no known L2 exists the frame uses a neutral trim (L8 remains
+   disabled). This is an intentional deviation from cm_offline, which may use
+   or interpolate non-standard L2 targets.
+4. **Without any L2 block**, the first L8 block in RPU bitstream order locks the
+   selection: the last block with that TID wins, and its six trim fields are
+   used 1:1 for any TID (TID 16/27/37/42/48 included). L8 mid/clip/vectors are
+   ignored. L8 blocks are not sorted; bitstream order is authoritative.
+5. **Without L2 and L8** the trim is neutral.
 
-## Pixel pipeline
+Missing, duplicate, fallback and unknown-target conditions are warnings, never
+errors; the 1.1.0 "no effective 2081" and "duplicate 2081" errors are removed
+from this engine. Warnings never change rendering.
 
-1. Shift Y12 left by four. Upsample U12 and V12 vertically using `(3a+b+2)>>2`; even columns pass through, odd columns use `[22,94,-524,2456,2456,-524,94,22]`, add 2048, shift right 12, clamp to 12 bits and left-align. Extend by edge replication.
-2. Use RPU YCC→RGB coefficients divided by 8192 and component biases divided by 4096 **as floats**. Decode PQ, transform RGB→LMS with the RPU coefficients divided by 16384 and the fixed mixing matrix. Use rounded half-precision indices for the LMS transfer table. Transform to IPT and clamp.
-3. In the active area, apply the intensity and radial colour mapping. Outside, bypass just this step, not colour conversion. Use full luma coordinates for L5. For width `W >= 8`, right margin `R` becomes `max(R,min(R+((-W) mod 8),8))` for this decision only. This matches the observed trailing vector behaviour; no image pixels are dropped.
-4. Convert IPT→LMS′→linear LMS→RGB, clamp to the target, encode BT.1886, convert to limited BT.709 YUV and quantize to 10 bits. The four fixed tables are verified at build time. Explicit fused operations, index truncation and rounding order matter.
-5. Downsample chroma across the complete frame, including active-area boundaries. At offsets `-7,-5,-3,-1,0,1,3,5,7` use weights `[11,47,-262,1228,2048,1228,-262,47,11]`, arithmetic shift right 12 and clamp to 0–1023. For rows `2r-5…2r+6` use `[2,6,-16,-30,69,225,225,69,-30,-16,6,2]`, add 256, shift right 9 and clamp. A 12-row ring keeps scratch memory proportional to width.
-6. Store all samples as `code10 << 6`. The wrapper tags BT.709 primaries, transfer and matrix, limited range and left chroma siting. It does not dither.
+Warning codes 1–16 and their fields are defined in `src/cm29_api.h`
+(`dvt_warning_event`, 72 B). Modes are aggregate (default), per-frame, verbose
+(adds codes 9, 12, 13, 14 and 15) and none; per-frame and none are mutually
+exclusive. Events are delivered synchronously inside `dvt_create_ex`; the
+message pointer is valid only during the callback. `dvt_create()` keeps the old
+`dvt_warning` callback, which receives the short-RPU warning only (1.1.0 text);
+metadata warnings are available only through `dvt_create_ex`. The Python wrapper
+uses `dvt_create_ex` in aggregate mode and re-emits the events with
+`warnings.warn` after creation returns.
 
-VapourSynth schedules frames. AVX2 processes eight pixels per iteration, with explicit FMA/F16C where available and scalar tails. A scoped guard restores the caller's floating-point environment. Native 12-bit low bits are intentionally used; only inputs representable as 10-bit codes shifted left by two can be compared directly to the 10-bit CLI.
+## cm_offline parameters
+
+`CM29Params` (128 B, 32 float32 fields) is built per frame from the 12-bit
+metadata codes:
+
+- Raw L1: `float32(code/4095)` for min, average and max.
+- `sourceMin` / `sourceMax` are the raw L1 minimum and maximum; `sourceMid` is
+  the raw average clamped to the middle 50 % of that range
+  (`min + 0.25·range ≤ sourceMid ≤ min + 0.75·range`). Source PQ anchors are
+  `source_min_pq/4095` and `source_max_pq/4095`; target PQ anchors are
+  `PQ(0.005)` and `PQ(100)`.
+- With `r = sqrt((tpq0+tpq1)/(spq0+spq1))`:
+  `sor = 3·sqrt(1/r)`, `delta = 2·((sourceMid−spq0)/(spq1−spq0))·(1−r)·sourceMid`
+  (both for `r < 1`, otherwise `sor = 3`, `delta = 0`), then
+  `targetMin = max(tpq0, sourceMin−delta)`,
+  `targetMax = max(tpq0, min(tpq1, sourceMax−delta))`,
+  `targetMid = clamp(sourceMid−delta, targetMin, targetMax)`.
+- `c1`, `c2`, `c3` solve `(c1 + c2·X)/(1 + c3·X) = T³` with
+  `X = S^sor` at the three source anchors, in double precision; results are
+  stored as float32.
+- The L2/L8 trim gives `slope`, `offset`, `power`, `chromaWeight`, `edgeWeight`.
+- The `targetMax` stored in `CM29Params` is **not** the tone P/T scale
+  threshold; kernel B uses the LUT tone-domain `pt_max` instead.
+
+## cm_offline pixel pipeline
+
+1. **YUV420P12 → 4:4:4** (1.1.0 integer stages). Luma is shifted left by four.
+   Chroma is upsampled vertically with `(3a+b+2)>>2` and horizontally with the
+   8-tap filter `[22,94,−524,2456,2456,−524,94,22]`, `+2048 >> 12`, clamped to
+   12 bits and left-aligned; edges replicate. This stage is scalar.
+2. **4:4:4 → RGB16** (DVTrim input convention). Use the RPU `ycc_to_rgb`
+   coefficients (`/8192`) and offsets (`/4096`) as float32; normalise
+   `(R − 0)·f32(1/65535)`, clamp to `[0, 1.5]`, then
+   `trunc(R·65535 + 0.5)` to RGB16. This is DVTrim's own input convention; it is
+   not cm_offline's input stage.
+3. **Kernel A: RGB16 → pre-tone IPT.** `r = code/65535`. PQ decode uses LUT0
+   (index `v·930.909`, `v > 1.1 → 1024`, `v ≤ floor → 0`, truncate, clamp and
+   FMA interpolation). RGB→XYZ→Dolby LMS uses the fixed BT.2020 / Dolby
+   matrices (RPU `rgb_to_lms` is **not** used by this engine); the M channel is
+   deliberately not fused and the S→L→M accumulation order is fixed. The
+   nonlinearity uses LUT1 and LUT2 with the kernel-A `fast_ln`; the
+   `frac(u) ≤ 1e-4` or `frac(u) ≥ 0.9999` fallback returns `z0`, otherwise the
+   LUT2 inversion branch is selected. The IPT matrix is pre-multiplied by
+   `1/930.909`. Kernel A does not clamp P/T.
+4. **Kernel B: tone and chroma.** `rad = sqrt(fma(T,T,P·P))`,
+   `I_adj = fma(chromaWeight, rad, I)`. The base curve uses
+   `clamp(I_adj, 0, 1)`; the chroma gain uses the **unclamped** `I_adj`.
+   `x = fast_pow(tone_in, sor)`,
+   `rat = fma(c2,x,c1)/fma(c3,x,1)`, `rat = max(rat,0)`, `z = fast_cbrt(rat)`,
+   `y = max(fma(z,slope,offset), 0)`, and `If = fast_pow(y, power)` is evaluated
+   unconditionally (also when `power == 1`). The chroma gain is
+   `s = clamp(num/den, 0.5, 2)·edgeWeight` with
+   `num = fma(0.5·I_adj, If, If)`, `den = fma(0.5·If, I_adj, I_adj)` (floored
+   at a small epsilon). `Pg = s·P`, `Tg = s·T`, `m = max(|Pg|, |Tg|)`; the P/T
+   scale is `62.983181` when `m ≤ pt_max`, otherwise `32/max(m, epsilon)`;
+   P/T are clamped to ±32 and `Il = clamp(If, i_min, i_max)`.
+5. **65³ LUT.** Layout `[channel][T][P][I]`, 65 samples per axis; T and P are
+   clamped to ±32, I to the LUT tone domain. Trilinear interpolation runs
+   T→P→I; the R/G and B channels use different FMA operand orders. The output
+   is `trunc(max(0,v)·65535 + 0.5)` (two-step rounding, not a fused FMA) to
+   RGB16.
+6. **RGB16 → 10-bit YUV 4:4:4.** `f32(rgb16)·f32(1023/65535)` (one float32
+   multiply), the 1.1.0 BT.709 limited RGB→YUV matrix and offsets (bit-identical
+   constants embedded in the offline data), clamp to `[0, 1023]`, then
+   `trunc(x + 0.5)`.
+7. **4:2:0 chroma downsample** (1.1.0). Horizontal 9-tap
+   `[11,47,−262,1228,2048,1228,−262,47,11]` with `>> 12`; vertical 12-tap
+   `[2,6,−16,−30,69,225,225,69,−30,−16,6,2]` with `+256 >> 9`. Both clamp to
+   10 bits and replicate edges. Downsampling covers the complete frame,
+   including L5 active-area boundaries.
+8. **Store** `code10 << 6` as YUV420P16. The low six bits are zero; there is no
+   dithering or range expansion.
+
+The wrapper tags BT.709 primaries, transfer and matrix, limited range and left
+chroma siting, and clears stale HDR/HDR10+/Dolby Vision properties.
+
+## L5
+
+The active rectangle is taken from L5 as supplied; the geometry, empty-area
+error and the R07 right-edge tail follow 1.1.0 (`right_eff` widens the bypass
+tail to `max(R, min(R + pad, 8))` for widths ≥ 8, `pad = (−W) mod 8`, without
+dropping pixels). Inside the active area the full frame parameters are used.
+Outside it, the trim is replaced by a **neutral trim** (`slope = 1`, `offset =
+0`, `power = 1`, `chromaWeight = 0`, `edgeWeight = 1`) while the base rational
+curve and the 65³ LUT still run. This differs from DEE, which bypasses its intensity/radial tone step outside
+L5 (colour conversion still runs). The empty-active-area error is raised before any output
+is written. `has_l5 == false` ignores the L5 fields; explicit zero margins are
+not always equivalent to omitting L5 (the latter can change positive-offset
+behaviour). Chroma downsampling still crosses the active-area boundary.
+
+## Kernels and parity
+
+The offline row kernels have AVX2 implementations (kernel A, kernel B, the 65³
+LUT sampler with `_mm256_i32gather_ps`, the YUV→RGB16 and RGB16→YUV rows, and a
+fused core row): eight pixels per iteration with a scalar tail. They are the
+default (`opts == NULL` / `KernelMode::Default`). `opts->kernel == 0`
+(`DVT_KERNEL_SCALAR`) selects the scalar reference kernels. Both paths are
+bit-exact: 0 ULP per stage and 0 LSB for RGB16 and YUV output. No approximate
+instructions are used; all non-FMA operations stay separate
+(`-ffp-contract=off`, `-fno-fast-math`; MSVC `/fp:precise`). The offline scalar
+translation units also compile with `-mfma`, so `std::fma` is the single-rounding
+hardware FMA. L5 row segmentation, the 1.1.0 integer chroma up/downsample stages
+and the final `<< 6` remain scalar.
+
+There is no CPUID runtime fallback: the library is built with AVX2/FMA (the
+AVX2 translation unit also uses F16C and disables AVX-512), as in 1.1.0.
+`DVT_KERNEL_SCALAR` selects a scalar reference kernel, not a non-AVX2 CPU path.
+
+## DEE legacy engine (1.1.0)
+
+`engine="dee"` / `DVT_ENGINE_DEE` keeps the 1.1.0 math and metadata policy:
+
+- L2 selection recognises only `target_max_pq = 2081`; duplicates and a timeline
+  without any 2081 are errors; L8 is ignored. `select_trims` clamps positive
+  offsets when no L5 block is present.
+- Tone tables T1/T2/T3 are built from the four fixed CM 2.9 tables. The pixel
+  path is 1.1.0: integer chroma upsample, RPU `ycc_to_rgb` and `rgb_to_lms`,
+  PQ decode, LMS transfer, IPT, DEE tone/colour mapping with a 32 MiB per-clip
+  table cache, BT.1886 encoding, BT.709 limited 10-bit quantization, 4:2:0
+  downsampling and `<< 6`. Outside L5, DEE bypasses its intensity/radial tone step (not colour
+  conversion) rather than using a neutral trim.
+- The official color-patches MD5 (`17833e085b47bfb2c5329f8ebd06c5a4`) applies to
+  this engine only.
+- `dvt_create_ex(engine = DEE)` emits only the short-RPU warning; the old
+  `dvt_create()` callback has the same short-RPU-only contract.
+
+## Known limitations and non-claims
+
+The authoritative list is [docs/V1_2_ISSUES.md](V1_2_ISSUES.md). In short:
+non-standard L2 targets and unknown L8 TIDs follow decision C and are intentional
+deviations; YUV420 output is not claimed to match cm_offline; there is no CPUID
+fallback; Windows builds are configured but not verified locally; the 65³
+LUT/PQ data distribution needs the project owner's confirmation; non-neutral L1
+`sourceMid` handling is inherited from P0-2 (covered by P0-6 `p02_other_*`);
+original XML references differ from the RPU path by 1–6 LSB, so acceptance uses
+the P0-6 RPU-reconstructed references.

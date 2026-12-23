@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DVTrim 1.1.0 Linux build helper (thin wrapper around CMake).
+# DVTrim 1.2.0 Linux build helper (thin wrapper around CMake).
 # Usage: scripts/build-linux.sh [build-dir] [output-dir]
 #   build-dir   CMake binary directory (default: build/linux)
 #   output-dir  directory for libdvtrim.so and DVTrim.py (default: build/runtime)

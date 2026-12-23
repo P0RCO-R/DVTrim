@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Native test for the generated fixed CM 2.9 tables (R08/R14).
 
+DEE/1.1.0 legacy: these are the four fixed tables used by the DEE engine.  The
+default DVTrim 1.2.0 engine is cm_offline, which uses cm29_data/offline_*.
+
+
 Run with::
 
     python3 -B tests/native/test_fixed.py
