@@ -498,5 +498,18 @@ if(DVTRIM_CORE_TESTS_ONLY OR DVTRIM_BUILD_TESTS)
         -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra)
     endif()
     add_test(NAME test_offline_api COMMAND test_offline_api)
+    # Windows has no build-tree RPATH: test_offline_api.exe is written to the
+    # build tree while dvtrim.dll is written to DVTRIM_OUTPUT_DIR.  Copy the
+    # DLL next to the test executable so the Windows loader finds it.  The
+    # generator expressions handle multi-config generators, and the command is
+    # only registered on Windows (Linux/macOS use the build-tree RPATH).
+    if(WIN32)
+      add_custom_command(TARGET test_offline_api POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                "$<TARGET_FILE:dvtrim>"
+                "$<TARGET_FILE_DIR:test_offline_api>"
+        COMMENT "Copying dvtrim DLL next to test_offline_api"
+        VERBATIM)
+    endif()
   endif()
 endif()

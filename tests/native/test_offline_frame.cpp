@@ -324,18 +324,67 @@ int main() {
         expect(bad == 0, "RGB16 R07 right_eff=5 on width 12");
     }
     {
-        // has_l5 == false ignores the L5 fields.
-        const std::size_t w = 16, h = 8;
-        std::vector<std::uint16_t> rgb(w * h * 3, 0x4000);
-        for (std::size_t i = 0; i < w * h; ++i) rgb[3 * i] = static_cast<std::uint16_t>(i * 31);
+        // R07 also applies when has_l5 == false: R = 0, so width 12 (pad 4)
+        // bypasses the last 4 columns and width 10 (pad 6) bypasses the last
+        // 6 columns, exactly like 1.1.0.
         const OfflineFrameMeta plain = make_meta(1229, 2048, 1365);
-        OfflineFrameMeta ignored = make_meta(1229, 2048, 1365, false, 1, 1, 2, 3);
         const Cm29Params full = build_cm29_params(params_input(plain));
         const Cm29Params bypass = build_bypass_params(plain);
-        std::vector<std::uint16_t> a(w * h * 3), b(w * h * 3);
-        render_rgb16_frame(plain, full, bypass, lut, w, h, rgb.data(), a.data());
-        render_rgb16_frame(ignored, full, bypass, lut, w, h, rgb.data(), b.data());
-        expect(a == b, "has_l5 == false ignores L5 fields");
+        const auto check_no_l5_r07 = [&](std::size_t w, std::size_t h,
+                                         std::size_t pad, const char *what) {
+            std::vector<std::uint16_t> rgb(w * h * 3);
+            for (std::size_t i = 0; i < w * h; ++i) {
+                rgb[3 * i] = static_cast<std::uint16_t>((i * 53 + 7) % 65536);
+                rgb[3 * i + 1] = static_cast<std::uint16_t>((i * 17 + 500) % 65536);
+                rgb[3 * i + 2] = static_cast<std::uint16_t>((i * 29 + 9000) % 65536);
+            }
+            std::vector<std::uint16_t> full_row(w * h * 3), bypass_row(w * h * 3);
+            for (std::size_t r = 0; r < h; ++r) {
+                rgb16_core_row(full, lut, rgb.data() + r * w * 3,
+                               full_row.data() + r * w * 3, w);
+                rgb16_core_row(bypass, lut, rgb.data() + r * w * 3,
+                               bypass_row.data() + r * w * 3, w);
+            }
+            std::vector<std::uint16_t> got(w * h * 3);
+            render_rgb16_frame(plain, full, bypass, lut, w, h, rgb.data(), got.data());
+            std::size_t bad = 0;
+            for (std::size_t r = 0; r < h; ++r) {
+                for (std::size_t c = 0; c < w; ++c) {
+                    const bool inside = c < w - pad;
+                    const std::uint16_t *want =
+                        (inside ? full_row : bypass_row).data() + (r * w + c) * 3;
+                    const std::uint16_t *g = got.data() + (r * w + c) * 3;
+                    if (g[0] != want[0] || g[1] != want[1] || g[2] != want[2]) ++bad;
+                }
+            }
+            expect(bad == 0, what);
+        };
+        check_no_l5_r07(12, 8, 4, "RGB16 R07 no-L5 width 12 bypasses last 4 columns");
+        check_no_l5_r07(10, 8, 6, "RGB16 R07 no-L5 width 10 bypasses last 6 columns");
+
+        // has_l5 == false ignores non-zero L5 fields but still applies R07;
+        // an all-zero L5 block is equivalent to no L5 block under cm_offline
+        // (no DEE-style trim clamp), while a non-zero L5 block differs.
+        const OfflineFrameMeta ignored = make_meta(1229, 2048, 1365, false, 1, 1, 2, 3);
+        const OfflineFrameMeta zero_l5 = make_meta(1229, 2048, 1365, true, 0, 0, 0, 0);
+        const OfflineFrameMeta l5 = make_meta(1229, 2048, 1365, true, 1, 1, 2, 3);
+        const std::size_t w = 12, h = 8;
+        std::vector<std::uint16_t> rgb(w * h * 3);
+        for (std::size_t i = 0; i < w * h; ++i) {
+            rgb[3 * i] = static_cast<std::uint16_t>((i * 53 + 7) % 65536);
+            rgb[3 * i + 1] = static_cast<std::uint16_t>((i * 17 + 500) % 65536);
+            rgb[3 * i + 2] = static_cast<std::uint16_t>((i * 29 + 9000) % 65536);
+        }
+        std::vector<std::uint16_t> out_plain(w * h * 3), out_ignored(w * h * 3),
+            out_zero_l5(w * h * 3), out_l5(w * h * 3);
+        render_rgb16_frame(plain, full, bypass, lut, w, h, rgb.data(), out_plain.data());
+        render_rgb16_frame(ignored, full, bypass, lut, w, h, rgb.data(), out_ignored.data());
+        render_rgb16_frame(zero_l5, full, bypass, lut, w, h, rgb.data(), out_zero_l5.data());
+        render_rgb16_frame(l5, full, bypass, lut, w, h, rgb.data(), out_l5.data());
+        expect(out_plain == out_ignored,
+               "has_l5 == false ignores L5 fields (width 12, R07 still applied)");
+        expect(out_plain == out_zero_l5, "all-zero L5 equals no L5 (width 12)");
+        expect(out_plain != out_l5, "non-zero L5 differs from no L5 (width 12)");
     }
     {
         // Empty active area: error before any output is written.
@@ -411,6 +460,49 @@ int main() {
                    "YUV sample > 4095 message");
         }
         expect(threw, "YUV sample > 4095 throws");
+    }
+
+    // ---- YUV path: all-zero L5 == no L5; R07 still applies without L5 ------
+    {
+        const std::size_t w = 12, h = 8;
+        TestFrame in_frame = make_frame(w, h, 0);
+        for (std::size_t i = 0; i < in_frame.y.size(); ++i) {
+            in_frame.y[i] = static_cast<std::uint16_t>((i * 37 + 100) % 4096);
+        }
+        for (std::size_t i = 0; i < in_frame.u.size(); ++i) {
+            in_frame.u[i] = static_cast<std::uint16_t>((i * 53 + 512) % 4096);
+            in_frame.v[i] = static_cast<std::uint16_t>((i * 29 + 512) % 4096);
+        }
+        const OfflineFrameMeta plain = make_meta(1229, 2048, 1365);
+        const OfflineFrameMeta zero_l5 = make_meta(1229, 2048, 1365, true, 0, 0, 0, 0);
+        const OfflineFrameMeta ignored = make_meta(1229, 2048, 1365, false, 1, 1, 2, 3);
+        const OfflineFrameMeta l5 = make_meta(1229, 2048, 1365, true, 1, 1, 2, 3);
+        const Cm29Params full = build_cm29_params(params_input(plain));
+        const Cm29Params bypass = build_bypass_params(plain);
+        for (int mode_i = 0; mode_i < 2; ++mode_i) {
+            const KernelMode mode =
+                mode_i == 0 ? KernelMode::Default : KernelMode::Scalar;
+            const auto render = [&](const OfflineFrameMeta &m, TestFrame &out) {
+                out = make_frame(w, h, 0);
+                render_frame_12to16(m, full, bypass, lut, w, h, frame_input(in_frame),
+                                    frame_output(out), mode);
+            };
+            TestFrame out_plain, out_zero, out_ignored, out_l5;
+            render(plain, out_plain);
+            render(zero_l5, out_zero);
+            render(ignored, out_ignored);
+            render(l5, out_l5);
+            const std::string tag = mode_i == 0 ? " [default]" : " [scalar]";
+            expect(out_plain.y == out_zero.y && out_plain.u == out_zero.u &&
+                       out_plain.v == out_zero.v,
+                   "YUV all-zero L5 equals no L5 (width 12)" + tag);
+            expect(out_plain.y == out_ignored.y && out_plain.u == out_ignored.u &&
+                       out_plain.v == out_ignored.v,
+                   "YUV has_l5 == false ignores L5 fields, R07 still applied" + tag);
+            expect(out_plain.y != out_l5.y || out_plain.u != out_l5.u ||
+                       out_plain.v != out_l5.v,
+                   "YUV non-zero L5 differs from no L5 (width 12)" + tag);
+        }
     }
 
     // ---- output constants are bit-identical to the 1.1.0 fixed tables -------

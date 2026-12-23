@@ -6,8 +6,12 @@ renderer and its 65³ data are not used.
 
 ## Prerequisites
 
-- x86-64 CPU with AVX2 and FMA (the AVX2 offline translation unit also uses
-  F16C). The library has no CPUID runtime fallback, as in 1.1.0. CMake 3.20+,
+- x86-64 CPU with AVX2 and FMA. The library is built with AVX2/FMA and has no
+  CPUID runtime fallback. The offline AVX2 translation unit is compiled with
+  `-mf16c` but emits no F16C instructions; F16C is used only by the DEE AVX2
+  translation unit. The 1.1.0 DEE colour row has a CPUID check with a scalar
+  fallback, but the cm29 scalar translation units still contain AVX2
+  instructions, so the library as a whole is not a non-AVX2 path. CMake 3.20+,
   a C++20 compiler, Python 3.10+ and a current stable Rust/Cargo toolchain for
   the host. Linux GCC 16.2.1 was tested; Windows MSVC and MinGW-w64 are
   configured but not verified locally.
@@ -110,7 +114,9 @@ To override the DEE tables, set `DVTRIM_KOBJ` first. Alternatively use
 `x86_64-pc-windows-gnu` Rust host. Both scripts place the DLL and wrapper in
 `build\runtime`. Use separate build directories per toolchain. With a
 multi-config generator pass `--config Release` for builds and `-C Release` for
-CTest. Windows builds are configured but have not been verified locally.
+CTest. In the full test build, `test_offline_api` copies `dvtrim.dll` next to
+the test executable (Windows has no build-tree RPATH), so the C ABI test can
+load the DLL. Windows builds are configured but have not been verified locally.
 
 ## Local integration tests
 

@@ -1,5 +1,6 @@
-# DVTrim 1.1.0: the four fixed CM 2.9 table files under cm29_data/ are tracked
-# (distributed under the project owner's LUT distribution rights; see NOTICE.md).
+# DVTrim 1.2.0: the four fixed CM 2.9 table files and offline data under
+# cm29_data/ are tracked (distributed under the project owner's data
+# distribution rights; see NOTICE.md).
 # Everything else below is local build/run output or local data only.
 
 # Build output and generated sources

@@ -1,6 +1,6 @@
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p1_b3c/REPORT_p1_b3c.md`（子智能体在发出收尾消息前因配额失败，报告与材料已完整生成）。P1-B3c 文档/打包/CI/Python 集成测试与收尾验证；改动已合入 `DVTrim/`（本 commit）。材料：`experiments/v1_2/p1_b3c/`（报告、结果、脚本、日志）；构建目录与源码包 zip 留在工作目录（zip sha256 记录见报告）。
 >
-> **lead 复核（2026-12-23 22:50）**：全新构建 CTest **12/12**；`tests/native/test_api.py` **13 passed/0 failed**；`tests/test_vs.py` **12 passed/0 failed**；`test_fixed.py` 11 tests OK；`scripts/package.py --platform source` → 133 文件/1,677,514 B，`--inspect` OK；RGB16 验收（P1-B3c 构建）43 case × 2 内核 = 86 次/385,024 px **bad=0 maxdiff=0**；CI YAML 可解析（2 jobs）。
+> **lead 复核（2026-12-23 22:40）**：全新构建 CTest **12/12**；`tests/native/test_api.py` **13 passed/0 failed**；`tests/test_vs.py` **12 passed/0 failed**；`test_fixed.py` 11 tests OK；源码包 `--inspect` OK（文件数/大小/哈希随文档编辑变化；最终 HEAD 的实测值记录在 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`，不进入源码包）；RGB16 验收（P1-B3c 构建）43 case × 2 内核 = 86 次/385,024 px **bad=0 maxdiff=0**；CI YAML 可解析（2 jobs）。
 >
 > 结论标签：`[实测]` / `[静态]` / `[未验证]`。
 
@@ -20,7 +20,7 @@
 | `DVTRIM_CORE_TESTS_ONLY=ON` | **9/9 通过**（4.09 s，`logs/ctest_core.log`） |
 | 官方 `scripts/build-linux.sh` | 成功；`out_script/libdvtrim.so` 4,398,000 B，`sha256 cb228ab4…8a5706`，导出 `dvt_version/dvt_create/dvt_create_ex/dvt_destroy/dvt_render`，版本 `1.2.0` |
 | RGB16 验收（P0-6，最新构建） | **43 case × 2 内核，385,024 px，bad=0，maxdiff=0**；26 个 unknown-target 按决策 C 排除；YUV 结构检查 `ok=true` |
-| 源码包 | `DVTrim-1.2.0-source.zip`：**133 文件 / 1,677,514 B**，`sha256 177fd989…e6891`，`--inspect` **OK**；29 个数据/二进制文件（4 固定表 + 3 offline + 22 golden/RPU） |
+| 源码包 | `DVTrim-1.2.0-source.zip`：`--inspect` **OK**；29 个数据/二进制文件（4 固定表 + 3 offline + 22 golden/RPU）。P1-B3c 时点为 133 文件 / 1,677,514 B / `sha256 177fd989…e6891`；文件数/大小/哈希随文档编辑变化，最终 HEAD 的实测值记录在 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`（不进入源码包） |
 | `test_api.py` | **13 passed / 0 failed** |
 | `test_vs.py` | **12 passed / 0 failed** |
 | `test_fixed.py` | 11 tests OK |
@@ -48,8 +48,8 @@
 - 新增 `TEST_DATA_FILES`（`tests/native/data/` 28 个：golden 头/向量、4 个 RPU、README、SHA256SUMS）。
 - `SOURCE_DOCS` 增加 `docs/V1_2_ISSUES.md`、`docs/V1_2_PLAN.md`；`_v12_docs()` 自动纳入 `docs/v1_2/*.md`（不含 `docs/v1_2/experiments`），因此 lead 新增本点报告到该目录时无需改白名单。
 - 二进制校验：允许集合 = 4 张固定表 + 3 个 offline 数据 + `tests/native/data/` 的 golden/RPU；`.u16`/`.rpu` 加入禁用后缀并在白名单内放行；其它 `.bin/.u16/.rpu/.so/.dll/...` 一律拒绝。`--inspect` 使用同一白名单。
-- 实际运行：`python3 scripts/package.py --platform source --out work/v1_2/p1_b3c/pkg` → 133 文件；`--inspect` → `OK (source 1.2.0, 133 files)`；`--checksums` 写出 `SHA256SUMS`。
-- 最终包：`work/v1_2/p1_b3c/pkg/DVTrim-1.2.0-source.zip`，1,677,514 B，`sha256 177fd989c91ca6041def8205b3348242613c932fcd390476215a6027ac8e6891`。
+- 实际运行（P1-B3c 时点）：`python3 scripts/package.py --platform source --out work/v1_2/p1_b3c/pkg` → 133 文件；`--inspect` → `OK (source 1.2.0, 133 files)`；`--checksums` 写出 `SHA256SUMS`。P1-B3c 之后文档继续修改，最终 HEAD 的文件数/大小/哈希以 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md` 的实测为准。
+- P1-B3c 时点最终包：`work/v1_2/p1_b3c/pkg/DVTrim-1.2.0-source.zip`，1,677,514 B，`sha256 177fd989c91ca6041def8205b3348242613c932fcd390476215a6027ac8e6891`（历史快照；当前 HEAD 见 P1-B3d 报告）。
 - 归档内 29 个数据/二进制：`cm29_data/` 7 个 + `tests/native/data/` 22 个（18 个 `.bin` + 4 个 `.rpu`）；无 `.so/.dll/.o/.obj/.a/.lib`、无构建产物、无 `experiments`。
 
 ### 2.2 `.github/workflows/ci.yml`
@@ -160,8 +160,8 @@ python3 -B work/v1_2/p1_b3c/scripts/e2e_rgb16.py
 
 ### 4.4 打包
 
-- 见 §2.1；`--inspect` OK；归档 133 文件 / 1,677,514 B；`pkg/SHA256SUMS`。
-- 关键文件均在：`src/cm_offline_*`、`scripts/gen_cm_offline_data.py`、`cm29_data/offline_*`、`tests/native/test_offline_*`、`tests/native/data/**`、`docs/V1_2_ISSUES.md`、`docs/V1_2_PLAN.md`、`docs/v1_2/*.md`（9 个，无 experiments）、`NOTICE.md`、`LICENSE`、`CHANGELOG.md`、`README*`。
+- 见 §2.1；`--inspect` OK；P1-B3c 时点归档 133 文件 / 1,677,514 B；`pkg/SHA256SUMS`。最终 HEAD 的实测值见 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`。
+- 关键文件均在：`src/cm_offline_*`、`scripts/gen_cm_offline_data.py`、`cm29_data/offline_*`、`tests/native/test_offline_*`、`tests/native/data/**`、`docs/V1_2_ISSUES.md`、`docs/V1_2_PLAN.md`、`docs/v1_2/*.md`（P1-B3c 时点 9 个，无 experiments；P1-B3d 新增 `P1_b3d_audit_fixes.md`）、`NOTICE.md`、`LICENSE`、`CHANGELOG.md`、`README*`。
 - 无禁用二进制：仅 4 固定表 + 3 offline + 22 golden/RPU。
 
 ### 4.5 文档链接
@@ -242,7 +242,7 @@ python3 scripts/package.py --inspect /mnt/data/DV/work/v1_2/p1_b3c/pkg/DVTrim-1.
 
 1. **Windows 未实机验证**：MSVC/MinGW 配置与 CI 步骤已更新，本机只有 Linux/GCC 16.2.1；Windows 作业未运行。
 2. **GitHub Actions 未触发**：只做 YAML 语法解析与 Linux 命令本地复现；Windows runner 行为未验证。
-3. **数据分发**：65³ LUT/PQ/matrix 已按四表口径写入 `NOTICE.md`，最终仍需项目所有者确认授权；`--ack-data-rights` 不构成授权。
+3. **数据分发**：65³ LUT/PQ/matrix 已按四表口径写入 `NOTICE.md`（项目所有者已确认与四张固定表同口径；再分发者需自行确认权利）；`--ack-data-rights` 不构成授权。
 4. **offline 忽略 `rgb_to_lms`**：`rpu_p3.bin`（仅 `rgb_to_lms` 不同）在 offline 下与 neutral 输出相同；这是 cm_offline 固定矩阵行为，已写入 README/ALGORITHM/ISSUES 与测试。若需按 RPU LMS 矩阵处理，用 `engine="dee"`。
 5. **YUV 非声明**：YUV420 输出是 DVTrim 自身约定；未与 cm_offline YUV420 对比；RGB16 才是 0-LSB 验收基准。
 6. **非标准 L2/未知 L8**：有意偏差，排除在 0-LSB 验收之外（P0-6 的 26 个 unknown-target）。

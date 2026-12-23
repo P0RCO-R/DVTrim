@@ -1,0 +1,324 @@
+{
+ "task": "P1-B3d: audit fixes + R07/has_l5 inconsistency + documentation consistency + final verification",
+ "date": "2026-12-23",
+ "repo": "/mnt/data/DV/DVTrim",
+ "branch": "v1.2.0",
+ "baseline_head": "5f66de3",
+ "pushed": false,
+ "committed": false,
+ "fixes": {
+  "A_r07_no_l5": {
+   "status": "fixed",
+   "files": [
+    "src/cm_offline_frame.cpp",
+    "src/cm_offline_frame.hpp",
+    "tests/native/test_offline_frame.cpp",
+    "tests/native/data/offline_frame_golden.h",
+    "tests/native/data/offline_frame_r07_10x6_out.bin",
+    "tests/native/data/SHA256SUMS"
+   ],
+   "rule": "R07 applies for every frame with width >= 8; R = raw L5 right offset or 0 without L5; pad = (-W) % 8; right_eff = max(R, min(R + pad, 8))",
+   "golden": {
+    "case": "r07_10x6",
+    "width": 10,
+    "height": 6,
+    "has_l5": false,
+    "pad": 6,
+    "trim": "LIFT_GAMMA_TRIM (changed from NEUTRAL_TRIM in P1-B3a so R07 is observable)",
+    "old_golden_sha256": "e25bad2919289759d3be61d98d4dc622b09dffa2fe7f221a2f7418e33084fccd",
+    "new_golden_sha256": "8b0e9d186c7e422143216953a03d7b5b3396975ff3ce06fb0602a596319ce29c",
+    "old_golden_header_sha256": "c714953a1aeedacea4dd011da2a7dd8b3ebdbedea4a9a737c2771fd635030d5e",
+    "new_golden_header_sha256": "9f81bfcb1bb7094c79098d14c7abd92089da438b60ea8060cfdc0b1d1dc00f74",
+    "verification": {
+     "old_golden_equals_neutral_oracle": true,
+     "new_golden_equals_r07_oracle": true,
+     "columns_differing_from_no_r07_oracle_y": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "samples_differing_from_no_r07_oracle_yuv": [
+      36,
+      13,
+      10
+     ],
+     "samples_differing_old_vs_new_yuv": 46,
+     "per_column_y": "cols 0..3 full, cols 4..9 bypass"
+    }
+   },
+   "rgb16_acceptance_unchanged": true,
+   "new_tests": [
+    "no-L5 width 12 last 4 bypass",
+    "no-L5 width 10 last 6 bypass",
+    "all-zero L5 == no L5 (RGB16+YUV, default+scalar)",
+    "has_l5=false ignores non-zero fields and still applies R07"
+   ]
+  },
+  "B_m1_windows_dll": {
+   "status": "fixed_mechanism_not_hardware_verified",
+   "file": "CMakeLists.txt",
+   "mechanism": "if(WIN32) add_custom_command(TARGET test_offline_api POST_BUILD COMMAND cmake -E copy_if_different $<TARGET_FILE:dvtrim> $<TARGET_FILE_DIR:test_offline_api>)",
+   "linux_build_unchanged": true,
+   "generator_expression_check": "minimal Linux CMake project built with the same POST_BUILD command (logs/cmake_postbuild_check.log)",
+   "windows_verified": false
+  },
+  "C_n1_lut0_clamp": {
+   "status": "fixed",
+   "files": [
+    "src/cm_offline_kernels.cpp",
+    "src/cm_offline_avx2.cpp",
+    "docs/ALGORITHM.md",
+    "docs/V1_2_ISSUES.md"
+   ],
+   "old_clamp": [
+    0,
+    1023
+   ],
+   "new_clamp": [
+    0,
+    930
+   ],
+   "table_entries": 932,
+   "reachable_i_max": 930,
+   "reachable_output_unchanged": true,
+   "tests_0ulp_0lsb": [
+    "test_offline_core",
+    "test_offline_avx2",
+    "e2e RGB16",
+    "YUV golden"
+   ]
+  },
+  "D_docs": {
+   "status": "fixed",
+   "m1": "README*: metadata warnings via DVTrim (dvt_create_ex); C dvt_create only SHORT_RPU",
+   "m2": "archive docs no longer pin file count/size/hash; final HEAD values in experiments/v1_2/p1_b3d/REPORT_p1_b3d.md",
+   "m3": "L5 zero-margin caveat scoped to DEE; cm_offline no-L5 equivalence documented",
+   "m4": "F16C/CPUID wording corrected (offline AVX2: 0 F16C instructions; runtime AVX2+FMA; DEE CPUID fallback is not a non-AVX2 path)",
+   "m5": "data-rights wording unified with NOTICE; no contradictory final-confirmation statement in ISSUES",
+   "m6": "historical experiments kept, not in source package; noted in ISSUES and report",
+   "m7": "create-time DVT_E_RPU for invalid L1/source/trim/ms documented",
+   "m8": "R04/R05 missing in this environment -> test_rpu SKIP, 124 checks vs 141 documented",
+   "n2": ".gitignore version comment 1.1.0 -> 1.2.0",
+   "u1": "den == 0 unconfirmed risk documented in V1_2_ISSUES section 7",
+   "timestamps": "lead review 22:50 -> 22:40 in PLAN section 19 and P1_b3c_finalize",
+   "plan_header": "updated to 1.2.0 implemented/tested/documented/local commits (not pushed)",
+   "plan_section_20": "added",
+   "repo_record": "docs/v1_2/P1_b3d_audit_fixes.md",
+   "changelog": "P1-B3d entries added",
+   "experiments_readme": "P1-B3d row added",
+   "ci_comment": ".github/workflows/ci.yml AVX2/FMA/F16C comment clarified"
+  }
+ },
+ "builds": {
+  "full": {
+   "configure": "Release, Ninja, -DDVTRIM_BUILD_TESTS=ON",
+   "ctest": {
+    "passed_pct": 100,
+    "failed": 0,
+    "total": 12
+   },
+   "time_s": 4.25,
+   "warnings": 0,
+   "ctest_final": {
+    "passed": 12,
+    "failed": 0,
+    "time_s": 4.57
+   }
+  },
+  "core_only": {
+   "configure": "Release, Ninja, -DDVTRIM_CORE_TESTS_ONLY=ON",
+   "ctest": {
+    "passed_pct": 100,
+    "failed": 0,
+    "total": 9
+   },
+   "time_s": 3.7,
+   "warnings": 0,
+   "ctest_final": {
+    "passed": 9,
+    "failed": 0,
+    "time_s": 3.3
+   }
+  }
+ },
+ "rgb16_acceptance": {
+  "script": "work/v1_2/p1_b3d/scripts/e2e_rgb16.py",
+  "accept_cases": 43,
+  "kernels": [
+   "default (AVX2)",
+   "scalar"
+  ],
+  "runs": 86,
+  "pixels_total": 385024,
+  "pixels_per_kernel": 192512,
+  "bad": 0,
+  "maxdiff": 0,
+  "unknown_target_excluded": 26,
+  "passed": true,
+  "yuv_structure_ok": true
+ },
+ "tests": {
+  "test_offline_frame": "PASS (golden 4 cases x 2 kernels; new no-L5 R07/zero-L5 assertions; YUV equivalence)",
+  "test_offline_avx2": "PASS (16,099,583 compared samples/pixels)",
+  "test_offline_core": "PASS",
+  "test_rpu_with_assets": {
+   "checks": 124,
+   "failures": 0,
+   "r04_skip": true,
+   "r05_skip": true
+  },
+  "test_api_py": {
+   "passed": 13,
+   "failed": 0
+  },
+  "test_vs_py": {
+   "passed": 12,
+   "failed": 0
+  },
+  "test_fixed_py": {
+   "tests": 11,
+   "result": "OK"
+  },
+  "test_l5_py": {
+   "result": "PASS",
+   "note": "DEE legacy, no changes"
+  },
+  "test_offline_api": "PASS (Linux; Windows not hardware-verified)",
+  "test_color_py": {
+   "cases": 11,
+   "failures": 0
+  }
+ },
+ "dee_legacy": {
+  "sources_unchanged_vs_v1_1_0": [
+   "cm29_frame",
+   "cm29_color",
+   "cm29_cache",
+   "cm29_avx2",
+   "cm29_tables",
+   "cm29_rpu",
+   "cm29_types.hpp",
+   "cm29_fixed.hpp"
+  ],
+  "fixed_table_sha256": {
+   "t_pq_in.bin": "f22122d0a98bab55a6caecfe6a8b401de4ee421c0b31f4ed3fdba5a6e4bb27ec",
+   "t_oetf.bin": "ee56a2ef5382aa9f944b010833d6f3a4872dc6f1c27fc69e2fcc9f498799bf1c",
+   "t_pq_out.bin": "8c5c8be6f175fcec77b5f1216185b5a7d65bd67ff7031e21fb313b2dd81577bb",
+   "t_bt1886.bin": "3aac1bc9f3f7ba95f46c5d632a09511b0a99b2d10cc72e68e56517becf1be1f1"
+  }
+ },
+ "disassembly": {
+  "offline_avx2": {
+   "f16c": 0,
+   "vfmadd": 231,
+   "approx": 0
+  },
+  "offline_scalar": {
+   "vfmadd": 45,
+   "fmaf_calls": 0
+  },
+  "dee_avx2": {
+   "f16c": 6
+  }
+ },
+ "package": {
+  "final_working_tree": {
+   "files": 136,
+   "bytes": 1715872,
+   "sha256": "0a7fc3c661c7cd869b09b221203952d5a9f5033ab6db7f04e5d9c610d454f067",
+   "inspect": "OK",
+   "sha256sums_test_data": "26/26"
+  },
+  "historical": {
+   "a6a6d11": {
+    "files": 134,
+    "bytes": 1686233,
+    "sha256": "5a7c1142cfabaf25f55a60acb8b3550e7b19d141b74ffc8247e3f915230eabe4"
+   },
+   "5f66de3": {
+    "files": 135,
+    "bytes": 1704595,
+    "sha256": "5e87e1ec2fd35ba91a15a65b1b658b0db4bf5a566411e2984661fac2c8721e71"
+   }
+  },
+  "note": "a6a6d11 is the audit target (134 files / 1,686,233 B / 5a7c1142...); commit 5f66de3 adds the audit report (+1 file); P1-B3d adds docs/v1_2/P1_b3d_audit_fixes.md (+1 file). The audit report counted 134 for a6a6d11, not for 5f66de3."
+ },
+ "docs": {
+  "links": {
+   "files": 39,
+   "relative_links": 101,
+   "broken": 0
+  },
+  "ci_yaml": {
+   "jobs": 2,
+   "native_steps": 14,
+   "source_package_steps": 6,
+   "parse": "OK"
+  }
+ },
+ "git": {
+  "diff_stat_lines": [
+   ".github/workflows/ci.yml                         |  13 +--",
+   " .gitignore                                       |   5 +-",
+   " CHANGELOG.md                                     |   2 +",
+   " CMakeLists.txt                                   |  13 +++",
+   " README.md                                        |   4 +-",
+   " README.zh-CN.md                                  |   4 +-",
+   " docs/ALGORITHM.md                                |  35 ++++++--",
+   " docs/BUILD.md                                    |  12 ++-",
+   " docs/V1_2_ISSUES.md                              |  25 ++++--",
+   " docs/V1_2_PLAN.md                                |  18 +++-",
+   " docs/v1_2/P1_b3c_finalize.md                     |  14 +--",
+   " docs/v1_2/experiments/README.md                  |   5 +-",
+   " src/cm_offline_avx2.cpp                          |   8 +-",
+   " src/cm_offline_frame.cpp                         |  30 ++++---",
+   " src/cm_offline_frame.hpp                         |   9 +-",
+   " src/cm_offline_kernels.cpp                       |   8 +-",
+   " tests/native/data/README.md                      |  10 ++-",
+   " tests/native/data/SHA256SUMS                     |   4 +-",
+   " tests/native/data/offline_frame_golden.h         |   4 +-",
+   " tests/native/data/offline_frame_r07_10x6_out.bin | Bin 180 -> 180 bytes",
+   " tests/native/test_offline_frame.cpp              | 110 +++++++++++++++++++++--",
+   " 21 files changed, 252 insertions(+), 81 deletions(-)"
+  ],
+  "status": [
+   "M .github/workflows/ci.yml",
+   " M .gitignore",
+   " M CHANGELOG.md",
+   " M CMakeLists.txt",
+   " M README.md",
+   " M README.zh-CN.md",
+   " M docs/ALGORITHM.md",
+   " M docs/BUILD.md",
+   " M docs/V1_2_ISSUES.md",
+   " M docs/V1_2_PLAN.md",
+   " M docs/v1_2/P1_b3c_finalize.md",
+   " M docs/v1_2/experiments/README.md",
+   " M src/cm_offline_avx2.cpp",
+   " M src/cm_offline_frame.cpp",
+   " M src/cm_offline_frame.hpp",
+   " M src/cm_offline_kernels.cpp",
+   " M tests/native/data/README.md",
+   " M tests/native/data/SHA256SUMS",
+   " M tests/native/data/offline_frame_golden.h",
+   " M tests/native/data/offline_frame_r07_10x6_out.bin",
+   " M tests/native/test_offline_frame.cpp",
+   "?? docs/v1_2/P1_b3d_audit_fixes.md",
+   "?? experiments/v1_2/p1_b3d/"
+  ],
+  "untracked_deliverables": [
+   "docs/v1_2/P1_b3d_audit_fixes.md",
+   "experiments/v1_2/p1_b3d/"
+  ]
+ },
+ "risks": [
+  "Windows CI/MSVC/MinGW not hardware-verified; M-1 fixed by mechanism",
+  "U-1 den == 0 unconfirmed, no guard added (matches JIT reference)",
+  "R04/R05 reference directories missing: test_rpu 124 checks, legacy coverage gap",
+  "experiments/v1_2 historical material ~22.5 MB not removed (excluded from source package)",
+  "performance numbers not re-measured by P1-B3d"
+ ]
+}

@@ -23,7 +23,8 @@
 | P0-6 | RPU→cm_offline 参考 XML 重建（验收夹具） | [P0_6_refxml.md](../P0_6_refxml.md) | `experiments/v1_2/p0_6/` | 已完成（另一会话）：69/69；29 个 0-LSB 夹具候选；26 个 unknown_target 排除 |
 | P1-B3a | 生产集成：Bridge v2 + cm_offline 模块 + C ABI + YUV 输入/输出 + L5 + 构建/测试 | [P1_b3a_integration.md](../P1_b3a_integration.md) | `experiments/v1_2/p1_b3a/` | 已完成并合入：CTest 11/11、core-only 8/8、RGB16 43 case 0 LSB |
 | P1-B3b | offline AVX2 行内核 + 标量对拍 + 性能 | [P1_b3b_avx2.md](../P1_b3b_avx2.md) | `experiments/v1_2/p1_b3b/` | 已完成并合入：CTest 12/12、core 9/9、0 ULP 对拍、2.9× 加速 |
-| P1-B3c | 文档/打包/CI/Python 集成测试与收尾验证 | [P1_b3c_finalize.md](../P1_b3c_finalize.md) | `experiments/v1_2/p1_b3c/` | 已完成并合入：12/12、9/9、源码包 133 文件、test_api 13/0、test_vs 12/0 |
-| P1-B3-review | 独立审计（只读）：构建/验收/元数据/代码/legacy/打包/文档 | [P1_b3_review.md](../P1_b3_review.md) | `experiments/v1_2/p1_b3_review/` | 已完成：Critical 0、Major 1（Windows CI DLL）、Minor 8；修复见 P1-B3d |
+| P1-B3c | 文档/打包/CI/Python 集成测试与收尾验证 | [P1_b3c_finalize.md](../P1_b3c_finalize.md) | `experiments/v1_2/p1_b3c/` | 已完成并合入：12/12、9/9、源码包 `--inspect` OK（P1-B3c 时点 133 文件）、test_api 13/0、test_vs 12/0 |
+| P1-B3-review | 独立审计（只读）：构建/验收/元数据/代码/legacy/打包/文档 | [P1_b3_review.md](../P1_b3_review.md) | `experiments/v1_2/p1_b3_review/` | 已完成：Critical 0、Major 1（Windows CI DLL）、Minor 8；修复见 [P1-B3d](../P1_b3d_audit_fixes.md) |
+| P1-B3d | 审计问题修复（R07/无 L5、Windows DLL、LUT0 上界、文档一致性）与收尾验证 | [P1_b3d_audit_fixes.md](../P1_b3d_audit_fixes.md) | `experiments/v1_2/p1_b3d/` | 已完成：CTest 12/12、core 9/9、RGB16 43×2 0 LSB、test_api 13/0、test_vs 12/0、源码包 `--inspect` OK |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

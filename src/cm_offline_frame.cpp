@@ -234,20 +234,24 @@ ColorTransform::ColorTransform(const OfflineFrameMeta &frame) {
 L5Geometry compute_l5_geometry(const OfflineFrameMeta &frame, std::size_t width,
                                std::size_t height, const char *fn_prefix) {
     L5Geometry g;
-    if (!frame.has_l5) return g;
-    g.top = frame.l5_top;
-    g.bottom = frame.l5_bottom;
-    g.left = frame.l5_left;
-    g.right = frame.l5_right;
-    if (g.top >= height || g.bottom >= height - g.top || g.left >= width ||
-        g.right >= width - g.left) {
-        throw std::invalid_argument(std::string(fn_prefix) +
-                                    ": L5 active area is empty (offsets must leave at "
-                                    "least one row and one column)");
+    if (frame.has_l5) {
+        g.top = frame.l5_top;
+        g.bottom = frame.l5_bottom;
+        g.left = frame.l5_left;
+        g.right = frame.l5_right;
+        if (g.top >= height || g.bottom >= height - g.top || g.left >= width ||
+            g.right >= width - g.left) {
+            throw std::invalid_argument(std::string(fn_prefix) +
+                                        ": L5 active area is empty (offsets must leave at "
+                                        "least one row and one column)");
+        }
     }
-    // R07 right-edge tail: for widths >= 8 bypass the tone map on the last
-    // max(R, min(R + pad, 8)) luma columns, pad = (-width) % 8.  Widths below 8
-    // keep the raw right offset.
+    // R07 right-edge tail (same rule as 1.1.0, applied whether or not the
+    // frame has an L5 block): for widths >= 8 bypass the tone map on the last
+    // max(R, min(R + pad, 8)) luma columns, where R is the raw right offset
+    // (0 without L5) and pad = (-width) % 8.  Widths below 8 keep the raw
+    // right offset.  The raw geometry was validated above; the widened right
+    // margin is always < width.
     if (width >= 8) {
         const std::size_t pad = (8 - (width & 7u)) & 7u;
         const std::size_t widened = g.right + pad;

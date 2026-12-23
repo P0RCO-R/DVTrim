@@ -64,7 +64,13 @@ float decode_pq_A(float v) noexcept {
     if (v <= c::A_FLOOR_V) idx = 0.0f;
     int i = static_cast<int>(std::trunc(idx));
     const float frac = idx - static_cast<float>(i);
-    i = std::min(std::max(i, 0), 1023);
+    // kPqLut0 has 932 entries.  The reachable domain (rgb16/65535 <= 1.0)
+    // gives idx <= 930.909, so i <= 930 and i + 1 <= 931.  Clamping to 930
+    // keeps the defensive v > 1.0 paths (1.0 < v <= 1.1 and the v > 1.1
+    // idx = 1024 path) inside the table; the old 1023 bound read
+    // lut0[932..1024] out of bounds there.  The reachable output is unchanged
+    // (and the JIT reference never sees v > 1.0).
+    i = std::min(std::max(i, 0), 930);
     const float *lut0 = data::kPqLut0;
     return fma_hw(lut0[i + 1] - lut0[i], frac, lut0[i]);
 }

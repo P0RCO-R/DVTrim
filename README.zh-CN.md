@@ -26,7 +26,7 @@ sdr.set_output()
 - 仅接受固定分辨率、宽高均为偶数、有帧数的 YUV420P12。预期为与 RPU 矩阵和偏置匹配的 PQ、左定位色度素材。滤镜不会根据帧属性自动转换输入颜色或位深。
 - FEL 合成、重塑和残差重建由上游完成。可使用没有内嵌 DV 的 HDR 版本，但外部 RPU 必须匹配调色、颜色表示、剪辑和裁剪。相同片名或分辨率并不能保证匹配。
 - 第 0 帧对第 0 条 RPU，不自动寻找偏移。建议先调用 DVTrim 再截取。RPU 较长时忽略尾部；较短时警告一次，缺少的帧复用末帧完整有效元数据，包括 L5，不重复画面。空文件和有效范围内的损坏不按缺帧处理。
-- 按帧使用 L5，不自动识别黑边。若在滤镜前裁去了黑边，请预先将 L5 调整到裁剪后的坐标。**零边距与删除 L5 并不总是等价**：删除 L5 还可能改变正 Offset 的效果。
+- 按帧使用 L5，不自动识别黑边。若在滤镜前裁去了黑边，请预先将 L5 调整到裁剪后的坐标。默认 cm_offline 引擎下，L5 几何、空有效区报错与 R07 右缘沿用 1.1.0；无 L5 的帧忽略 L5 字段但仍应用 R07（R = 0），全零 L5 与无 L5 等价（cm_offline 没有 DEE 那种“无 L5 时对正 Offset 夹取”的规则）。DEE legacy 引擎不同：在那里**零边距与删除 L5 并不总是等价**，删除 L5 还可能改变正 Offset 的效果。
 
 ### 元数据选择（cm_offline 引擎）
 
@@ -34,7 +34,7 @@ sdr.set_output()
 - L2 只识别 target_max_pq 2081、2851、3079（TID 1 > 28 > 49，同一 TID 取最后一个）；即使已知目标胜出，非白名单 L2 目标仍会发出 warning。
 - 没有 L2 块时，按 RPU 顺序第一个 L8 块的 TID 锁定选择：同 TID 取最后一个，其 6 个 trim 字段对任意 TID 都 1:1 使用。无 L2 且无 L8 时使用中性 trim。
 - 缺失、重复、回退和未知目标都只是 warning，不会报错；warning 在创建 clip 时（默认聚合模式）发出，不影响渲染。1.1.0 的重复 2081 / 无 2081 报错已取消。
-- `dvt_create` / `DVTrim`（聚合模式）通过 Python `warnings.warn` 发出元数据 warning；旧的 C `dvt_warning` 回调仍只接收短 RPU warning。
+- `DVTrim`（Python，聚合模式，内部调用 `dvt_create_ex`）在创建 clip 后通过 `warnings.warn` 发出元数据 warning；C 的 `dvt_create()` 旧回调只接收短 RPU warning，元数据 warning 只能通过 `dvt_create_ex` 获取。
 
 ### 映射与输出
 

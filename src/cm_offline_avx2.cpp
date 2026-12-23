@@ -167,8 +167,10 @@ inline V fast_ln_A(V x) noexcept {
 }
 
 // decode_pq_A: idx = v * A_SCALE930; v > 1.1 -> 1024; v <= A_FLOOR_V -> 0;
-// i = trunc(idx) clamped to [0,1023]; frac uses the unclamped truncation;
-// result = fma(lut0[i+1] - lut0[i], frac, lut0[i]).
+// i = trunc(idx) clamped to [0,930] (kPqLut0 has 932 entries; reachable
+// v <= 1.0 gives i <= 930, and the 930 bound keeps the defensive v > 1.0
+// paths in bounds; mirrors the scalar kernel); frac uses the unclamped
+// truncation; result = fma(lut0[i+1] - lut0[i], frac, lut0[i]).
 inline V decode_pq_A(V v) noexcept {
     V idx = _mm256_mul_ps(v, splat(c::A_SCALE930));
     idx = select(_mm256_cmp_ps(v, splat(1.1f), _CMP_GT_OQ), splat(1024.0f), idx);
@@ -176,7 +178,7 @@ inline V decode_pq_A(V v) noexcept {
                  _mm256_setzero_ps(), idx);
     const __m256i tr = _mm256_cvttps_epi32(idx);
     const V frac = _mm256_sub_ps(idx, _mm256_cvtepi32_ps(tr));
-    const __m256i i = clampi(tr, 0, 1023);
+    const __m256i i = clampi(tr, 0, 930);
     const float *lut0 = data::kPqLut0;
     const V t0 = gather(lut0, i);
     const V t1 = gather(lut0 + 1, i);

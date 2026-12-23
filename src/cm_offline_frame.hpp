@@ -25,8 +25,13 @@
 // clamped/cropped), empty active area rejected before any output is written,
 // R07 right-edge tail right_eff = max(R, min(R + pad, 8)) for widths >= 8
 // (raw R for widths < 8), rows split into left margin / active interior /
-// right margin, whole-row bypass outside the active rows.  has_l5 == false
-// ignores the L5 fields.
+// right margin, whole-row bypass outside the active rows.  R07 is applied
+// unconditionally for widths >= 8, exactly as in 1.1.0: has_l5 == false
+// ignores the L5 offsets (top/bottom/left = 0) but still bypasses the last
+// max(0, min(0 + pad, 8)) columns (R = 0).  For cm_offline a frame with an
+// all-zero L5 block is therefore equivalent to a frame without L5 (the DEE
+// "no L5 clamps a positive trim offset" rule does not apply here).  The RGB16
+// acceptance set is 64x64 (pad = 0), where R07 has no effect.
 //
 // The test-only RGB16 -> RGB16 path applies the same core and the same L5
 // segmentation (with neutral-trim bypass) but skips the YUV input/output

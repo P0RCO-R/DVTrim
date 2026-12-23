@@ -4,12 +4,13 @@ name: DVTrim v1.2.0
 #
 # 1. Native tests on Linux (GCC) and Windows (MSVC) using the bundled data in
 #    cm29_data/: the production shared library and all cm29 and cm_offline
-#    translation units (including the AVX2/FMA/F16C kernels) are built, the
-#    Rust RPU bridge is linked, the generated fixed/offline data digests are
-#    checked, and CTest runs the 12 full tests: test_tables, test_cache,
-#    test_rpu, test_offline_params, test_offline_core, test_offline_meta,
-#    test_offline_rpu, test_offline_frame, test_offline_avx2, test_avx2,
-#    test_frame and test_offline_api.
+#    translation units (including the AVX2/FMA kernels; the AVX2 translation
+#    units are compiled with -mf16c, but the offline AVX2 TU emits no F16C
+#    instructions) are built, the Rust RPU bridge is linked, the generated
+#    fixed/offline data digests are checked, and CTest runs the 12 full tests:
+#    test_tables, test_cache, test_rpu, test_offline_params, test_offline_core,
+#    test_offline_meta, test_offline_rpu, test_offline_frame,
+#    test_offline_avx2, test_avx2, test_frame and test_offline_api.
 # 2. On Linux, the DVTRIM_CORE_TESTS_ONLY mode is also configured and run:
 #    9 tests (no DEE fixed tables, no shared library, offline data still built).
 # 3. Source packaging: py_compile of the tracked Python sources, test_fixed.py,

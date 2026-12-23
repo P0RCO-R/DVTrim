@@ -26,7 +26,7 @@ The public call is `DVTrim.DVTrim(clip, rpu="RPU.bin", engine="cm_offline")`. `e
 - Supply a fixed-size YUV420P12 clip with even dimensions and a known frame count. Expect PQ video with left-sited chroma and a signal matching the RPU matrices and offsets. Frame properties do not trigger implicit colour or depth conversions.
 - Complete FEL reconstruction and reshaping upstream. HDR material without embedded DV can use an external RPU if grading, signal representation, edit and crop match. Equal titles or dimensions alone are insufficient.
 - Video frame zero maps to RPU frame zero. Trim the clip **after** DVTrim or align the metadata yourself. Surplus records are ignored. A short stream emits one warning and extends the last resolved metadata, including L5, not the picture. Empty or corrupt records in the used interval are errors.
-- L5 is taken as supplied per frame. If cropping upstream, correct the RPU coordinates first. Explicit zero margins are not always equivalent to removing L5: the latter can change positive Offset behaviour.
+- L5 is taken as supplied per frame. If cropping upstream, correct the RPU coordinates first. In the default cm_offline engine the L5 geometry, empty-area errors and R07 right-edge tail follow 1.1.0; a frame without L5 ignores the L5 fields but still applies R07 with R = 0, and an all-zero L5 block is equivalent to no L5 (cm_offline has no DEE-style clamp of a positive Offset when L5 is absent). In the DEE legacy engine explicit zero margins are not always equivalent to removing L5: removing it can change positive Offset behaviour.
 
 ### Metadata selection (cm_offline engine)
 
@@ -34,7 +34,7 @@ The public call is `DVTrim.DVTrim(clip, rpu="RPU.bin", engine="cm_offline")`. `e
 - L2 recognises target_max_pq 2081, 2851 and 3079 only (TID 1 > 28 > 49; the last block of the selected TID wins). A non-whitelisted L2 target emits a warning even when a known target wins.
 - Without any L2 block, the first L8 block in RPU order locks the selection: the last block with that TID wins and its six trim fields are used 1:1 for any TID. Without L2 and L8 the trim is neutral.
 - Missing, duplicate, fallback and unknown-target conditions are warnings, never errors. Warnings are delivered during clip creation (aggregate by default) and do not change rendering. Duplicate L2/L8 blocks no longer raise the 1.1.0 errors.
-- `dvt_create` / `DVTrim` (aggregate) emit metadata warnings through Python `warnings.warn`; the old C `dvt_warning` callback still receives the short-RPU warning only.
+- `DVTrim` (Python, aggregate; it calls `dvt_create_ex` internally) emits metadata warnings through `warnings.warn` after clip creation. The C `dvt_create()` entry point only calls the old `dvt_warning` callback and only for the short-RPU warning; metadata warnings are available only through `dvt_create_ex`.
 
 ### Output
 

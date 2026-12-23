@@ -1,6 +1,6 @@
 # DVTrim 1.2.0 阶段 0：cm_offline CM 2.9 升级的架构影响与决策
 
-> 状态：阶段 0（2026-12-23，产品规则决策 C 已确认）。本文记录架构影响、已验证规则、实施决策和阶段 0 实验记录；不涉及生产代码实现。
+> 状态：1.2.0 已实现、测试、文档并本地提交（分支 `v1.2.0`，未 push）；§0–§10 为阶段 0 决策与实验记录，§11–§20 为 P1 设计、实现、验收、独立审计与 P1-B3d 修复记录；最终 HEAD 的验收数字见 §20 与 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`（不进入源码包）。
 > 目标：在 DVTrim 1.1.0 的独立 DM 处理器架构上，用 `cm_offline` 6.0.0-alpha1 的 CM 2.9 target 1 数学替换原有 DEE 路径。
 
 ## 0. 已确认的决策
@@ -399,5 +399,17 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - **打包/CI**：`scripts/package.py` 升到 1.2.0（offline 源码/数据、`tests/native/data/` golden、`docs/V1_2_*` 与 `docs/v1_2/*.md`；二进制白名单同步）；`.github/workflows/ci.yml` 检查 offline 生产 TU、`cm_offline_data.cpp` 摘要、完整 12 项 / Linux core-only 9 项 CTest、源码包内容与 `py_compile`；`build-linux.sh`/`build-msvc.bat`/`build-mingw.bat`/`Makefile` 仅更新版本注释。
 - **Python 集成测试**：`tests/native/test_api.py`、`tests/test_vs.py` 更新为 1.2.0（默认 cm_offline；DEE legacy 经 `engine="dee"` 保留官方 `colorpatches` MD5；新增 `dvt_create_ex` 引擎/警告模式、短 RPU 事件、offline 确定性/回归检查）；`test_fixed.py`/`test_color.py`/`tests/reference/*` 保留为 DEE 参考测试。
 - **验收状态**：实现完成；全新完整构建 12/12、core-only 9/9、官方 `scripts/build-linux.sh`、P0-6 43 case × 2 内核 0 LSB、源码包 `--inspect`、`test_api.py`/`test_vs.py`/`test_fixed.py` 均已运行。逐项命令、结果与风险见 [P1_b3c_finalize.md](v1_2/P1_b3c_finalize.md)（`experiments/v1_2/p1_b3c/`）。
-- **lead 复核（2026-12-23 22:50）**：全新构建 CTest 12/12；`test_api.py` 13/0；`test_vs.py` 12/0；`test_fixed.py` 11 OK；源码包 133 文件/1,677,514 B `--inspect` OK；RGB16 43 case × 2 内核 0 LSB；CI YAML 可解析。
-- **已知限制/未完成**：见 `docs/V1_2_ISSUES.md`；Windows 构建与 GitHub Actions 未在本机实机运行；65³ LUT/PQ 数据分发需项目所有者最终确认。
+- **lead 复核（2026-12-23 22:40）**：全新构建 CTest 12/12；`test_api.py` 13/0；`test_vs.py` 12/0；`test_fixed.py` 11 OK；源码包 `--inspect` OK（文件数/大小/哈希随文档编辑变化；最终 HEAD 的实测值记录在 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`，不进入源码包）；RGB16 43 case × 2 内核 0 LSB；CI YAML 可解析。
+- **已知限制/未完成**：见 `docs/V1_2_ISSUES.md`；Windows 构建与 GitHub Actions 未在本机实机运行；数据分发口径见 `NOTICE.md`（项目所有者已确认 offline 数据与四张固定表同口径；再分发者需自行确认权利）。
+
+
+## 20. P1-B3 独立审计与 P1-B3d 修复（2026-12-23，完成并提交）
+
+- **独立审计**：`p1-b3-review`（只读，对象 HEAD `a6a6d11`）结论 **Critical 0 / Major 1 / Minor 8 / Nit 2**；报告 [P1_b3_review.md](v1_2/P1_b3_review.md)，材料 `experiments/v1_2/p1_b3_review/`。审计后 lead 另发现一处 R07/`has_l5 == false` 与 1.1.0 不一致（审计未覆盖），一并由 P1-B3d 修复。
+- **P1-B3d 修复**（仓库记录 [P1_b3d_audit_fixes.md](v1_2/P1_b3d_audit_fixes.md)；完整报告与材料 `experiments/v1_2/p1_b3d/`）：
+  - **A（R07/无 L5，正确性）**：`compute_l5_geometry` 在 `has_l5 == false` 时也应用 R07（R=0），与 1.1.0 逐条一致；`offline_frame` golden 重新生成，`r07_10x6` 改用非中性 trim 以真正覆盖“最后 6 列 bypass”；`test_offline_frame` 新增无 L5 R07（width 12/10）、全零 L5 等价、忽略非零字段等断言（RGB16 与 YUV 路径）。RGB16 验收（64×64，pad=0）不受影响。
+  - **B（M-1，Windows CI）**：`if(WIN32)` 下为 `test_offline_api` 增加 POST_BUILD，把 `$<TARGET_FILE:dvtrim>` 复制到 `$<TARGET_FILE_DIR:test_offline_api>`；未在 Windows 实机验证，Linux 构建/测试不变。
+  - **C（n-1，防御性）**：`decode_pq_A` 的 LUT0 索引上界由 1023 改为 930（标量与 AVX2 一致）；可达域（`v ≤ 1.0`，`i ≤ 930`）不变，仅修复 `v > 1.0` 不可达路径的越界读；0 ULP/0 LSB 不变。
+  - **D（文档）**：m-1 README 元数据 warning 归属；m-2 源码包数字改为不随文档编辑变化的描述（最终 HEAD 实测值只在 `experiments/v1_2/p1_b3d/`）；m-3 L5 零边距 caveat 限定 DEE；m-4 F16C/CPUID 精确化；m-5 数据许可措辞与 NOTICE 统一；m-6 历史实验材料不删除；m-7 create 时报错时机；m-8 R04/R05 SKIP；U-1 `den == 0` 未确认风险；n-2 `.gitignore` 版本；时间戳/计划头；新增本节与 `docs/v1_2/P1_b3d_audit_fixes.md`。
+- **P1-B3d 最终验收（2026-12-23，最新工作区）**：全新完整构建 CTest **12/12**（0 编译告警）；core-only **9/9**；RGB16 验收 **43 accept × 2 内核 = 86 次 / 385,024 px，bad=0 maxdiff=0**（26 unknown_target 按决策 C 排除；YUV 结构检查 ok）；`test_offline_frame` 新断言通过；`test_offline_avx2` 16,099,583 samples/pixels 0 LSB；`test_api.py` **13/0**；`test_vs.py` **12/0**；`test_fixed.py` 11 OK；`test_l5.py`（DEE legacy）全 PASS；`test_rpu`（有 assets）124 checks、R04/R05 SKIP；源码包 `--inspect` **OK**（最终文件数/大小/sha256 记录在 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`，不写入归档文档以避免自引用）；文档链接 0 失效；CI YAML 可解析。
+- **未完成/风险**：Windows CI/构建仍未实机验证（M-1 按机制修复）；U-1 `den == 0` 仍未确认；R04/R05 参考目录缺失导致 `test_rpu` 124 checks（非 1.2.0 回归）；`experiments/v1_2` 历史材料约 22.5 MB 未清理（m-6）；性能数字未由 P1-B3d 复测。

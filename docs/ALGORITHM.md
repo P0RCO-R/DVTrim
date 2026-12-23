@@ -36,7 +36,7 @@ per-frame matrices, L1, L5 and source PQ). Only the active prefix
   empty NALs and CRC/parse errors in the used prefix are errors with the 1.1.0
   wording (`RPU frame N: ...`).
 - L5 is taken as supplied per frame. The geometry, empty-active-area error and
-  the R07 right-edge tail follow 1.1.0.
+  the R07 right-edge tail follow 1.1.0, including R07 without an L5 block.
 
 ## Metadata selection (cm_offline, decision C)
 
@@ -112,8 +112,10 @@ metadata codes:
    `trunc(R·65535 + 0.5)` to RGB16. This is DVTrim's own input convention; it is
    not cm_offline's input stage.
 3. **Kernel A: RGB16 → pre-tone IPT.** `r = code/65535`. PQ decode uses LUT0
-   (index `v·930.909`, `v > 1.1 → 1024`, `v ≤ floor → 0`, truncate, clamp and
-   FMA interpolation). RGB→XYZ→Dolby LMS uses the fixed BT.2020 / Dolby
+   (index `v·930.909`, `v > 1.1 → 1024`, `v ≤ floor → 0`, truncate, clamp the
+   index to `[0, 930]` and FMA interpolation). The reachable domain
+   (`rgb16/65535 ≤ 1.0`) gives `i ≤ 930`; the clamp keeps the defensive
+   `v > 1.0` paths inside the 932-entry table. RGB→XYZ→Dolby LMS uses the fixed BT.2020 / Dolby
    matrices (RPU `rgb_to_lms` is **not** used by this engine); the M channel is
    deliberately not fused and the S→L→M accumulation order is fixed. The
    nonlinearity uses LUT1 and LUT2 with the kernel-A `fast_ln`; the
@@ -162,9 +164,18 @@ Outside it, the trim is replaced by a **neutral trim** (`slope = 1`, `offset =
 0`, `power = 1`, `chromaWeight = 0`, `edgeWeight = 1`) while the base rational
 curve and the 65³ LUT still run. This differs from DEE, which bypasses its intensity/radial tone step outside
 L5 (colour conversion still runs). The empty-active-area error is raised before any output
-is written. `has_l5 == false` ignores the L5 fields; explicit zero margins are
-not always equivalent to omitting L5 (the latter can change positive-offset
-behaviour). Chroma downsampling still crosses the active-area boundary.
+is written.
+
+R07 is applied for every frame with width ≥ 8, exactly as in 1.1.0: `R` is the
+raw right offset, or 0 when the frame has no L5 block, and the last
+`max(R, min(R + pad, 8))` columns are bypassed. `has_l5 == false` therefore
+ignores the L5 offsets (top/bottom/left = 0) but still bypasses the R07 tail.
+An all-zero L5 block is equivalent to no L5 block under cm_offline because
+this engine has no DEE-style clamp of a positive trim offset when L5 is
+absent; P0-6's `rv_l2_lift04_l5` and `rv_l2_lift04_nol5` both match the same
+reference at 0 LSB. (In DEE, explicit zero margins are not always equivalent to omitting
+L5: removing L5 can change positive-offset behaviour; see the DEE section.)
+Chroma downsampling still crosses the active-area boundary.
 
 ## Kernels and parity
 
@@ -180,8 +191,13 @@ translation units also compile with `-mfma`, so `std::fma` is the single-roundin
 hardware FMA. L5 row segmentation, the 1.1.0 integer chroma up/downsample stages
 and the final `<< 6` remain scalar.
 
-There is no CPUID runtime fallback: the library is built with AVX2/FMA (the
-AVX2 translation unit also uses F16C and disables AVX-512), as in 1.1.0.
+The library is built with AVX2/FMA (`-mavx2 -mfma`; AVX-512 is disabled) and
+has no CPUID runtime fallback, so the default path requires an AVX2+FMA CPU.
+The offline AVX2 translation unit is compiled with `-mf16c` but emits **no
+F16C instructions** (disassembly: 0 `vcvtps2ph`/`vcvtph2ps`); F16C is used only
+by the DEE AVX2 translation unit. The 1.1.0 DEE colour row has its own CPUID
+check (AVX2+FMA+F16C) with a scalar fallback, but the cm29 scalar translation
+units still contain AVX2 instructions, so that is not a non-AVX2 portable path.
 `DVT_KERNEL_SCALAR` selects a scalar reference kernel, not a non-AVX2 CPU path.
 
 ## DEE legacy engine (1.1.0)
@@ -208,7 +224,8 @@ The authoritative list is [docs/V1_2_ISSUES.md](V1_2_ISSUES.md). In short:
 non-standard L2 targets and unknown L8 TIDs follow decision C and are intentional
 deviations; YUV420 output is not claimed to match cm_offline; there is no CPUID
 fallback; Windows builds are configured but not verified locally; the 65³
-LUT/PQ data distribution needs the project owner's confirmation; non-neutral L1
+LUT/PQ data distribution follows the project owner's confirmation recorded in
+NOTICE.md (redistributors must confirm their own rights); non-neutral L1
 `sourceMid` handling is inherited from P0-2 (covered by P0-6 `p02_other_*`);
 original XML references differ from the RPU path by 1–6 LSB, so acceptance uses
 the P0-6 RPU-reconstructed references.
