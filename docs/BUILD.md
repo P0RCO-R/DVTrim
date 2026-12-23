@@ -191,6 +191,22 @@ a release. Platform packaging is a separate local action requiring
 `--ack-data-rights` and one or more `--third-party-license` files. These flags
 do not grant rights. Review [NOTICE](../NOTICE.md) before distribution.
 
+Platform archives keep only the two runtime files and a `docs/` directory at
+their root:
+
+```text
+DVTrim-<version>-linux-x86_64/
+├── DVTrim.py
+├── libdvtrim.so
+└── docs/
+    ├── README.md, README.zh-CN.md, LICENSE, NOTICE.md, CHANGELOG.md
+    ├── ALGORITHM.md, BUILD.md, V1_2_ISSUES.md
+    └── THIRD_PARTY_LICENSES/<supplied licence files>
+```
+
+Tests, experiments, historical reports, build caches and media data are not
+included. The packaged README links are rewritten for the `docs/` layout.
+
 ## CI
 
 `.github/workflows/ci.yml` (DVTrim v1.2.0) runs:
@@ -200,12 +216,15 @@ do not grant rights. Review [NOTICE](../NOTICE.md) before distribution.
    translation units, verify compiler identity and strict-FP/AVX2 flags, check
    the generated `cm29_fixed_data.cpp` and `cm_offline_data.cpp` digests, run
    the 12-test CTest suite. On Linux it also configures and runs the 9-test
-   `DVTRIM_CORE_TESTS_ONLY` build.
+   `DVTRIM_CORE_TESTS_ONLY` build, and runs the asset-free Python integration
+   tests against the production library (ctypes always; VapourSynth when it is
+   importable). Missing external assets skip only the dependent cases.
 2. **source-package**: `py_compile` the tracked Python sources, run
    `test_fixed.py`, build the source archive with `scripts/package.py`, inspect
    it, and check the allowed/required file lists (including the offline data,
    `tests/native/data/` golden and `docs/V1_2_*`).
 
-CI does **not** run the external-asset integration tests (`test_api.py`,
-`test_vs.py`) or the DEE reference scripts that need research media; those
-assets are not in the repository. The workflow does not publish anything.
+CI does **not** run the full external-asset acceptance cases or the DEE
+reference scripts that need research media; those assets are not in the
+repository, and skipped asset cases are reported separately rather than as
+passes. The workflow does not publish anything.

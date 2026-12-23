@@ -11,12 +11,13 @@ generated files, the old 1.0 code, film/media files, caches or paths outside
 the archive.
 
 Platform archives (``linux-x86_64`` / ``windows-x64``) contain only
-``DVTrim.py``, the freshly built native library, the documentation set and
-explicitly supplied third-party licence files.  They are only created when the
-caller passes ``--ack-data-rights`` (confirming local authorization to
-redistribute the data used by the native library) and at least one
-``--third-party-license PATH``.  The native library is checked for the matching
-version and x86-64 architecture before and after the archive is written.
+``DVTrim.py``, the freshly built native library and a ``docs/`` directory with
+the user-facing documentation, licence/data notices and explicitly supplied
+third-party licence files.  They are only created when the caller passes
+``--ack-data-rights`` (confirming local authorization to redistribute the data
+used by the native library) and at least one ``--third-party-license PATH``.
+The native library is checked for the matching version and x86-64 architecture
+before and after the archive is written.
 
 The script only writes local files below ``--out`` (or the inspected path);
 it never uploads, publishes or pushes anything.
@@ -37,7 +38,8 @@ DEFAULT_OUT = ROOT / 'dist'
 VERSION_RE = re.compile(r'^[0-9A-Za-z][0-9A-Za-z._+-]*$')
 
 RUNTIME_FILES = ('DVTrim.py',)
-DOC_FILES = (
+# Source-tree documentation paths used by the source archive.
+SOURCE_DOC_FILES = (
     'README.md',
     'README.zh-CN.md',
     'NOTICE.md',
@@ -47,13 +49,26 @@ DOC_FILES = (
     'docs/BUILD.md',
     'docs/V1_2_ISSUES.md',
 )
-SOURCE_DOCS = DOC_FILES + (
+SOURCE_DOCS = SOURCE_DOC_FILES + (
     'docs/V1_1_DECISIONS.md',
     'docs/V1_1_ISSUES.md',
     'docs/V1_1_SPECIFICATION.md',
     'docs/V1_1_TASKS.md',
     'docs/V1_1_VALIDATION.md',
     'docs/V1_2_PLAN.md',
+)
+# Platform archives keep the two runtime files and a docs/ directory at the
+# root.  User-facing documentation, licences and data notices live under
+# docs/; tests, experiments, historical reports and build output are excluded.
+PLATFORM_DOC_FILES = (
+    ('README.md', 'docs/README.md'),
+    ('README.zh-CN.md', 'docs/README.zh-CN.md'),
+    ('NOTICE.md', 'docs/NOTICE.md'),
+    ('LICENSE', 'docs/LICENSE'),
+    ('CHANGELOG.md', 'docs/CHANGELOG.md'),
+    ('docs/ALGORITHM.md', 'docs/ALGORITHM.md'),
+    ('docs/BUILD.md', 'docs/BUILD.md'),
+    ('docs/V1_2_ISSUES.md', 'docs/V1_2_ISSUES.md'),
 )
 # Exact source whitelist: 1.2.0 CMake code for both engines (cm29_* and
 # cm_offline_*), build/package scripts, the table/offline-data generators, the
@@ -183,7 +198,7 @@ TEST_DATA_FILES = (
 
 NATIVE_BINARIES = {'linux': 'libdvtrim.so', 'windows': 'dvtrim.dll'}
 PLATFORM_TAGS = {'linux': 'linux-x86_64', 'windows': 'windows-x64'}
-THIRD_PARTY_DIR = 'THIRD_PARTY_LICENSES'
+THIRD_PARTY_DIR = 'docs/THIRD_PARTY_LICENSES'
 FORBIDDEN_PARTS = {
     '__pycache__', '.git', '.github', '.pytest_cache', 'build', 'dist',
     'target', 'dv_cm29_data', 'generated', 'node_modules',
@@ -282,6 +297,17 @@ def _read(rel):
     if path.is_symlink() or not path.is_file():
         raise PackagingError('required source file is missing or not a regular file: %s' % rel)
     return path.read_bytes()
+
+def _platform_doc_bytes(source_rel):
+    """Read a platform doc and adjust links for the docs/ archive layout."""
+    data = _read(source_rel)
+    if source_rel in ('README.md', 'README.zh-CN.md'):
+        text = data.decode('utf-8').replace('](docs/', '](')
+        data = text.encode('utf-8')
+    elif source_rel in ('docs/BUILD.md', 'docs/V1_2_ISSUES.md'):
+        text = data.decode('utf-8').replace('](../NOTICE.md)', '](NOTICE.md)')
+        data = text.encode('utf-8')
+    return data
 
 
 def _source_expected_files():
@@ -452,9 +478,10 @@ def _inspect_archive(path, expected_version=None):
             if not third_party:
                 raise PackagingError('%s: platform package has no third-party license file' % path)
             for rel in third_party:
-                if rel.count('/') != 1 or zf.getinfo(expected_top + '/' + rel).file_size == 0:
+                if rel.count('/') != 2 or zf.getinfo(expected_top + '/' + rel).file_size == 0:
                     raise PackagingError('%s: invalid third-party license entry %s' % (path, rel))
-            expected = set(DOC_FILES) | set(RUNTIME_FILES) | {native_name} | set(third_party)
+            expected = ({archive_rel for _, archive_rel in PLATFORM_DOC_FILES}
+                        | set(RUNTIME_FILES) | {native_name} | set(third_party))
             missing = sorted(expected - relset)
             extra = sorted(relset - expected)
             if missing:
@@ -495,7 +522,11 @@ def build_platform(platform, version, out_dir, lib_path, license_paths, ack_data
     out_dir = Path(out_dir).resolve()
     top = 'DVTrim-%s-%s' % (version, PLATFORM_TAGS[platform])
     entries = []
-    for rel in sorted(set(DOC_FILES) | set(RUNTIME_FILES)):
+    for source_rel, archive_rel in sorted(PLATFORM_DOC_FILES):
+        _check_rel(archive_rel)
+        entries.append((top + '/' + archive_rel, _platform_doc_bytes(source_rel),
+                        _file_mode(archive_rel)))
+    for rel in sorted(RUNTIME_FILES):
         _check_rel(rel)
         entries.append((top + '/' + rel, _read(rel), _file_mode(rel)))
     entries.append((top + '/' + native_name, native_data,
