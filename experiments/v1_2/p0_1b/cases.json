@@ -1,0 +1,152 @@
+{
+  "alpha": {
+    "name": "base_l2_neutral",
+    "description": "L2 TID1 neutral, no L8",
+    "xml": "xml/alpha.xml",
+    "sha256": "fac98dc45485e10cb0521d8c186f2ee563ae8b84cc8d590f52020b7724d8ca35"
+  },
+  "bravo": {
+    "name": "l2_lift",
+    "description": "L2 TID1 lift=0.4, no L8",
+    "xml": "xml/bravo.xml",
+    "sha256": "37a63cc6500a87d9b07851cbff046fe227e5a60898064eac7ece7821792caa80"
+  },
+  "charlie": {
+    "name": "l2_full",
+    "description": "L2 TID1 trim 0 0 0 0.4 0.2 0.3 0.4 0.5 0.6, no L8",
+    "xml": "xml/charlie.xml",
+    "sha256": "c6146d2b49860f5cb581d197ca03d0b80bdf7dd606497d7d8ca060352cac7f5c"
+  },
+  "delta": {
+    "name": "l2_neutral_plus_l8",
+    "description": "L2 TID1 neutral + L8 TID1 lift=0.4",
+    "xml": "xml/delta.xml",
+    "sha256": "6554db92fb9862e3f82e779ffb0976931a968153c73016b7e52b2843bcca19e7"
+  },
+  "echo": {
+    "name": "l2_lift_plus_l8",
+    "description": "L2 TID1 lift=0.4 + L8 TID1 lift=0.2",
+    "xml": "xml/echo.xml",
+    "sha256": "b32b5ed79bf27ba993e1e4eed0a20c3852eca310c15973224595df3a3ca83942"
+  },
+  "foxtrot": {
+    "name": "l8_only",
+    "description": "no L2 + L8 TID1 lift=0.4",
+    "xml": "xml/foxtrot.xml",
+    "sha256": "bd65e4f1241884ffb9cfcd1c328667bcc1f438986224246f3f7c922e70ac1b7a"
+  },
+  "golf": {
+    "name": "l8_only_full",
+    "description": "no L2 + L8 TID1 0.4 0.2 0.3 0.4 0.5 0.6",
+    "xml": "xml/golf.xml",
+    "sha256": "af756487f80a3b7d7e072157149d095b453e9ee80156024221da2243291bba07"
+  },
+  "hotel": {
+    "name": "l8_only_midclip",
+    "description": "no L2 + L8 TID1 mid=0.07 clip=0.08, L8Trim=0",
+    "xml": "xml/hotel.xml",
+    "sha256": "0b2cb87ffe25235e5d1bc8ac212b502887298bae7c3de82e548b5aa216b25369"
+  },
+  "india": {
+    "name": "l8_only_vec",
+    "description": "no L2 + L8 TID1 vectors 0.5, L8Trim=0",
+    "xml": "xml/india.xml",
+    "sha256": "6132f1605f83caca1e32e3154bafea945e535b4e1235771e0c0b0384724ef52d"
+  },
+  "juliet": {
+    "name": "l8_only_midclip_vec",
+    "description": "no L2 + L8 TID1 mid/clip/vectors, L8Trim=0",
+    "xml": "xml/juliet.xml",
+    "sha256": "e4cd32a1ab3631e0f43297b9cfe29ccf1da1173c9bb22566170af17b85ac282e"
+  },
+  "kilo": {
+    "name": "no_l2_no_l8",
+    "description": "no L2, no L8 at all",
+    "xml": "xml/kilo.xml",
+    "sha256": "dc252acac0c15dfd5fd62d967bfab0e617a73c07ce611baf62c1bb1e9e64870d"
+  },
+  "lima": {
+    "name": "l2_other_target_plus_l8",
+    "description": "L2 TID28 lift=0.4 (no TID1) + L8 TID1 lift=0.4",
+    "xml": "xml/lima.xml",
+    "sha256": "695a8933a79fcd07b531039b3e29f5a68a53b91cc399e462bf2320fcfd969060"
+  },
+  "mike": {
+    "name": "l2_other_target_only",
+    "description": "L2 TID28 lift=0.4 only (no TID1, no L8)",
+    "xml": "xml/mike.xml",
+    "sha256": "ab122b2bb8a0e0d8dce9e9fb820846cb0f4b23650d5002e50d02f82926754fdd"
+  },
+  "november": {
+    "name": "l8_other_target_only",
+    "description": "no L2 + L8 TID28 lift=0.4 only",
+    "xml": "xml/november.xml",
+    "sha256": "935f66ae2cbe8ed4775afcddf89a850e2d56d829b96010593f043f8c50beced8"
+  },
+  "oscar": {
+    "name": "l2_t1_t28_plus_l8",
+    "description": "L2 TID1 lift=0.4 + L2 TID28 lift=0.4 + L8 TID1 lift=0.2",
+    "xml": "xml/oscar.xml",
+    "sha256": "cb29153ddb87a4eabda8b9c0c6e2213ce8ea351753f0847bcbd8f65aab469595"
+  },
+  "papa": {
+    "name": "dup_l2_lift_then_zero",
+    "description": "duplicate L2 TID1: lift=0.4 first, neutral second (shot only)",
+    "xml": "xml/papa.xml",
+    "sha256": "d2b9f657428a21af1fdc8adac4a677d8c894a2f5b5f09e0a4f3729d2110a6da1"
+  },
+  "quebec": {
+    "name": "dup_l2_zero_then_lift",
+    "description": "duplicate L2 TID1: neutral first, lift=0.4 second (shot only)",
+    "xml": "xml/quebec.xml",
+    "sha256": "4c5c31aa8704d6a553f97ddf8093a2a22d10349d25f989e44eeab1f425767ae9"
+  },
+  "seqA": {
+    "name": "seq_l2_f0_l8_f1",
+    "description": "frame0 L2 TID1 lift=0.4; frame1 L8 TID1 lift=0.4; frame2 none",
+    "xml": "xml/seqA.xml",
+    "sha256": "a48f5ac91bbd2b513809251b52c5fdcede3b9e3afb14166c9c4a5aa6901a3acb"
+  },
+  "seqB": {
+    "name": "seq_l2_f0_l8_f1f2",
+    "description": "frame0 L2 TID1 lift=0.4; frames1,2 L8 TID1 lift=0.4",
+    "xml": "xml/seqB.xml",
+    "sha256": "dab41ba27d57707682bef6d6b0af5be630c0c5b6ec103333c2030e7b4598fec0"
+  },
+  "seqC": {
+    "name": "seq_l2_f0_only",
+    "description": "frame0 L2 TID1 lift=0.4; frames1,2 none (reference)",
+    "xml": "xml/seqC.xml",
+    "sha256": "bd60499766b1eddcabd4a43291a22800d250d4957bb8992e74a5ed5e383cf8c9"
+  },
+  "seqD": {
+    "name": "seq_l8_all",
+    "description": "all frames L8 TID1 lift=0.4 (reference)",
+    "xml": "xml/seqD.xml",
+    "sha256": "b5b57404e4ea19fadba8ecddc6e544756675a665ddaa50e279f26dc246304cf3"
+  },
+  "seqE": {
+    "name": "seq_l2_f0_t28_l8_f1",
+    "description": "frame0 L2 TID28 lift=0.4; frame1 L8 TID1 lift=0.4; frame2 none",
+    "xml": "xml/seqE.xml",
+    "sha256": "5e1360a4b107f32536b8d16c37f354e8bc2f586295e1bd4f89349c99ed68e7eb"
+  },
+  "romeo": {
+    "name": "v205_nol8",
+    "description": "v2.0.5 XML, L2 neutral, L8 block removed",
+    "xml": "xml/romeo.xml",
+    "sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32"
+  },
+  "sierra": {
+    "name": "v205_l2_lift",
+    "description": "v2.0.5 XML, L2 TID1 lift=0.4, no L8",
+    "xml": "xml/sierra.xml",
+    "sha256": "807175978230769cffbc8116f2e4a440ede60c37d0753db6a5aa68eb91c867c1"
+  },
+  "tango": {
+    "name": "v205_l8_ref",
+    "description": "v2.0.5 XML with DolbyEDR level=8 (copied reference)",
+    "xml": "xml/v205_l8_ref.xml",
+    "sha256": "a3716db4104ff2eac041f534e0050ee0c6f8979ee69d3009e4e4739b8d4822c7"
+  }
+}

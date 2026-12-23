@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DolbyLabsMDF version="2.0.5" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <RevisionHistory>
+    <Revision>
+      <DateTime>2026-12-23T01:44:45+08:00</DateTime>
+      <Author>Dolby</Author>
+      <Software>metafier</Software>
+      <SoftwareVersion>6.0.0-alpha1</SoftwareVersion>
+      <Comment>Metadata downgraded from version 5.1.0 to version 2.0.5</Comment>
+    </Revision>
+  </RevisionHistory>
+  <SourceList>
+    <Source type="Video">
+      <UniqueID>9bd17f11-7daf-47ae-affc-d302c42c08aa</UniqueID>
+    </Source>
+  </SourceList>
+  <Outputs>
+    <Output name="compostion name">
+      <UniqueID>e02148f3-7956-d8b6-8f79-bd55f42a8294</UniqueID>
+      <NumberVideoTracks>1</NumberVideoTracks>
+      <CanvasAspectRatio>1.777778</CanvasAspectRatio>
+      <ImageAspectRatio>1.777778</ImageAspectRatio>
+      <Video>
+        <Track name="track name">
+          <UniqueID>a34e595f-a9e3-c2ec-6e08-b958c35c7e76</UniqueID>
+          <Rate>
+            <n>24</n>
+            <d>1</d>
+          </Rate>
+          <ColorEncoding>
+            <Primaries>
+              <Red>0.708,0.292</Red>
+              <Green>0.17,0.797</Green>
+              <Blue>0.131,0.046</Blue>
+            </Primaries>
+            <WhitePoint>0.3127,0.329</WhitePoint>
+            <MinimumBrightness>0</MinimumBrightness>
+            <PeakBrightness>10000</PeakBrightness>
+            <Encoding>pq</Encoding>
+            <ColorSpace>rgb</ColorSpace>
+            <SignalRange>computer</SignalRange>
+            <BitDepth>16</BitDepth>
+            <ChromaFormat>444</ChromaFormat>
+          </ColorEncoding>
+          <PluginNode>
+            <DolbyEDR>
+              <AlgorithmVersions>2,2</AlgorithmVersions>
+              <Characteristics level="0">
+                <MasteringDisplay id="21" name="1000-nit, BT.2020, D65, ST.2084, Full">
+                  <ID>21</ID>
+                  <Name>1000-nit, BT.2020, D65, ST.2084, Full</Name>
+                  <Primaries>
+                    <Red>0.708,0.292</Red>
+                    <Green>0.17,0.797</Green>
+                    <Blue>0.131,0.046</Blue>
+                  </Primaries>
+                  <WhitePoint>0.3127,0.329</WhitePoint>
+                  <MinimumBrightness>0.0001</MinimumBrightness>
+                  <PeakBrightness>1000</PeakBrightness>
+                  <Encoding>pq</Encoding>
+                  <ColorSpace>rgb</ColorSpace>
+                  <SignalRange>computer</SignalRange>
+                  <DiagonalSize>42</DiagonalSize>
+                  <BitDepth>16</BitDepth>
+                  <ChromaFormat>444</ChromaFormat>
+                </MasteringDisplay>
+                <TargetDisplay id="1" name="100-nit, BT.709, BT.1886, Full (HOME)">
+                  <ID>1</ID>
+                  <Name>100-nit, BT.709, BT.1886, Full (HOME)</Name>
+                  <Primaries>
+                    <Red>0.64,0.33</Red>
+                    <Green>0.3,0.6</Green>
+                    <Blue>0.15,0.06</Blue>
+                  </Primaries>
+                  <WhitePoint>0.3127,0.329</WhitePoint>
+                  <MinimumBrightness>0.005</MinimumBrightness>
+                  <PeakBrightness>100</PeakBrightness>
+                  <Encoding>gamma_bt1886</Encoding>
+                  <ColorSpace>rgb</ColorSpace>
+                  <SignalRange>computer</SignalRange>
+                  <DiagonalSize>42</DiagonalSize>
+                  <BitDepth>16</BitDepth>
+                  <ChromaFormat>444</ChromaFormat>
+                </TargetDisplay>
+                <TargetDisplay id="28" name="600-nit, BT.2020, ST.2084, Full (HOME)">
+                  <ID>28</ID>
+                  <Name>600-nit, BT.2020, ST.2084, Full (HOME)</Name>
+                  <Primaries>
+                    <Red>0.708,0.292</Red>
+                    <Green>0.17,0.797</Green>
+                    <Blue>0.131,0.046</Blue>
+                  </Primaries>
+                  <WhitePoint>0.3127,0.329</WhitePoint>
+                  <MinimumBrightness>0</MinimumBrightness>
+                  <PeakBrightness>600</PeakBrightness>
+                  <Encoding>pq</Encoding>
+                  <ColorSpace>rgb</ColorSpace>
+                  <SignalRange>computer</SignalRange>
+                  <DiagonalSize>42</DiagonalSize>
+                  <BitDepth>16</BitDepth>
+                  <ChromaFormat>444</ChromaFormat>
+                </TargetDisplay>
+                <TargetDisplay id="49" name="1000-nit, BT.2020, ST.2084, Full (HOME)">
+                  <ID>49</ID>
+                  <Name>1000-nit, BT.2020, ST.2084, Full (HOME)</Name>
+                  <Primaries>
+                    <Red>0.708,0.292</Red>
+                    <Green>0.17,0.797</Green>
+                    <Blue>0.131,0.046</Blue>
+                  </Primaries>
+                  <WhitePoint>0.3127,0.329</WhitePoint>
+                  <MinimumBrightness>0</MinimumBrightness>
+                  <PeakBrightness>1000</PeakBrightness>
+                  <Encoding>pq</Encoding>
+                  <ColorSpace>rgb</ColorSpace>
+                  <SignalRange>computer</SignalRange>
+                  <DiagonalSize>42</DiagonalSize>
+                  <BitDepth>16</BitDepth>
+                  <ChromaFormat>444</ChromaFormat>
+                </TargetDisplay>
+              </Characteristics>
+            </DolbyEDR>
+          </PluginNode>
+          <Shot>
+            <UniqueID>6f87b253-e58a-abd9-8df2-bc449219f294</UniqueID>
+            <Source>
+              <ParentID>0</ParentID>
+              <In>0</In>
+            </Source>
+            <Record>
+              <In>0</In>
+              <Duration>1</Duration>
+            </Record>
+            <PluginNode>
+              <DolbyEDR level="1">
+                <ImageCharacter>0,0.300122,0.751893</ImageCharacter>
+              </DolbyEDR>
+              <DolbyEDR level="2">
+                <TID>1</TID>
+                <Trim>0,0,0,0,0,0,0,0,0</Trim>
+              </DolbyEDR>
+              <DolbyEDR level="2">
+                <TID>28</TID>
+                <Trim>0,0,0,0,0,0,0,0,0</Trim>
+              </DolbyEDR>
+              <DolbyEDR level="2">
+                <TID>49</TID>
+                <Trim>0,0,0,0,0,0,0,0,0</Trim>
+              </DolbyEDR>
+            </PluginNode>
+          </Shot>
+        </Track>
+      </Video>
+    </Output>
+  </Outputs>
+</DolbyLabsMDF>

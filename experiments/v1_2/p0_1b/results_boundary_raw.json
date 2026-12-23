@@ -1,0 +1,779 @@
+[
+  {
+    "case": "lima",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/lima.xml",
+    "xml_sha256": "695a8933a79fcd07b531039b3e29f5a68a53b91cc399e462bf2320fcfd969060",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/lima.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/lima.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/lima.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 15.4,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/lima.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/lima.log",
+    "log_key_lines": [
+      "2026-12-23 07:22:54.249 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:22:54.249 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:22:54.249 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:22:54.249 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:08.626 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:08.626 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/lima.tif"
+    ]
+  },
+  {
+    "case": "mike",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/mike.xml",
+    "xml_sha256": "ab122b2bb8a0e0d8dce9e9fb820846cb0f4b23650d5002e50d02f82926754fdd",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/mike.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/mike.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/mike.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 17.26,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/mike.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/mike.log",
+    "log_key_lines": [
+      "2026-12-23 07:22:54.294 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:22:54.294 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:22:54.295 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:22:54.295 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:10.465 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:10.465 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/mike.tif"
+    ]
+  },
+  {
+    "case": "november",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/november.xml",
+    "xml_sha256": "935f66ae2cbe8ed4775afcddf89a850e2d56d829b96010593f043f8c50beced8",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/november.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/november.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/november.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 16.62,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/november.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/november.log",
+    "log_key_lines": [
+      "2026-12-23 07:22:54.240 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:22:54.240 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:22:54.241 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:22:54.241 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:09.850 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:09.850 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/november.tif"
+    ]
+  },
+  {
+    "case": "oscar",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/oscar.xml",
+    "xml_sha256": "cb29153ddb87a4eabda8b9c0c6e2213ce8ea351753f0847bcbd8f65aab469595",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/oscar.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/oscar.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/oscar.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 15.61,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/oscar.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/oscar.log",
+    "log_key_lines": [
+      "2026-12-23 07:22:54.240 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:22:54.240 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:22:54.241 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:22:54.241 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:08.855 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:08.855 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/oscar.tif"
+    ]
+  },
+  {
+    "case": "papa",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/papa.xml",
+    "xml_sha256": "d2b9f657428a21af1fdc8adac4a677d8c894a2f5b5f09e0a4f3729d2110a6da1",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/papa.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/papa.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/papa.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 16.05,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/papa.tif",
+        "size": 24746,
+        "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      }
+    ],
+    "log": "logs/papa.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:09.640 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:09.640 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:09.641 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:09.641 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:24.711 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:24.711 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/papa.tif"
+    ]
+  },
+  {
+    "case": "quebec",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/quebec.xml",
+    "xml_sha256": "4c5c31aa8704d6a553f97ddf8093a2a22d10349d25f989e44eeab1f425767ae9",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/quebec.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/quebec.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/quebec.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 15.41,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/quebec.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/quebec.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:09.813 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:09.813 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:09.813 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:09.813 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:24.236 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:24.236 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/quebec.tif"
+    ]
+  },
+  {
+    "case": "romeo",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/romeo.xml",
+    "xml_sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/romeo.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/romeo.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/romeo.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 15.75,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/romeo.tif",
+        "size": 24746,
+        "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      }
+    ],
+    "log": "logs/romeo.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:10.904 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:10.904 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:10.904 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:10.904 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:25.621 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:25.621 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/romeo.tif"
+    ]
+  },
+  {
+    "case": "sierra",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/sierra.xml",
+    "xml_sha256": "807175978230769cffbc8116f2e4a440ede60c37d0753db6a5aa68eb91c867c1",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/sierra.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/sierra.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/sierra.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 16.36,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/sierra.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/sierra.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:11.598 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:11.598 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:11.599 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:11.599 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:26.856 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:26.856 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/sierra.tif"
+    ]
+  },
+  {
+    "case": "tango",
+    "kind": "single",
+    "xml": "work/v1_2/p0_1_l2l8/xml/v205_l8_ref.xml",
+    "xml_sha256": "a3716db4104ff2eac041f534e0050ee0c6f8979ee69d3009e4e4739b8d4822c7",
+    "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/tango.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/v205_l8_ref.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/tango.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "elapsed_s": 0.16,
+    "output_files": [],
+    "log": "logs/tango.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:24.297 FAIL metadata/xml: unknown level 8 in DolbyEDR at line 150",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: unable to parse XML tag 'DolbyEDR' in 'PluginNode' at line 150",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '/' for end tag at line 151",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got 'TID' NAME",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got 'TID' NAME",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got '>' END_TAG",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got '>' END_TAG",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got '/' SLASH",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got 'TID' NAME",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got 'TID' NAME",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got '>' END_TAG",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got '>' END_TAG",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 152, got '/' SLASH",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 152, got '/' SLASH",
+      "2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 152, got 'L8Trim' NAME"
+    ]
+  },
+  {
+    "case": "seqA",
+    "kind": "sequence",
+    "xml": "work/v1_2/p0_1_l2l8/xml/seqA.xml",
+    "xml_sha256": "a48f5ac91bbd2b513809251b52c5fdcede3b9e3afb14166c9c4a5aa6901a3acb",
+    "input": "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/seqA_###.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/seqA.xml",
+      "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+      "work/v1_2/p0_1_l2l8/out/seqA_###.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 16.97,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqA_000.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqA_001.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqA_002.tif",
+        "size": 24746,
+        "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      }
+    ],
+    "log": "logs/seqA.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:25.578 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:25.578 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:25.578 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:25.578 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:41.369 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:41.369 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+      "2026-12-23 07:23:41.369 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+      "2026-12-23 07:23:41.369 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/seqA_###.tif"
+    ]
+  },
+  {
+    "case": "seqB",
+    "kind": "sequence",
+    "xml": "work/v1_2/p0_1_l2l8/xml/seqB.xml",
+    "xml_sha256": "dab41ba27d57707682bef6d6b0af5be630c0c5b6ec103333c2030e7b4598fec0",
+    "input": "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/seqB_###.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/seqB.xml",
+      "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+      "work/v1_2/p0_1_l2l8/out/seqB_###.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 17.97,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqB_000.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqB_001.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqB_002.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/seqB.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:26.026 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:26.026 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:26.026 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:26.026 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:42.684 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:42.685 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+      "2026-12-23 07:23:42.685 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+      "2026-12-23 07:23:42.685 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/seqB_###.tif"
+    ]
+  },
+  {
+    "case": "seqC",
+    "kind": "sequence",
+    "xml": "work/v1_2/p0_1_l2l8/xml/seqC.xml",
+    "xml_sha256": "bd60499766b1eddcabd4a43291a22800d250d4957bb8992e74a5ed5e383cf8c9",
+    "input": "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/seqC_###.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/seqC.xml",
+      "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+      "work/v1_2/p0_1_l2l8/out/seqC_###.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 16.61,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqC_000.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqC_001.tif",
+        "size": 24746,
+        "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqC_002.tif",
+        "size": 24746,
+        "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      }
+    ],
+    "log": "logs/seqC.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:26.623 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:26.623 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:26.623 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:26.623 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:42.218 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:42.218 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+      "2026-12-23 07:23:42.219 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+      "2026-12-23 07:23:42.219 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/seqC_###.tif"
+    ]
+  },
+  {
+    "case": "seqD",
+    "kind": "sequence",
+    "xml": "work/v1_2/p0_1_l2l8/xml/seqD.xml",
+    "xml_sha256": "b5b57404e4ea19fadba8ecddc6e544756675a665ddaa50e279f26dc246304cf3",
+    "input": "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/seqD_###.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/seqD.xml",
+      "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+      "work/v1_2/p0_1_l2l8/out/seqD_###.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 17.22,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqD_000.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqD_001.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqD_002.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      }
+    ],
+    "log": "logs/seqD.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:27.967 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:44.057 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:44.057 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+      "2026-12-23 07:23:44.058 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+      "2026-12-23 07:23:44.058 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/seqD_###.tif"
+    ]
+  },
+  {
+    "case": "seqE",
+    "kind": "sequence",
+    "xml": "work/v1_2/p0_1_l2l8/xml/seqE.xml",
+    "xml_sha256": "5e1360a4b107f32536b8d16c37f354e8bc2f586295e1bd4f89349c99ed68e7eb",
+    "input": "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+    "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+    "output": "work/v1_2/p0_1_l2l8/out/seqE_###.tif",
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/seqE.xml",
+      "work/v1_2/p0_1_l2l8/input/seq/frame_###.tif",
+      "work/v1_2/p0_1_l2l8/out/seqE_###.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+    "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 13.4,
+    "output_files": [
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqE_000.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqE_001.tif",
+        "size": 24746,
+        "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      {
+        "path": "work/v1_2/p0_1_l2l8/out/seqE_002.tif",
+        "size": 24746,
+        "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      }
+    ],
+    "log": "logs/seqE.log",
+    "log_key_lines": [
+      "2026-12-23 07:23:42.484 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:23:42.484 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:23:42.484 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+      "2026-12-23 07:23:42.484 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:23:54.789 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:23:54.789 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+      "2026-12-23 07:23:54.790 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+      "2026-12-23 07:23:54.790 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/seqE_###.tif"
+    ]
+  }
+]

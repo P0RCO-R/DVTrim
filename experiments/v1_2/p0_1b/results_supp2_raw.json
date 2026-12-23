@@ -1,0 +1,76 @@
+[
+  {
+    "case": "suppFone",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppFone.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppFone.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppFone.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 15.85,
+    "output": "work/v1_2/p0_1_l2l8/out/suppFone.tif",
+    "output_exists": true,
+    "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "log": "logs/suppFone.log",
+    "log_key_lines": [
+      "2026-12-23 07:26:03.127 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:26:03.127 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:26:18.053 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:26:18.053 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppFone.tif"
+    ]
+  },
+  {
+    "case": "suppFtwo",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppFtwo.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppFtwo.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppFtwo.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 14.85,
+    "output": "work/v1_2/p0_1_l2l8/out/suppFtwo.tif",
+    "output_exists": true,
+    "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "log": "logs/suppFtwo.log",
+    "log_key_lines": [
+      "2026-12-23 07:26:03.136 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:26:03.136 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:26:17.049 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:26:17.049 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppFtwo.tif"
+    ]
+  }
+]

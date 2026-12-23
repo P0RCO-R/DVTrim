@@ -1,0 +1,557 @@
+{
+  "lima": {
+    "xml": "xml/lima.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 2,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "Level2",
+          "28",
+          "0 0 0 0.4 0 0 0 0 0",
+          null
+        ],
+        [
+          "Level8",
+          "1",
+          null,
+          "0.4 0 0 0 0 0"
+        ]
+      ]
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "28",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ],
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      }
+    ]
+  },
+  "mike": {
+    "xml": "xml/mike.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 0,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "Level2",
+          "28",
+          "0 0 0 0.4 0 0 0 0 0",
+          null
+        ]
+      ]
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "28",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "november": {
+    "xml": "xml/november.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 2,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "Level8",
+          "28",
+          null,
+          "0.4 0 0 0 0 0"
+        ]
+      ]
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level8",
+            "28",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      }
+    ]
+  },
+  "oscar": {
+    "xml": "xml/oscar.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 2,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "Level2",
+          "1",
+          "0 0 0 0.4 0 0 0 0 0",
+          null
+        ],
+        [
+          "Level2",
+          "28",
+          "0 0 0 0.4 0 0 0 0 0",
+          null
+        ],
+        [
+          "Level8",
+          "1",
+          null,
+          "0.2 0 0 0 0 0"
+        ]
+      ]
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "1",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ],
+          [
+            "Level2",
+            "28",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ],
+          [
+            "Level8",
+            "1",
+            null,
+            "0.2 0 0 0 0 0"
+          ]
+        ]
+      }
+    ]
+  },
+  "papa": {
+    "xml": "xml/papa.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 0,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "Level2",
+          "1",
+          "0 0 0 0.4 0 0 0 0 0",
+          null
+        ],
+        [
+          "Level2",
+          "1",
+          "0 0 0 0 0 0 0 0 0",
+          null
+        ]
+      ]
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": []
+      }
+    ]
+  },
+  "quebec": {
+    "xml": "xml/quebec.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 0,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "Level2",
+          "1",
+          "0 0 0 0 0 0 0 0 0",
+          null
+        ],
+        [
+          "Level2",
+          "1",
+          "0 0 0 0.4 0 0 0 0 0",
+          null
+        ]
+      ]
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": []
+      }
+    ]
+  },
+  "romeo": {
+    "xml": "xml/romeo.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {
+      "version": "2.0.5"
+    },
+    "Version": null,
+    "CMVersion": null,
+    "AlgorithmVersions": "2,2",
+    "L8_count": 0,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "L2",
+          "1",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ],
+        [
+          "L2",
+          "28",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ],
+        [
+          "L2",
+          "49",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ]
+      ]
+    ],
+    "frames": []
+  },
+  "sierra": {
+    "xml": "xml/sierra.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {
+      "version": "2.0.5"
+    },
+    "Version": null,
+    "CMVersion": null,
+    "AlgorithmVersions": "2,2",
+    "L8_count": 0,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "L2",
+          "1",
+          "0,0,0,0.4,0,0,0,0,0",
+          null
+        ],
+        [
+          "L2",
+          "28",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ],
+        [
+          "L2",
+          "49",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ]
+      ]
+    ],
+    "frames": []
+  },
+  "tango": {
+    "xml": "xml/v205_l8_ref.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {
+      "version": "2.0.5"
+    },
+    "Version": null,
+    "CMVersion": null,
+    "AlgorithmVersions": "2,2",
+    "L8_count": 1,
+    "shot_count": 1,
+    "shot_level": [
+      [
+        [
+          "L2",
+          "1",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ],
+        [
+          "L2",
+          "28",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ],
+        [
+          "L2",
+          "49",
+          "0,0,0,0,0,0,0,0,0",
+          null
+        ],
+        [
+          "L8",
+          "1",
+          null,
+          "0.4,0,0,0,0,0"
+        ]
+      ]
+    ],
+    "frames": []
+  },
+  "seqA": {
+    "xml": "xml/seqA.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 1,
+    "shot_count": 1,
+    "shot_level": [
+      []
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "1",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ]
+        ]
+      },
+      {
+        "EditOffset": "1",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      },
+      {
+        "EditOffset": "2",
+        "L2L8": []
+      }
+    ]
+  },
+  "seqB": {
+    "xml": "xml/seqB.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 2,
+    "shot_count": 1,
+    "shot_level": [
+      []
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "1",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ]
+        ]
+      },
+      {
+        "EditOffset": "1",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      },
+      {
+        "EditOffset": "2",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      }
+    ]
+  },
+  "seqC": {
+    "xml": "xml/seqC.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 0,
+    "shot_count": 1,
+    "shot_level": [
+      []
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "1",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ]
+        ]
+      },
+      {
+        "EditOffset": "1",
+        "L2L8": []
+      },
+      {
+        "EditOffset": "2",
+        "L2L8": []
+      }
+    ]
+  },
+  "seqD": {
+    "xml": "xml/seqD.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 3,
+    "shot_count": 1,
+    "shot_level": [
+      []
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      },
+      {
+        "EditOffset": "1",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      },
+      {
+        "EditOffset": "2",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      }
+    ]
+  },
+  "seqE": {
+    "xml": "xml/seqE.xml",
+    "root_tag": "DolbyLabsMDF",
+    "root_attrs": {},
+    "Version": "5.1.0",
+    "CMVersion": "2 2",
+    "AlgorithmVersions": null,
+    "L8_count": 1,
+    "shot_count": 1,
+    "shot_level": [
+      []
+    ],
+    "frames": [
+      {
+        "EditOffset": "0",
+        "L2L8": [
+          [
+            "Level2",
+            "28",
+            "0 0 0 0.4 0 0 0 0 0",
+            null
+          ]
+        ]
+      },
+      {
+        "EditOffset": "1",
+        "L2L8": [
+          [
+            "Level8",
+            "1",
+            null,
+            "0.4 0 0 0 0 0"
+          ]
+        ]
+      },
+      {
+        "EditOffset": "2",
+        "L2L8": []
+      }
+    ]
+  }
+}

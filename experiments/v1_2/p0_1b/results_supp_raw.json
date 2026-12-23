@@ -1,0 +1,288 @@
+[
+  {
+    "case": "suppRef02",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppRef02.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppRef02.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppRef02.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 19.17,
+    "output": "work/v1_2/p0_1_l2l8/out/suppRef02.tif",
+    "output_exists": false,
+    "output_size": null,
+    "output_sha256": null,
+    "xml_sha256": "3f94e1c719434f27f717b973933af8ae0a7b9153524d69e75dfd95f540cc03a7",
+    "log": "logs/suppRef02.log",
+    "log_key_lines": [
+      "2026-12-23 07:25:00.066 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:25:00.067 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:25:00.067 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:18.025 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:18.025 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppRef02.tif",
+      "# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/suppRef02.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/suppRef02.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation"
+    ]
+  },
+  {
+    "case": "suppX",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppX.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppX.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppX.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 18.42,
+    "output": "work/v1_2/p0_1_l2l8/out/suppX.tif",
+    "output_exists": true,
+    "output_size": 24746,
+    "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "xml_sha256": "c0a9417b7c9d01079b7097b4487361a0b9afde6de167d4995d1281184e05566f",
+    "log": "logs/suppX.log",
+    "log_key_lines": [
+      "2026-12-23 07:25:00.106 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:25:00.106 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:25:00.106 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:17.289 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:17.289 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppX.tif",
+      "# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/suppX.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/suppX.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation"
+    ]
+  },
+  {
+    "case": "suppY",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppY.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppY.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppY.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 16.56,
+    "output": "work/v1_2/p0_1_l2l8/out/suppY.tif",
+    "output_exists": true,
+    "output_size": 24746,
+    "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "xml_sha256": "d3257c1eeef821dc85c024bcaa2ecc27fc7d8257cc0cecbbbfe3e449cc131fac",
+    "log": "logs/suppY.log",
+    "log_key_lines": [
+      "2026-12-23 07:25:00.208 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:25:00.208 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:25:00.208 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:15.419 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:15.419 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppY.tif",
+      "# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/suppY.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/suppY.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation"
+    ]
+  },
+  {
+    "case": "suppZ",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppZ.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppZ.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppZ.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 17.31,
+    "output": "work/v1_2/p0_1_l2l8/out/suppZ.tif",
+    "output_exists": true,
+    "output_size": 24746,
+    "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "xml_sha256": "eb24a731abd4f70aa9707f11203c0673e020b2b0fbedf708acac39fe02e7d262",
+    "log": "logs/suppZ.log",
+    "log_key_lines": [
+      "2026-12-23 07:24:59.901 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:24:59.901 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:24:59.901 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:16.208 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:16.208 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppZ.tif",
+      "# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/suppZ.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/suppZ.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation"
+    ]
+  },
+  {
+    "case": "suppT49",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppT49.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppT49.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppT49.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 15.35,
+    "output": "work/v1_2/p0_1_l2l8/out/suppT49.tif",
+    "output_exists": false,
+    "output_size": null,
+    "output_sha256": null,
+    "xml_sha256": "250da24efae352dc6718b9ef00a98f1b8e618e91de9580ab1ed9c79627990db6",
+    "log": "logs/suppT49.log",
+    "log_key_lines": [
+      "2026-12-23 07:25:16.799 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:25:16.799 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:25:16.799 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:30.812 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:30.812 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppT49.tif",
+      "# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/suppT49.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/suppT49.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation"
+    ]
+  },
+  {
+    "case": "suppL2T49",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppL2T49.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppL2T49.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppL2T49.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 15.05,
+    "output": "work/v1_2/p0_1_l2l8/out/suppL2T49.tif",
+    "output_exists": false,
+    "output_size": null,
+    "output_sha256": null,
+    "xml_sha256": "a15172545cd8e82e10de2752d31eb40d3d0972057dce3f91561f1367a7db62f7",
+    "log": "logs/suppL2T49.log",
+    "log_key_lines": [
+      "2026-12-23 07:25:17.310 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:25:17.310 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+      "2026-12-23 07:25:17.311 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:31.213 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:31.213 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppL2T49.tif",
+      "# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/suppL2T49.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/suppL2T49.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation"
+    ]
+  },
+  {
+    "case": "papa_noval",
+    "xml": "work/v1_2/p0_1_l2l8/xml/papa.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/papa.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/papa_noval.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 14.8,
+    "output": "work/v1_2/p0_1_l2l8/out/papa_noval.tif",
+    "output_exists": true,
+    "output_size": 24746,
+    "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "xml_sha256": "d2b9f657428a21af1fdc8adac4a677d8c894a2f5b5f09e0a4f3729d2110a6da1",
+    "log": "logs/papa_noval.log",
+    "log_key_lines": [
+      "2026-12-23 07:25:18.319 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:25:18.319 FAIL cm_offline/validate: level 9 is not supported",
+      "2026-12-23 07:25:18.319 FAIL cm_offline/validate: level 11 is not supported",
+      "2026-12-23 07:25:18.319 WARN cm_offline/ImageProcessing: Metadata validation reported errors; continuing anyway. Verify the output is correct.",
+      "2026-12-23 07:25:18.320 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:25:32.088 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:25:32.088 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/papa_noval.tif"
+    ]
+  }
+]

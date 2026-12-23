@@ -145,4 +145,4 @@
 ## 9. 阶段 0 实验记录
 
 - P0-1a（L2/L8 核心 fallback，alpha–kilo）：[P0_1a_L2L8_core.md](v1_2/experiments/P0_1a_L2L8_core.md)；材料 `experiments/v1_2/p0_1a/`。
-- P0-1b（全局 L2/跨 target/重复/多帧/v2.0.5 边界，lima–tango）：待完成。
+- P0-1b（L2/L8 边界、TID 回退、全局/按帧作用域、重复 L2、多帧、v2.0.5，lima–tango + supp*）：[P0_1b_L2L8_boundary.md](v1_2/experiments/P0_1b_L2L8_boundary.md)；材料 `experiments/v1_2/p0_1b/`；**已完成，待独立复核**。

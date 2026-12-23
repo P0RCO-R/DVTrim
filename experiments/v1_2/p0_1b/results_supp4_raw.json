@@ -1,0 +1,39 @@
+[
+  {
+    "case": "suppI",
+    "kind": "supp",
+    "xml": "work/v1_2/p0_1_l2l8/xml/suppI.xml",
+    "flags": [
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "cmd": [
+      "/mnt/data/DV/extracted/cm_offline",
+      "-m",
+      "work/v1_2/p0_1_l2l8/xml/suppI.xml",
+      "work/v1_2/p0_1_l2l8/input/small.tif",
+      "work/v1_2/p0_1_l2l8/out/suppI.tif",
+      "--source-format",
+      "rgb bt2020 pq u16 full 64x64 24fps",
+      "--output-format",
+      "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "--targ",
+      "1",
+      "--disable-gpu",
+      "--disable-validation"
+    ],
+    "exit_code": 0,
+    "output": "work/v1_2/p0_1_l2l8/out/suppI.tif",
+    "output_exists": true,
+    "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "log": "logs/suppI.log",
+    "log_key_lines": [
+      "2026-12-23 07:27:57.616 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+      "2026-12-23 07:27:57.617 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+      "2026-12-23 07:28:09.753 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+      "2026-12-23 07:28:09.753 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/suppI.tif"
+    ]
+  }
+]
