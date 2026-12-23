@@ -117,12 +117,14 @@
 - 已接入主 Python 参考（`cm_offline_reverse/python/cm_offline_input_exact.py`，由 `cm29_tone.py` 调用）：neutral patches、field_6/7/3、satcolors 均 0 LSB；1080 行 neutral ramp 仍有 7/1080 行差 1 LSB，需 P0-3c 继续闭合 tone curve（base curve/L2 trim 的 JIT fast cbrt/pow 与 c1/c2/c3 求解精度）。
 - 下一步：P0-3c 闭合 tone curve 后，C++/AVX2 按同一顺序实现。
 
-### 3.4 Tone curve 精确性（P0-3c，进行中）
+### 3.4 Tone curve 精确性（P0-3c，已闭合，待独立复核）
 
-- 当前状态：exact input stage + CM29Params + 已验证 LUT/P/T 采样，对 16 色 patch ×4 变体与 16 高饱和 patch 均为 0 LSB；1080 行 neutral ramp 有 7/1080 行差 1 LSB；`test_tone` 的 Ipost 与捕获值最大差约 9e-6（主要来自 Python `pow`/`cbrt` 与 JIT fast math 的差异）。
-- 疑似原因：kernel B 的 base rational curve 使用 JIT fast `cbrt`/`pow`（`fast_ln`/`fast_exp`/`fast_cbrt` 多项式与 FMA 顺序）；以及 CM29Params c1/c2/c3 的求解/float32 舍入。
-- P0-3c 任务：捕获失败行的 tone map 中间量（I_adj、I^sor、rational、cbrt、y、power），复现 JIT 精确 fast cbrt/pow 与求解顺序，使 Ipost 与端到端在 1080 行 ramp 上达到 0 LSB；如仍有残差，定位到具体步骤。
-- 约束：新子智能体、high 思考、串行；不改正式源码；材料写 `work/v1_2/p0_3c_tone/`，完成后审查/必要时复核/本地 commit。
+- 根因：kernel-B tone 链的 JIT fast-math：`fast_pow(I_adj,sor)`、float32 FMA 的 rational/除法、`fast_cbrt`（`vfmsub231ps` 单次 FMA）、以及**即使 `power==1` 也无条件执行 `fast_pow(y,power)`**；c1/c2/c3/sor 与 JIT param struct 位模式一致（不是求解/舍入问题）。
+- 精确模型：`tone_exact.py`（已集成到 `cm_offline_reverse/python/cm_offline_tone_exact.py`，`cm29_tone.py` 调用）。与 GDB 捕获的 `I_adj/fast_ln/x/rational/ln/cbrt/z/y/If` 全部 0 ULP；540 个偶数行直接 `If` 0 ULP。
+- 端到端：neutral ramp 1080 行、patches×4、satcolors、lift/gain/gamma/lift+gamma 1080 行、P0-3b 两组 4096 像素（neutral/L2）均 **0 LSB**（`cm_offline_reverse/tests/test_e2e.py` 当前 0/1080）。
+- 修正：P0-3b 的 0 LSB 只覆盖 64-case 集合；旧 tone pipeline 在 1080 行 ramp 上仍有 3 行 1 LSB（旧 `cm29_tone` 7 行）；已由 P0-3c 精确模型修复。
+- 未确认：540 个奇数行的 JIT `If` 未直接捕获（B 实例只处理偶数行，奇数行推测另一模块/通道；端到端 0 LSB 已覆盖全部 1080 行）；`ramp_Ipost.npy` 是 LUT 反解而非直接 JIT If，max 9.01e-6；其他 target/L1、lift+gain/gain+gamma/非 0.4 L2 组合未测。
+- 下一步：P0-3c 独立复核；确认后进入 C++/AVX2 实现。
 
 ## 4. 65³ LUT 与内存
 
@@ -164,7 +166,7 @@
 - [待做] 实现官方语义 + warning 的元数据选择层：按帧生效元数据、L2 TID1>TID28>TID49、L8 多块规则、重复后者、无 L2/L8 中性。
 - [待做] 设计 warning 传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
 - [已完成] 把 `input_exact_v2.py` 接入主 Python 参考；patches/satcolors 0 LSB，1080 行 ramp 7 行 1 LSB。
-- [待做] P0-3c：tone curve 精确 fast cbrt/pow + c1/c2/c3 求解，闭合 1080 行 ramp 的最后 1 LSB。
+- [已完成，待独立复核] P0-3c：tone curve 精确 fast cbrt/pow + 无条件 fast_pow；tone 中间量 0 ULP；端到端 0 LSB（neutral ramp 1080、patches、satcolors、lift/gain/gamma/lift+gamma、P0-3b 两组 4096 像素）。
 - [待做] C++/AVX2 按同一顺序实现。
 - [待做] 验证 1.1.0 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
 - [待做] 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
@@ -194,6 +196,7 @@
 - P0-3a 独立复核（3 组新输入）：[P0_3a_review.md](v1_2/experiments/P0_3a_review.md)；材料 `experiments/v1_2/p0_3a_review/`；**常规域 6/6 confirmed**；新增 `frac(u)` 回退条件与 `fast_ln` caveat；全局位精确需 P0-3b。
 - P0-3b（输入 stage 边界闭合）：[P0_3b_input_boundary.md](v1_2/experiments/P0_3b_input_boundary.md)；材料 `experiments/v1_2/p0_3b/`；已完成。
 - P0-3b 独立复核（64 个新 case）：[P0_3b_review.md](v1_2/experiments/P0_3b_review.md)；材料 `experiments/v1_2/p0_3b_review/`；**数值结论 confirmed**；修正 kernel-B t^8 符号叙述（旧模型 + 号是 P0-3a 推导错误）。
+- P0-3c（tone curve 精确闭合）：[P0_3c_tone.md](v1_2/experiments/P0_3c_tone.md)；材料 `experiments/v1_2/p0_3c/`；**已完成，待独立复核**；tone 中间量 0 ULP；端到端 0 LSB；P0-3b 的 0 LSB 只覆盖 64-case 集合。
 
 
 ## 10. 产品规则决策（2026-12-23，选项 C：官方语义 + warning）

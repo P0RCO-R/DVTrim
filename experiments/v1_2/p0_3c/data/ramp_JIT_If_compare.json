@@ -1,0 +1,14 @@
+{
+  "kernel_instance": "0x7ffff7788270",
+  "rows_directly_captured": "even rows 0..1078 (540 rows)",
+  "instances_first_pass": 8100,
+  "instances_second_pass": 8100,
+  "unique_rows": 540,
+  "missing_even_rows": [],
+  "inconsistent_rows": [],
+  "rows_compared": 540,
+  "nonzero_ulp": 0,
+  "max_ulp": 0,
+  "bad": [],
+  "note": "Odd rows are not processed by this JIT instance (or use another module); they are validated end-to-end (0 LSB) but not directly If-captured."
+}

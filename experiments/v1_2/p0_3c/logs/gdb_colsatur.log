@@ -1,0 +1,183 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+
+Program stopped.
+0x00007ffff7fe26c0 in _start () from /lib64/ld-linux-x86-64.so.2
+Hardware watchpoint 1: *(unsigned long long*)0x7ffff7787000
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11
+2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 10:27:32.067 INFO app/cm_offline: Metadata ingested from /mnt/data/DV/work/cmtest/neutral_cm29_v205.xml
+[New Thread 0x7ffff15ff6c0 (LWP 156) (id 2)]
+[Detaching after vfork from child process 157]
+[Detaching after fork from child process 158]
+[Detaching after fork from child process 159]
+[Detaching after vfork from child process 160]
+[Detaching after vfork from child process 161]
+[Detaching after vfork from child process 162]
+[Detaching after vfork from child process 163]
+2026-12-23 10:27:32.989 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.
+2026-12-23 10:27:32.989 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)
+2026-12-23 10:27:32.989 INFO cm_offline/OutputFormatResolver: Target display colour: RGB BT.709 BT.1886
+2026-12-23 10:27:32.989 INFO cm_offline/OutputFormatResolver: Output colour: RGB BT.709 BT.1886 (from --output-format over the target display)
+2026-12-23 10:27:32.989 INFO cm_offline/OutputFormatResolver: Output bit depth: 16 (from --output-format)
+2026-12-23 10:27:33.170 INFO cm_offline/SourceFormatResolver: Source colour space not cross-checked against the metadata: the source file does not report a colour space.
+2026-12-23 10:27:33.170 INFO cm_offline/SourceFormatResolver: Source colour space: RGB BT.2020 PQ (from --source-format)
+2026-12-23 10:27:33.170 INFO cm_offline/SourceFormatResolver: Source bit depth: 16 (from --source-format)
+2026-12-23 10:27:33.170 INFO cm_offline/SourceFormatResolver: Source frame rate: [24, 1] (from --source-format)
+2026-12-23 10:27:33.170 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2
+2026-12-23 10:27:33.170 INFO cm_offline/ImageProcessing: input=data/dcolorb.tif
+2026-12-23 10:27:33.170 INFO cm_offline/ImageProcessing: output=out/g_colsatur.tif
+2026-12-23 10:27:33.170 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9
+[New Thread 0x7ffff0dfe6c0 (LWP 164) (id 3)]
+2026-12-23 10:27:33.171 INFO cm_offline/FrameProducer: FrameProducer: Reading 1 frames from data/dcolorb.tif using 1 reader thread(s)
+[New Thread 0x7fffebfff6c0 (LWP 165) (id 4)]
+[New Thread 0x7fffeb7fe6c0 (LWP 166) (id 5)]
+[New Thread 0x7fffeaffd6c0 (LWP 167) (id 6)]
+2026-12-23 10:27:33.171 INFO cm_offline/FrameWriter: FrameWriter: Ready to write frames to out/g_colsatur.tif
+2026-12-23 10:27:33.181 INFO cm_offline/FrameProducer: Finished reading all 1 frames; end-of-stream sentinel enqueued
+[Thread 0x7fffeb7fe6c0 (LWP 166) (id 5) exited]
+[Thread 0x7ffff0dfe6c0 (LWP 164) (id 3) exited]
+2026-12-23 10:27:33.182 INFO cm_offline/GamutMap/Active: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 10:27:33.184 INFO cm_offline/GamutMap/LB: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 10:27:33.184 INFO cm_offline/FrameProcessor: CM2.9 gamut mapping LUT: built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms (ipt2rgb: it emits the target display's RGB, so the working -> target colour conversion stage is not needed)
+2026-12-23 10:27:33.184 INFO cm_offline/FrameProcessor: The gamut map output is converted from the target display (RGB BT.709 BT.1886) to the output colour space (RGB BT.709 BT.1886).
+2026-12-23 10:27:33.184 INFO cm_offline/CM29/Active: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 10:27:33.184 INFO cm_offline/CM29/LB: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 10:27:33.195 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.
+2026-12-23 10:27:33.195 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.
+2026-12-23 10:27:33.195 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.
+2026-12-23 10:27:33.195 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.
+2026-12-23 10:27:33.202 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it.
+2026-12-23 10:27:33.202 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.
+2026-12-23 10:27:33.202 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.
+2026-12-23 10:27:33.202 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.
+[Switching to thread 4 (Thread 0x7fffebfff6c0 (LWP 165))]
+
+Thread 4 "cm_offline" hit Hardware watchpoint 1: *(unsigned long long*)0x7ffff7787000
+
+Old value = <unreadable>
+New value = 0
+0x00007ffff7a4ad93 in __memset_evex_unaligned_erms () from /lib64/libc.so.6
+Hardware assisted breakpoint 2 at 0x7ffff7788270
+[New Thread 0x7ffff0dfe6c0 (LWP 168) (id 7)]
+[New Thread 0x7fffeb7fe6c0 (LWP 169) (id 8)]
+[New Thread 0x7fffe90406c0 (LWP 170) (id 9)]
+[New Thread 0x7fffe883f6c0 (LWP 171) (id 10)]
+[New Thread 0x7fffdffff6c0 (LWP 172) (id 11)]
+[New Thread 0x7fffdf7fe6c0 (LWP 173) (id 12)]
+[New Thread 0x7fffdeffd6c0 (LWP 174) (id 13)]
+ENTRY rsi=4 rdx=0x7fffebff77b8
+Breakpoint 3 at 0x7ffff7788a9f
+Breakpoint 4 at 0x7ffff7788b3f
+Breakpoint 5 at 0x7ffff7788c3e
+Breakpoint 6 at 0x7ffff7788de8
+Breakpoint 7 at 0x7ffff7788e00
+Breakpoint 8 at 0x7ffff7788f32
+Breakpoint 9 at 0x7ffff7789004
+Breakpoint 10 at 0x7ffff778907b
+Breakpoint 11 at 0x7ffff7789089
+Breakpoint 12 at 0x7ffff77890a3
+Breakpoint 13 at 0x7ffff7789130
+Breakpoint 14 at 0x7ffff77891f7
+Breakpoint 15 at 0x7ffff778927c
+Breakpoint 16 at 0x7ffff7789285
+Breakpoint 17 at 0x7ffff77892dc
+Breakpoint 18 at 0x7ffff77892e4
+=== HIT 0x7ffff7788a9f rip=0x7ffff7788a9f
+rdx=0x7fffe9041040
+  param+0x24 sor = 0.6869897842407227
+  param+0x28 c1 = 0.6869897842407227
+  param+0x2c c2 = 0.6869897842407227
+  param+0x30 c3 = 0.6869897842407227
+  param+0x34 slope = 0.6869897842407227
+  param+0x38 offset = 0.6869897842407227
+  param+0x3c power = 0.6869897842407227
+  param+0x40 chromaWeight = 0.6869897842407227
+  param+0x44 edgeWeight = 0.6869897842407227
+  param+0x48 targetMax = 0.6869897842407227
+ymm0 I_adj [0.6869897842407227, 0.6869897842407227, 0.6869897842407227, 0.6869897842407227, 0.6869897842407227, 0.6869897842407227, 0.6869897842407227, 0.6869897842407227]
+  [rsp+0xa0] P = 0.16518163681030273
+  [rsp+0x120] T = 1.0228830575942993
+  [rsp+0xe0] I_adj_mem = 0.0
+=== HIT 0x7ffff7788b3f rip=0x7ffff7788b3f
+  rsi=0x7ffff7785080 val=-1.0
+  rdi=0x7ffff7785084 val=0.051119763404130936
+  r14=0x7ffff7785088 val=0.1497199386358261
+  r13=0x7ffff778508c val=0.19980667531490326
+ymm4 t [0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453]
+=== HIT 0x7ffff7788c3e rip=0x7ffff7788c3e
+ymm6 fastln [-0.37543588876724243, -0.37543588876724243, -0.37543588876724243, -0.37543588876724243, -0.37543588876724243, -0.37543588876724243, -0.37543588876724243, -0.37543588876724243]
+ymm5 [3.2865004539489746, 3.2865004539489746, 3.2865004539489746, 3.2865004539489746, 3.2865004539489746, 3.2865004539489746, 3.2865004539489746, 3.2865004539489746]
+ymm4 [0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453, 0.3739795684814453]
+=== HIT 0x7ffff7788de8 rip=0x7ffff7788de8
+ymm4 x_pow [0.29116350412368774, 0.29116350412368774, 0.29116350412368774, 0.29116350412368774, 0.29116350412368774, 0.29116350412368774, 0.29116350412368774, 0.29116350412368774]
+ymm1 c2? [1.0119290351867676, 1.0119290351867676, 1.0119290351867676, 1.0119290351867676, 1.0119290351867676, 1.0119290351867676, 1.0119290351867676, 1.0119290351867676]
+  [rsp+0x570] c2 = 1.0119290351867676
+  [rsp+0x670] c1 = 3.426832563491189e-06
+  [rsp+0x380] c3 = 5.1626763343811035
+  [rsp+0x7a0] power = 1.0
+=== HIT 0x7ffff7788e00 rip=0x7ffff7788e00
+ymm1 rational [0.11770623922348022, 0.11770623922348022, 0.11770623922348022, 0.11770623922348022, 0.11770623922348022, 0.11770623922348022, 0.11770623922348022, 0.11770623922348022]
+=== HIT 0x7ffff7788f32 rip=0x7ffff7788f32
+ymm4 ln_rat [-2.1395630836486816, -2.1395630836486816, -2.1395630836486816, -2.1395630836486816, -2.1395630836486816, -2.1395630836486816, -2.1395630836486816, -2.1395630836486816]
+ymm0 [0.48089835047721863, 0.48089835047721863, 0.48089835047721863, 0.48089835047721863, 0.48089835047721863, 0.48089835047721863, 0.48089835047721863, 0.48089835047721863]
+ymm12 [0.6931471824645996, 0.6931471824645996, 0.6931471824645996, 0.6931471824645996, 0.6931471824645996, 0.6931471824645996, 0.6931471824645996, 0.6931471824645996]
+=== HIT 0x7ffff7789004 rip=0x7ffff7789004
+ymm8 cbrt [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+ymm4 [nan, nan, nan, nan, nan, nan, nan, nan]
+=== HIT 0x7ffff778907b rip=0x7ffff778907b
+ymm1 z [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+=== HIT 0x7ffff7789089 rip=0x7ffff7789089
+ymm1 y_raw [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+=== HIT 0x7ffff77890a3 rip=0x7ffff77890a3
+ymm4 y_clamped [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+=== HIT 0x7ffff7789130 rip=0x7ffff7789130
+ymm4 power_ln [-0.7131877541542053, -0.7131877541542053, -0.7131877541542053, -0.7131877541542053, -0.7131877541542053, -0.7131877541542053, -0.7131877541542053, -0.7131877541542053]
+  [rsp+0x7a0] power = 1.0
+=== HIT 0x7ffff77891f7 rip=0x7ffff77891f7
+ymm1? [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+ymm4? [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+ymm0? [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+=== HIT 0x7ffff778927c rip=0x7ffff778927c
+ymm2 P_gain [0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217]
+ymm3 gain*edge [0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715]
+ymm1 If [0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876, 0.49007946252822876]
+=== HIT 0x7ffff7789285 rip=0x7ffff7789285
+ymm2 P_gain [0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217]
+ymm0 T_gain [0.7873992919921875, 0.7873992919921875, 0.7873992919921875, 0.7873992919921875, 0.7873992919921875, 0.7873992919921875, 0.7873992919921875, 0.7873992919921875]
+ymm3 gain*edge [0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715, 0.7697842717170715]
+=== HIT 0x7ffff77892dc rip=0x7ffff77892dc
+ymm3 final_scale [40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367]
+ymm2 P_gain [0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217, 0.12715423107147217]
+  [rsp+0xb90] = 32.0
+  [rsp+0xbb0] = 0.5080721378326416
+=== HIT 0x7ffff77892e4 rip=0x7ffff77892e4
+ymm4 P_scaled [5.167562961578369, 5.167562961578369, 5.167562961578369, 5.167562961578369, 5.167562961578369, 5.167562961578369, 5.167562961578369, 5.167562961578369]
+ymm0 T_scaled [32.0, 32.0, 32.0, 32.0, 32.0, 32.0, 32.0, 32.0]
+ymm3 final_scale [40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367, 40.64011764526367]
+[Thread 0x7fffebfff6c0 (LWP 165) (id 4) exited]
+2026-12-23 10:27:45.824 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0
+2026-12-23 10:27:45.824 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/g_colsatur.tif
+[Thread 0x7fffeaffd6c0 (LWP 167) (id 6) exited]
+Time: 13.7647 s
+[Thread 0x7fffdf7fe6c0 (LWP 173) (id 12) exited]
+[Thread 0x7fffdffff6c0 (LWP 172) (id 11) exited]
+[Thread 0x7fffe883f6c0 (LWP 171) (id 10) exited]
+[Thread 0x7fffe90406c0 (LWP 170) (id 9) exited]
+[Thread 0x7fffeb7fe6c0 (LWP 169) (id 8) exited]
+[Thread 0x7ffff0dfe6c0 (LWP 168) (id 7) exited]
+[Thread 0x7ffff15ff6c0 (LWP 156) (id 2) exited]
+[Thread 0x7ffff7f67800 (LWP 153) (id 1) exited]
+[Thread 0x7fffdeffd6c0 (LWP 174) (id 13) exited]
+[New process 153 (id 14)]
+[Inferior 1 (process 153) exited normally]

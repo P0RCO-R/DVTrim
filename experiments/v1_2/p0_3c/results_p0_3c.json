@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "task": "P0-3c: kernel B tone curve exact closure",
+    "project": "/mnt/data/DV/DVTrim branch v1.2.0",
+    "cm_offline": "/mnt/data/DV/extracted/cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da)",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "gpu": "GPU: none (CUDA_VISIBLE_DEVICES=\"\", --disable-gpu)",
+    "git_modified": false,
+    "write_scope": "only work/v1_2/p0_3c_tone/"
+  },
+  "conclusion": {
+    "residual_root_cause": "confirmed: kernel-B JIT fast-math tone chain (fast_pow/fast_cbrt/float32 FMA rational, and fast_pow always even when power==1); not c1/c2/c3/sor and not LUT/P/T/quantization",
+    "tone_curve_closed": true,
+    "end_to_end_0lsb": {
+      "neutral_ramp_1080": true,
+      "patches_4variants": true,
+      "satcolors": true,
+      "lift_gain_gamma_liftgamma_1080": true,
+      "p0_3b_new64_review64": true
+    },
+    "direct_jit_if_even_rows": {
+      "rows": 540,
+      "nonzero_ulp": 0
+    },
+    "direct_jit_intermediates": {
+      "codes": 10,
+      "all_ulp_zero": true
+    }
+  },
+  "root_cause": {
+    "verdict": "kernel-B fast-math tone chain, not c1/c2/c3/sor, not LUT/P/T/quantization",
+    "detail": "The JIT evaluates I_adj^sor, the rational (c1+c2*x)/(1+c3*x), cbrt, and y^power with float32 FMA + fast_ln/fast_exp polynomials. It always applies fast_pow for y^power, even when L2 power == 1.0. The previous main reference (cm29_tone.py) used IEEE double pow/cbrt and skipped the power step when power==1, so If differed by up to ~6e-8; at 7 ramp rows this crossed a LUT rounding boundary (1 LSB). CM29Params c1/c2/c3/sor match the JIT param struct bit-for-bit; the LUT/P/T stage is unchanged and exact.",
+    "contributing_steps": [
+      "fast_pow(I_adj, sor)",
+      "float32 FMA rational and divide",
+      "fast_cbrt (FMA r=(1/3)ln-(n*ln2))",
+      "fast_pow(y, power) always (even power=1)"
+    ],
+    "prior_tone_module": "work/reverse_tone/cm_offline_tone.py fast_ln/fast_exp/fast_pow match the JIT, but fast_cbrt computes r with two roundings instead of the JIT vfmsub231ps FMA, and tone_map skips the final fast_pow when power==1; on the 1080 ramp that pipeline still gives 3 bad rows (45,584,663). Its REPORT.md P2 formula (+0.117939 t^6) is a typo; the code is correct (negative t^6)."
+  },
+  "failing_rows": [
+    {
+      "row": 45,
+      "code": 2700,
+      "actual_rgb16": [
+        924,
+        924,
+        924
+      ],
+      "old_model_rgb16": [
+        925,
+        925,
+        925
+      ],
+      "old_reverse_tone_rgb16": [
+        925,
+        925,
+        925
+      ],
+      "exact_model_rgb16": [
+        924,
+        924,
+        924
+      ],
+      "JIT_If": 0.03168191760778427,
+      "exact_If": 0.03168191760778427,
+      "old_model_If": 0.03168192878365517,
+      "old_reverse_tone_If": 0.03168192505836487,
+      "exact_If_ulp_vs_JIT": 0
+    },
+    {
+      "row": 506,
+      "code": 30360,
+      "actual_rgb16": [
+        37858,
+        37859,
+        37859
+      ],
+      "old_model_rgb16": [
+        37858,
+        37859,
+        37858
+      ],
+      "old_reverse_tone_rgb16": [
+        37858,
+        37859,
+        37859
+      ],
+      "exact_model_rgb16": [
+        37858,
+        37859,
+        37859
+      ],
+      "JIT_If": 0.38522985577583313,
+      "exact_If": 0.38522985577583313,
+      "old_model_If": 0.38522982597351074,
+      "old_reverse_tone_If": 0.38522985577583313,
+      "exact_If_ulp_vs_JIT": 0
+    },
+    {
+      "row": 543,
+      "code": 32580,
+      "actual_rgb16": [
+        41784,
+        41785,
+        41785
+      ],
+      "old_model_rgb16": [
+        41785,
+        41785,
+        41785
+      ],
+      "old_reverse_tone_rgb16": [
+        41784,
+        41785,
+        41785
+      ],
+      "exact_model_rgb16": [
+        41784,
+        41785,
+        41785
+      ],
+      "JIT_If": 0.4061373472213745,
+      "exact_If": 0.4061373472213745,
+      "old_model_If": 0.4061374068260193,
+      "old_reverse_tone_If": 0.4061373472213745,
+      "exact_If_ulp_vs_JIT": 0
+    },
+    {
+      "row": 584,
+      "code": 35040,
+      "actual_rgb16": [
+        46011,
+        46011,
+        46011
+      ],
+      "old_model_rgb16": [
+        46010,
+        46011,
+        46011
+      ],
+      "old_reverse_tone_rgb16": [
+        46010,
+        46011,
+        46011
+      ],
+      "exact_model_rgb16": [
+        46011,
+        46011,
+        46011
+      ],
+      "JIT_If": 0.42708489298820496,
+      "exact_If": 0.42708489298820496,
+      "old_model_If": 0.42708486318588257,
+      "old_reverse_tone_If": 0.42708486318588257,
+      "exact_If_ulp_vs_JIT": 0
+    },
+    {
+      "row": 663,
+      "code": 39780,
+      "actual_rgb16": [
+        53553,
+        53554,
+        53554
+      ],
+      "old_model_rgb16": [
+        53554,
+        53554,
+        53554
+      ],
+      "old_reverse_tone_rgb16": [
+        53554,
+        53554,
+        53554
+      ],
+      "exact_model_rgb16": [
+        53553,
+        53554,
+        53554
+      ],
+      "JIT_If": 0.46111205220222473,
+      "exact_If": 0.46111205220222473,
+      "old_model_If": 0.4611120820045471,
+      "old_reverse_tone_If": 0.4611120820045471,
+      "exact_If_ulp_vs_JIT": 0
+    },
+    {
+      "row": 685,
+      "code": 41100,
+      "actual_rgb16": [
+        55480,
+        55480,
+        55480
+      ],
+      "old_model_rgb16": [
+        55480,
+        55481,
+        55480
+      ],
+      "old_reverse_tone_rgb16": [
+        55480,
+        55480,
+        55480
+      ],
+      "exact_model_rgb16": [
+        55480,
+        55480,
+        55480
+      ],
+      "JIT_If": 0.46920278668403625,
+      "exact_If": 0.46920278668403625,
+      "old_model_If": 0.46920281648635864,
+      "old_reverse_tone_If": 0.46920278668403625,
+      "exact_If_ulp_vs_JIT": 0
+    },
+    {
+      "row": 802,
+      "code": 48120,
+      "actual_rgb16": [
+        64318,
+        64319,
+        64319
+      ],
+      "old_model_rgb16": [
+        64318,
+        64318,
+        64318
+      ],
+      "old_reverse_tone_rgb16": [
+        64318,
+        64319,
+        64319
+      ],
+      "exact_model_rgb16": [
+        64318,
+        64319,
+        64319
+      ],
+      "JIT_If": 0.5036141276359558,
+      "exact_If": 0.5036141276359558,
+      "old_model_If": 0.503614068031311,
+      "old_reverse_tone_If": 0.5036141276359558,
+      "exact_If_ulp_vs_JIT": 0
+    }
+  ],
+  "ramp_summary": {
+    "rows": 1080,
+    "old_cm29_tone_bad": 7,
+    "old_cm29_tone_maxdiff": 1,
+    "old_reverse_tone_bad": 3,
+    "old_reverse_tone_maxdiff": 1,
+    "exact_bad": 0,
+    "exact_maxdiff": 0,
+    "old_bad_rows": [
+      45,
+      506,
+      543,
+      584,
+      663,
+      685,
+      802
+    ],
+    "old_reverse_tone_bad_rows": [
+      45,
+      584,
+      663
+    ]
+  },
+  "decomposition": {
+    "note": "variants replace one stage of the exact chain by Python double math; bad rows on the full 1080-row ramp with exact input + exact P/T packing + cm29_lut",
+    "exact": [],
+    "no_finalpow": [
+      584,
+      663,
+      802
+    ],
+    "py_x": [
+      45
+    ],
+    "py_cbrt": [
+      231,
+      506
+    ],
+    "py_rational": [
+      506
+    ],
+    "py_final": [
+      584,
+      663,
+      802
+    ],
+    "old": [
+      45,
+      506,
+      543,
+      584,
+      663,
+      685,
+      802
+    ]
+  },
+  "validation": {
+    "ramp_neutral": {
+      "rows": 1080,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "patches_neutral": {
+      "n": 16,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "patches_field_6": {
+      "n": 16,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "patches_field_7": {
+      "n": 16,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "patches_field_3": {
+      "n": 16,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "satcolors": {
+      "n": 16,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "lift_0.4": {
+      "rows": 1080,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "gain_0.4": {
+      "rows": 1080,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "gamma_0.4": {
+      "rows": 1080,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "lift_gamma": {
+      "rows": 1080,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "p0_3b_new64_neutral": {
+      "pixels": 4096,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "p0_3b_new64_liftgamma": {
+      "pixels": 4096,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "p0_3b_review64_neutral": {
+      "pixels": 4096,
+      "bad": 0,
+      "maxdiff": 0
+    },
+    "p0_3b_review64_liftgamma": {
+      "pixels": 4096,
+      "bad": 0,
+      "maxdiff": 0
+    }
+  },
+  "ramp_JIT_If": {
+    "kernel_instance": "0x7ffff7788270",
+    "rows_directly_captured": "even rows 0..1078 (540 rows)",
+    "instances_first_pass": 8100,
+    "instances_second_pass": 8100,
+    "unique_rows": 540,
+    "missing_even_rows": [],
+    "inconsistent_rows": [],
+    "rows_compared": 540,
+    "nonzero_ulp": 0,
+    "max_ulp": 0,
+    "bad": [],
+    "note": "Odd rows are not processed by this JIT instance (or use another module); they are validated end-to-end (0 LSB) but not directly If-captured."
+  },
+  "gdb_intermediates": {
+    "codes": [
+      2700,
+      30360,
+      32580,
+      35040,
+      39780,
+      41100,
+      48120,
+      6000,
+      30000,
+      50000
+    ],
+    "all_ulp_zero": true,
+    "fields": [
+      "I_adj",
+      "fastln",
+      "x_pow",
+      "rational",
+      "ln_rat",
+      "cbrt",
+      "z",
+      "y",
+      "If"
+    ],
+    "file": "data/cap_compare.json"
+  },
+  "gdb_color_l2": {
+    "cases": [
+      "colneutral",
+      "colchroma",
+      "coledge",
+      "colsatur",
+      "gammaneutral",
+      "liftgamma"
+    ],
+    "all_ulp_zero": true,
+    "fields": [
+      "I_adj",
+      "P",
+      "T",
+      "fastln",
+      "x_pow",
+      "rational",
+      "ln_rat",
+      "cbrt",
+      "z",
+      "y",
+      "If",
+      "P_gain",
+      "T_gain",
+      "gain_edge",
+      "final_scale",
+      "P_scaled",
+      "T_scaled",
+      "c1",
+      "c2",
+      "c3",
+      "power"
+    ],
+    "file": "data/color_compare.json"
+  },
+  "fast_math": {
+    "fast_ln": {
+      "form": "E*ln2 + t*P1 + t^2*P2; t=y-1, y in [0.75,1.5)",
+      "P1": "1 + 0.333334356 t^2 + 0.199806675 t^4 + 0.149719939 t^6 + 0.0511197634 t^8",
+      "P2": "-0.500001073 - 0.249912113 t^2 - 0.16862005 t^4 - 0.117939234 t^6"
+    },
+    "fast_exp": {
+      "form": "2^n*(P_even + r*P_odd); n=floor(y*log2e), r=y-n*ln2",
+      "P_even": "1 + 0.499998987 r^2 + 0.0416018814 r^4 + 0.00119156833 r^6",
+      "P_odd": "1 + 0.166679844 r^2 + 0.0084898863 r^4 + 0.000319659332 r^6"
+    },
+    "fast_pow": "exp(p*ln(x)); n=floor(p*ln(x)*log2e), r=fma(-n,ln2,p*ln(x))",
+    "fast_cbrt": "n=floor(ln(x)*0.48089835), r=fma(1/3,ln(x),-(n*ln2)), exp poly",
+    "pow_when_power_1": "JIT always runs fast_pow(y,1.0); If = exp(1*ln(y)) != y by up to ~1 ULP"
+  },
+  "p0_3b_tone_implementation": {
+    "tone": "work/reverse_tone/cm_offline_tone.py: tone_map",
+    "lut": "work/reverse_lut/cm_offline_lut.py",
+    "sets": "64-case sets only; 1080 ramp not included",
+    "ramp_bad_rows_with_that_pipeline": [
+      45,
+      584,
+      663
+    ],
+    "note": "P0-3b 0 LSB was on its 64-case sets; the same pipeline still gives 3/1080 ramp rows at 1 LSB."
+  },
+  "ramp_Ipost_comparison": {
+    "file": "work/reverse_tone/ramp_Ipost.npy",
+    "note": "LUT-inverted post-tone I, not a direct JIT If capture",
+    "max_abs_diff_exact_If_clipped": 9.01156169588746e-06,
+    "mean_abs_diff": 1.6374225399542945e-06
+  },
+  "commands": {
+    "cm_offline": "CUDA_VISIBLE_DEVICES=\"\" /mnt/data/DV/extracted/cm_offline -m /mnt/data/DV/work/cmtest/neutral_cm29_v205.xml /mnt/data/DV/work/cmtest/vramp.tif out/rampout.tif --source-format \"rgb bt2020 pq u16 full 1920x1080 24fps\" --output-format \"rgb bt709 gamma_bt1886 u16 full 1920x1080 24fps\" --targ 1 --disable-gpu",
+    "gdb": "gdb -q -batch -x gdb/capture_tone.gdb /mnt/data/DV/extracted/cm_offline (JIT base 0x7ffff7787000, B entry 0x7ffff7788270)"
+  },
+  "unconfirmed": [
+    "work/reverse_tone/ramp_Ipost.npy is a LUT-inverted post-tone I (not a direct JIT If capture); exact If differs from it by up to 9.01e-6. Direct JIT If was captured for all 540 even ramp rows (0 ULP) and 10 individual codes (including all 7 failing rows).",
+    "No direct GDB capture of JIT If for the 540 odd rows: the B instance at 0x7ffff7788270 processes the even rows; odd rows likely use another JIT module/pass and were not captured. The full 1080-row ramp is validated end-to-end at 0 LSB.",
+    "The main reference cm_offline_reverse/python/cm29_tone.py was not modified (write scope); tone_exact.py is provided for integration.",
+    "c1/c2/c3/sor were verified bit-exact only for the current neutral/field/lift/gain/gamma XMLs (same L1, target 1); other L1/targets were not re-derived.",
+    "L2 combinations other than lift/gain/gamma/lift+gamma at 0.4 were not tested.",
+    "P0-3b 0 LSB was on its 64-case sets only; its tone pipeline still gives 3/1080 ramp rows at 1 LSB."
+  ],
+  "files": {
+    "work/v1_2/p0_3c_tone/tone_exact.py": "0a39201288c5d12a3eecbee43b7f4c48b774ec3edb614ba6958d28e1c3f10f46",
+    "work/v1_2/p0_3c_tone/scripts/test_all_exact.py": "ab668ae77b6643a1f48fa05f4ab0625dbd4428c1569d13c75e657e3d738a2ca6",
+    "work/v1_2/p0_3c_tone/data/test_all_exact.json": "4361b2dc745254ffa1a1398537fa724524cb8a87c66336b6f95a3a57e65ab5ac",
+    "work/v1_2/p0_3c_tone/data/cap_compare.json": "1da7e23c8d21e71e15f2f663136a2864893834eb2d253525fc2798f5429224fa",
+    "work/v1_2/p0_3c_tone/data/color_compare.json": "74f6adc2832051fb418efe8154997bf025b25f56d68aa272b9132f9e7f4bd6c4",
+    "work/v1_2/p0_3c_tone/logs/cap_2700.txt": "84286573afaf225aab58233ccfa3f1c34500191cb3cfe95e7e316bd781c585ed",
+    "work/cmtest/vramp.tif": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+    "work/cmtest/vramp_rgb.tif": "4258ef338fbb2517cd0cffbae9331c7e04eed847c96d215e77c4e0312db99ed2",
+    "work/cmtest/neutral_cm29_v205.xml": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+    "work/reverse_tone/ramp_Ipost.npy": "586036a121366ac9fa7943e2c7cbf8de2d534292cd1d760fae153fcc130bf396"
+  }
+}

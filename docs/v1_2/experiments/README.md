@@ -11,5 +11,6 @@
 | P0-3a-review | 独立复核 P0-3a（3 组新输入、GDB、LUT/矩阵/分支/端到端）；常规域 6/6 confirmed；新增 frac(u) 回退条件与 fast_ln caveat | [P0_3a_review.md](P0_3a_review.md) | `experiments/v1_2/p0_3a_review/` | 已完成；全局位精确需 P0-3b |
 | P0-3b | 输入 stage 边界闭合：kernel-A fast_ln（t^8 符号）、frac(u) 回退、L/M/S 掩码；pre-tone 320+64 case 0.0；端到端 0 LSB | [P0_3b_input_boundary.md](P0_3b_input_boundary.md) | `experiments/v1_2/p0_3b/` | 已完成，**已独立复核** |
 | P0-3b-review | 独立复核 P0-3b（64 个新 case、GDB、live 常量池/kernel-B 探针）；数值结论 confirmed；kernel-B 符号叙述修正 | [P0_3b_review.md](P0_3b_review.md) | `experiments/v1_2/p0_3b_review/` | 已完成：v2 0.0/0 LSB confirmed；旧模型 + 号是 P0-3a 推导错误 |
+| P0-3c | tone curve 精确闭合（JIT fast cbrt/pow、无条件 fast_pow、rational FMA）；tone 中间量 0 ULP；端到端 0 LSB | [P0_3c_tone.md](P0_3c_tone.md) | `experiments/v1_2/p0_3c/` | 已完成，**待独立复核** |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

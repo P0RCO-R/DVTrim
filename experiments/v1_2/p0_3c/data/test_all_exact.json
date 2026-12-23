@@ -1,0 +1,62 @@
+{
+  "ramp_neutral": {
+    "rows": 1080,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 3240
+  },
+  "patches_neutral": {
+    "rows": 16,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 48
+  },
+  "patches_field_6": {
+    "rows": 16,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 48
+  },
+  "patches_field_7": {
+    "rows": 16,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 48
+  },
+  "patches_field_3": {
+    "rows": 16,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 48
+  },
+  "satcolors": {
+    "rows": 16,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 48
+  },
+  "lift_0.4": {
+    "rows": 1080,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 3240
+  },
+  "gain_0.4": {
+    "rows": 1080,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 3240
+  },
+  "gamma_0.4": {
+    "rows": 1080,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 3240
+  },
+  "lift_gamma": {
+    "rows": 1080,
+    "bad": 0,
+    "maxdiff": 0,
+    "n": 3240
+  }
+}

@@ -1,0 +1,58 @@
+    7ffff77891f7:	c5 dc 5d cb          	vminps ymm1,ymm4,ymm3
+    7ffff77891fb:	62 e1 7c 28 28 eb    	vmovaps ymm21,ymm3
+    7ffff7789201:	c5 f4 5f c8          	vmaxps ymm1,ymm1,ymm0
+    7ffff7789205:	c5 fc 10 54 24 b0    	vmovups ymm2,YMMWORD PTR [rsp-0x50]
+    7ffff778920b:	c5 f4 59 e2          	vmulps ymm4,ymm1,ymm2
+    7ffff778920f:	c5 fc 10 84 24 e0 00 	vmovups ymm0,YMMWORD PTR [rsp+0xe0]
+    7ffff7789216:	00 00 
+    7ffff7789218:	c4 e2 7d a8 e0       	vfmadd213ps ymm4,ymm0,ymm0
+    7ffff778921d:	c5 fc 59 da          	vmulps ymm3,ymm0,ymm2
+    7ffff7789221:	48 b8 e0 50 78 f7 ff 	movabs rax,0x7ffff77850e0
+    7ffff7789228:	7f 00 00 
+    7ffff778922b:	c4 e2 7d 18 00       	vbroadcastss ymm0,DWORD PTR [rax]
+    7ffff7789230:	c4 e2 75 a8 d9       	vfmadd213ps ymm3,ymm1,ymm1
+    7ffff7789235:	c5 dc 5f e0          	vmaxps ymm4,ymm4,ymm0
+    7ffff7789239:	c5 fc 28 e8          	vmovaps ymm5,ymm0
+    7ffff778923d:	c5 fc 11 84 24 70 0c 	vmovups YMMWORD PTR [rsp+0xc70],ymm0
+    7ffff7789244:	00 00 
+    7ffff7789246:	c5 e4 5e dc          	vdivps ymm3,ymm3,ymm4
+    7ffff778924a:	48 b8 e4 50 78 f7 ff 	movabs rax,0x7ffff77850e4
+    7ffff7789251:	7f 00 00 
+    7ffff7789254:	c4 e2 7d 18 00       	vbroadcastss ymm0,DWORD PTR [rax]
+    7ffff7789259:	c5 fc 11 84 24 e0 02 	vmovups YMMWORD PTR [rsp+0x2e0],ymm0
+    7ffff7789260:	00 00 
+    7ffff7789262:	c5 e4 5d d8          	vminps ymm3,ymm3,ymm0
+    7ffff7789266:	c5 e4 5f da          	vmaxps ymm3,ymm3,ymm2
+    7ffff778926a:	c5 e4 59 9c 24 d0 0b 	vmulps ymm3,ymm3,YMMWORD PTR [rsp+0xbd0]
+    7ffff7789271:	00 00 
+    7ffff7789273:	c5 e4 59 94 24 a0 00 	vmulps ymm2,ymm3,YMMWORD PTR [rsp+0xa0]
+    7ffff778927a:	00 00 
+    7ffff778927c:	c5 e4 59 84 24 20 01 	vmulps ymm0,ymm3,YMMWORD PTR [rsp+0x120]
+    7ffff7789283:	00 00 
+    7ffff7789285:	62 e1 7c 28 10 64 24 	vmovups ymm20,YMMWORD PTR [rsp+0x100]
+    7ffff778928c:	08 
+    7ffff778928d:	62 b1 6c 28 54 dc    	vandps ymm3,ymm2,ymm20
+    7ffff7789293:	62 b1 7c 28 54 e4    	vandps ymm4,ymm0,ymm20
+    7ffff7789299:	c5 e4 5f dc          	vmaxps ymm3,ymm3,ymm4
+    7ffff778929d:	62 f1 64 28 c2 8c 24 	vcmpleps k1,ymm3,YMMWORD PTR [rsp+0xbb0]
+    7ffff77892a4:	b0 0b 00 00 02 
+    7ffff77892a9:	c5 f5 45 c8          	korb   k1,k1,k0
+    7ffff77892ad:	c5 e4 5f dd          	vmaxps ymm3,ymm3,ymm5
+    7ffff77892b1:	48 b8 64 50 78 f7 ff 	movabs rax,0x7ffff7785064
+    7ffff77892b8:	7f 00 00 
+    7ffff77892bb:	c4 e2 7d 18 20       	vbroadcastss ymm4,DWORD PTR [rax]
+    7ffff77892c0:	c5 fc 11 a4 24 c0 02 	vmovups YMMWORD PTR [rsp+0x2c0],ymm4
+    7ffff77892c7:	00 00 
+    7ffff77892c9:	c5 fc 10 ac 24 90 0b 	vmovups ymm5,YMMWORD PTR [rsp+0xb90]
+    7ffff77892d0:	00 00 
+    7ffff77892d2:	c5 d4 5e db          	vdivps ymm3,ymm5,ymm3
+    7ffff77892d6:	62 f1 7c 29 28 dc    	vmovaps ymm3{k1},ymm4
+    7ffff77892dc:	c5 e4 59 e2          	vmulps ymm4,ymm3,ymm2
+    7ffff77892e0:	c5 e4 59 c0          	vmulps ymm0,ymm3,ymm0
+    7ffff77892e4:	48 b8 e8 50 78 f7 ff 	movabs rax,0x7ffff77850e8
+    7ffff77892eb:	7f 00 00 
+    7ffff77892ee:	c4 e2 7d 18 30       	vbroadcastss ymm6,DWORD PTR [rax]
+    7ffff77892f3:	c5 fc 5d c6          	vminps ymm0,ymm0,ymm6
+    7ffff77892f7:	48 b8 ec 50 78 f7 ff 	movabs rax,0x7ffff77850ec
+    7ffff77892fe:	7f 00 00 
+    7ffff7789301:	c4 e2 7d 18 28       	vbroadcastss ymm5,DWORD PTR [rax]
