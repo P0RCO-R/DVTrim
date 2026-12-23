@@ -114,7 +114,15 @@
 - 验证：`input_exact_v2.py` 在 P0-3a 64、P0-3a review 3×64、P0-3b 新 64、P0-3b review 新 64 上 pre-tone IPT **0.0**；端到端 neutral 与 L2（lift=0.4+gamma=0.4）均 **0 LSB**。
 - 旧模型（`input_exact.py`）在近整数 u 边界上 11/64 或 21/64 非零（max 8.68e-6），已由 v2 修正。
 - 未确认：kernel-B 完整 range reduction/FMA（仅确认有效多项式）；`idx==1024`/`den==0` 非回退分支（未触发）；其他 target/L1/L2；A 每帧执行两遍的原因。
-- 下一步：把 `input_exact_v2.py` 接入主 Python 参考；C++/AVX2 按同一顺序实现。
+- 已接入主 Python 参考（`cm_offline_reverse/python/cm_offline_input_exact.py`，由 `cm29_tone.py` 调用）：neutral patches、field_6/7/3、satcolors 均 0 LSB；1080 行 neutral ramp 仍有 7/1080 行差 1 LSB，需 P0-3c 继续闭合 tone curve（base curve/L2 trim 的 JIT fast cbrt/pow 与 c1/c2/c3 求解精度）。
+- 下一步：P0-3c 闭合 tone curve 后，C++/AVX2 按同一顺序实现。
+
+### 3.4 Tone curve 精确性（P0-3c，进行中）
+
+- 当前状态：exact input stage + CM29Params + 已验证 LUT/P/T 采样，对 16 色 patch ×4 变体与 16 高饱和 patch 均为 0 LSB；1080 行 neutral ramp 有 7/1080 行差 1 LSB；`test_tone` 的 Ipost 与捕获值最大差约 9e-6（主要来自 Python `pow`/`cbrt` 与 JIT fast math 的差异）。
+- 疑似原因：kernel B 的 base rational curve 使用 JIT fast `cbrt`/`pow`（`fast_ln`/`fast_exp`/`fast_cbrt` 多项式与 FMA 顺序）；以及 CM29Params c1/c2/c3 的求解/float32 舍入。
+- P0-3c 任务：捕获失败行的 tone map 中间量（I_adj、I^sor、rational、cbrt、y、power），复现 JIT 精确 fast cbrt/pow 与求解顺序，使 Ipost 与端到端在 1080 行 ramp 上达到 0 LSB；如仍有残差，定位到具体步骤。
+- 约束：新子智能体、high 思考、串行；不改正式源码；材料写 `work/v1_2/p0_3c_tone/`，完成后审查/必要时复核/本地 commit。
 
 ## 4. 65³ LUT 与内存
 
@@ -155,7 +163,9 @@
 **P1**
 - [待做] 实现官方语义 + warning 的元数据选择层：按帧生效元数据、L2 TID1>TID28>TID49、L8 多块规则、重复后者、无 L2/L8 中性。
 - [待做] 设计 warning 传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
-- [待做] 把 `input_exact_v2.py` 接入主 Python 参考并验证端到端 0 LSB；C++/AVX2 按同一顺序实现。
+- [已完成] 把 `input_exact_v2.py` 接入主 Python 参考；patches/satcolors 0 LSB，1080 行 ramp 7 行 1 LSB。
+- [待做] P0-3c：tone curve 精确 fast cbrt/pow + c1/c2/c3 求解，闭合 1080 行 ramp 的最后 1 LSB。
+- [待做] C++/AVX2 按同一顺序实现。
 - [待做] 验证 1.1.0 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
 - [待做] 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
 - [待做] 保留 1.1.0 的 RPU 帧数/CRC/L5/输出 props 回归。
