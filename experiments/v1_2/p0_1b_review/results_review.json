@@ -1,0 +1,6193 @@
+{
+ "review": "P0-1b independent review",
+ "date": "2026-12-23",
+ "tool": {
+  "path": "/mnt/data/DV/extracted/cm_offline",
+  "version": "cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11 2026 06:22:09"
+ },
+ "flags": [
+  "--targ",
+  "1",
+  "--disable-gpu",
+  "--disable-validation"
+ ],
+ "source_format": "rgb bt2020 pq u16 full 64x64 24fps",
+ "output_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+ "inputs": {
+  "input/small.tif": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+  "input/seq/frame_000.tif": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+  "input/seq/frame_001.tif": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+  "input/seq/frame_002.tif": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd"
+ },
+ "references": {
+  "refNeutral": {
+   "path": "out/refNeutral.tif",
+   "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+   "shape": [
+    64,
+    64,
+    3
+   ]
+  },
+  "refLiftFour": {
+   "path": "out/refLiftFour.tif",
+   "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+   "shape": [
+    64,
+    64,
+    3
+   ]
+  },
+  "refLiftTwo": {
+   "path": "out/refLiftTwo.tif",
+   "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+   "shape": [
+    64,
+    64,
+    3
+   ]
+  }
+ },
+ "reference_pairwise": {
+  "refNeutral_vs_refLiftFour": {
+   "max_abs_diff": 47956,
+   "mean_abs_diff": 12684.3372,
+   "n_diff_samples": 8896,
+   "n_total_samples": 12288,
+   "bit_identical": false
+  },
+  "refNeutral_vs_refLiftTwo": {
+   "max_abs_diff": 36195,
+   "mean_abs_diff": 6552.0794,
+   "n_diff_samples": 8608,
+   "n_total_samples": 12288,
+   "bit_identical": false
+  },
+  "refLiftFour_vs_refLiftTwo": {
+   "max_abs_diff": 36759,
+   "mean_abs_diff": 6165.0417,
+   "n_diff_samples": 7088,
+   "n_total_samples": 12288,
+   "bit_identical": false
+  }
+ },
+ "claim_verdicts": {
+  "claim1": {
+   "verdict": "confirmed",
+   "cases": [
+    "tidTwentyEightLift",
+    "tidFortyNineLift",
+    "twentyEightNeutralFortyNineLift",
+    "twentyEightLiftFortyNineNeutral",
+    "tidOneLiftTwentyEightNeutral",
+    "tidOneNeutralTwentyEightLift",
+    "fortyNineNeutralTwentyEightLift",
+    "fortyNineLiftTwentyEightNeutral",
+    "lEightTidOne",
+    "lEightTidTwentyEight",
+    "lEightTidFortyNine"
+   ],
+   "case_verdicts": {
+    "tidTwentyEightLift": "PASS",
+    "tidFortyNineLift": "PASS",
+    "twentyEightNeutralFortyNineLift": "PASS",
+    "twentyEightLiftFortyNineNeutral": "PASS",
+    "tidOneLiftTwentyEightNeutral": "PASS",
+    "tidOneNeutralTwentyEightLift": "PASS",
+    "fortyNineNeutralTwentyEightLift": "PASS",
+    "fortyNineLiftTwentyEightNeutral": "PASS",
+    "lEightTidOne": "PASS",
+    "lEightTidTwentyEight": "PASS",
+    "lEightTidFortyNine": "PASS"
+   },
+   "evidence": {
+    "tidTwentyEightLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "tidFortyNineLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "twentyEightNeutralFortyNineLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "twentyEightLiftFortyNineNeutral": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "tidOneLiftTwentyEightNeutral": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "tidOneNeutralTwentyEightLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "fortyNineNeutralTwentyEightLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "fortyNineLiftTwentyEightNeutral": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "lEightTidOne": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "lEightTidTwentyEight": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "lEightTidFortyNine": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ]
+   }
+  },
+  "claim2": {
+   "verdict": "confirmed",
+   "cases": [
+    "shotLTwoFrameLEight",
+    "shotNeutralFrameLift",
+    "shotLiftFrameNeutral",
+    "seqMixOne",
+    "seqMixTwo",
+    "seqMixThree",
+    "seqShotLTwo"
+   ],
+   "case_verdicts": {
+    "shotLTwoFrameLEight": "PASS",
+    "shotNeutralFrameLift": "PASS",
+    "shotLiftFrameNeutral": "PASS",
+    "seqMixOne": "PASS",
+    "seqMixTwo": "PASS",
+    "seqMixThree": "PASS",
+    "seqShotLTwo": "PASS"
+   },
+   "evidence": {
+    "shotLTwoFrameLEight": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "shotNeutralFrameLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "shotLiftFrameNeutral": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "seqMixOne": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 1,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 2,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "seqMixTwo": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 1,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 2,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "seqMixThree": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 1,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 2,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "seqShotLTwo": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 1,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     },
+     {
+      "frame": 2,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ]
+   }
+  },
+  "claim3": {
+   "verdict": "confirmed",
+   "cases": [
+    "tidTwentyEightLift",
+    "tidFortyNineLift",
+    "lEightTidTwentyEight",
+    "lEightTidFortyNine",
+    "noLTwoNoLEight"
+   ],
+   "case_verdicts": {
+    "tidTwentyEightLift": "PASS",
+    "tidFortyNineLift": "PASS",
+    "lEightTidTwentyEight": "PASS",
+    "lEightTidFortyNine": "PASS",
+    "noLTwoNoLEight": "PASS"
+   },
+   "evidence": {
+    "tidTwentyEightLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "tidFortyNineLift": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "lEightTidTwentyEight": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "lEightTidFortyNine": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "noLTwoNoLEight": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ]
+   }
+  },
+  "claim4": {
+   "verdict": "confirmed",
+   "cases": [
+    "dupLiftNeutralShot",
+    "dupNeutralLiftShot",
+    "dupLiftNeutralFrame",
+    "dupNeutralLiftFrame"
+   ],
+   "case_verdicts": {
+    "dupLiftNeutralShot": "PASS",
+    "dupNeutralLiftShot": "PASS",
+    "dupLiftNeutralFrame": "PASS",
+    "dupNeutralLiftFrame": "PASS"
+   },
+   "evidence": {
+    "dupLiftNeutralShot": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "dupNeutralLiftShot": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "dupLiftNeutralFrame": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "dupNeutralLiftFrame": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ]
+   }
+  },
+  "claim5": {
+   "verdict": "confirmed",
+   "cases": [
+    "legacyLEight",
+    "legacyControl"
+   ],
+   "case_verdicts": {
+    "legacyLEight": "PASS",
+    "legacyControl": "PASS"
+   },
+   "evidence": {
+    "legacyLEight": [],
+    "legacyControl": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ]
+   }
+  },
+  "claim6": {
+   "verdict": "confirmed",
+   "cases": [
+    "twentyEightLiftLEightOneTwo",
+    "twentyEightNeutralLEightOneFour",
+    "tidOneNeutralLEightTwentyEight",
+    "shotLTwoFrameLEight",
+    "fortyNineNeutralLEightOneFour",
+    "fortyNineLiftLEightOneTwo"
+   ],
+   "case_verdicts": {
+    "twentyEightLiftLEightOneTwo": "PASS",
+    "twentyEightNeutralLEightOneFour": "PASS",
+    "tidOneNeutralLEightTwentyEight": "PASS",
+    "shotLTwoFrameLEight": "PASS",
+    "fortyNineNeutralLEightOneFour": "PASS",
+    "fortyNineLiftLEightOneTwo": "PASS"
+   },
+   "evidence": {
+    "twentyEightLiftLEightOneTwo": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "twentyEightNeutralLEightOneFour": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "tidOneNeutralLEightTwentyEight": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "shotLTwoFrameLEight": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ],
+    "fortyNineNeutralLEightOneFour": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refNeutral"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+     }
+    ],
+    "fortyNineLiftLEightOneTwo": [
+     {
+      "frame": 0,
+      "matched_refs": [
+       "refLiftFour"
+      ],
+      "max_abs_diff_vs_expected": [
+       0
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+     }
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "case": "refNeutral",
+   "claim": "reference",
+   "note": "L2 TID1 neutral, no L8",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "6e560a16bc07dea5df2300f3897cd85d1054b5103523d715bffe4cbccd0dbd3c",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/refNeutral.xml",
+    "input/small.tif",
+    "out/refNeutral.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.31,
+   "log": "logs/refNeutral.log",
+   "outputs": [
+    {
+     "path": "out/refNeutral.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:38:49.201 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:38:49.201 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:38:49.201 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:38:49.201 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:04.514 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:04.514 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/refNeutral.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/refNeutral.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "refLiftFour",
+   "claim": "reference",
+   "note": "L2 TID1 lift=0.4, no L8",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "76cc3965bb829a3a0367c41b09e010d168bf8cb01c45c33751d4e99ca8cbb9fe",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/refLiftFour.xml",
+    "input/small.tif",
+    "out/refLiftFour.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.51,
+   "log": "logs/refLiftFour.log",
+   "outputs": [
+    {
+     "path": "out/refLiftFour.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:38:49.277 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:38:49.277 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:38:49.277 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:38:49.277 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:04.708 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:04.708 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/refLiftFour.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/refLiftFour.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "refLiftTwo",
+   "claim": "reference",
+   "note": "L2 TID1 lift=0.2, no L8",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftTwo"
+    ]
+   ],
+   "xml_sha256": "dadcd4c3e30a7f0a4d626db78a4e1bc9930585a7c7a75e2ecc43dfb796a4384a",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/refLiftTwo.xml",
+    "input/small.tif",
+    "out/refLiftTwo.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.76,
+   "log": "logs/refLiftTwo.log",
+   "outputs": [
+    {
+     "path": "out/refLiftTwo.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:38:49.318 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:38:49.318 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:38:49.318 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:38:49.318 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:04.949 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:04.949 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/refLiftTwo.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/refLiftTwo.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftTwo"
+     ],
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "tidTwentyEightLift",
+   "claim": "claim1",
+   "note": "only L2 TID28 lift=0.4",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "f8f8261a9e61b5cc8b91a992863e6e4195491708e3e8e52b40437d54e43734c6",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/tidTwentyEightLift.xml",
+    "input/small.tif",
+    "out/tidTwentyEightLift.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.06,
+   "log": "logs/tidTwentyEightLift.log",
+   "outputs": [
+    {
+     "path": "out/tidTwentyEightLift.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:38:49.209 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:38:49.209 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:38:49.209 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:38:49.210 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:05.238 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:05.239 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidTwentyEightLift.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/tidTwentyEightLift.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "tidFortyNineLift",
+   "claim": "claim1",
+   "note": "only L2 TID49 lift=0.4",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "8db8bdf698492b836cf32c886cbf16f932dccec93ffa5d4d57bbf2cd171eef17",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/tidFortyNineLift.xml",
+    "input/small.tif",
+    "out/tidFortyNineLift.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.25,
+   "log": "logs/tidFortyNineLift.log",
+   "outputs": [
+    {
+     "path": "out/tidFortyNineLift.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:05.644 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:05.644 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:05.645 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:05.645 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:20.778 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:20.778 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidFortyNineLift.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/tidFortyNineLift.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "twentyEightNeutralFortyNineLift",
+   "claim": "claim1",
+   "note": "L2 TID28 neutral + L2 TID49 lift=0.4 (TID28 preferred)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "fe36336b3dcefee6d0f392327a297d3f865ee8234e0168a30a6aca2e70a163f9",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/twentyEightNeutralFortyNineLift.xml",
+    "input/small.tif",
+    "out/twentyEightNeutralFortyNineLift.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.2,
+   "log": "logs/twentyEightNeutralFortyNineLift.log",
+   "outputs": [
+    {
+     "path": "out/twentyEightNeutralFortyNineLift.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:05.924 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:05.925 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:05.925 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:05.925 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:20.933 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:20.933 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightNeutralFortyNineLift.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/twentyEightNeutralFortyNineLift.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "twentyEightLiftFortyNineNeutral",
+   "claim": "claim1",
+   "note": "L2 TID28 lift=0.4 + L2 TID49 neutral (TID28 preferred)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "5d320e8ecf2bba68816ee7144a55c3824bc96042c7c0dd8b324bb347aad209ea",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/twentyEightLiftFortyNineNeutral.xml",
+    "input/small.tif",
+    "out/twentyEightLiftFortyNineNeutral.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.65,
+   "log": "logs/twentyEightLiftFortyNineNeutral.log",
+   "outputs": [
+    {
+     "path": "out/twentyEightLiftFortyNineNeutral.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:06.334 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:06.334 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:06.334 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:06.334 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:22.621 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:22.621 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightLiftFortyNineNeutral.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/twentyEightLiftFortyNineNeutral.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "tidOneLiftTwentyEightNeutral",
+   "claim": "claim1",
+   "note": "L2 TID1 lift=0.4 + L2 TID28 neutral (TID1 exact match preferred)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "1dcf54d949d98ab2223d2c2c20a0b5d0914f85208bd33f7bc1b184a7b0181ba4",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/tidOneLiftTwentyEightNeutral.xml",
+    "input/small.tif",
+    "out/tidOneLiftTwentyEightNeutral.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.1,
+   "log": "logs/tidOneLiftTwentyEightNeutral.log",
+   "outputs": [
+    {
+     "path": "out/tidOneLiftTwentyEightNeutral.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:06.368 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:06.368 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:06.369 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:06.369 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:22.373 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:22.373 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidOneLiftTwentyEightNeutral.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/tidOneLiftTwentyEightNeutral.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "tidOneNeutralTwentyEightLift",
+   "claim": "claim1",
+   "note": "L2 TID1 neutral + L2 TID28 lift=0.4 (TID1 priority, not last-wins)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "7501e20d4f77c4d9b06dfaefc0b5972addc282055b4912972dc895c66f794b13",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/tidOneNeutralTwentyEightLift.xml",
+    "input/small.tif",
+    "out/tidOneNeutralTwentyEightLift.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.01,
+   "log": "logs/tidOneNeutralTwentyEightLift.log",
+   "outputs": [
+    {
+     "path": "out/tidOneNeutralTwentyEightLift.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:04.021 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:04.021 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:04.022 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:04.022 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:42:20.000 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:42:20.000 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidOneNeutralTwentyEightLift.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/tidOneNeutralTwentyEightLift.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "fortyNineNeutralTwentyEightLift",
+   "claim": "claim1",
+   "note": "L2 TID49 neutral + L2 TID28 lift=0.4 (TID28 priority, reversed order)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "ee9025e8e6be506c51b7aca9b551c00e5d062d999543c00160266d9c73fdb425",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/fortyNineNeutralTwentyEightLift.xml",
+    "input/small.tif",
+    "out/fortyNineNeutralTwentyEightLift.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.31,
+   "log": "logs/fortyNineNeutralTwentyEightLift.log",
+   "outputs": [
+    {
+     "path": "out/fortyNineNeutralTwentyEightLift.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:04.203 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:04.203 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:04.203 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:04.203 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:42:19.306 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:42:19.306 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineNeutralTwentyEightLift.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/fortyNineNeutralTwentyEightLift.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "fortyNineLiftTwentyEightNeutral",
+   "claim": "claim1",
+   "note": "L2 TID49 lift=0.4 + L2 TID28 neutral (TID28 priority, reversed order)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "7be673f9fda51d70e41bd90cefe7e5e1cffe42d6f5e4985a9249791ba941fa15",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/fortyNineLiftTwentyEightNeutral.xml",
+    "input/small.tif",
+    "out/fortyNineLiftTwentyEightNeutral.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.06,
+   "log": "logs/fortyNineLiftTwentyEightNeutral.log",
+   "outputs": [
+    {
+     "path": "out/fortyNineLiftTwentyEightNeutral.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:04.246 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:04.246 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:04.246 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:04.246 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:42:19.080 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:42:19.080 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineLiftTwentyEightNeutral.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/fortyNineLiftTwentyEightNeutral.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "lEightTidOne",
+   "claim": "claim1",
+   "note": "no L2, only L8 TID1 lift=0.4",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "3be0f2ab5fbc61d0593279dcc567ae6fc547311010c23439259955dbfc6b689d",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightTidOne.xml",
+    "input/small.tif",
+    "out/lEightTidOne.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 14.6,
+   "log": "logs/lEightTidOne.log",
+   "outputs": [
+    {
+     "path": "out/lEightTidOne.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:46:41.596 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:46:41.596 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:46:41.596 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:46:41.596 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:46:55.282 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:46:55.282 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTidOne.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightTidOne.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "lEightTidTwentyEight",
+   "claim": "claim1",
+   "note": "no L2, only L8 TID28 lift=0.4",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "0941a2e6990ca3ed239ce660c071fc5470fe22cfddcaebcb6a0caeb55e0c39e0",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightTidTwentyEight.xml",
+    "input/small.tif",
+    "out/lEightTidTwentyEight.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.66,
+   "log": "logs/lEightTidTwentyEight.log",
+   "outputs": [
+    {
+     "path": "out/lEightTidTwentyEight.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:21.951 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:21.951 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:21.953 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:21.953 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:37.418 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:37.418 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTidTwentyEight.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightTidTwentyEight.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "lEightTidFortyNine",
+   "claim": "claim1",
+   "note": "no L2, only L8 TID49 lift=0.4",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "bff7d9fe213abc1571ede2520b1347d311e298163b63792fc99aa49253827f95",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightTidFortyNine.xml",
+    "input/small.tif",
+    "out/lEightTidFortyNine.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.66,
+   "log": "logs/lEightTidFortyNine.log",
+   "outputs": [
+    {
+     "path": "out/lEightTidFortyNine.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:22.030 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:22.030 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:22.031 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:22.031 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:38.579 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:38.579 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTidFortyNine.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightTidFortyNine.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "twentyEightLiftLEightOneTwo",
+   "claim": "claim6",
+   "note": "L2 TID28 lift=0.4 + L8 TID1 lift=0.2 -> L2 wins (0.4, not 0.2)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "608194e3254faffb7abcb59361ec9916c3cc650a81ba55496becf03f01b67019",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/twentyEightLiftLEightOneTwo.xml",
+    "input/small.tif",
+    "out/twentyEightLiftLEightOneTwo.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.36,
+   "log": "logs/twentyEightLiftLEightOneTwo.log",
+   "outputs": [
+    {
+     "path": "out/twentyEightLiftLEightOneTwo.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:23.513 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:23.513 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:23.513 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:23.513 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:38.711 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:38.711 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightLiftLEightOneTwo.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/twentyEightLiftLEightOneTwo.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "twentyEightNeutralLEightOneFour",
+   "claim": "claim6",
+   "note": "L2 TID28 neutral + L8 TID1 lift=0.4 -> neutral (L8 disabled)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "9672fad81af4597bfcee11da6946a10ad282d1f3f71294ca3849b642d84733e9",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/twentyEightNeutralLEightOneFour.xml",
+    "input/small.tif",
+    "out/twentyEightNeutralLEightOneFour.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.41,
+   "log": "logs/twentyEightNeutralLEightOneFour.log",
+   "outputs": [
+    {
+     "path": "out/twentyEightNeutralLEightOneFour.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:23.747 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:23.747 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:23.747 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:23.747 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:40.037 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:40.037 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightNeutralLEightOneFour.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/twentyEightNeutralLEightOneFour.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "tidOneNeutralLEightTwentyEight",
+   "claim": "claim6",
+   "note": "L2 TID1 neutral + L8 TID28 lift=0.4 -> neutral (L8 disabled)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "be51a2315b76bc6fadd40a741def7d29859597ab0eef389e8f1520ee6c3ed805",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/tidOneNeutralLEightTwentyEight.xml",
+    "input/small.tif",
+    "out/tidOneNeutralLEightTwentyEight.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.66,
+   "log": "logs/tidOneNeutralLEightTwentyEight.log",
+   "outputs": [
+    {
+     "path": "out/tidOneNeutralLEightTwentyEight.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:38.722 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:38.722 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:38.722 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:38.722 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:55.074 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:55.074 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidOneNeutralLEightTwentyEight.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/tidOneNeutralLEightTwentyEight.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "fortyNineNeutralLEightOneFour",
+   "claim": "claim6",
+   "note": "L2 TID49 neutral + L8 TID1 lift=0.4 -> neutral (L8 disabled)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "a078a69c33a864530bcf0288db8226548241b7d48ec89785ad9d8e83ae116992",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/fortyNineNeutralLEightOneFour.xml",
+    "input/small.tif",
+    "out/fortyNineNeutralLEightOneFour.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 14.75,
+   "log": "logs/fortyNineNeutralLEightOneFour.log",
+   "outputs": [
+    {
+     "path": "out/fortyNineNeutralLEightOneFour.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:46:41.638 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:46:41.638 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:46:41.638 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:46:41.638 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:46:55.415 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:46:55.415 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineNeutralLEightOneFour.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/fortyNineNeutralLEightOneFour.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "fortyNineLiftLEightOneTwo",
+   "claim": "claim6",
+   "note": "L2 TID49 lift=0.4 + L8 TID1 lift=0.2 -> L2 wins (0.4)",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "27fb85b4e4a13424c5bd497a5d6133d98f429773250fde2e09356b80f6531051",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/fortyNineLiftLEightOneTwo.xml",
+    "input/small.tif",
+    "out/fortyNineLiftLEightOneTwo.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 14.8,
+   "log": "logs/fortyNineLiftLEightOneTwo.log",
+   "outputs": [
+    {
+     "path": "out/fortyNineLiftLEightOneTwo.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:46:41.629 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:46:41.629 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:46:41.630 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:46:41.630 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:46:55.494 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:46:55.494 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineLiftLEightOneTwo.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/fortyNineLiftLEightOneTwo.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "shotLTwoFrameLEight",
+   "claim": "claim2",
+   "note": "shot L2 TID1 lift=0.4 + frame L8 TID1 lift=0.2 -> shot L2 disables frame L8",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "f88c5962e5ad8e27bec24de19bfb70beeed86f44963385b683b9e5b9a8e458a8",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/shotLTwoFrameLEight.xml",
+    "input/small.tif",
+    "out/shotLTwoFrameLEight.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.25,
+   "log": "logs/shotLTwoFrameLEight.log",
+   "outputs": [
+    {
+     "path": "out/shotLTwoFrameLEight.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:40.042 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:40.042 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:40.043 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:40.043 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:55.813 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:55.813 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/shotLTwoFrameLEight.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/shotLTwoFrameLEight.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "shotNeutralFrameLift",
+   "claim": "claim2",
+   "note": "shot L2 TID1 neutral + frame L2 TID1 lift=0.4 -> frame overrides shot",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "a18f469c9eaf676aa7e364dbbc41a7dc36a80465f9b947bbceb0e9a39184b044",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/shotNeutralFrameLift.xml",
+    "input/small.tif",
+    "out/shotNeutralFrameLift.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.36,
+   "log": "logs/shotNeutralFrameLift.log",
+   "outputs": [
+    {
+     "path": "out/shotNeutralFrameLift.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:39.787 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:39.787 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:39.787 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:39.787 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:55.079 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:55.079 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/shotNeutralFrameLift.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/shotNeutralFrameLift.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "shotLiftFrameNeutral",
+   "claim": "claim2",
+   "note": "shot L2 TID1 lift=0.4 + frame L2 TID1 neutral -> frame overrides shot",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "7c6634b5daa0ab87d9dfcdc9f13fe35c6fa5730773a434f53ab4e0e4ee073c5d",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/shotLiftFrameNeutral.xml",
+    "input/small.tif",
+    "out/shotLiftFrameNeutral.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.6,
+   "log": "logs/shotLiftFrameNeutral.log",
+   "outputs": [
+    {
+     "path": "out/shotLiftFrameNeutral.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:41.134 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:41.134 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:41.134 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:41.134 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:39:57.621 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:39:57.621 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/shotLiftFrameNeutral.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/shotLiftFrameNeutral.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "seqMixOne",
+   "claim": "claim2",
+   "note": "f0 L2 TID1 0.4; f1 L8 TID1 0.4; f2 none -> L8 still applies at f1",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ],
+    [
+     "refLiftFour"
+    ],
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "669887683d52e40d746494bf84a5abb4dee4d2916fac78140586bc0b3c74fcaa",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/seqMixOne.xml",
+    "input/seq/frame_###.tif",
+    "out/seqMixOne_###.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.96,
+   "log": "logs/seqMixOne.log",
+   "outputs": [
+    {
+     "path": "out/seqMixOne_000.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqMixOne_001.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqMixOne_002.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:56.434 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:56.434 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:56.434 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:56.434 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:13.031 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:13.031 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+    "2026-12-23 07:40:13.032 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+    "2026-12-23 07:40:13.032 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqMixOne_###.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 3,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/seqMixOne_000.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "output": "out/seqMixOne_001.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "output": "out/seqMixOne_002.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "seqMixTwo",
+   "claim": "claim2",
+   "note": "f0 L2 TID28 0.4; f1 L8 TID1 0.4; f2 none -> TID28 L2 + L8 at f1",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ],
+    [
+     "refLiftFour"
+    ],
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "af9072bcd71d142c58d0b999031dcae3eb92b69234b5c5228e59a0c9505dd999",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/seqMixTwo.xml",
+    "input/seq/frame_###.tif",
+    "out/seqMixTwo_###.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.7,
+   "log": "logs/seqMixTwo.log",
+   "outputs": [
+    {
+     "path": "out/seqMixTwo_000.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqMixTwo_001.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqMixTwo_002.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:56.475 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:56.475 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:56.475 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:56.475 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:11.799 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:11.800 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+    "2026-12-23 07:40:11.800 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+    "2026-12-23 07:40:11.800 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqMixTwo_###.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 3,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/seqMixTwo_000.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "output": "out/seqMixTwo_001.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "output": "out/seqMixTwo_002.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "seqMixThree",
+   "claim": "claim2",
+   "note": "f0 L2 TID1 0.4; f1 L8 TID1 0.4; f2 L8 TID1 0.4 -> L8 applies at f1 and f2",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ],
+    [
+     "refLiftFour"
+    ],
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "685c8f2dcb7b59b707255f8152c32f1efd84e3c9a03dc684d45502b4a7cfe54c",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/seqMixThree.xml",
+    "input/seq/frame_###.tif",
+    "out/seqMixThree_###.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.56,
+   "log": "logs/seqMixThree.log",
+   "outputs": [
+    {
+     "path": "out/seqMixThree_000.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqMixThree_001.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqMixThree_002.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:57.111 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:57.112 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:57.112 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:57.112 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:13.413 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:13.414 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+    "2026-12-23 07:40:13.414 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+    "2026-12-23 07:40:13.414 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqMixThree_###.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 3,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/seqMixThree_000.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "output": "out/seqMixThree_001.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "output": "out/seqMixThree_002.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "seqShotLTwo",
+   "claim": "claim2",
+   "note": "extra: shot L2 TID1 0.4; f1 L8 TID1 0.2 -> shot L2 applies to every frame",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ],
+    [
+     "refLiftFour"
+    ],
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "cfcce4d0e5814c1b59830e4b7a9377aa80be3bc9a4d8f8d8a8185e29f8003bb3",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/seqShotLTwo.xml",
+    "input/seq/frame_###.tif",
+    "out/seqShotLTwo_###.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.41,
+   "log": "logs/seqShotLTwo.log",
+   "outputs": [
+    {
+     "path": "out/seqShotLTwo_000.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqShotLTwo_001.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    },
+    {
+     "path": "out/seqShotLTwo_002.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:39:58.747 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:39:58.747 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:39:58.747 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:39:58.747 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:14.033 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:14.034 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+    "2026-12-23 07:40:14.034 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+    "2026-12-23 07:40:14.035 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqShotLTwo_###.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 3,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/seqShotLTwo_000.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "output": "out/seqShotLTwo_001.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "output": "out/seqShotLTwo_002.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "dupLiftNeutralShot",
+   "claim": "claim4",
+   "note": "shot-level duplicate L2 TID1: 0.4 then neutral -> neutral",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "d2b9f657428a21af1fdc8adac4a677d8c894a2f5b5f09e0a4f3729d2110a6da1",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/dupLiftNeutralShot.xml",
+    "input/small.tif",
+    "out/dupLiftNeutralShot.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.46,
+   "log": "logs/dupLiftNeutralShot.log",
+   "outputs": [
+    {
+     "path": "out/dupLiftNeutralShot.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:12.891 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:12.891 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:12.891 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:12.891 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:29.265 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:29.265 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupLiftNeutralShot.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/dupLiftNeutralShot.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "dupNeutralLiftShot",
+   "claim": "claim4",
+   "note": "shot-level duplicate L2 TID1: neutral then 0.4 -> lift",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "4c5c31aa8704d6a553f97ddf8093a2a22d10349d25f989e44eeab1f425767ae9",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/dupNeutralLiftShot.xml",
+    "input/small.tif",
+    "out/dupNeutralLiftShot.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.31,
+   "log": "logs/dupNeutralLiftShot.log",
+   "outputs": [
+    {
+     "path": "out/dupNeutralLiftShot.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:14.188 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:14.188 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:14.188 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:14.188 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:30.338 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:30.338 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupNeutralLiftShot.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/dupNeutralLiftShot.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "dupLiftNeutralFrame",
+   "claim": "claim4",
+   "note": "frame-level duplicate L2 TID1: 0.4 then neutral -> neutral",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "d9f314ceed6c234754b00f76693a56596c3866c1312a10f4e504b4ac10b1c3dd",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/dupLiftNeutralFrame.xml",
+    "input/small.tif",
+    "out/dupLiftNeutralFrame.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 18.11,
+   "log": "logs/dupLiftNeutralFrame.log",
+   "outputs": [
+    {
+     "path": "out/dupLiftNeutralFrame.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:14.948 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:14.948 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:14.948 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:14.948 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:31.494 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:31.494 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupLiftNeutralFrame.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/dupLiftNeutralFrame.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "dupNeutralLiftFrame",
+   "claim": "claim4",
+   "note": "frame-level duplicate L2 TID1: neutral then 0.4 -> lift",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "d38dccc7121edc321ae822ccd3dc38712663da8fb8784937d0e1dd45b65d9060",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/dupNeutralLiftFrame.xml",
+    "input/small.tif",
+    "out/dupNeutralLiftFrame.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 18.41,
+   "log": "logs/dupNeutralLiftFrame.log",
+   "outputs": [
+    {
+     "path": "out/dupNeutralLiftFrame.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:15.213 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:15.213 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:15.214 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:15.214 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:32.436 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:32.436 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupNeutralLiftFrame.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/dupNeutralLiftFrame.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "noLTwoNoLEight",
+   "claim": "claim3",
+   "note": "no L2 and no L8 -> neutral",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "dc252acac0c15dfd5fd62d967bfab0e617a73c07ce611baf62c1bb1e9e64870d",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/noLTwoNoLEight.xml",
+    "input/small.tif",
+    "out/noLTwoNoLEight.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 18.22,
+   "log": "logs/noLTwoNoLEight.log",
+   "outputs": [
+    {
+     "path": "out/noLTwoNoLEight.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:30.499 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:30.499 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:30.499 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:30.499 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:47.459 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:47.459 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/noLTwoNoLEight.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/noLTwoNoLEight.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "legacyControl",
+   "claim": "claim5",
+   "note": "v2.0.5 control: L2 TID1 neutral, no L8 -> renders neutral",
+   "kind": "v205",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "2c01bdcd13e0842d235386b12d66885e48ca85de84b2b13d77c79048ae7c1641",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/legacyControl.xml",
+    "input/small.tif",
+    "out/legacyControl.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.66,
+   "log": "logs/legacyControl.log",
+   "outputs": [
+    {
+     "path": "out/legacyControl.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:31.443 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:31.443 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:31.443 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:31.443 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:48.013 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:48.013 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/legacyControl.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/legacyControl.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "legacyLEight",
+   "claim": "claim5",
+   "note": "v2.0.5 + DolbyEDR level=8 (L8 TID1 lift=0.4) -> parse failure",
+   "kind": "v205",
+   "exploratory": false,
+   "expect": "parse_fail",
+   "xml_sha256": "958d4fc85f7ef5d1d7ac390f09ddd5a197530feda44abb843f3cb5943d426933",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/legacyLEight.xml",
+    "input/small.tif",
+    "out/legacyLEight.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 1,
+   "seconds": 0.02,
+   "log": "logs/legacyLEight.log",
+   "outputs": [],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:31.567 FAIL metadata/xml: unknown level 8 in DolbyEDR at line 138",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: unable to parse XML tag 'DolbyEDR' in 'PluginNode' at line 138",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '/' for end tag at line 139",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got 'TID' NAME",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got 'TID' NAME",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got '>' END_TAG",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '>' END_TAG",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '/' SLASH",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 140, got '/' SLASH",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 140, got '/' SLASH",
+    "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 140, got 'L8Trim' NAME",
+    "cm_offline: aborted: unable to parse metadata file: xml/legacyLEight.xml"
+   ],
+   "log_check": {
+    "cm29": false,
+    "apply_cm22": false,
+    "target1": false,
+    "wrote_frame_count": 0,
+    "error_lines": [],
+    "fail_lines": [
+     "2026-12-23 07:40:31.567 FAIL metadata/xml: unknown level 8 in DolbyEDR at line 138",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: unable to parse XML tag 'DolbyEDR' in 'PluginNode' at line 138",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '/' for end tag at line 139",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got 'TID' NAME",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got 'TID' NAME",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got '>' END_TAG",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '>' END_TAG",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '/' SLASH",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got 'TID' NAME",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got 'TID' NAME",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got '>' END_TAG",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '>' END_TAG",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 140, got '/' SLASH",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 140, got '/' SLASH",
+     "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 140, got 'L8Trim' NAME",
+     "cm_offline: aborted: unable to parse metadata file: xml/legacyLEight.xml"
+    ],
+    "unknown_level8": true,
+    "aborted": true
+   },
+   "frame_comparisons": [],
+   "verdict": "PASS",
+   "verdict_reason": "rc=1, outputs=0, unknown_level8=True, aborted=True"
+  },
+  {
+   "case": "lEightExtras",
+   "claim": "extra-l8extras",
+   "note": "no L2, L8 TID1 lift=0.4 + mid=0.07 clip=0.08 sat/hue=0.5",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refLiftFour"
+    ]
+   ],
+   "xml_sha256": "a45b46a93e7983a944aaac7a8cb96034c3ff8e613fecdfd8bc9fe519c670038b",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightExtras.xml",
+    "input/small.tif",
+    "out/lEightExtras.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 17.46,
+   "log": "logs/lEightExtras.log",
+   "outputs": [
+    {
+     "path": "out/lEightExtras.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:32.726 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:32.726 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:32.726 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:32.726 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:49.001 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:49.001 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightExtras.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightExtras.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refLiftFour"
+     ],
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "lEightExtrasZero",
+   "claim": "extra-l8extras",
+   "note": "control: no L2, L8 TID1 lift=0 + mid=0.07 clip=0.08 sat/hue=0.5",
+   "kind": "v510",
+   "exploratory": false,
+   "expect": [
+    [
+     "refNeutral"
+    ]
+   ],
+   "xml_sha256": "ddd0a0643dba3e65f90cd542856fb6ca522c410aed1a8a4127f1a621e2302aa4",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightExtrasZero.xml",
+    "input/small.tif",
+    "out/lEightExtrasZero.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.86,
+   "log": "logs/lEightExtrasZero.log",
+   "outputs": [
+    {
+     "path": "out/lEightExtrasZero.tif",
+     "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:33.594 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:33.594 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:33.594 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:33.594 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:40:49.328 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:40:49.328 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightExtrasZero.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightExtrasZero.tif",
+     "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": [
+      "refNeutral"
+     ],
+     "matched_refs": [
+      "refNeutral"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": true,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "case": "lEightOneTwoTwentyEightFour",
+   "claim": "extra-l8prio",
+   "note": "no L2, L8 TID1 0.2 then L8 TID28 0.4 (priority vs last-wins)",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "dcdb3bd68b637d13210f3de6050943d3210cbef0cef172b9f4cd4318db557262",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightOneTwoTwentyEightFour.xml",
+    "input/small.tif",
+    "out/lEightOneTwoTwentyEightFour.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 15.1,
+   "log": "logs/lEightOneTwoTwentyEightFour.log",
+   "outputs": [
+    {
+     "path": "out/lEightOneTwoTwentyEightFour.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:48.649 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:48.650 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:48.650 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:48.650 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:41:02.573 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:41:02.573 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightOneTwoTwentyEightFour.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightOneTwoTwentyEightFour.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightTwentyEightTwoFortyNineFour",
+   "claim": "extra-l8prio",
+   "note": "no L2, L8 TID28 0.2 then L8 TID49 0.4 (priority vs last-wins)",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "c98f553f0dc7c6270ea3b13705109158cc25822b5d1fc789bdf8ebe58a935b41",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightTwentyEightTwoFortyNineFour.xml",
+    "input/small.tif",
+    "out/lEightTwentyEightTwoFortyNineFour.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 14.9,
+   "log": "logs/lEightTwentyEightTwoFortyNineFour.log",
+   "outputs": [
+    {
+     "path": "out/lEightTwentyEightTwoFortyNineFour.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:40:49.202 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:40:49.202 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:40:49.202 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:40:49.202 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:41:02.928 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:41:02.928 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTwentyEightTwoFortyNineFour.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightTwentyEightTwoFortyNineFour.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightTwentyEightFourOneTwo",
+   "claim": "extra-l8prio",
+   "note": "no L2, L8 TID28 0.4 then L8 TID1 0.2 (priority vs first-wins)",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "4da1146670a7b5cc3d69b80888d57fbd61244964e01c9f67f9108b9dc14127cb",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightTwentyEightFourOneTwo.xml",
+    "input/small.tif",
+    "out/lEightTwentyEightFourOneTwo.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.86,
+   "log": "logs/lEightTwentyEightFourOneTwo.log",
+   "outputs": [
+    {
+     "path": "out/lEightTwentyEightFourOneTwo.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:04.063 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:04.063 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:04.064 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:04.064 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:42:19.860 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:42:19.860 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTwentyEightFourOneTwo.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightTwentyEightFourOneTwo.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightFortyNineFourTwentyEightTwo",
+   "claim": "extra-l8prio",
+   "note": "no L2, L8 TID49 0.4 then L8 TID28 0.2 (priority vs first-wins)",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "ba0ae7bdf489b6b8b8804d91747d244bc7cdbe078d8353a50689c4797dd4c179",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightFortyNineFourTwentyEightTwo.xml",
+    "input/small.tif",
+    "out/lEightFortyNineFourTwentyEightTwo.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 13.14,
+   "log": "logs/lEightFortyNineFourTwentyEightTwo.log",
+   "outputs": [
+    {
+     "path": "out/lEightFortyNineFourTwentyEightTwo.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:20.145 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:20.145 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:20.146 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:20.146 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:42:32.226 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:42:32.226 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightFortyNineFourTwentyEightTwo.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightFortyNineFourTwentyEightTwo.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightFrameOrderA",
+   "claim": "extra-l8prio",
+   "note": "no L2; frame-only L8 TID1 0.2 then TID28 0.4",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "1f0edbb67764fab12471db6e37fadb7ae406af6114a27e731bf2bbab1ceed2b6",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightFrameOrderA.xml",
+    "input/small.tif",
+    "out/lEightFrameOrderA.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 15.75,
+   "log": "logs/lEightFrameOrderA.log",
+   "outputs": [
+    {
+     "path": "out/lEightFrameOrderA.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:55.157 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:55.157 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:55.158 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:55.158 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:43:09.970 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:43:09.970 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightFrameOrderA.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightFrameOrderA.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightFrameOrderB",
+   "claim": "extra-l8prio",
+   "note": "no L2; frame-only L8 TID28 0.4 then TID1 0.2",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "36ca515aa756a2af1f6d7c651225ea0c62b8d080f725194af32d913e572efbe9",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightFrameOrderB.xml",
+    "input/small.tif",
+    "out/lEightFrameOrderB.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.2,
+   "log": "logs/lEightFrameOrderB.log",
+   "outputs": [
+    {
+     "path": "out/lEightFrameOrderB.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:55.258 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:55.258 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:55.258 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:55.258 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:43:10.454 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:43:10.454 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightFrameOrderB.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightFrameOrderB.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightShotOrderA",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot-only L8 TID1 0.2 then TID28 0.4",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "c5f252df843acbef4e485186bf1ca75d81d635e29d2bf47f572646f556ac402b",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightShotOrderA.xml",
+    "input/small.tif",
+    "out/lEightShotOrderA.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.6,
+   "log": "logs/lEightShotOrderA.log",
+   "outputs": [
+    {
+     "path": "out/lEightShotOrderA.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:55.327 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:55.327 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:55.328 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:55.328 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:43:10.834 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:43:10.834 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotOrderA.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightShotOrderA.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightShotOrderB",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot-only L8 TID28 0.4 then TID1 0.2",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "8826cb8b7482b2fa77f007cf52dca6d829e883616b5ae0299eec41a58e3eb208",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightShotOrderB.xml",
+    "input/small.tif",
+    "out/lEightShotOrderB.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 15.35,
+   "log": "logs/lEightShotOrderB.log",
+   "outputs": [
+    {
+     "path": "out/lEightShotOrderB.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:42:55.154 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:42:55.154 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:42:55.154 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:42:55.154 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:43:09.599 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:43:09.599 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotOrderB.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightShotOrderB.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightShotOneFrameTwentyEight",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot L8 TID1 0.2 + frame L8 TID28 0.4",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "5c35665fbf5d4d7e2dc3ead1ced36f433c80f0c2fc924d11c0f897502995f681",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightShotOneFrameTwentyEight.xml",
+    "input/small.tif",
+    "out/lEightShotOneFrameTwentyEight.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 14.24,
+   "log": "logs/lEightShotOneFrameTwentyEight.log",
+   "outputs": [
+    {
+     "path": "out/lEightShotOneFrameTwentyEight.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:43:10.765 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:43:10.765 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:43:10.766 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:43:10.766 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:43:23.857 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:43:23.857 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotOneFrameTwentyEight.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightShotOneFrameTwentyEight.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightShotTwentyEightFrameOne",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot L8 TID28 0.4 + frame L8 TID1 0.2",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "846546b1460e7d9613ecb9b0ccc39207d868a49228f2a464ba0d4b19ad4eabbe",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightShotTwentyEightFrameOne.xml",
+    "input/small.tif",
+    "out/lEightShotTwentyEightFrameOne.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 13.89,
+   "log": "logs/lEightShotTwentyEightFrameOne.log",
+   "outputs": [
+    {
+     "path": "out/lEightShotTwentyEightFrameOne.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:43:11.066 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:43:11.066 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:43:11.066 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:43:11.066 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:43:23.859 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:43:23.859 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotTwentyEightFrameOne.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightShotTwentyEightFrameOne.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightDupFrame",
+   "claim": "extra-l8prio",
+   "note": "no L2; frame-only duplicate L8 TID1: 0.2 then 0.4",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "3431fc4314a64f5ae8319d8b8e4bc302af6aed810c44a5e77cb075900dcf3b8a",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightDupFrame.xml",
+    "input/small.tif",
+    "out/lEightDupFrame.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 15.61,
+   "log": "logs/lEightDupFrame.log",
+   "outputs": [
+    {
+     "path": "out/lEightDupFrame.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:43:48.049 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:43:48.049 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:43:48.049 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:43:48.049 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:44:02.680 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:44:02.680 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightDupFrame.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightDupFrame.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightDupShot",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot-only duplicate L8 TID1: 0.2 then 0.4",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "6b6f7f840158afcb94682b741f35227ed8e1782095326a8e00e35c1c36edf57f",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightDupShot.xml",
+    "input/small.tif",
+    "out/lEightDupShot.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.46,
+   "log": "logs/lEightDupShot.log",
+   "outputs": [
+    {
+     "path": "out/lEightDupShot.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:43:48.054 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:43:48.054 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:43:48.055 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:43:48.055 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:44:03.520 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:44:03.520 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightDupShot.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightDupShot.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightShotFrameSameHigh",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot L8 TID28 0.4 + frame L8 TID28 0.2",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "be40f92447ec002970b9464b46212abbf17c12ba1070bdbb697cf4fcf8a57446",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightShotFrameSameHigh.xml",
+    "input/small.tif",
+    "out/lEightShotFrameSameHigh.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 16.56,
+   "log": "logs/lEightShotFrameSameHigh.log",
+   "outputs": [
+    {
+     "path": "out/lEightShotFrameSameHigh.tif",
+     "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:43:48.120 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:43:48.120 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:43:48.121 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:43:48.121 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:44:03.626 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:44:03.626 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotFrameSameHigh.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightShotFrameSameHigh.tif",
+     "output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftTwo"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 36195,
+       "mean_abs_diff": 6552.0794,
+       "n_diff_samples": 8608,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "case": "lEightShotFrameSameLow",
+   "claim": "extra-l8prio",
+   "note": "no L2; shot L8 TID1 0.2 + frame L8 TID1 0.4",
+   "kind": "v510",
+   "exploratory": true,
+   "expect": null,
+   "xml_sha256": "981d32acae54225ecda3d97c0a069530fcee4c2f8ed741676245d41e47178284",
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "xml/lEightShotFrameSameLow.xml",
+    "input/small.tif",
+    "out/lEightShotFrameSameLow.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+   "rc": 0,
+   "seconds": 15.56,
+   "log": "logs/lEightShotFrameSameLow.log",
+   "outputs": [
+    {
+     "path": "out/lEightShotFrameSameLow.tif",
+     "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "size": 24746
+    }
+   ],
+   "unexpected_outputs": [],
+   "key_log_lines": [
+    "2026-12-23 07:43:48.125 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+    "2026-12-23 07:43:48.125 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+    "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+    "2026-12-23 07:43:48.125 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+    "2026-12-23 07:43:48.125 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+    "2026-12-23 07:44:02.636 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+    "2026-12-23 07:44:02.636 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotFrameSameLow.tif"
+   ],
+   "log_check": {
+    "cm29": true,
+    "apply_cm22": true,
+    "target1": true,
+    "wrote_frame_count": 1,
+    "error_lines": [],
+    "fail_lines": [],
+    "unknown_level8": false,
+    "aborted": false
+   },
+   "frame_comparisons": [
+    {
+     "frame": 0,
+     "output": "out/lEightShotFrameSameLow.tif",
+     "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+     "shape": [
+      64,
+      64,
+      3
+     ],
+     "expected_refs": null,
+     "matched_refs": [
+      "refLiftFour"
+     ],
+     "unexpected_matched_refs": [],
+     "frame_ok": null,
+     "comparisons": {
+      "refNeutral": {
+       "max_abs_diff": 47956,
+       "mean_abs_diff": 12684.3372,
+       "n_diff_samples": 8896,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+      },
+      "refLiftFour": {
+       "max_abs_diff": 0,
+       "mean_abs_diff": 0.0,
+       "n_diff_samples": 0,
+       "n_total_samples": 12288,
+       "bit_identical": true,
+       "ref_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125"
+      },
+      "refLiftTwo": {
+       "max_abs_diff": 36759,
+       "mean_abs_diff": 6165.0417,
+       "n_diff_samples": 7088,
+       "n_total_samples": 12288,
+       "bit_identical": false,
+       "ref_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a"
+      }
+     }
+    }
+   ],
+   "verdict": "OBSERVED"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-> **待独立复核**：本报告的关键结论（target 1 的 TID1>TID28>TID49 回退、L2/L8 作用域为按帧生效元数据、重复 L2 后者生效、无 100-nit L2 时官方不报错而用 TID28/TID49）与之前确认的“方案 A”及部分既有报告冲突，正在由新的独立子智能体复核。在产品规则确认前，不应据此修改实现。
+> **独立复核结果（2026-12-23）**：6 条关键结论全部 **confirmed**（独立子智能体用 49 个新用例复核；详见 [P0_1b_review.md](P0_1b_review.md)）。复核新增：L8 多块不按 TID 优先级（第一个 L8 块的 TID 锁定 + 同 TID 后者生效）；L8Trim 非零时 mid/clip/vectors 仍忽略。产品规则仍需 lead/用户决策，尚未修改实现。
 >
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p0_1_l2l8/REPORT_boundary.md`。脚本、XML、结果、日志已提交在 `experiments/v1_2/p0_1b/`；输入/输出 TIFF 留在工作目录（sha256 见 `results_boundary.json`）。
 >

@@ -1,0 +1,1391 @@
+[
+ {
+  "file": "refNeutral.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "refNeutral",
+  "claim": "reference",
+  "kind": "v510",
+  "sha256": "6e560a16bc07dea5df2300f3897cd85d1054b5103523d715bffe4cbccd0dbd3c",
+  "n": 1
+ },
+ {
+  "file": "refLiftFour.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "refLiftFour",
+  "claim": "reference",
+  "kind": "v510",
+  "sha256": "76cc3965bb829a3a0367c41b09e010d168bf8cb01c45c33751d4e99ca8cbb9fe",
+  "n": 1
+ },
+ {
+  "file": "refLiftTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.2 0 0 0 0 0",
+   "0 0 0 0.2 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "refLiftTwo",
+  "claim": "reference",
+  "kind": "v510",
+  "sha256": "dadcd4c3e30a7f0a4d626db78a4e1bc9930585a7c7a75e2ecc43dfb796a4384a",
+  "n": 1
+ },
+ {
+  "file": "tidTwentyEightLift.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "28"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "tidTwentyEightLift",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "f8f8261a9e61b5cc8b91a992863e6e4195491708e3e8e52b40437d54e43734c6",
+  "n": 1
+ },
+ {
+  "file": "tidFortyNineLift.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "49"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "tidFortyNineLift",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "8db8bdf698492b836cf32c886cbf16f932dccec93ffa5d4d57bbf2cd171eef17",
+  "n": 1
+ },
+ {
+  "file": "twentyEightNeutralFortyNineLift.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 4,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "49",
+   "28",
+   "49"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "twentyEightNeutralFortyNineLift",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "fe36336b3dcefee6d0f392327a297d3f865ee8234e0168a30a6aca2e70a163f9",
+  "n": 1
+ },
+ {
+  "file": "twentyEightLiftFortyNineNeutral.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 4,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "49",
+   "28",
+   "49"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "twentyEightLiftFortyNineNeutral",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "5d320e8ecf2bba68816ee7144a55c3824bc96042c7c0dd8b324bb347aad209ea",
+  "n": 1
+ },
+ {
+  "file": "tidOneLiftTwentyEightNeutral.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 4,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28",
+   "1",
+   "28"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "tidOneLiftTwentyEightNeutral",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "1dcf54d949d98ab2223d2c2c20a0b5d0914f85208bd33f7bc1b184a7b0181ba4",
+  "n": 1
+ },
+ {
+  "file": "tidOneNeutralTwentyEightLift.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 4,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28",
+   "1",
+   "28"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "tidOneNeutralTwentyEightLift",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "7501e20d4f77c4d9b06dfaefc0b5972addc282055b4912972dc895c66f794b13",
+  "n": 1
+ },
+ {
+  "file": "fortyNineNeutralTwentyEightLift.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 4,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "28",
+   "49",
+   "28"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "fortyNineNeutralTwentyEightLift",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "ee9025e8e6be506c51b7aca9b551c00e5d062d999543c00160266d9c73fdb425",
+  "n": 1
+ },
+ {
+  "file": "fortyNineLiftTwentyEightNeutral.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 4,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "28",
+   "49",
+   "28"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "fortyNineLiftTwentyEightNeutral",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "7be673f9fda51d70e41bd90cefe7e5e1cffe42d6f5e4985a9249791ba941fa15",
+  "n": 1
+ },
+ {
+  "file": "lEightTidOne.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightTidOne",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "3be0f2ab5fbc61d0593279dcc567ae6fc547311010c23439259955dbfc6b689d",
+  "n": 1
+ },
+ {
+  "file": "lEightTidTwentyEight.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightTidTwentyEight",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "0941a2e6990ca3ed239ce660c071fc5470fe22cfddcaebcb6a0caeb55e0c39e0",
+  "n": 1
+ },
+ {
+  "file": "lEightTidFortyNine.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "49"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightTidFortyNine",
+  "claim": "claim1",
+  "kind": "v510",
+  "sha256": "bff7d9fe213abc1571ede2520b1347d311e298163b63792fc99aa49253827f95",
+  "n": 1
+ },
+ {
+  "file": "twentyEightLiftLEightOneTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1",
+   "28",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "twentyEightLiftLEightOneTwo",
+  "claim": "claim6",
+  "kind": "v510",
+  "sha256": "608194e3254faffb7abcb59361ec9916c3cc650a81ba55496becf03f01b67019",
+  "n": 1
+ },
+ {
+  "file": "twentyEightNeutralLEightOneFour.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1",
+   "28",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "twentyEightNeutralLEightOneFour",
+  "claim": "claim6",
+  "kind": "v510",
+  "sha256": "9672fad81af4597bfcee11da6946a10ad282d1f3f71294ca3849b642d84733e9",
+  "n": 1
+ },
+ {
+  "file": "tidOneNeutralLEightTwentyEight.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28",
+   "1",
+   "28"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "tidOneNeutralLEightTwentyEight",
+  "claim": "claim6",
+  "kind": "v510",
+  "sha256": "be51a2315b76bc6fadd40a741def7d29859597ab0eef389e8f1520ee6c3ed805",
+  "n": 1
+ },
+ {
+  "file": "fortyNineNeutralLEightOneFour.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "1",
+   "49",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "fortyNineNeutralLEightOneFour",
+  "claim": "claim6",
+  "kind": "v510",
+  "sha256": "a078a69c33a864530bcf0288db8226548241b7d48ec89785ad9d8e83ae116992",
+  "n": 1
+ },
+ {
+  "file": "fortyNineLiftLEightOneTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "1",
+   "49",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "fortyNineLiftLEightOneTwo",
+  "claim": "claim6",
+  "kind": "v510",
+  "sha256": "27fb85b4e4a13424c5bd497a5d6133d98f429773250fde2e09356b80f6531051",
+  "n": 1
+ },
+ {
+  "file": "shotLTwoFrameLEight.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 1,
+  "Level8_count": 1,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "shotLTwoFrameLEight",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "f88c5962e5ad8e27bec24de19bfb70beeed86f44963385b683b9e5b9a8e458a8",
+  "n": 1
+ },
+ {
+  "file": "shotNeutralFrameLift.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "shotNeutralFrameLift",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "a18f469c9eaf676aa7e364dbbc41a7dc36a80465f9b947bbceb0e9a39184b044",
+  "n": 1
+ },
+ {
+  "file": "shotLiftFrameNeutral.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "shotLiftFrameNeutral",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "7c6634b5daa0ab87d9dfcdc9f13fe35c6fa5730773a434f53ab4e0e4ee073c5d",
+  "n": 1
+ },
+ {
+  "file": "seqMixOne.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 1,
+  "Level8_count": 1,
+  "Frame_count": 3,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "seqMixOne",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "669887683d52e40d746494bf84a5abb4dee4d2916fac78140586bc0b3c74fcaa",
+  "n": 3
+ },
+ {
+  "file": "seqMixTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 1,
+  "Level8_count": 1,
+  "Frame_count": 3,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "seqMixTwo",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "af9072bcd71d142c58d0b999031dcae3eb92b69234b5c5228e59a0c9505dd999",
+  "n": 3
+ },
+ {
+  "file": "seqMixThree.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 1,
+  "Level8_count": 2,
+  "Frame_count": 3,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "seqMixThree",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "685c8f2dcb7b59b707255f8152c32f1efd84e3c9a03dc684d45502b4a7cfe54c",
+  "n": 3
+ },
+ {
+  "file": "seqShotLTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 1,
+  "Level8_count": 1,
+  "Frame_count": 3,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "seqShotLTwo",
+  "claim": "claim2",
+  "kind": "v510",
+  "sha256": "cfcce4d0e5814c1b59830e4b7a9377aa80be3bc9a4d8f8d8a8185e29f8003bb3",
+  "n": 3
+ },
+ {
+  "file": "dupLiftNeutralShot.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "dupLiftNeutralShot",
+  "claim": "claim4",
+  "kind": "v510",
+  "sha256": "d2b9f657428a21af1fdc8adac4a677d8c894a2f5b5f09e0a4f3729d2110a6da1",
+  "n": 1
+ },
+ {
+  "file": "dupNeutralLiftShot.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "dupNeutralLiftShot",
+  "claim": "claim4",
+  "kind": "v510",
+  "sha256": "4c5c31aa8704d6a553f97ddf8093a2a22d10349d25f989e44eeab1f425767ae9",
+  "n": 1
+ },
+ {
+  "file": "dupLiftNeutralFrame.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0.4 0 0 0 0 0",
+   "0 0 0 0 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "dupLiftNeutralFrame",
+  "claim": "claim4",
+  "kind": "v510",
+  "sha256": "d9f314ceed6c234754b00f76693a56596c3866c1312a10f4e504b4ac10b1c3dd",
+  "n": 1
+ },
+ {
+  "file": "dupNeutralLiftFrame.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 2,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [
+   "0 0 0 0 0 0 0 0 0",
+   "0 0 0 0.4 0 0 0 0 0"
+  ],
+  "L8Trims": [],
+  "case": "dupNeutralLiftFrame",
+  "claim": "claim4",
+  "kind": "v510",
+  "sha256": "d38dccc7121edc321ae822ccd3dc38712663da8fb8784937d0e1dd45b65d9060",
+  "n": 1
+ },
+ {
+  "file": "noLTwoNoLEight.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 0,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [],
+  "Trims": [],
+  "L8Trims": [],
+  "case": "noLTwoNoLEight",
+  "claim": "claim3",
+  "kind": "v510",
+  "sha256": "dc252acac0c15dfd5fd62d967bfab0e617a73c07ce611baf62c1bb1e9e64870d",
+  "n": 1
+ },
+ {
+  "file": "legacyControl.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": "2.0.5",
+  "format": "v2.0.5",
+  "AlgorithmVersions": "2,2",
+  "Version_elem": null,
+  "CMVersion_elem": null,
+  "DolbyEDR_levels": [
+   "1",
+   "2"
+  ],
+  "TIDs": [
+   "1"
+  ],
+  "Trims": [
+   "0,0,0,0,0,0,0,0,0"
+  ],
+  "L8Trims": [],
+  "Frame_count": 0,
+  "Shot_count": 1,
+  "case": "legacyControl",
+  "claim": "claim5",
+  "kind": "v205",
+  "sha256": "2c01bdcd13e0842d235386b12d66885e48ca85de84b2b13d77c79048ae7c1641",
+  "n": 1
+ },
+ {
+  "file": "legacyLEight.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": "2.0.5",
+  "format": "v2.0.5",
+  "AlgorithmVersions": "2,2",
+  "Version_elem": null,
+  "CMVersion_elem": null,
+  "DolbyEDR_levels": [
+   "1",
+   "8"
+  ],
+  "TIDs": [
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4,0,0,0,0,0"
+  ],
+  "Frame_count": 0,
+  "Shot_count": 1,
+  "case": "legacyLEight",
+  "claim": "claim5",
+  "kind": "v205",
+  "sha256": "958d4fc85f7ef5d1d7ac390f09ddd5a197530feda44abb843f3cb5943d426933",
+  "n": 0
+ },
+ {
+  "file": "lEightExtras.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightExtras",
+  "claim": "extra-l8extras",
+  "kind": "v510",
+  "sha256": "a45b46a93e7983a944aaac7a8cb96034c3ff8e613fecdfd8bc9fe519c670038b",
+  "n": 1
+ },
+ {
+  "file": "lEightExtrasZero.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0 0 0 0 0 0",
+   "0 0 0 0 0 0"
+  ],
+  "case": "lEightExtrasZero",
+  "claim": "extra-l8extras",
+  "kind": "v510",
+  "sha256": "ddd0a0643dba3e65f90cd542856fb6ca522c410aed1a8a4127f1a621e2302aa4",
+  "n": 1
+ },
+ {
+  "file": "lEightOneTwoTwentyEightFour.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 4,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28",
+   "1",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightOneTwoTwentyEightFour",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "dcdb3bd68b637d13210f3de6050943d3210cbef0cef172b9f4cd4318db557262",
+  "n": 1
+ },
+ {
+  "file": "lEightTwentyEightTwoFortyNineFour.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 4,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "49",
+   "28",
+   "49"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightTwentyEightTwoFortyNineFour",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "c98f553f0dc7c6270ea3b13705109158cc25822b5d1fc789bdf8ebe58a935b41",
+  "n": 1
+ },
+ {
+  "file": "lEightTwentyEightFourOneTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 4,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1",
+   "28",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "lEightTwentyEightFourOneTwo",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "4da1146670a7b5cc3d69b80888d57fbd61244964e01c9f67f9108b9dc14127cb",
+  "n": 1
+ },
+ {
+  "file": "lEightFortyNineFourTwentyEightTwo.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 4,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "49",
+   "28",
+   "49",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "lEightFortyNineFourTwentyEightTwo",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "ba0ae7bdf489b6b8b8804d91747d244bc7cdbe078d8353a50689c4797dd4c179",
+  "n": 1
+ },
+ {
+  "file": "lEightFrameOrderA.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightFrameOrderA",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "1f0edbb67764fab12471db6e37fadb7ae406af6114a27e731bf2bbab1ceed2b6",
+  "n": 1
+ },
+ {
+  "file": "lEightFrameOrderB.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "lEightFrameOrderB",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "36ca515aa756a2af1f6d7c651225ea0c62b8d080f725194af32d913e572efbe9",
+  "n": 1
+ },
+ {
+  "file": "lEightShotOrderA.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightShotOrderA",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "c5f252df843acbef4e485186bf1ca75d81d635e29d2bf47f572646f556ac402b",
+  "n": 1
+ },
+ {
+  "file": "lEightShotOrderB.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "lEightShotOrderB",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "8826cb8b7482b2fa77f007cf52dca6d829e883616b5ae0299eec41a58e3eb208",
+  "n": 1
+ },
+ {
+  "file": "lEightShotOneFrameTwentyEight.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightShotOneFrameTwentyEight",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "5c35665fbf5d4d7e2dc3ead1ced36f433c80f0c2fc924d11c0f897502995f681",
+  "n": 1
+ },
+ {
+  "file": "lEightShotTwentyEightFrameOne.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "lEightShotTwentyEightFrameOne",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "846546b1460e7d9613ecb9b0ccc39207d868a49228f2a464ba0d4b19ad4eabbe",
+  "n": 1
+ },
+ {
+  "file": "lEightDupFrame.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightDupFrame",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "3431fc4314a64f5ae8319d8b8e4bc302af6aed810c44a5e77cb075900dcf3b8a",
+  "n": 1
+ },
+ {
+  "file": "lEightDupShot.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightDupShot",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "6b6f7f840158afcb94682b741f35227ed8e1782095326a8e00e35c1c36edf57f",
+  "n": 1
+ },
+ {
+  "file": "lEightShotFrameSameHigh.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "28",
+   "28"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.4 0 0 0 0 0",
+   "0.2 0 0 0 0 0"
+  ],
+  "case": "lEightShotFrameSameHigh",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "be40f92447ec002970b9464b46212abbf17c12ba1070bdbb697cf4fcf8a57446",
+  "n": 1
+ },
+ {
+  "file": "lEightShotFrameSameLow.xml",
+  "root": "DolbyLabsMDF",
+  "root_version_attr": null,
+  "format": "v5.1.0",
+  "Version_elem": "5.1.0",
+  "CMVersion_elem": "2 2",
+  "DolbyEDR_levels": [],
+  "Level2_count": 0,
+  "Level8_count": 2,
+  "Frame_count": 1,
+  "Shot_count": 1,
+  "TIDs": [
+   "1",
+   "1"
+  ],
+  "Trims": [],
+  "L8Trims": [
+   "0.2 0 0 0 0 0",
+   "0.4 0 0 0 0 0"
+  ],
+  "case": "lEightShotFrameSameLow",
+  "claim": "extra-l8prio",
+  "kind": "v510",
+  "sha256": "981d32acae54225ecda3d97c0a069530fcee4c2f8ed741676245d41e47178284",
+  "n": 1
+ }
+]

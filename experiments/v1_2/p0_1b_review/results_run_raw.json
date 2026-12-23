@@ -1,0 +1,2254 @@
+[
+ {
+  "case": "refNeutral",
+  "n": 1,
+  "claim": "reference",
+  "note": "L2 TID1 neutral, no L8",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/refNeutral.xml",
+   "input/small.tif",
+   "out/refNeutral.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.31,
+  "log": "logs/refNeutral.log",
+  "key_log_lines": [
+   "2026-12-23 07:38:49.201 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:38:49.201 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:38:49.201 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:38:49.201 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:04.514 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:04.514 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/refNeutral.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/refNeutral.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "refLiftFour",
+  "n": 1,
+  "claim": "reference",
+  "note": "L2 TID1 lift=0.4, no L8",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/refLiftFour.xml",
+   "input/small.tif",
+   "out/refLiftFour.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.51,
+  "log": "logs/refLiftFour.log",
+  "key_log_lines": [
+   "2026-12-23 07:38:49.277 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:38:49.277 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:38:49.277 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:38:49.277 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:04.708 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:04.708 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/refLiftFour.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/refLiftFour.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "refLiftTwo",
+  "n": 1,
+  "claim": "reference",
+  "note": "L2 TID1 lift=0.2, no L8",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/refLiftTwo.xml",
+   "input/small.tif",
+   "out/refLiftTwo.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.76,
+  "log": "logs/refLiftTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:38:49.318 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:38:49.318 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:38:49.318 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:38:49.318 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:04.949 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:04.949 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/refLiftTwo.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/refLiftTwo.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "tidTwentyEightLift",
+  "n": 1,
+  "claim": "claim1",
+  "note": "only L2 TID28 lift=0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/tidTwentyEightLift.xml",
+   "input/small.tif",
+   "out/tidTwentyEightLift.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.06,
+  "log": "logs/tidTwentyEightLift.log",
+  "key_log_lines": [
+   "2026-12-23 07:38:49.209 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:38:49.209 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:38:49.209 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:38:49.210 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:05.238 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:05.239 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidTwentyEightLift.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/tidTwentyEightLift.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "tidFortyNineLift",
+  "n": 1,
+  "claim": "claim1",
+  "note": "only L2 TID49 lift=0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/tidFortyNineLift.xml",
+   "input/small.tif",
+   "out/tidFortyNineLift.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.25,
+  "log": "logs/tidFortyNineLift.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:05.644 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:05.644 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:05.645 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:05.645 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:20.778 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:20.778 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidFortyNineLift.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/tidFortyNineLift.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "twentyEightNeutralFortyNineLift",
+  "n": 1,
+  "claim": "claim1",
+  "note": "L2 TID28 neutral + L2 TID49 lift=0.4 (TID28 preferred)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/twentyEightNeutralFortyNineLift.xml",
+   "input/small.tif",
+   "out/twentyEightNeutralFortyNineLift.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.2,
+  "log": "logs/twentyEightNeutralFortyNineLift.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:05.924 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:05.925 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:05.925 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:05.925 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:20.933 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:20.933 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightNeutralFortyNineLift.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/twentyEightNeutralFortyNineLift.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "twentyEightLiftFortyNineNeutral",
+  "n": 1,
+  "claim": "claim1",
+  "note": "L2 TID28 lift=0.4 + L2 TID49 neutral (TID28 preferred)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/twentyEightLiftFortyNineNeutral.xml",
+   "input/small.tif",
+   "out/twentyEightLiftFortyNineNeutral.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.65,
+  "log": "logs/twentyEightLiftFortyNineNeutral.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:06.334 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:06.334 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:06.334 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:06.334 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:22.621 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:22.621 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightLiftFortyNineNeutral.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/twentyEightLiftFortyNineNeutral.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "tidOneLiftTwentyEightNeutral",
+  "n": 1,
+  "claim": "claim1",
+  "note": "L2 TID1 lift=0.4 + L2 TID28 neutral (TID1 exact match preferred)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/tidOneLiftTwentyEightNeutral.xml",
+   "input/small.tif",
+   "out/tidOneLiftTwentyEightNeutral.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.1,
+  "log": "logs/tidOneLiftTwentyEightNeutral.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:06.368 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:06.368 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:06.369 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:06.369 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:22.373 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:22.373 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidOneLiftTwentyEightNeutral.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/tidOneLiftTwentyEightNeutral.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "tidOneNeutralTwentyEightLift",
+  "n": 1,
+  "claim": "claim1",
+  "note": "L2 TID1 neutral + L2 TID28 lift=0.4 (TID1 priority, not last-wins)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/tidOneNeutralTwentyEightLift.xml",
+   "input/small.tif",
+   "out/tidOneNeutralTwentyEightLift.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.01,
+  "log": "logs/tidOneNeutralTwentyEightLift.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:04.021 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:04.021 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:04.022 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:04.022 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:42:20.000 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:42:20.000 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidOneNeutralTwentyEightLift.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/tidOneNeutralTwentyEightLift.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "fortyNineNeutralTwentyEightLift",
+  "n": 1,
+  "claim": "claim1",
+  "note": "L2 TID49 neutral + L2 TID28 lift=0.4 (TID28 priority, reversed order)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/fortyNineNeutralTwentyEightLift.xml",
+   "input/small.tif",
+   "out/fortyNineNeutralTwentyEightLift.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.31,
+  "log": "logs/fortyNineNeutralTwentyEightLift.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:04.203 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:04.203 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:04.203 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:04.203 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:42:19.306 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:42:19.306 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineNeutralTwentyEightLift.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/fortyNineNeutralTwentyEightLift.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "fortyNineLiftTwentyEightNeutral",
+  "n": 1,
+  "claim": "claim1",
+  "note": "L2 TID49 lift=0.4 + L2 TID28 neutral (TID28 priority, reversed order)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/fortyNineLiftTwentyEightNeutral.xml",
+   "input/small.tif",
+   "out/fortyNineLiftTwentyEightNeutral.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.06,
+  "log": "logs/fortyNineLiftTwentyEightNeutral.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:04.246 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:04.246 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:04.246 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:04.246 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:42:19.080 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:42:19.080 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineLiftTwentyEightNeutral.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/fortyNineLiftTwentyEightNeutral.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightTidOne",
+  "n": 1,
+  "claim": "claim1",
+  "note": "no L2, only L8 TID1 lift=0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightTidOne.xml",
+   "input/small.tif",
+   "out/lEightTidOne.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 14.6,
+  "log": "logs/lEightTidOne.log",
+  "key_log_lines": [
+   "2026-12-23 07:46:41.596 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:46:41.596 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:46:41.596 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:46:41.596 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:46:55.282 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:46:55.282 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTidOne.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightTidOne.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightTidTwentyEight",
+  "n": 1,
+  "claim": "claim1",
+  "note": "no L2, only L8 TID28 lift=0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightTidTwentyEight.xml",
+   "input/small.tif",
+   "out/lEightTidTwentyEight.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.66,
+  "log": "logs/lEightTidTwentyEight.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:21.951 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:21.951 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:21.953 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:21.953 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:37.418 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:37.418 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTidTwentyEight.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightTidTwentyEight.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightTidFortyNine",
+  "n": 1,
+  "claim": "claim1",
+  "note": "no L2, only L8 TID49 lift=0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightTidFortyNine.xml",
+   "input/small.tif",
+   "out/lEightTidFortyNine.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.66,
+  "log": "logs/lEightTidFortyNine.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:22.030 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:22.030 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:22.031 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:22.031 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:38.579 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:38.579 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTidFortyNine.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightTidFortyNine.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "twentyEightLiftLEightOneTwo",
+  "n": 1,
+  "claim": "claim6",
+  "note": "L2 TID28 lift=0.4 + L8 TID1 lift=0.2 -> L2 wins (0.4, not 0.2)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/twentyEightLiftLEightOneTwo.xml",
+   "input/small.tif",
+   "out/twentyEightLiftLEightOneTwo.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.36,
+  "log": "logs/twentyEightLiftLEightOneTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:23.513 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:23.513 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:23.513 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:23.513 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:38.711 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:38.711 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightLiftLEightOneTwo.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/twentyEightLiftLEightOneTwo.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "twentyEightNeutralLEightOneFour",
+  "n": 1,
+  "claim": "claim6",
+  "note": "L2 TID28 neutral + L8 TID1 lift=0.4 -> neutral (L8 disabled)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/twentyEightNeutralLEightOneFour.xml",
+   "input/small.tif",
+   "out/twentyEightNeutralLEightOneFour.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.41,
+  "log": "logs/twentyEightNeutralLEightOneFour.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:23.747 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:23.747 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:23.747 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:23.747 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:40.037 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:40.037 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/twentyEightNeutralLEightOneFour.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/twentyEightNeutralLEightOneFour.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "tidOneNeutralLEightTwentyEight",
+  "n": 1,
+  "claim": "claim6",
+  "note": "L2 TID1 neutral + L8 TID28 lift=0.4 -> neutral (L8 disabled)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/tidOneNeutralLEightTwentyEight.xml",
+   "input/small.tif",
+   "out/tidOneNeutralLEightTwentyEight.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.66,
+  "log": "logs/tidOneNeutralLEightTwentyEight.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:38.722 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:38.722 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:38.722 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:38.722 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:55.074 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:55.074 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/tidOneNeutralLEightTwentyEight.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/tidOneNeutralLEightTwentyEight.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "fortyNineNeutralLEightOneFour",
+  "n": 1,
+  "claim": "claim6",
+  "note": "L2 TID49 neutral + L8 TID1 lift=0.4 -> neutral (L8 disabled)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/fortyNineNeutralLEightOneFour.xml",
+   "input/small.tif",
+   "out/fortyNineNeutralLEightOneFour.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 14.75,
+  "log": "logs/fortyNineNeutralLEightOneFour.log",
+  "key_log_lines": [
+   "2026-12-23 07:46:41.638 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:46:41.638 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:46:41.638 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:46:41.638 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:46:55.415 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:46:55.415 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineNeutralLEightOneFour.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/fortyNineNeutralLEightOneFour.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "fortyNineLiftLEightOneTwo",
+  "n": 1,
+  "claim": "claim6",
+  "note": "L2 TID49 lift=0.4 + L8 TID1 lift=0.2 -> L2 wins (0.4)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/fortyNineLiftLEightOneTwo.xml",
+   "input/small.tif",
+   "out/fortyNineLiftLEightOneTwo.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 14.8,
+  "log": "logs/fortyNineLiftLEightOneTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:46:41.629 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:46:41.629 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:46:41.630 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:46:41.630 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:46:55.494 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:46:55.494 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/fortyNineLiftLEightOneTwo.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/fortyNineLiftLEightOneTwo.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "shotLTwoFrameLEight",
+  "n": 1,
+  "claim": "claim2",
+  "note": "shot L2 TID1 lift=0.4 + frame L8 TID1 lift=0.2 -> shot L2 disables frame L8",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/shotLTwoFrameLEight.xml",
+   "input/small.tif",
+   "out/shotLTwoFrameLEight.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.25,
+  "log": "logs/shotLTwoFrameLEight.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:40.042 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:40.042 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:40.043 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:40.043 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:55.813 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:55.813 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/shotLTwoFrameLEight.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/shotLTwoFrameLEight.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "shotNeutralFrameLift",
+  "n": 1,
+  "claim": "claim2",
+  "note": "shot L2 TID1 neutral + frame L2 TID1 lift=0.4 -> frame overrides shot",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/shotNeutralFrameLift.xml",
+   "input/small.tif",
+   "out/shotNeutralFrameLift.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.36,
+  "log": "logs/shotNeutralFrameLift.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:39.787 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:39.787 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:39.787 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:39.787 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:55.079 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:55.079 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/shotNeutralFrameLift.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/shotNeutralFrameLift.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "shotLiftFrameNeutral",
+  "n": 1,
+  "claim": "claim2",
+  "note": "shot L2 TID1 lift=0.4 + frame L2 TID1 neutral -> frame overrides shot",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/shotLiftFrameNeutral.xml",
+   "input/small.tif",
+   "out/shotLiftFrameNeutral.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.6,
+  "log": "logs/shotLiftFrameNeutral.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:41.134 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:41.134 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:41.134 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:41.134 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:39:57.621 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:39:57.621 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/shotLiftFrameNeutral.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/shotLiftFrameNeutral.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "seqMixOne",
+  "n": 3,
+  "claim": "claim2",
+  "note": "f0 L2 TID1 0.4; f1 L8 TID1 0.4; f2 none -> L8 still applies at f1",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/seqMixOne.xml",
+   "input/seq/frame_###.tif",
+   "out/seqMixOne_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.96,
+  "log": "logs/seqMixOne.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:56.434 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:56.434 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:56.434 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:56.434 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:13.031 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:13.031 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+   "2026-12-23 07:40:13.032 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+   "2026-12-23 07:40:13.032 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqMixOne_###.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/seqMixOne_000.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqMixOne_001.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqMixOne_002.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 3
+ },
+ {
+  "case": "seqMixTwo",
+  "n": 3,
+  "claim": "claim2",
+  "note": "f0 L2 TID28 0.4; f1 L8 TID1 0.4; f2 none -> TID28 L2 + L8 at f1",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/seqMixTwo.xml",
+   "input/seq/frame_###.tif",
+   "out/seqMixTwo_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.7,
+  "log": "logs/seqMixTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:56.475 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:56.475 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:56.475 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:56.475 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:11.799 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:11.800 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+   "2026-12-23 07:40:11.800 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+   "2026-12-23 07:40:11.800 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqMixTwo_###.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/seqMixTwo_000.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqMixTwo_001.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqMixTwo_002.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 3
+ },
+ {
+  "case": "seqMixThree",
+  "n": 3,
+  "claim": "claim2",
+  "note": "f0 L2 TID1 0.4; f1 L8 TID1 0.4; f2 L8 TID1 0.4 -> L8 applies at f1 and f2",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/seqMixThree.xml",
+   "input/seq/frame_###.tif",
+   "out/seqMixThree_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.56,
+  "log": "logs/seqMixThree.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:57.111 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:57.112 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:57.112 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:57.112 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:13.413 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:13.414 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+   "2026-12-23 07:40:13.414 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+   "2026-12-23 07:40:13.414 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqMixThree_###.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/seqMixThree_000.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqMixThree_001.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqMixThree_002.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 3
+ },
+ {
+  "case": "seqShotLTwo",
+  "n": 3,
+  "claim": "claim2",
+  "note": "extra: shot L2 TID1 0.4; f1 L8 TID1 0.2 -> shot L2 applies to every frame",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/seqShotLTwo.xml",
+   "input/seq/frame_###.tif",
+   "out/seqShotLTwo_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.41,
+  "log": "logs/seqShotLTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:39:58.747 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:39:58.747 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:39:58.747 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:39:58.747 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:14.033 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:14.034 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1",
+   "2026-12-23 07:40:14.034 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2",
+   "2026-12-23 07:40:14.035 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/seqShotLTwo_###.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/seqShotLTwo_000.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqShotLTwo_001.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   },
+   {
+    "path": "out/seqShotLTwo_002.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 3
+ },
+ {
+  "case": "dupLiftNeutralShot",
+  "n": 1,
+  "claim": "claim4",
+  "note": "shot-level duplicate L2 TID1: 0.4 then neutral -> neutral",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/dupLiftNeutralShot.xml",
+   "input/small.tif",
+   "out/dupLiftNeutralShot.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.46,
+  "log": "logs/dupLiftNeutralShot.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:12.891 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:12.891 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:12.891 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:12.891 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:29.265 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:29.265 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupLiftNeutralShot.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/dupLiftNeutralShot.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "dupNeutralLiftShot",
+  "n": 1,
+  "claim": "claim4",
+  "note": "shot-level duplicate L2 TID1: neutral then 0.4 -> lift",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/dupNeutralLiftShot.xml",
+   "input/small.tif",
+   "out/dupNeutralLiftShot.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.31,
+  "log": "logs/dupNeutralLiftShot.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:14.188 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:14.188 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:14.188 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:14.188 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:30.338 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:30.338 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupNeutralLiftShot.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/dupNeutralLiftShot.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "dupLiftNeutralFrame",
+  "n": 1,
+  "claim": "claim4",
+  "note": "frame-level duplicate L2 TID1: 0.4 then neutral -> neutral",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/dupLiftNeutralFrame.xml",
+   "input/small.tif",
+   "out/dupLiftNeutralFrame.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 18.11,
+  "log": "logs/dupLiftNeutralFrame.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:14.948 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:14.948 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:14.948 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:14.948 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:31.494 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:31.494 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupLiftNeutralFrame.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/dupLiftNeutralFrame.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "dupNeutralLiftFrame",
+  "n": 1,
+  "claim": "claim4",
+  "note": "frame-level duplicate L2 TID1: neutral then 0.4 -> lift",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/dupNeutralLiftFrame.xml",
+   "input/small.tif",
+   "out/dupNeutralLiftFrame.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 18.41,
+  "log": "logs/dupNeutralLiftFrame.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:15.213 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:15.213 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:15.214 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:15.214 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:32.436 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:32.436 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/dupNeutralLiftFrame.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/dupNeutralLiftFrame.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "noLTwoNoLEight",
+  "n": 1,
+  "claim": "claim3",
+  "note": "no L2 and no L8 -> neutral",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/noLTwoNoLEight.xml",
+   "input/small.tif",
+   "out/noLTwoNoLEight.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 18.22,
+  "log": "logs/noLTwoNoLEight.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:30.499 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:30.499 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:30.499 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:30.499 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:47.459 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:47.459 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/noLTwoNoLEight.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/noLTwoNoLEight.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "legacyControl",
+  "n": 1,
+  "claim": "claim5",
+  "note": "v2.0.5 control: L2 TID1 neutral, no L8 -> renders neutral",
+  "kind": "v205",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/legacyControl.xml",
+   "input/small.tif",
+   "out/legacyControl.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.66,
+  "log": "logs/legacyControl.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:31.443 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:31.443 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:31.443 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:31.443 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:48.013 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:48.013 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/legacyControl.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/legacyControl.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "legacyLEight",
+  "n": 0,
+  "claim": "claim5",
+  "note": "v2.0.5 + DolbyEDR level=8 (L8 TID1 lift=0.4) -> parse failure",
+  "kind": "v205",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/legacyLEight.xml",
+   "input/small.tif",
+   "out/legacyLEight.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 1,
+  "timed_out": false,
+  "seconds": 0.02,
+  "log": "logs/legacyLEight.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:31.567 FAIL metadata/xml: unknown level 8 in DolbyEDR at line 138",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: unable to parse XML tag 'DolbyEDR' in 'PluginNode' at line 138",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '/' for end tag at line 139",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got 'TID' NAME",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got 'TID' NAME",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 139, got '>' END_TAG",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '>' END_TAG",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 139, got '/' SLASH",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 140, got '/' SLASH",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin end tag at line 140, got '/' SLASH",
+   "2026-12-23 07:40:31.567 FAIL xml/parser: expected '<' to begin start tag at line 140, got 'L8Trim' NAME",
+   "cm_offline: aborted: unable to parse metadata file: xml/legacyLEight.xml"
+  ],
+  "outputs": [],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightExtras",
+  "n": 1,
+  "claim": "extra-l8extras",
+  "note": "no L2, L8 TID1 lift=0.4 + mid=0.07 clip=0.08 sat/hue=0.5",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightExtras.xml",
+   "input/small.tif",
+   "out/lEightExtras.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 17.46,
+  "log": "logs/lEightExtras.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:32.726 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:32.726 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:32.726 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:32.726 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:49.001 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:49.001 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightExtras.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightExtras.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightExtrasZero",
+  "n": 1,
+  "claim": "extra-l8extras",
+  "note": "control: no L2, L8 TID1 lift=0 + mid=0.07 clip=0.08 sat/hue=0.5",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightExtrasZero.xml",
+   "input/small.tif",
+   "out/lEightExtrasZero.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.86,
+  "log": "logs/lEightExtrasZero.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:33.594 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:33.594 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:33.594 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:33.594 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:40:49.328 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:40:49.328 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightExtrasZero.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightExtrasZero.tif",
+    "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightOneTwoTwentyEightFour",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2, L8 TID1 0.2 then L8 TID28 0.4 (priority vs last-wins)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightOneTwoTwentyEightFour.xml",
+   "input/small.tif",
+   "out/lEightOneTwoTwentyEightFour.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 15.1,
+  "log": "logs/lEightOneTwoTwentyEightFour.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:48.649 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:48.650 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:48.650 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:48.650 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:41:02.573 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:41:02.573 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightOneTwoTwentyEightFour.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightOneTwoTwentyEightFour.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightTwentyEightTwoFortyNineFour",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2, L8 TID28 0.2 then L8 TID49 0.4 (priority vs last-wins)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightTwentyEightTwoFortyNineFour.xml",
+   "input/small.tif",
+   "out/lEightTwentyEightTwoFortyNineFour.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 14.9,
+  "log": "logs/lEightTwentyEightTwoFortyNineFour.log",
+  "key_log_lines": [
+   "2026-12-23 07:40:49.202 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:40:49.202 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:40:49.202 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:40:49.202 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:41:02.928 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:41:02.928 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTwentyEightTwoFortyNineFour.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightTwentyEightTwoFortyNineFour.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightTwentyEightFourOneTwo",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2, L8 TID28 0.4 then L8 TID1 0.2 (priority vs first-wins)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightTwentyEightFourOneTwo.xml",
+   "input/small.tif",
+   "out/lEightTwentyEightFourOneTwo.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.86,
+  "log": "logs/lEightTwentyEightFourOneTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:04.063 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:04.063 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:04.064 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:04.064 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:42:19.860 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:42:19.860 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightTwentyEightFourOneTwo.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightTwentyEightFourOneTwo.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightFortyNineFourTwentyEightTwo",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2, L8 TID49 0.4 then L8 TID28 0.2 (priority vs first-wins)",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightFortyNineFourTwentyEightTwo.xml",
+   "input/small.tif",
+   "out/lEightFortyNineFourTwentyEightTwo.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 13.14,
+  "log": "logs/lEightFortyNineFourTwentyEightTwo.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:20.145 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:20.145 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:20.146 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:20.146 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:42:32.226 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:42:32.226 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightFortyNineFourTwentyEightTwo.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightFortyNineFourTwentyEightTwo.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightFrameOrderA",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; frame-only L8 TID1 0.2 then TID28 0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightFrameOrderA.xml",
+   "input/small.tif",
+   "out/lEightFrameOrderA.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 15.75,
+  "log": "logs/lEightFrameOrderA.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:55.157 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:55.157 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:55.158 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:55.158 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:43:09.970 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:43:09.970 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightFrameOrderA.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightFrameOrderA.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightFrameOrderB",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; frame-only L8 TID28 0.4 then TID1 0.2",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightFrameOrderB.xml",
+   "input/small.tif",
+   "out/lEightFrameOrderB.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.2,
+  "log": "logs/lEightFrameOrderB.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:55.258 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:55.258 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:55.258 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:55.258 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:43:10.454 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:43:10.454 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightFrameOrderB.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightFrameOrderB.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightShotOrderA",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot-only L8 TID1 0.2 then TID28 0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightShotOrderA.xml",
+   "input/small.tif",
+   "out/lEightShotOrderA.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.6,
+  "log": "logs/lEightShotOrderA.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:55.327 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:55.327 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:55.328 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:55.328 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:43:10.834 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:43:10.834 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotOrderA.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightShotOrderA.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightShotOrderB",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot-only L8 TID28 0.4 then TID1 0.2",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightShotOrderB.xml",
+   "input/small.tif",
+   "out/lEightShotOrderB.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 15.35,
+  "log": "logs/lEightShotOrderB.log",
+  "key_log_lines": [
+   "2026-12-23 07:42:55.154 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:42:55.154 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:42:55.154 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:42:55.154 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:43:09.599 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:43:09.599 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotOrderB.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightShotOrderB.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightShotOneFrameTwentyEight",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot L8 TID1 0.2 + frame L8 TID28 0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightShotOneFrameTwentyEight.xml",
+   "input/small.tif",
+   "out/lEightShotOneFrameTwentyEight.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 14.24,
+  "log": "logs/lEightShotOneFrameTwentyEight.log",
+  "key_log_lines": [
+   "2026-12-23 07:43:10.765 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:43:10.765 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:43:10.766 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:43:10.766 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:43:23.857 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:43:23.857 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotOneFrameTwentyEight.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightShotOneFrameTwentyEight.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightShotTwentyEightFrameOne",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot L8 TID28 0.4 + frame L8 TID1 0.2",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightShotTwentyEightFrameOne.xml",
+   "input/small.tif",
+   "out/lEightShotTwentyEightFrameOne.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 13.89,
+  "log": "logs/lEightShotTwentyEightFrameOne.log",
+  "key_log_lines": [
+   "2026-12-23 07:43:11.066 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:43:11.066 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:43:11.066 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:43:11.066 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:43:23.859 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:43:23.859 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotTwentyEightFrameOne.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightShotTwentyEightFrameOne.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightDupFrame",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; frame-only duplicate L8 TID1: 0.2 then 0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightDupFrame.xml",
+   "input/small.tif",
+   "out/lEightDupFrame.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 15.61,
+  "log": "logs/lEightDupFrame.log",
+  "key_log_lines": [
+   "2026-12-23 07:43:48.049 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:43:48.049 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:43:48.049 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:43:48.049 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:44:02.680 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:44:02.680 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightDupFrame.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightDupFrame.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightDupShot",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot-only duplicate L8 TID1: 0.2 then 0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightDupShot.xml",
+   "input/small.tif",
+   "out/lEightDupShot.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.46,
+  "log": "logs/lEightDupShot.log",
+  "key_log_lines": [
+   "2026-12-23 07:43:48.054 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:43:48.054 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:43:48.055 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:43:48.055 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:44:03.520 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:44:03.520 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightDupShot.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightDupShot.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightShotFrameSameHigh",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot L8 TID28 0.4 + frame L8 TID28 0.2",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightShotFrameSameHigh.xml",
+   "input/small.tif",
+   "out/lEightShotFrameSameHigh.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 16.56,
+  "log": "logs/lEightShotFrameSameHigh.log",
+  "key_log_lines": [
+   "2026-12-23 07:43:48.120 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:43:48.120 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:43:48.121 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:43:48.121 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:44:03.626 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:44:03.626 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotFrameSameHigh.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightShotFrameSameHigh.tif",
+    "sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ },
+ {
+  "case": "lEightShotFrameSameLow",
+  "n": 1,
+  "claim": "extra-l8prio",
+  "note": "no L2; shot L8 TID1 0.2 + frame L8 TID1 0.4",
+  "kind": "v510",
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/lEightShotFrameSameLow.xml",
+   "input/small.tif",
+   "out/lEightShotFrameSameLow.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_1b_review",
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 15.56,
+  "log": "logs/lEightShotFrameSameLow.log",
+  "key_log_lines": [
+   "2026-12-23 07:43:48.125 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 07:43:48.125 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+   "TIFFFetchNormalTag: Warning, ASCII value for tag \"Software\" does not end in null byte.",
+   "2026-12-23 07:43:48.125 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2",
+   "2026-12-23 07:43:48.125 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 07:44:02.636 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 07:44:02.636 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to out/lEightShotFrameSameLow.tif"
+  ],
+  "outputs": [
+   {
+    "path": "out/lEightShotFrameSameLow.tif",
+    "sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "size": 24746
+   }
+  ],
+  "unexpected_outputs": [],
+  "expected_output_count": 1
+ }
+]

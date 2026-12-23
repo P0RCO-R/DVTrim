@@ -1,0 +1,42 @@
+{
+ "note": "cm_offline treats the last digit run in the output path as a frame-number placeholder",
+ "probes": [
+  {
+   "requested": "out/probeAlpha.tif",
+   "actual": [
+    "out/probeAlpha.tif"
+   ],
+   "rc": 0,
+   "actual_sha256": {
+    "out/probeAlpha.tif": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+   },
+   "log": "logs/probeAlpha.log",
+   "cm29": true
+  },
+  {
+   "requested": "out/probe08.tif",
+   "actual": [
+    "out/probe00.tif"
+   ],
+   "rc": 0,
+   "actual_sha256": {
+    "out/probe00.tif": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+   },
+   "log": "logs/probeZeroEight.log",
+   "cm29": true
+  },
+  {
+   "requested": "out/probe08tail.tif",
+   "actual": [
+    "out/probe00tail.tif"
+   ],
+   "rc": 0,
+   "actual_sha256": {
+    "out/probe00tail.tif": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+   },
+   "log": "logs/probeZeroEightTail.log",
+   "cm29": true
+  }
+ ],
+ "expected_equals_refNeutral": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093"
+}
