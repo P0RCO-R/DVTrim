@@ -1,43 +1,41 @@
 # DVTrim 1.2.0 阶段 0：cm_offline CM 2.9 升级的架构影响与决策
 
-> 状态：阶段 0 草稿（2026-12-23）。本文只记录架构影响、映射关系和待确认项，不涉及生产代码实现。
+> 状态：阶段 0（2026-12-23，产品规则决策 C 已确认）。本文记录架构影响、已验证规则、实施决策和阶段 0 实验记录；不涉及生产代码实现。
 > 目标：在 DVTrim 1.1.0 的独立 DM 处理器架构上，用 `cm_offline` 6.0.0-alpha1 的 CM 2.9 target 1 数学替换原有 DEE 路径。
 
 ## 0. 已确认的决策
 
 1. **默认路径切换**：1.2.0 的默认 CM 2.9 路径切换为 cm_offline；原 DEE 代码和四张固定 LUT 保留在分支中（legacy/对照），不删除、不覆盖。
 2. **重新引入 65³ LUT**：使用 target 1（100-nit BT.709 BT.1886）的 `lipt2rgb` block 4，精确三线性采样。
-3. **元数据规则**：固定 SDR 100 nit；`target_max_pq == 2081` 精确匹配；重复 100-nit L2 报错；局部缺失用中性 Trim；**无 L2 时支持 cm_offline CM2.9 的 L8 fallback**（L8Trim[0:6] → L2 pos3-8；L8 的 mid/clip/vectors 忽略）；有 L2 时 L8 忽略；不实现 CM4.0 的 L8 数学/multiscale。无 L2 且无 L8 时的报错/中性规则待确认。
+3. **元数据规则（2026-12-23 决策 C：官方语义 + warning）**：固定 SDR 100 nit；CM2.9 only；按帧生效元数据；L2 TID 优先级 TID1>TID28>TID49；任何 L2 使该帧 L8 不参与；无 L2 才用 L8 fallback；重复 L2 后者生效；无 L2/L8 中性；不因缺失/重复/回退报错。完整规则与 warning 列表见 §10。
 4. **架构保留**：YUV420P12 + 外部 RPU 输入、YUV420P16 输出、libdovi、L5 逐帧信任、缓存、AVX2、输出 props、错误处理、Python 只做 VS 封装。
 5. **验收基准**：内部 RGB 以 cm_offline 的 RGB16 输出为基准；最终 YUV420P16 的 RGB→YUV 转换允许有出入，但保持 DVTrim 的输出约定（BT.709、Limited、Chroma Left、10-bit 量化后左移 6 位）。
 
 ### 0.1 已确认的实施规则（2026-12-23）
 
 - **分支**：从 `main` 新建本地分支 `v1.2.0`；不 push。原 DEE 模式保留在 `main`；`v1.2.0` 分支中也保留原 DEE 代码和四张固定 LUT，不删除；1.2.0 的默认运行路径切换为 cm_offline，DEE 路径作为 legacy/对照保留。
-- **L2/L8 规则（方案 A）**：
-  - 只要整部影片存在任何 L2 block（任何 target），L8 不参与；target 1 使用 `target_max_pq==2081` 的 L2；局部缺失用中性 Trim；整部影片没有任何 100-nit L2 → 报错。
-  - 只有整部影片**完全没有 L2** 时，才使用 L8 fallback：`L8[TID1]` 的 `L8Trim[0:6]`（lift/gain/gamma/chroma/sat/ms）1:1 映射到 L2 pos3–8；L8 的 mid/clip/vectors 忽略。
-  - 无 L2 且无 L8（或 L8 没有 TID1）→ 报错。
-  - 不实现 CM 4.0 的 L8 插值/multiscale；只实现 cm_offline CM2.9 的 L8 fallback。
+- **L2/L8 规则（2026-12-23 决策 C：官方语义 + warning）**：按 cm_offline 官方 CM2.9 语义渲染（按帧生效元数据；L2 TID1>TID28>TID49；任何 L2 使该帧 L8 不参与；无 L2 才用 L8 fallback；重复后者生效；无 L2/L8 中性），并对异常情况发 warning、不报错。完整规则见 §10。
 - **参考 XML**：采用方案 A——由同一 RPU 反推生成 cm_offline 参考 XML（L1 = `code/4095`，L2 由 RPU 码反解，mastering = inverse-PQ(`source_min_pq/source_max_pq`)）。
 - **验收**：RGB 目标为 0 LSB；YUV 转换允许偏差。
 - **流程**：每个小点使用一个全新 `subagent`（不复用/不 fork），`reasoning_effort=high`，同一时间仅运行一个；根代理只做实验设计、指挥、审查、记录和 commit，不亲自执行实验；实验期间不改 `DVTrim/src`、`DVTrim.py`、构建配置等正式源码；结论必须标注 `[官方实测]`/`[源码推导]`/`[实验假设]`/`[尚未确认]`；证据不足不强行下结论；争议结果交新的独立子智能体复核；每点完成后记录结果和可复现材料，并在 `v1.2.0` 分支本地 commit（不 push）。
 - **实验材料**：脚本/小日志/报告提交到仓库的 `docs/v1_2/` 或 `experiments/v1_2/`；大 TIFF、GDB dump、LUT dump 放 `/mnt/data/DV/work/v1_2/`，不提交，仅在报告中记录路径/校验和。
 
-## 1. 待确认的前提
+## 1. 已确认的前提与剩余设计项
 
-> 以下假设如与您的意图不符，请先纠正；其中第 1、2 条会影响整个 1.2.0 的范围。
+2026-12-23 已确认：
+1. **“CM4.0 RGB 输出” = cm_offline 的 RGB 输出**，不是切换到 Dolby CM 4.0 算法；1.2.0 只实现 CM 2.9 target 1 的数学，不实现 CM 4.0 的 L8 插值/multiscale。
+2. **参考 XML** 由同一 RPU 反推生成：L1 = `float32(code/4095)`（全精度），L2 由 RPU 码反解，mastering nits = inverse-PQ(`source_min_pq/source_max_pq`)；详见 P0-2/P0-2 review。
+3. **RGB bit-exact** 目标为 0 LSB；YUV 转换允许偏差；验收比较 DVTrim vs cm_offline(RPU 重建参考 XML)。
+4. **四张固定 LUT** 保留给 legacy DEE 代码；cm_offline 路径新增 PQ 表 + 65³ LUT。
+5. **L5** 保留 1.1.0 规则；cm_offline 的 L5 行为不纳入 1.2.0。
+6. **L2/L8** 采用 2026-12-23 决策 C（官方语义 + warning），详见 §10。
 
-1. **“CM4.0 RGB 输出”应理解为“cm_offline 的 RGB 输出”**，不是切换到 Dolby CM 4.0 算法。1.2.0 仍只实现 CM 2.9 target 1 的数学；**支持 cm_offline CM2.9 的 L8 fallback**（仅无 L2 时），但不实现 CM 4.0 的 L8 数学/multiscale。
-2. **bit-exact 的参考 XML 定义**：DVTrim 1.2.0 的输入是 RPU，而 cm_offline 的输入是 XML。RPU 无法无损还原原始 XML 的 L1 小数和 mastering nits（例如 neutral RPU 的 `source_min_pq=7`、`source_max_pq=3079` 对应 XML mastering `0.0001/1000 nits` 的 12-bit 量化值）。因此需要明确验收用的 cm_offline 参考 XML 如何从 RPU 生成：
-   - 方案 A（建议）：参考 XML 由同一 RPU 反推生成：L1 = `code/4095`（按 XML 约定取 float32/小数位）；L2 的 lift/gain/gamma 由 RPU 的 slope/offset/power 反解；mastering nits = inverse-PQ(`source_min_pq/source_max_pq`)。这样 1.2.0 与 cm_offline 的输入信息一致。
-   - 方案 B：参考 XML 使用原始调色工程中的 L1/mastering nits。该信息不在 RPU 中；1.2.0 只能从 RPU 量化值出发，无法保证与原始 XML 逐样本 0 LSB。
-3. **RGB bit-exact 的验收口径**：目标为内部 RGB 与 cm_offline RGB16 逐样本 0 LSB。当前 Python 参考实现使用精确 ST.2084 输入，常规 ≤1 LSB、极端高饱和 ≤3 LSB；要做到 0 LSB，需要补完 cm_offline 输入 stage 的 PQ 查表/LUT2 辅助路径（见 §3）。如果“允许有一些出入”也覆盖 RGB 阶段，请明确容差。
-4. **1.1.0 的四张固定 LUT**：因原 DEE 代码保留为 legacy，四张固定 LUT 也保留；cm_offline 路径新增自己的 PQ 表（932/943 项）+ 65³ LUT。1.2.0 默认路径不使用旧四表，但代码/数据不删除。
-5. **L5 语义**：保留 1.1.0 的“信任 RPU、严格逐帧、动态 IMAX、不自动检测黑边”；cm_offline 的 L5 行为尚未完整逆向，1.2.0 默认不改变 1.1.0 的 L5 规则。
-6. **L2/L8 fallback 的精确边界**（待确认）：cm_offline 的 CM2.9 规则是“只要存在任何 L2（全局），L8 完全忽略；只有完全没有 L2 时才用 L8 fallback；L8 fallback 是 per-target 的；无 L2 且无 L8 时用中性”。1.1.0 的严格规则是“整部影片无有效 100-nit L2 则报错”。1.2.0 需要确认：
-   - 是采用 cm_offline 的“全局 L2 判断”，还是“只要目标帧没有 100-nit L2 就允许 L8 fallback”；
-   - 无 L2 且无 L8（或 L8 没有 TID1）时，是报错还是使用中性 trim。
+剩余设计/技术项：
+- 输入 stage 0 LSB（P0-3a 进行中）。
+- warning 的传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
+- RGB→YUV 验收指标（允许偏差范围）。
+- 65³ LUT 的嵌入/来源/分发记录。
+- 元数据选择层与 1.1.0 帧对齐/缓存/L5 的集成。
 
 ## 2. 1.1.0 → 1.2.0 模块映射
 
@@ -104,7 +102,7 @@
 - L1 全精度、L2 反解全精度、mastering nits 用 inverse PQ。
 - **dovi_tool 2.3.4 的 L1 clamp**：v5.1.0 XML 被按 CM4.0 解析，`min_pq=clamp(...,0,12)`、`max_pq=clamp(...,2081,4095)`、`avg_pq` 下限 1229；v2.0.5（CM2.9）avg 下限 819。用 dovi_tool 生成测试 RPU 时，非中性/极端 L1 可能被夹取，不能把差异都归因于 12-bit 量化。
 - **验收口径**：比较 DVTrim vs **cm_offline(RPU 重建参考 XML)**；不要比较原始 XML 输出。原始 XML 的十进制 L1/L2/MD 经 12-bit RPU 量化后不可精确恢复（非中性 L1/极端值下差异可远大于 1 LSB）。
-- L8 fallback / TID 回退 / 按帧作用域 / 重复 L2 的**产品规则 A/B/C 仍待用户决策**；官方实测语义见 P0-1b 复核与 P0-2 复核报告。在决策前不实现元数据选择层。
+- L8 fallback / TID 回退 / 按帧作用域 / 重复 L2 的产品规则已决策为 **C（官方语义 + warning）**，详见 §10；官方实测语义见 P0-1b 复核与 P0-2 复核报告。
 
 ### 3.3 输入 stage 的 0 LSB 问题
 
@@ -135,24 +133,26 @@
 4. **元数据回归**：RPU 帧数多/少/空、CRC、重复 100-nit L2、局部 L2 缺失、**无 L2 时的 L8 fallback（L8Trim→L2 pos3-8、mid/clip/vectors 忽略）**、L5 动态、逐帧 L5、非 8 倍数宽度、边缘像素。
 5. **构建/平台**：Windows/Linux x86-64 AVX2；标量开发验证；不引入 AVX-512；FMA/舍入模式一致性检查。
 
-## 7. 阶段 0 任务清单
+## 7. 阶段 0 任务清单（2026-12-23 更新）
 
-**P0（必须先做）**
-- 定义并固化“从 RPU 生成 cm_offline 参考 XML”的规则（L1 舍入、L2 反解、mastering nits 反量化）。
-- 验证 §3.2 的 RPU→CM29Params 直接映射（与 cm_offline XML/GDB 捕获逐项对照）。
-- 补完 cm_offline 输入 stage 的 0 LSB（LUT2/辅助路径、PQ 表索引/FMA/快速数学）。
-- 核实 cm_offline 的 L5 行为与 1.1.0 L5 规则的交互；决定是否保留 1.1.0 L5 语义。
-- 决定 1.1.0 四张固定 LUT 的去留；确定 65³ LUT 的存储/嵌入/来源记录。
-- 定义 RGB→YUV 的验收指标（允许出入的范围）。
+**P0**
+- [已完成] 参考 XML 生成规则（P0-2 / P0-2 review）。
+- [已完成] RPU→CM29Params 直接映射、CM29Params 布局与 sourceMid clamp（P0-2 / P0-2 review）。
+- [已完成] L2/L8 官方语义与 TID/按帧/重复/L8 多块规则（P0-1a/P0-1b/P0-1b review）。
+- [进行中] 输入 stage 0 LSB（P0-3a：LUT0/LUT1/LUT2、快速数学、FMA 顺序）。
+- [已决策] 四张固定 LUT 保留为 legacy；cm_offline 新增 PQ 表 + 65³ LUT。
+- [已决策] L5 保留 1.1.0 规则。
+- [待做] 定义 RGB→YUV 验收指标（允许偏差范围）。
 
 **P1**
-- 验证 1.1.0 的 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
-- 验证 L2 chroma/sat/ms 映射、L1 舍入、source 端点反量化。
-- 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
-- 保留 1.1.0 的 RPU 帧数/CRC/L5/输出 props 回归。
+- [待做] 实现官方语义 + warning 的元数据选择层：按帧生效元数据、L2 TID1>TID28>TID49、L8 多块规则、重复后者、无 L2/L8 中性。
+- [待做] 设计 warning 传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
+- [待做] 验证 1.1.0 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
+- [待做] 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
+- [待做] 保留 1.1.0 的 RPU 帧数/CRC/L5/输出 props 回归。
 
 **P2**
-- AVX2 实现与标量对照；性能/内存预算；Windows/Linux 构建与打包。
+- [待做] AVX2 实现与标量对照；性能/内存预算；Windows/Linux 构建与打包。
 
 ## 8. 已确认问题（2026-12-23）
 
@@ -161,7 +161,7 @@
 3. RGB bit-exact 按 **0 LSB** 目标执行；YUV 转换允许偏差。
 4. 1.1.0 的四张固定 LUT 保留给 legacy DEE 代码；cm_offline 路径新增 PQ 表 + 65³ LUT。
 5. L5 保留 1.1.0 规则；cm_offline 的 L5 行为不纳入 1.2.0，除非后续要求完全对齐。
-6. L2/L8 fallback 采用 **方案 A**：有任何 L2（全局）则 L8 不参与；只有完全没有 L2 时才用 L8 fallback；无 L2 且无 L8 时报错。
+6. L2/L8 采用 **2026-12-23 决策 C（官方语义 + warning）**：按帧生效元数据；L2 TID1>TID28>TID49；任何 L2 使该帧 L8 不参与；无 L2 才用 L8 fallback；重复后者生效；无 L2/L8 中性；不报错；异常发 warning。详见 §10。
 
 
 ## 9. 阶段 0 实验记录
@@ -171,3 +171,41 @@
 - P0-1b 独立复核（49 个新用例）：[P0_1b_review.md](v1_2/experiments/P0_1b_review.md)；材料 `experiments/v1_2/p0_1b_review/`；**6/6 confirmed**；新增 L8 多块选择规则、L8Trim 非零时 mid/clip/vectors 仍忽略。
 - P0-2（RPU→参考 XML / RPU→CM29Params 映射）：[P0_2_mapping.md](v1_2/experiments/P0_2_mapping.md)；材料 `experiments/v1_2/p0_2/`；已完成。
 - P0-2 独立复核（10 个新 case、35 次运行、29 次 GDB）：[P0_2_review.md](v1_2/experiments/P0_2_review.md)；材料 `experiments/v1_2/p0_2_review/`；**主结论 confirmed；sourceMid clamp 公式闭合**；发现 dovi_tool 2.3.4 L1 clamp。
+
+
+## 10. 产品规则决策（2026-12-23，选项 C：官方语义 + warning）
+
+用户已确认：DVTrim 1.2.0 采用 **C：cm_offline 官方 CM2.9 语义 + warning**。
+
+### 10.1 渲染语义（与 cm_offline 对齐）
+
+- 固定 target 1（100-nit BT.709 BT.1886）；CM 2.9 only；不实现 CM 4.0 的 L8 插值/multiscale。
+- **按帧生效元数据**：shot 级 + 该帧 frame 级合并；同 TID 的 frame 级覆盖 shot 级；shot 级 L2 对该 shot 所有帧生效。
+- 如果该帧生效元数据中存在**任何 L2 block**（任何 TID、任何值，包括 neutral）：
+  - 按 TID 优先级选择 L2：**TID1 > TID28 > TID49**；同 TID 重复时**后者生效**（与块出现顺序无关的 TID 优先级；同 TID 内后者）。
+  - 该帧**不使用 L8**。
+- 如果该帧没有任何 L2 block：
+  - 使用 L8 fallback：单 L8 块时 TID1/28/49 均可作用于 target 1；
+  - **多 L8 块规则**（官方观测）：取文档顺序（shot→frame）中**第一个 L8 块的 TID**，再取该 TID 下**最后一个块**的值（frame 覆盖 shot）；其他 TID 忽略；机制为 `[实验假设]`，观测为 `[官方实测]`。
+  - `L8Trim[0:6]`（lift/gain/gamma/chroma/sat/ms）1:1 映射到 L2 pos3–8；L8 的 mid/clip/vectors 忽略（即使 L8Trim 非零）。
+- 无 L2 且无 L8：中性 trim，不报错。
+- 无 100-nit L2 / 无 L8 TID1：不报错；按上述 TID 回退使用 TID28/TID49；若没有任何可用 L2/L8 则中性。
+- 重复 L2 TID1：不报错，后者生效。
+- 不因 metadata 缺失/重复/回退而报错；仅 RPU 解析/CRC/输入格式等关键错误报错（保留 1.1.0 的错误处理）。
+
+### 10.2 Warning（不改变渲染）
+
+对以下情况发 warning（不报错）：
+- target 1 使用了 TID28/TID49 的 L2 或 L8 回退；
+- 同一 TID 的 L2/L8 重复（取了后者）；
+- 该帧无 L2、使用了 L8 fallback；
+- 该帧无 L2 且无 L8（使用中性）；
+- 多 L8 块并存（按第一个 L8 块 TID + 同 TID 后者生效）；
+- L8 fallback 时 mid/clip/vectors 被忽略（可选，低噪声）。
+
+Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每帧 warning 回调，或通过 VS log/stderr；需保持 C ABI 清晰。
+
+### 10.3 验收
+
+- RGB bit-exact 仍以 cm_offline(RPU 重建参考 XML) 为准；warning 不影响输出。
+- 测试需覆盖：TID28/TID49 回退、按帧 L2/L8 混合、重复 L2、无 L2/L8、L8 多块、L8Trim 非零时 mid/clip/vectors 忽略、shot/frame 覆盖。
