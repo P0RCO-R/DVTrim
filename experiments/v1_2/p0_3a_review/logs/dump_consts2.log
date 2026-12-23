@@ -1,0 +1,115 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+
+Program stopped.
+0x00007ffff7fe26c0 in _start () from /lib64/ld-linux-x86-64.so.2
+Hardware watchpoint 1: *(unsigned long long*)0x7ffff7787000
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11
+2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 09:32:34.157 INFO app/cm_offline: Metadata ingested from /mnt/data/DV/work/cmtest/neutral_cm29_v205.xml
+[New Thread 0x7ffff15ff6c0 (LWP 50) (id 2)]
+[Detaching after vfork from child process 51]
+[Detaching after fork from child process 52]
+[Detaching after fork from child process 53]
+[Detaching after vfork from child process 54]
+[Detaching after vfork from child process 55]
+[Detaching after vfork from child process 56]
+[Detaching after vfork from child process 57]
+2026-12-23 09:32:35.022 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.
+2026-12-23 09:32:35.022 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)
+2026-12-23 09:32:35.022 INFO cm_offline/OutputFormatResolver: Target display colour: RGB BT.709 BT.1886
+2026-12-23 09:32:35.022 INFO cm_offline/OutputFormatResolver: Output colour: RGB BT.709 BT.1886 (from --output-format over the target display)
+2026-12-23 09:32:35.022 INFO cm_offline/OutputFormatResolver: Output bit depth: 16 (from --output-format)
+2026-12-23 09:32:35.022 INFO cm_offline/SourceFormatResolver: Source colour space not cross-checked against the metadata: the source file does not report a colour space.
+2026-12-23 09:32:35.022 INFO cm_offline/SourceFormatResolver: Source colour space: RGB BT.2020 PQ (from --source-format)
+2026-12-23 09:32:35.022 INFO cm_offline/SourceFormatResolver: Source bit depth: 16 (from --source-format)
+2026-12-23 09:32:35.022 INFO cm_offline/SourceFormatResolver: Source frame rate: [24, 1] (from --source-format)
+2026-12-23 09:32:35.022 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2
+2026-12-23 09:32:35.022 INFO cm_offline/ImageProcessing: input=/mnt/data/DV/work/v1_2/p0_3a_review/inputs/newcases.tif
+2026-12-23 09:32:35.022 INFO cm_offline/ImageProcessing: output=/mnt/data/DV/work/v1_2/p0_3a_review/out/gdb_consts2.tif
+2026-12-23 09:32:35.022 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9
+[New Thread 0x7ffff0dfe6c0 (LWP 58) (id 3)]
+2026-12-23 09:32:35.023 INFO cm_offline/FrameProducer: FrameProducer: Reading 1 frames from /mnt/data/DV/work/v1_2/p0_3a_review/inputs/newcases.tif using 1 reader thread(s)
+[New Thread 0x7fffebfff6c0 (LWP 59) (id 4)]
+[New Thread 0x7fffeaffd6c0 (LWP 61) (id 5)]
+2026-12-23 09:32:35.023 INFO cm_offline/FrameWriter: FrameWriter: Ready to write frames to /mnt/data/DV/work/v1_2/p0_3a_review/out/gdb_consts2.tif
+[New Thread 0x7fffeb7fe6c0 (LWP 60) (id 6)]
+2026-12-23 09:32:35.023 INFO cm_offline/FrameProducer: Finished reading all 1 frames; end-of-stream sentinel enqueued
+[Thread 0x7fffeb7fe6c0 (LWP 60) (id 6) exited]
+[Thread 0x7ffff0dfe6c0 (LWP 58) (id 3) exited]
+2026-12-23 09:32:35.024 INFO cm_offline/GamutMap/Active: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 09:32:35.025 INFO cm_offline/GamutMap/LB: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 09:32:35.025 INFO cm_offline/FrameProcessor: CM2.9 gamut mapping LUT: built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms (ipt2rgb: it emits the target display's RGB, so the working -> target colour conversion stage is not needed)
+2026-12-23 09:32:35.025 INFO cm_offline/FrameProcessor: The gamut map output is converted from the target display (RGB BT.709 BT.1886) to the output colour space (RGB BT.709 BT.1886).
+2026-12-23 09:32:35.026 INFO cm_offline/CM29/Active: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 09:32:35.026 INFO cm_offline/CM29/LB: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 09:32:35.031 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.
+2026-12-23 09:32:35.031 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.
+2026-12-23 09:32:35.031 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.
+2026-12-23 09:32:35.031 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.
+2026-12-23 09:32:35.036 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it.
+2026-12-23 09:32:35.036 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.
+2026-12-23 09:32:35.036 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.
+2026-12-23 09:32:35.036 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.
+[Switching to thread 4 (Thread 0x7fffebfff6c0 (LWP 59))]
+
+Thread 4 "cm_offline" hit Hardware watchpoint 1: *(unsigned long long*)0x7ffff7787000
+
+Old value = <unreadable>
+New value = 2449995581255328256
+0x0000000004e7f224 in ?? ()
+Hardware assisted breakpoint 2 at 0x7ffff7787000
+[New Thread 0x7ffff0dfe6c0 (LWP 62) (id 7)]
+[New Thread 0x7fffeb7fe6c0 (LWP 63) (id 8)]
+[New Thread 0x7fffea4d76c0 (LWP 64) (id 9)]
+[New Thread 0x7fffe9cd66c0 (LWP 65) (id 10)]
+[New Thread 0x7fffe94d56c0 (LWP 66) (id 11)]
+[New Thread 0x7fffe8cd46c0 (LWP 67) (id 12)]
+[New Thread 0x7fffdbfff6c0 (LWP 68) (id 13)]
+Hardware assisted breakpoint 3 at 0x7ffff7787d30
+0x5000: ['0.00107421877', '1.52590219e-05', 'nan', '930.909058'] ['0x3a8ccccd', '0x37800080', '0x7fffffff', '0x4468ba2e']
+0x5010: ['1.10000002', '1024', '7.3095589e-07', '10000'] ['0x3f8ccccd', '0x44800000', '0x354436e8', '0x461c4000']
+0x5020: ['1', '8', '-1', '-inf'] ['0x3f800000', '0x41000000', '0xbf800000', '0xff800000']
+0x5030: ['nan', '0.149719939', '0.0511197634', '0.117939234'] ['0x7fc00000', '0x3e19502f', '0x3d5162f5', '0x3df18a20']
+0x5040: ['-0.16862005', '0.199806675', '0.693147182', '83.4796219'] ['0xbe2caabc', '0x3e4c9a1f', '0x3f317218', '0x42a6f591']
+0x5050: ['1.17549421e-38', '1.77964905e-43', '1.43492963e-42', '0.999899983'] ['0x7fffff', '0x7f', '0x400', '0x3f7ff972']
+0x5060: ['9.99999975e-05', '62.983181', '0.5', '0.333333343'] ['0x38d1b717', '0x427beec7', '0x3f000000', '0x3eaaaaab']
+0x5070: ['1', 'nan', '1.17549421e-38', '1.77964905e-43'] ['0x3f800000', '0x7fffffff', '0x7fffff', '0x7f']
+0x5080: ['-1', '0.0511197634', '0.149719939', '0.199806675'] ['0xbf800000', '0x3d5162f5', '0x3e19502f', '0x3e4c9a1f']
+0x5090: ['0.333334357', '0.117939234', '-0.16862005', '-0.249912113'] ['0x3eaaaacd', '0x3df18a20', '0xbe2caabc', '0xbe7fe8f6']
+0x50a0: ['-0.500001073', '0.693147182', '-inf', '1.44269502'] ['0xbf000012', '0x3f317218', '0xff800000', '0x3fb8aa3b']
+0x50b0: ['nan', '1.79366203e-43', '0.000319659332', '0.0084898863'] ['0xffffff81', '0x80', '0x39a797f3', '0x3c0b192a']
+0x50c0: ['0.166679844', '0.00119156833', '0.0416018814', '0.499998987'] ['0x3e2aae1f', '0x3a9c2e66', '0x3d2a66bc', '0x3effffde']
+0x50d0: ['inf', '-0', 'nan', '0.48089835'] ['0x7f800000', '0x80000000', '0x7fc00000', '0x3ef6384f']
+0x50e0: ['0.000244200259', '2', '32', '-32'] ['0x39800801', '0x40000000', '0x42000000', '0xc2000000']
+0x50f0: ['9.10844002e-44', '129.818497', '65.9571609', '1.95716226'] ['0x41', '0x4301d189', '0x4283ea11', '0x3ffa844b']
+0x5100: ['-1.95716226', '8.82818033e-44', '5.92048601e-42', '-31'] ['0xbffa844b', '0x3f', '0x1081', '0xc1f80000']
+0x5110: ['6.01157041e-42', '2.95716238', '5.92188731e-42', '9.24856986e-44'] ['0x10c2', '0x403d4226', '0x1082', '0x42']
+0x5120: ['6.01297171e-42', '65535', '3.84831591e-40', '3.90752077e-40'] ['0x10c3', '0x477fff00', '0x430c1', '0x44142']
+0x5130: ['3.84922675e-40', '3.90843161e-40', '3.84832992e-40', '3.90753478e-40'] ['0x43102', '0x44183', '0x430c2', '0x44143']
+0x5140: ['3.84924076e-40', '3.90844562e-40', '7.69663182e-40', '7.75583668e-40'] ['0x43103', '0x44184', '0x86182', '0x87203']
+0x5150: ['7.69754266e-40', '7.75674752e-40', '7.69664583e-40', '7.75585069e-40'] ['0x861c3', '0x87244', '0x86183', '0x87204']
+0x5160: ['7.69755667e-40', '7.75676153e-40', '4.20389539e-45', '0'] ['0x861c4', '0x87245', '0x3', '0x0']
+0x5170: ['1.43492963e-42', '0', '1.43352833e-42', '0'] ['0x400', '0x0', '0x3ff', '0x0']
+0x5180: ['-0.249912113', '0.333334357', '-0.500001073', '1'] ['0xbe7fe8f6', '0x3eaaaacd', '0xbf000012', '0x3f800000']
+0x5190: ['0', '0', '0', '0'] ['0x0', '0x0', '0x0', '0x0']
+0x51a0: ['0', '0', '0', '0'] ['0x0', '0x0', '0x0', '0x0']
+0x51b0: ['0', '0', '0', '0'] ['0x0', '0x0', '0x0', '0x0']
+0x51c0: ['2.93873588e-39', '9.18354962e-41', '4.62428493e-44', '3.12240967e-39'] ['0x200000', '0x10000', '0x21', '0x220002']
+0x51d0: ['2.75506488e-40', '4.90454463e-44', '3.30608347e-39', '4.59177481e-40'] ['0x30000', '0x23', '0x240004', '0x50000']
+0x51e0: ['5.18480432e-44', '3.48975726e-39', '6.42848473e-40', '5.46506401e-44'] ['0x25', '0x260006', '0x70000', '0x27']
+0x51f0: ['0', '0', '0', '0'] ['0x0', '0x0', '0x0', '0x0']
+[Inferior 1 (process 47) killed]
+Python Exception <class 'gdb.error'>: No registers.
+gdb/dump_consts2.gdb:29: Error in sourced command file:
+Error occurred in Python: No registers.

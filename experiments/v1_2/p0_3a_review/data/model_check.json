@@ -1,0 +1,10 @@
+{
+ "row0_maxabs": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "row0_overall_maxabs": 0.0,
+ "row0_bit_exact_cases": 64,
+ "all_maxabs": 0.0
+}

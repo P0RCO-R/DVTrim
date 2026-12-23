@@ -1,4 +1,4 @@
-> **待独立复核（2026-12-23）**：本报告声称 kernel A 的 pre-tone IPT 64/64 case 0.0 残差、端到端 64/64 case 0 LSB，并 refute 旧 tone 报告关于“LUT2 辅助/最终用 LUT1”和“LUT1 943 项”的结论。该结果正在由新的独立子智能体复核。另：`c==0` 回退分支条件仍为 `[尚未确认]`。
+> **独立复核结果（2026-12-23）**：常规域 6/6 结论 **confirmed**；端到端 0 LSB（neutral 与 L2 均 64/64）；LUT2 角色/LUT1 944 项/残差根因均确认。复核新增修正：JIT 回退条件不是 `idx<0`，而是 `frac(u) <= 1e-4 OR frac(u) >= 0.9999`；`input_exact.py` 的 `fast_ln` 非 JIT 精确（u 最大差 0.063），在 64 个近整数 u 边界 case 上 11/64 不位精确（max 8.7e-6 I）。全局位精确需 P0-3b 修正。详见 [P0_3a_review.md](P0_3a_review.md)。
 >
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p0_3a_input/REPORT_p0_3a.md`。精确模型 `input_exact.py`、捕获数据、LUT/矩阵数据、GDB 日志、脚本、输入/输出已提交在 `experiments/v1_2/p0_3a/`。
 >

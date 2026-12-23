@@ -7,6 +7,7 @@
 | P0-1b-review | 独立复核 P0-1b 六条结论（49 个新用例；新增 L8 多块/ L8Trim extras 发现） | [P0_1b_review.md](P0_1b_review.md) | `experiments/v1_2/p0_1b_review/` | 已完成：6/6 confirmed |
 | P0-2 | RPU→参考 XML / RPU→CM29Params 映射（L1 全精度、L2 直接/反解、source endpoints、CM29Params 布局修正） | [P0_2_mapping.md](P0_2_mapping.md) | `experiments/v1_2/p0_2/` | 已完成，**已独立复核** |
 | P0-2-review | 独立复核 P0-2（10 个新 case、35 次运行、29 次 GDB；闭合 sourceMid clamp；发现 dovi_tool L1 clamp） | [P0_2_review.md](P0_2_review.md) | `experiments/v1_2/p0_2_review/` | 已完成：主结论 confirmed；一般化修正；sourceMid 公式闭合 |
-| P0-3a | kernel A 精确输入 stage（LUT0/LUT1/LUT2、快速数学、FMA）；LUT2 为最终 z 来源；端到端 0 LSB（64/64） | [P0_3a_input_exact.md](P0_3a_input_exact.md) | `experiments/v1_2/p0_3a/` | 已完成，**待独立复核** |
+| P0-3a | kernel A 精确输入 stage（LUT0/LUT1/LUT2、快速数学、FMA）；LUT2 为最终 z 来源；端到端 0 LSB（64/64） | [P0_3a_input_exact.md](P0_3a_input_exact.md) | `experiments/v1_2/p0_3a/` | 已完成，**已独立复核** |
+| P0-3a-review | 独立复核 P0-3a（3 组新输入、GDB、LUT/矩阵/分支/端到端）；常规域 6/6 confirmed；新增 frac(u) 回退条件与 fast_ln caveat | [P0_3a_review.md](P0_3a_review.md) | `experiments/v1_2/p0_3a_review/` | 已完成；全局位精确需 P0-3b |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

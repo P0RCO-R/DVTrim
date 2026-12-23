@@ -1,0 +1,17 @@
+{
+ "neutral": {
+  "model_max_lsb": 0,
+  "cap_max_lsb": 0,
+  "toneB_max_lsb": 29739
+ },
+ "L2_lift04_gamma04": {
+  "model_max_lsb": 0,
+  "cap_max_lsb": 0,
+  "toneB_max_lsb": 22694
+ },
+ "L2_params": {
+  "slope": 0.8,
+  "offset": 0.2,
+  "power": 0.8333333333333334
+ }
+}

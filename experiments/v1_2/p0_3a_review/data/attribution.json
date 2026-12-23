@@ -1,0 +1,38 @@
+{
+ "LUT2inv+exact+M_nonfused (P0-3a model)": {
+  "maxI": 0.0,
+  "maxP": 0.0,
+  "maxT": 0.0,
+  "nonzero_cases": 0
+ },
+ "LUT1direct+exact+M_nonfused": {
+  "maxI": 0.001620131079107523,
+  "maxP": 0.00036385655403137207,
+  "maxT": 4.807114601135254e-05,
+  "nonzero_cases": 63
+ },
+ "LUT2inv+6dec+M_nonfused": {
+  "maxI": 2.384185791015625e-07,
+  "maxP": 9.059906005859375e-06,
+  "maxT": 1.430511474609375e-06,
+  "nonzero_cases": 61
+ },
+ "LUT2inv+exact+M_fused": {
+  "maxI": 0.0,
+  "maxP": 0.0,
+  "maxT": 0.0,
+  "nonzero_cases": 0
+ },
+ "LUT1direct+6dec+M_nonfused (old tone model)": {
+  "maxI": 0.001620131079107523,
+  "maxP": 0.00036463141441345215,
+  "maxT": 4.792213439941406e-05,
+  "nonzero_cases": 63
+ },
+ "LUT2inv+6dec+M_fused": {
+  "maxI": 2.384185791015625e-07,
+  "maxP": 9.059906005859375e-06,
+  "maxT": 1.430511474609375e-06,
+  "nonzero_cases": 61
+ }
+}

@@ -1,0 +1,102 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+
+Program stopped.
+0x00007ffff7fe26c0 in _start () from /lib64/ld-linux-x86-64.so.2
+Hardware watchpoint 1: *(unsigned long long*)0x7ffff7787000
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11
+2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 09:22:42.524 INFO app/cm_offline: Metadata ingested from /mnt/data/DV/work/cmtest/neutral_cm29_v205.xml
+[New Thread 0x7ffff15ff6c0 (LWP 50) (id 2)]
+[Detaching after vfork from child process 51]
+[Detaching after fork from child process 52]
+[Detaching after fork from child process 53]
+[Detaching after vfork from child process 54]
+[Detaching after vfork from child process 55]
+[Detaching after vfork from child process 56]
+[Detaching after vfork from child process 57]
+2026-12-23 09:22:43.306 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.
+2026-12-23 09:22:43.306 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)
+2026-12-23 09:22:43.306 INFO cm_offline/OutputFormatResolver: Target display colour: RGB BT.709 BT.1886
+2026-12-23 09:22:43.306 INFO cm_offline/OutputFormatResolver: Output colour: RGB BT.709 BT.1886 (from --output-format over the target display)
+2026-12-23 09:22:43.306 INFO cm_offline/OutputFormatResolver: Output bit depth: 16 (from --output-format)
+2026-12-23 09:22:43.307 INFO cm_offline/SourceFormatResolver: Source colour space not cross-checked against the metadata: the source file does not report a colour space.
+2026-12-23 09:22:43.307 INFO cm_offline/SourceFormatResolver: Source colour space: RGB BT.2020 PQ (from --source-format)
+2026-12-23 09:22:43.307 INFO cm_offline/SourceFormatResolver: Source bit depth: 16 (from --source-format)
+2026-12-23 09:22:43.307 INFO cm_offline/SourceFormatResolver: Source frame rate: [24, 1] (from --source-format)
+2026-12-23 09:22:43.307 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2
+2026-12-23 09:22:43.307 INFO cm_offline/ImageProcessing: input=/mnt/data/DV/work/v1_2/p0_3a_review/inputs/newcases.tif
+2026-12-23 09:22:43.307 INFO cm_offline/ImageProcessing: output=/mnt/data/DV/work/v1_2/p0_3a_review/out/gdb_consts.tif
+2026-12-23 09:22:43.307 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9
+[New Thread 0x7ffff0dfe6c0 (LWP 58) (id 3)]
+2026-12-23 09:22:43.308 INFO cm_offline/FrameProducer: FrameProducer: Reading 1 frames from /mnt/data/DV/work/v1_2/p0_3a_review/inputs/newcases.tif using 1 reader thread(s)
+[New Thread 0x7fffebfff6c0 (LWP 59) (id 4)]
+[New Thread 0x7fffeb7fe6c0 (LWP 60) (id 5)]
+[New Thread 0x7fffeaffd6c0 (LWP 61) (id 6)]
+2026-12-23 09:22:43.308 INFO cm_offline/FrameWriter: FrameWriter: Ready to write frames to /mnt/data/DV/work/v1_2/p0_3a_review/out/gdb_consts.tif
+2026-12-23 09:22:43.308 INFO cm_offline/FrameProducer: Finished reading all 1 frames; end-of-stream sentinel enqueued
+[Thread 0x7fffeb7fe6c0 (LWP 60) (id 5) exited]
+[Thread 0x7ffff0dfe6c0 (LWP 58) (id 3) exited]
+2026-12-23 09:22:43.309 INFO cm_offline/GamutMap/Active: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 09:22:43.310 INFO cm_offline/GamutMap/LB: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 09:22:43.310 INFO cm_offline/FrameProcessor: CM2.9 gamut mapping LUT: built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms (ipt2rgb: it emits the target display's RGB, so the working -> target colour conversion stage is not needed)
+2026-12-23 09:22:43.310 INFO cm_offline/FrameProcessor: The gamut map output is converted from the target display (RGB BT.709 BT.1886) to the output colour space (RGB BT.709 BT.1886).
+2026-12-23 09:22:43.311 INFO cm_offline/CM29/Active: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 09:22:43.311 INFO cm_offline/CM29/LB: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 09:22:43.316 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.
+2026-12-23 09:22:43.316 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.
+2026-12-23 09:22:43.316 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.
+2026-12-23 09:22:43.316 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.
+2026-12-23 09:22:43.320 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it.
+2026-12-23 09:22:43.320 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.
+2026-12-23 09:22:43.320 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.
+2026-12-23 09:22:43.320 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.
+[Switching to thread 4 (Thread 0x7fffebfff6c0 (LWP 59))]
+
+Thread 4 "cm_offline" hit Hardware watchpoint 1: *(unsigned long long*)0x7ffff7787000
+
+Old value = <unreadable>
+New value = 2449995581255328256
+0x0000000004e7f224 in ?? ()
+0x5000: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5010: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5020: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5030: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5040: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5050: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5060: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5070: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5080: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5090: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x50a0: ['1.73652342e-18', '1.21969018e-41', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x2200', '0x22002200', '0x22002200']
+0x50b0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x50c0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x50d0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x50e0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x50f0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5100: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5110: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5120: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5130: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5140: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5150: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5160: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5170: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5180: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x5190: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x51a0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x51b0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x51c0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x51d0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x51e0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
+0x51f0: ['1.73652342e-18', '1.73652342e-18', '1.73652342e-18', '1.73652342e-18'] ['0x22002200', '0x22002200', '0x22002200', '0x22002200']
