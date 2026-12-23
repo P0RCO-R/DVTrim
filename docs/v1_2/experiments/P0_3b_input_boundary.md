@@ -1,4 +1,4 @@
-> **待独立复核（2026-12-23）**：本报告声称已闭合 P0-3a/P0-3a review 的输入 stage 边界：kernel-A fast_ln 与 kernel-B 的 t^8 系数符号不同（旧模型用了 kernel-B 系数），修正后 u 与 JIT 逐位一致；回退条件 `frac(u)<=1e-4 OR >=0.9999` 对 L/M/S 全部确认；pre-tone IPT 在 5 组 320 case + 新 64 边界 case 上 0.0；端到端 neutral 与 L2 均 0 LSB。该结果正在由新的独立子智能体复核。
+> **独立复核结果（2026-12-23）**：数值结论 **confirmed**（v2 pre-tone 0.0、fallback、端到端 0 LSB、通道归属、LUT/矩阵）；但 **kernel-B 符号叙述 refuted**：独立 live 探针显示 kernel-B 的有效 t^8 系数也是 `-0.117939234`，旧模型的 `+0.117939234` 是 P0-3a 自身推导错误，不是 kernel-B 的性质。旧模型的 odd/最终加法顺序也与 JIT 不完全相同，v2 已一并修正。详见 [P0_3b_review.md](P0_3b_review.md)。
 >
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p0_3b_input/REPORT_p0_3b.md`。精确模型 `input_exact_v2.py`、输入/输出、GDB 日志、数据、脚本已提交在 `experiments/v1_2/p0_3b/`。
 >

@@ -1,0 +1,96 @@
+{
+ "params": {
+  "neutral": {},
+  "L2": {
+   "slope": 0.8,
+   "offset": 0.2,
+   "power": 0.8333333333333334,
+   "chroma_weight": 0.0,
+   "edge_weight": 1.0
+  }
+ },
+ "refs": {
+  "neutral_sha256": "ebefe380ee598600f4fc08c65a4edd4ab42cbf3e0596ba253be74a6aec711f8e",
+  "lift_sha256": "11775cc2fe5ed69e10ab93805c3ef4ba3aae114c250a834a19206805884a6604"
+ },
+ "neutral": {
+  "v2": {
+   "max_lsb": 0,
+   "nonzero_cases": 0,
+   "max_per_channel": [
+    0,
+    0,
+    0
+   ],
+   "nonzero_pixels": []
+  },
+  "old": {
+   "max_lsb": 3,
+   "nonzero_cases": 8,
+   "max_per_channel": [
+    3,
+    1,
+    1
+   ],
+   "nonzero_pixels": [
+    45,
+    46,
+    47,
+    50,
+    55,
+    57,
+    59,
+    60
+   ]
+  },
+  "cap": {
+   "max_lsb": 0,
+   "nonzero_cases": 0,
+   "max_per_channel": [
+    0,
+    0,
+    0
+   ],
+   "nonzero_pixels": []
+  }
+ },
+ "L2": {
+  "v2": {
+   "max_lsb": 0,
+   "nonzero_cases": 0,
+   "max_per_channel": [
+    0,
+    0,
+    0
+   ],
+   "nonzero_pixels": []
+  },
+  "old": {
+   "max_lsb": 4,
+   "nonzero_cases": 6,
+   "max_per_channel": [
+    4,
+    1,
+    1
+   ],
+   "nonzero_pixels": [
+    35,
+    46,
+    55,
+    57,
+    59,
+    61
+   ]
+  },
+  "cap": {
+   "max_lsb": 0,
+   "nonzero_cases": 0,
+   "max_per_channel": [
+    0,
+    0,
+    0
+   ],
+   "nonzero_pixels": []
+  }
+ }
+}

@@ -104,11 +104,17 @@
 - **验收口径**：比较 DVTrim vs **cm_offline(RPU 重建参考 XML)**；不要比较原始 XML 输出。原始 XML 的十进制 L1/L2/MD 经 12-bit RPU 量化后不可精确恢复（非中性 L1/极端值下差异可远大于 1 LSB）。
 - L8 fallback / TID 回退 / 按帧作用域 / 重复 L2 的产品规则已决策为 **C（官方语义 + warning）**，详见 §10；官方实测语义见 P0-1b 复核与 P0-2 复核报告。
 
-### 3.3 输入 stage 的 0 LSB 问题
+### 3.3 输入 stage（kernel A）——已闭合（P0-3b / P0-3b review）
 
-- cm_offline 的输入 stage 不是精确 ST.2084，而是 932 项 PQ EOTF 表 + 943 项 PQ OETF 表 + 快速 `ln/exp/cbrt/pow` 多项式；tone 子任务已给出这些多项式和 PQ 表。
-- 当前 Python 参考实现使用精确 ST.2084，端到端常规 ≤1 LSB、高饱和 ≤3 LSB；LUT/P/T 阶段在给定 JIT 捕获中间量时 0 差异。
-- 若 1.2.0 要求 RGB 0 LSB，阶段 0 的 P0 是补完输入 stage：LUT0/LUT1/LUT2 的索引/插值/FMA 顺序、快速数学、LMS 非线性路径。该工作只影响输入 IPT，不改变 LUT/P/T 的已验证部分。
+- 精确模型：`input_exact_v2.py`（P0-3b）；独立复核见 `P0_3b_review.md`。
+- LUT0：932 项 PQ EOTF（0..931）；LUT1：944 项 `930.909*PQ_OETF((exp(i/83.4796219)-1)/8)`（0..943）；LUT2：1025 项 PQ EOTF（0..1024，LUT0 的扩展版）。
+- 最终 z 来自 LUT2 反演：`u = fast_ln(1+8c) * 83.4796219`；`j0 = trunc(u)`；`z0 = LUT1[j0] + frac*(LUT1[j0+1]-LUT1[j0])`；`j = trunc(z0)`；由 c 与 `LUT2[j]/LUT2[j+1]` 比较选 `idx=j-1/j/j+1`；`z = idx + (c-lo)/(hi-lo)`；**回退条件 `frac(u) <= 1e-4 OR frac(u) >= 0.9999` → z0**（对 L/M/S 均成立；不是 `idx<0`）。
+- fast_ln：kernel-A 多项式（t^8 系数 **-0.117939234**）；range reduction + FMA 顺序按 JIT。旧模型误用 `+0.117939234`，是 P0-3a 自身推导错误（独立复核 live 探针确认 kernel-B 的有效 t^8 也是负，不是 kernel-B 的性质）；旧模型的 odd/最终加法顺序也与 JIT 不完全相同，v2 一并修正。
+- 矩阵精确 float32；M 通道不融合：`M = fma(M_Y, Y, (X*M_X)+(Z*M_Z))`；IPT 矩阵预乘 `s=1/930.909`；JIT 累加顺序 S→L→M。
+- 验证：`input_exact_v2.py` 在 P0-3a 64、P0-3a review 3×64、P0-3b 新 64、P0-3b review 新 64 上 pre-tone IPT **0.0**；端到端 neutral 与 L2（lift=0.4+gamma=0.4）均 **0 LSB**。
+- 旧模型（`input_exact.py`）在近整数 u 边界上 11/64 或 21/64 非零（max 8.68e-6），已由 v2 修正。
+- 未确认：kernel-B 完整 range reduction/FMA（仅确认有效多项式）；`idx==1024`/`den==0` 非回退分支（未触发）；其他 target/L1/L2；A 每帧执行两遍的原因。
+- 下一步：把 `input_exact_v2.py` 接入主 Python 参考；C++/AVX2 按同一顺序实现。
 
 ## 4. 65³ LUT 与内存
 
@@ -129,7 +135,7 @@
 ## 6. 验收与测试计划
 
 1. **RGB 基准**：cm_offline CM 2.9 target 1 RGB16；测试集包括中性 ramp、16 色 patch、16 高饱和 patch、lift/gain/gamma/chroma/sat 变体、L2 缺失/重复、L5 动态、不同分辨率。
-2. **RGB 容差**：目标 0 LSB；若输入 stage 未补完，记录当前 ≤1 LSB/≤3 LSB 的残差，并作为阶段 0 的 P0 关闭项。
+2. **RGB 容差**：目标 0 LSB；输入 stage 已闭合（P0-3b/P0-3b review），在已验证域（target 1、neutral/L2）pre-tone 0.0、端到端 0 LSB；其他 L1/L2/target 需扩展测试。
 3. **YUV 基准**：1.2.0 输出 YUV420P16 与 1.1.0 输出阶段/参考 YUV 的差异；记录最大/平均 10-bit 差、色度相位、边缘行。
 4. **元数据回归**：RPU 帧数多/少/空、CRC、重复 100-nit L2、局部 L2 缺失、**无 L2 时的 L8 fallback（L8Trim→L2 pos3-8、mid/clip/vectors 忽略）**、L5 动态、逐帧 L5、非 8 倍数宽度、边缘像素。
 5. **构建/平台**：Windows/Linux x86-64 AVX2；标量开发验证；不引入 AVX-512；FMA/舍入模式一致性检查。
@@ -141,7 +147,7 @@
 - [已完成] RPU→CM29Params 直接映射、CM29Params 布局与 sourceMid clamp（P0-2 / P0-2 review）。
 - [已完成] L2/L8 官方语义与 TID/按帧/重复/L8 多块规则（P0-1a/P0-1b/P0-1b review）。
 - [已完成，已独立复核] 输入 stage 常规域（P0-3a/P0-3a review：LUT0/LUT1/LUT2、快速数学、FMA 顺序；kernel A 64/64 case 0.0 残差，端到端 64/64 case 0 LSB；LUT2 为最终 z 来源）。
-- [已完成，待独立复核] 输入 stage 边界闭合（P0-3b：kernel-A fast_ln 的 t^8 符号修正；`frac(u)<=1e-4 OR >=0.9999` 回退；pre-tone 5 组 320 case + 新 64 边界 case 0.0；端到端 neutral/L2 0 LSB）。
+- [已完成，已独立复核] 输入 stage 边界闭合（P0-3b/P0-3b review：v2 fast_ln/frac(u) 回退；pre-tone 5 组 320 case + 新 64 边界 case 0.0；端到端 neutral/L2 0 LSB；复核修正：kernel-B 有效 t^8 也是 -0.117939234，旧模型 + 号是 P0-3a 自身错误）。
 - [已决策] 四张固定 LUT 保留为 legacy；cm_offline 新增 PQ 表 + 65³ LUT。
 - [已决策] L5 保留 1.1.0 规则。
 - [待做] 定义 RGB→YUV 验收指标（允许偏差范围）。
@@ -149,6 +155,7 @@
 **P1**
 - [待做] 实现官方语义 + warning 的元数据选择层：按帧生效元数据、L2 TID1>TID28>TID49、L8 多块规则、重复后者、无 L2/L8 中性。
 - [待做] 设计 warning 传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
+- [待做] 把 `input_exact_v2.py` 接入主 Python 参考并验证端到端 0 LSB；C++/AVX2 按同一顺序实现。
 - [待做] 验证 1.1.0 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
 - [待做] 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
 - [待做] 保留 1.1.0 的 RPU 帧数/CRC/L5/输出 props 回归。
@@ -175,7 +182,8 @@
 - P0-2 独立复核（10 个新 case、35 次运行、29 次 GDB）：[P0_2_review.md](v1_2/experiments/P0_2_review.md)；材料 `experiments/v1_2/p0_2_review/`；**主结论 confirmed；sourceMid clamp 公式闭合**；发现 dovi_tool 2.3.4 L1 clamp。
 - P0-3a（kernel A 精确输入 stage）：[P0_3a_input_exact.md](v1_2/experiments/P0_3a_input_exact.md)；材料 `experiments/v1_2/p0_3a/`；已完成。
 - P0-3a 独立复核（3 组新输入）：[P0_3a_review.md](v1_2/experiments/P0_3a_review.md)；材料 `experiments/v1_2/p0_3a_review/`；**常规域 6/6 confirmed**；新增 `frac(u)` 回退条件与 `fast_ln` caveat；全局位精确需 P0-3b。
-- P0-3b（输入 stage 边界闭合）：[P0_3b_input_boundary.md](v1_2/experiments/P0_3b_input_boundary.md)；材料 `experiments/v1_2/p0_3b/`；**已完成，待独立复核**；kernel-A fast_ln 的 t^8 符号修正；pre-tone 320+64 case 0.0；端到端 0 LSB。
+- P0-3b（输入 stage 边界闭合）：[P0_3b_input_boundary.md](v1_2/experiments/P0_3b_input_boundary.md)；材料 `experiments/v1_2/p0_3b/`；已完成。
+- P0-3b 独立复核（64 个新 case）：[P0_3b_review.md](v1_2/experiments/P0_3b_review.md)；材料 `experiments/v1_2/p0_3b_review/`；**数值结论 confirmed**；修正 kernel-B t^8 符号叙述（旧模型 + 号是 P0-3a 推导错误）。
 
 
 ## 10. 产品规则决策（2026-12-23，选项 C：官方语义 + warning）
