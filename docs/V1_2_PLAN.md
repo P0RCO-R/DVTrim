@@ -376,3 +376,18 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - **lead 复核**：全新构建 CTest 11/11；core-only 8/8；RGB16 验收（P0-6 参考）43 case/192,512 px bad=0 maxdiff=0；YUV 结构检查通过。
 - **未完成/风险**：offline AVX2（B3b）；1.1.0 遗留 `tests/native/test_api.py` 未更新；非中性 L1 的 sourceMid 为 P0-2 继承项（P0-6 `p02_other_*` 已 0 LSB）；数据分发需项目所有者确认授权。
 - **验收口径说明**：P1-B1/P0-3c 的原始 XML 参考不是 RPU 路径可达参考（P0-2 规则 7）；0-LSB 验收用 P0-6 的 RPU 重建参考 XML。原始 XML 参考与 RPU 路径可差 1–6 LSB（neutral vramp 1、patcolors 6、satcolors 1、newcases 5、review 5），由 `test_offline_core` 的 code-derived metadata 覆盖。
+
+
+## 18. P1-B3b offline AVX2（2026-12-23，已完成并合入）
+
+报告：[P1_b3b_avx2.md](P1_b3b_avx2.md)；材料 `experiments/v1_2/p1_b3b/`。
+
+- **AVX2 覆盖**：kernel A、kernel B、65³ LUT 采样（gather，R/G 与 B 的 FMA 顺序）、YUV→RGB16 行、RGB16→YUV 行、融合 core row；8 像素/迭代 + 标量尾；无近似指令。
+- **保持标量**：L5 行分段、1.1.0 整数色度上/下采样、`<<6`。
+- **默认路径**：`opts==NULL`/`KernelMode::Default` → AVX2；`kernel==0`/`Scalar` → 标量；DEE 未动。
+- **对拍**：`test_offline_avx2` 16,099,583 samples/pixels 全部 0 ULP/0 LSB（kernel A/B、LUT、YUV 行、core row、160 随机 YUV 帧、216 随机 RGB16 帧）；黄金数据 0 LSB；43 case × 2 内核 0 LSB。
+- **CTest**：完整 12/12；core-only 9/9；旧 DEE 5 项通过（lead 复核：全新构建复跑）。
+- **性能**（1920×1080，10 帧，3 次中位）：YUV 全流程 496.21 → 169.87 ms（2.92×）；RGB16 core 428.68 → 144.71 ms（2.96×）；L5 同量级。LUT 3,295,500 B（3.14 MiB）float32；AVX2 不复制表；每帧分配与标量相同。
+- **编译选项**：`cm_offline_avx2.cpp` 用 `-mavx2 -mfma -mf16c -mno-avx512f -fno-fast-math -ffp-contract=off`；**标量 offline TU 增加 `-mfma`**（`std::fma` → `vfmadd`，单舍入，符合“统一硬件 FMA”决策；全部黄金仍 0 LSB）。
+- **测试钩子**：`DVTRIM_OFFLINE_TEST_HOOKS` 分支计数器仅在 `test_offline_avx2` 编译；生产库无计数器。
+- **风险**：无 CPUID 运行时回退（库按 `-mavx2` 构建，与 1.1.0 一致）；MSVC 配置已改但未在本机验证；性能受负载影响 ±10%。

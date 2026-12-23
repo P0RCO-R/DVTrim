@@ -33,9 +33,11 @@
 // stages.  RGB16 is interleaved and contiguous: row stride = width * 3
 // uint16 samples.
 //
-// Errors are reported with std::invalid_argument (no silent fallback).  The
-// offline AVX2 kernel is not implemented yet: KernelMode::Default and
-// KernelMode::Scalar both run the scalar reference kernels in 1.2.0 B3a.
+// Errors are reported with std::invalid_argument (no silent fallback).
+// KernelMode::Default runs the AVX2 row kernels (src/cm_offline_avx2.cpp);
+// KernelMode::Scalar runs the scalar reference kernels.  The AVX2 and scalar
+// paths are bit-exact for RGB16 and YUV output (0 ULP / 0 LSB); the L5 row
+// segmentation itself stays scalar and only selects which row kernel runs.
 
 #include <cstddef>
 #include <cstdint>
@@ -66,12 +68,14 @@ struct FrameOutput {
     std::size_t v_stride = 0;  // bytes
 };
 
-// Kernel selection.  Default corresponds to dvt_render_opts == NULL (the
-// AVX2 path in 1.1.0); Scalar corresponds to kernel == 0.  Both currently run
-// the scalar offline kernels.
+// Kernel selection.  Default (also spelled Avx2) corresponds to
+// dvt_render_opts == NULL and runs the AVX2 row kernels; Scalar corresponds to
+// kernel == 0 and runs the scalar reference kernels.  Both produce identical
+// RGB16 and YUV output.
 enum class KernelMode : std::uint32_t {
     Scalar = 0,
     Default = 1,
+    Avx2 = 1,
 };
 
 // Per-frame YUV -> RGB transform (1.1.0 ColorTransform subset used by the

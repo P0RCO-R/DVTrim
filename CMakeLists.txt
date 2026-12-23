@@ -217,8 +217,21 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
     "-mavx2;-mfma;-mf16c;-mno-avx512f;-fno-fast-math;-ffp-contract=off")
 endif()
 
+# The offline AVX2 row kernels are a separate translation unit with explicit
+# FMA/F16C code generation and strict floating-point flags; MSVC uses
+# /arch:AVX2.  This is the only offline TU that needs -mfma/-mf16c.
+if(MSVC)
+  set_source_files_properties(src/cm_offline_avx2.cpp PROPERTIES
+    COMPILE_OPTIONS "/arch:AVX2;/fp:precise")
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+  set_source_files_properties(src/cm_offline_avx2.cpp PROPERTIES
+    COMPILE_OPTIONS
+    "-mavx2;-mfma;-mf16c;-mno-avx512f;-fno-fast-math;-ffp-contract=off")
+endif()
+
 # --- Offline (CM 2.9 / cm_offline) production translation units ---------------
 set(DVTRIM_OFFLINE_SOURCES
+  src/cm_offline_avx2.cpp
   src/cm_offline_clip.cpp
   src/cm_offline_frame.cpp
   src/cm_offline_kernels.cpp
@@ -240,10 +253,12 @@ target_include_directories(dvtrim_offline_data PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
   "${DVTRIM_GEN_DIR}")
 
-# The offline kernels use hardware FMA (std::fma) and must keep every
-# separate multiply/add (kernel A M channel, LUT output quantization).  The
-# same strict flags as the DEE translation units apply; no AVX2 code is
-# generated in B3a (the offline AVX2 kernel is not implemented yet).
+# The offline scalar kernels use single-rounding hardware FMA (std::fma)
+# and must keep every separate multiply/add (kernel A M channel, LUT output
+# quantization, base-curve algebra).  -mfma maps std::fma to vfmadd; the
+# strict flags keep every other operation separate and unfused.  The AVX2 row
+# kernels live in cm_offline_avx2.cpp (source properties above) and mirror the
+# scalar sequence bit for bit.
 if(MSVC)
   target_compile_options(dvtrim_offline_objects PRIVATE
     /std:c++20 /O2 /EHsc /arch:AVX2 /fp:precise /permissive- /W4 /utf-8 /bigobj)
@@ -253,7 +268,7 @@ if(MSVC)
   target_compile_options(dvtrim_offline_data PRIVATE /fp:precise)
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
   target_compile_options(dvtrim_offline_objects PRIVATE
-    -O3 -mavx2 -mno-avx512f -fno-fast-math -ffp-contract=off -Wall -Wextra)
+    -O3 -mavx2 -mfma -mno-avx512f -fno-fast-math -ffp-contract=off -Wall -Wextra)
   target_compile_options(dvtrim_offline_objects PRIVATE
     -fno-fast-math -ffp-contract=off)
   target_compile_options(dvtrim_offline_data PRIVATE
@@ -380,11 +395,16 @@ if(DVTRIM_CORE_TESTS_ONLY OR DVTRIM_BUILD_TESTS)
   add_test(NAME test_offline_params COMMAND test_offline_params)
 
   dvtrim_add_native_test(test_offline_core tests/native/test_offline_core.cpp
-    src/cm_offline_frame.cpp src/cm_offline_kernels.cpp src/cm_offline_lut.cpp
-    src/cm_offline_params.cpp $<TARGET_OBJECTS:dvtrim_offline_data>)
+    src/cm_offline_avx2.cpp src/cm_offline_frame.cpp src/cm_offline_kernels.cpp
+    src/cm_offline_lut.cpp src/cm_offline_params.cpp
+    $<TARGET_OBJECTS:dvtrim_offline_data>)
   target_include_directories(test_offline_core PRIVATE "${DVTRIM_TEST_DATA_DIR}")
   target_compile_definitions(test_offline_core PRIVATE
     "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\"")
+  if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+    # Match the production scalar offline objects (hardware FMA).
+    target_compile_options(test_offline_core PRIVATE -mfma)
+  endif()
   add_test(NAME test_offline_core COMMAND test_offline_core)
 
   dvtrim_add_native_test(test_offline_meta tests/native/test_offline_meta.cpp
@@ -401,12 +421,35 @@ if(DVTRIM_CORE_TESTS_ONLY OR DVTRIM_BUILD_TESTS)
   add_test(NAME test_offline_rpu COMMAND test_offline_rpu)
 
   dvtrim_add_native_test(test_offline_frame tests/native/test_offline_frame.cpp
-    src/cm_offline_frame.cpp src/cm_offline_kernels.cpp src/cm_offline_lut.cpp
-    src/cm_offline_params.cpp $<TARGET_OBJECTS:dvtrim_offline_data>)
+    src/cm_offline_avx2.cpp src/cm_offline_frame.cpp src/cm_offline_kernels.cpp
+    src/cm_offline_lut.cpp src/cm_offline_params.cpp
+    $<TARGET_OBJECTS:dvtrim_offline_data>)
   target_include_directories(test_offline_frame PRIVATE "${DVTRIM_TEST_DATA_DIR}")
   target_compile_definitions(test_offline_frame PRIVATE
     "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\"")
+  if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+    # Match the production scalar offline objects (hardware FMA).
+    target_compile_options(test_offline_frame PRIVATE -mfma)
+  endif()
   add_test(NAME test_offline_frame COMMAND test_offline_frame)
+
+  # Scalar vs AVX2 differential test (both build modes): kernel A/B, 65^3 LUT
+  # sampler, YUV rows, full RGB16/YUV frame pipeline, golden vectors, random
+  # and boundary inputs.  DVTRIM_OFFLINE_TEST_HOOKS only enables branch
+  # counters in the scalar kernel A so the test can prove that the frac(u)
+  # fallback sides and all LUT2 inversion branches were exercised.
+  dvtrim_add_native_test(test_offline_avx2 tests/native/test_offline_avx2.cpp
+    src/cm_offline_avx2.cpp src/cm_offline_frame.cpp src/cm_offline_kernels.cpp
+    src/cm_offline_lut.cpp src/cm_offline_params.cpp
+    $<TARGET_OBJECTS:dvtrim_offline_data>)
+  target_include_directories(test_offline_avx2 PRIVATE "${DVTRIM_TEST_DATA_DIR}")
+  target_compile_definitions(test_offline_avx2 PRIVATE
+    "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\""
+    DVTRIM_OFFLINE_TEST_HOOKS)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+    target_compile_options(test_offline_avx2 PRIVATE -mfma)
+  endif()
+  add_test(NAME test_offline_avx2 COMMAND test_offline_avx2)
 
   if(NOT DVTRIM_CORE_TESTS_ONLY)
     dvtrim_add_native_test(test_avx2 tests/native/test_avx2.cpp src/cm29_avx2.cpp

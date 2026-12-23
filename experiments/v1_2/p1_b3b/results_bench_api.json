@@ -1,0 +1,39 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "frames_timed": 10,
+ "warmup": 2,
+ "rpu": "/mnt/data/DV/work/v1_2/p0_2_mapping/rpu/neutral.rpu",
+ "results": {
+  "cm_offline": {
+   "default": {
+    "mean_ms": 167.3854,
+    "median_ms": 167.1281,
+    "min_ms": 160.3561,
+    "low6_zero": true
+   },
+   "scalar": {
+    "mean_ms": 489.8985,
+    "median_ms": 485.5894,
+    "min_ms": 466.4983,
+    "low6_zero": true
+   },
+   "speedup_median": 2.905
+  },
+  "dee": {
+   "default": {
+    "mean_ms": 83.5744,
+    "median_ms": 83.7134,
+    "min_ms": 80.8744,
+    "low6_zero": true
+   },
+   "scalar": {
+    "mean_ms": 364.2513,
+    "median_ms": 359.2502,
+    "min_ms": 353.4322,
+    "low6_zero": true
+   },
+   "speedup_median": 4.291
+  }
+ }
+}

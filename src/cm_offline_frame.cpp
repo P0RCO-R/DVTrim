@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "cm_offline_avx2.hpp"
 #include "cm_offline_constants.hpp"
 #include "cm_offline_data.hpp"
 #include "cm_offline_kernels.hpp"
@@ -336,7 +337,7 @@ void render_rgb16_frame(const OfflineFrameMeta &frame, const Cm29Params &params,
                         std::size_t width, std::size_t height,
                         const std::uint16_t *rgb_in, std::uint16_t *rgb_out,
                         KernelMode mode) {
-    (void)mode;  // B3a: the offline AVX2 kernel is not implemented; scalar only.
+    const bool avx2 = (mode == KernelMode::Default);
     if (width == 0 || height == 0) {
         throw std::invalid_argument("offline_render_rgb16_frame: width and height must be "
                                     "greater than zero");
@@ -351,25 +352,34 @@ void render_rgb16_frame(const OfflineFrameMeta &frame, const Cm29Params &params,
     }
     const L5Geometry g = compute_l5_geometry(frame, width, height,
                                              "offline_render_rgb16_frame");
+    // L5 segmentation stays scalar; only the selected row kernel changes.
+    const auto core_row = [&](const Cm29Params &p, const std::uint16_t *in,
+                              std::uint16_t *out, std::size_t w) {
+        if (avx2) {
+            rgb16_core_row_avx2(p, lut, in, out, w);
+        } else {
+            rgb16_core_row(p, lut, in, out, w);
+        }
+    };
     const std::size_t row_elems = width * 3u;
     for (std::size_t r = 0; r < height; ++r) {
         const std::uint16_t *src = rgb_in + r * row_elems;
         std::uint16_t *dst = rgb_out + r * row_elems;
         if (!g.has_margins) {
-            rgb16_core_row(params, lut, src, dst, width);
+            core_row(params, src, dst, width);
         } else if (r < g.top || r >= height - g.bottom) {
-            rgb16_core_row(bypass_params, lut, src, dst, width);
+            core_row(bypass_params, src, dst, width);
         } else if (g.left >= width - g.right) {
-            rgb16_core_row(bypass_params, lut, src, dst, width);
+            core_row(bypass_params, src, dst, width);
         } else {
             const std::size_t inside_w = width - g.left - g.right;
             if (g.left != 0) {
-                rgb16_core_row(bypass_params, lut, src, dst, g.left);
+                core_row(bypass_params, src, dst, g.left);
             }
-            rgb16_core_row(params, lut, src + 3 * g.left, dst + 3 * g.left, inside_w);
+            core_row(params, src + 3 * g.left, dst + 3 * g.left, inside_w);
             if (g.right != 0) {
                 const std::size_t r0 = width - g.right;
-                rgb16_core_row(bypass_params, lut, src + 3 * r0, dst + 3 * r0, g.right);
+                core_row(bypass_params, src + 3 * r0, dst + 3 * r0, g.right);
             }
         }
     }
@@ -379,7 +389,7 @@ void render_frame_12to16(const OfflineFrameMeta &frame, const Cm29Params &params
                          const Cm29Params &bypass_params, const OfflineLut &lut,
                          std::size_t width, std::size_t height, const FrameInput &in,
                          const FrameOutput &out, KernelMode mode) {
-    (void)mode;  // B3a: scalar only.
+    const bool avx2 = (mode == KernelMode::Default);
     if (width < 2 || height < 2 || (width & 1u) != 0 || (height & 1u) != 0) {
         throw std::invalid_argument(
             "offline_render_frame_12to16: width and height must be even and at least 2x2");
@@ -441,12 +451,22 @@ void render_frame_12to16(const OfflineFrameMeta &frame, const Cm29Params &params
     };
 
     // One L5 segment: YUV -> RGB16 -> offline core -> 10-bit YUV 4:4:4.
+    // The row kernels are AVX2 in Default mode; the L5 segmentation and the
+    // integer upsample/downsample stages stay scalar.
     const auto segment = [&](const Cm29Params &p, std::size_t off, std::size_t seg_w) {
-        yuv_to_rgb16_row(ct, y16.data() + off, u16.data() + off, v16.data() + off,
-                         rgb_a.data(), seg_w);
-        rgb16_core_row(p, lut, rgb_a.data(), rgb_b.data(), seg_w);
-        rgb16_to_yuv_row(rgb_b.data(), yo.data() + off, uo.data() + off,
-                         vo.data() + off, seg_w);
+        if (avx2) {
+            yuv_to_rgb16_row_avx2(ct, y16.data() + off, u16.data() + off, v16.data() + off,
+                                  rgb_a.data(), seg_w);
+            rgb16_core_row_avx2(p, lut, rgb_a.data(), rgb_b.data(), seg_w);
+            rgb16_to_yuv_row_avx2(rgb_b.data(), yo.data() + off, uo.data() + off,
+                                  vo.data() + off, seg_w);
+        } else {
+            yuv_to_rgb16_row(ct, y16.data() + off, u16.data() + off, v16.data() + off,
+                             rgb_a.data(), seg_w);
+            rgb16_core_row(p, lut, rgb_a.data(), rgb_b.data(), seg_w);
+            rgb16_to_yuv_row(rgb_b.data(), yo.data() + off, uo.data() + off,
+                             vo.data() + off, seg_w);
+        }
     };
 
     for (std::size_t lr = 0; lr < height; ++lr) {

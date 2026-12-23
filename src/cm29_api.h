@@ -28,11 +28,12 @@
  *   byte stride.  No C++ exception ever crosses this ABI; on failure a
  *   NUL-terminated message (containing the frame number when applicable) is
  *   written into err_buf.
- * - opts == NULL selects the default kernel path (AVX2 in 1.1.0);
- *   opts->kernel == DVT_KERNEL_SCALAR (0) selects the scalar reference
- *   kernel.  Any other kernel value or non-zero reserved field is rejected
- *   with DVT_E_ARG.  In 1.2.0 B3a the offline engine's AVX2 kernel is not
- *   implemented yet: both selections run the scalar offline kernels.
+ * - opts == NULL selects the default kernel path: the AVX2 offline row
+ *   kernels (cm_offline_avx2.cpp) for the cm_offline engine and the AVX2
+ *   colour kernel for DEE.  opts->kernel == DVT_KERNEL_SCALAR (0) selects
+ *   the scalar reference kernel.  Any other kernel value or non-zero
+ *   reserved field is rejected with DVT_E_ARG.  The AVX2 and scalar paths
+ *   are bit-exact (0 LSB for RGB16 and YUV output).
  * - Engine: 0 = cm_offline (default 1.2.0 path), 1 = DEE (legacy 1.1.0
  *   math).  The DEE engine keeps the 1.1.0 metadata policy and is selected
  *   only through dvt_create_ex(engine = DVT_ENGINE_DEE).
@@ -178,9 +179,11 @@ typedef struct dvt_create_opts {
   uint32_t reserved[5];  /* must be zero */
 } dvt_create_opts;
 
-/* Optional render options; NULL selects the default AVX2 kernel (with AVX2
- * bypass for L5 margins).  kernel = DVT_KERNEL_SCALAR (0) selects the scalar
- * reference kernel; other values and non-zero reserved fields are invalid. */
+/* Optional render options; NULL selects the default AVX2 kernel (the offline
+ * AVX2 row kernels for cm_offline, the AVX2 colour kernel for DEE; L5 margins
+ * use the same kernel with bypass parameters).  kernel = DVT_KERNEL_SCALAR (0)
+ * selects the scalar reference kernel; other values and non-zero reserved
+ * fields are invalid.  Both kernels produce identical output. */
 typedef struct dvt_render_opts {
   uint32_t kernel; /* dvt_kernel_mode */
   uint32_t reserved[3]; /* must be zero */

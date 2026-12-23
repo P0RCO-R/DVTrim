@@ -4,6 +4,11 @@
 // Usage:
 //   dvtrim_render_rgb16 --rpu PATH --video-frames N --frame K
 //                       --width W --height H --in IN.raw --out OUT.raw
+//                       [--kernel default|scalar]
+//
+// --kernel selects the row kernel: "default" (also "avx2") uses the AVX2
+// kernels, "scalar" uses the scalar reference kernels.  Both are bit-exact;
+// the option is used by the P1-B3b acceptance script to check both paths.
 //
 // IN.raw / OUT.raw are interleaved RGB16, little-endian, contiguous
 // (width * height * 3 uint16 samples).  This tool is used by the acceptance
@@ -26,7 +31,8 @@ namespace {
 
 void usage() {
     std::cerr << "usage: dvtrim_render_rgb16 --rpu PATH --video-frames N --frame K "
-                 "--width W --height H --in IN.raw --out OUT.raw\n";
+                 "--width W --height H --in IN.raw --out OUT.raw "
+                 "[--kernel default|avx2|scalar]\n";
 }
 
 std::uint64_t parse_u64(const char *s) {
@@ -42,6 +48,7 @@ int main(int argc, char **argv) {
     std::string rpu, in_path, out_path;
     std::uint64_t video_frames = 0, frame = 0;
     std::uint32_t width = 0, height = 0;
+    dvtrim::offline::KernelMode kernel = dvtrim::offline::KernelMode::Default;
     try {
         for (int i = 1; i < argc; ++i) {
             const std::string a = argv[i];
@@ -56,7 +63,16 @@ int main(int argc, char **argv) {
             else if (a == "--height") height = static_cast<std::uint32_t>(parse_u64(next()));
             else if (a == "--in") in_path = next();
             else if (a == "--out") out_path = next();
-            else {
+            else if (a == "--kernel") {
+                const std::string k = next();
+                if (k == "default" || k == "avx2") {
+                    kernel = dvtrim::offline::KernelMode::Default;
+                } else if (k == "scalar") {
+                    kernel = dvtrim::offline::KernelMode::Scalar;
+                } else {
+                    throw std::runtime_error("unknown kernel: " + k);
+                }
+            } else {
                 usage();
                 return 2;
             }
@@ -80,7 +96,8 @@ int main(int argc, char **argv) {
         auto clip = dvtrim::offline::create_offline_clip(
             std::filesystem::path(rpu), video_frames, dvtrim::offline::OfflineTimelineOptions{});
         std::vector<std::uint16_t> out(samples);
-        dvtrim::offline::render_rgb16_frame(*clip, frame, width, height, in.data(), out.data());
+        dvtrim::offline::render_rgb16_frame(*clip, frame, width, height, in.data(), out.data(),
+                                            kernel);
         std::ofstream f(out_path, std::ios::binary);
         if (!f) throw std::runtime_error("cannot write " + out_path);
         f.write(reinterpret_cast<const char *>(out.data()),

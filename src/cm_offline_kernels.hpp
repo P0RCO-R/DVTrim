@@ -46,4 +46,20 @@ Ipt rgb16_to_ipt(std::uint16_t r16, std::uint16_t g16, std::uint16_t b16) noexce
 // Kernel B: pre-tone IPT + CM29Params -> LUT coordinates.
 LutCoord tone_ipt(const Cm29Params &params, const Ipt &in) noexcept;
 
+#ifdef DVTRIM_OFFLINE_TEST_HOOKS
+// Test-only branch counters for the scalar kernel A (test_offline_avx2).
+// They are compiled only when a test target defines
+// DVTRIM_OFFLINE_TEST_HOOKS; the production build has no counters and the
+// scalar math is unchanged.  The differential test asserts that the
+// frac(u) fallback (both sides) and all three LUT2 inversion branches are
+// actually exercised by its input set.
+namespace testhooks {
+extern std::uint64_t fallback_low;   // fr <= A_FB_LO
+extern std::uint64_t fallback_high;  // fr >= A_FB_HI
+extern std::uint64_t inv_low;        // c <= L2(j)
+extern std::uint64_t inv_high;       // c >  L2(j+1)
+extern std::uint64_t inv_mid;        // L2(j) < c <= L2(j+1)
+}  // namespace testhooks
+#endif
+
 }  // namespace dvtrim::offline

@@ -428,9 +428,9 @@ extern "C" DVT_API int dvt_render(dvt_clip *clip, std::uint64_t frame_index,
         fout.y_stride = out->y_stride;
         fout.u_stride = out->u_stride;
         fout.v_stride = out->v_stride;
-        // B3a: the offline AVX2 kernel is not implemented; both modes run the
-        // scalar reference kernels.  opts == NULL still selects the default
-        // (future AVX2) path.
+        // opts == NULL selects the default (AVX2) offline row kernels;
+        // DVT_KERNEL_SCALAR selects the scalar reference kernels.  Both are
+        // bit-exact.
         const dvtrim::offline::KernelMode mode =
             scalar_requested ? dvtrim::offline::KernelMode::Scalar
                              : dvtrim::offline::KernelMode::Default;

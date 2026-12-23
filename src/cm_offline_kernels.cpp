@@ -11,6 +11,17 @@
 #include "cm_offline_data.hpp"
 
 namespace dvtrim::offline {
+
+#ifdef DVTRIM_OFFLINE_TEST_HOOKS
+namespace testhooks {
+std::uint64_t fallback_low = 0;
+std::uint64_t fallback_high = 0;
+std::uint64_t inv_low = 0;
+std::uint64_t inv_high = 0;
+std::uint64_t inv_mid = 0;
+}  // namespace testhooks
+#endif
+
 namespace {
 
 inline std::uint32_t fbits(float x) noexcept {
@@ -79,20 +90,36 @@ float nonlinearity_A(float c) noexcept {
     int idx;
     float lo, hi;
     if (c <= a) {
+#ifdef DVTRIM_OFFLINE_TEST_HOOKS
+        ++testhooks::inv_low;
+#endif
         idx = j - 1;
         lo = L2(j - 1);
         hi = a;
     } else if (c > b) {
+#ifdef DVTRIM_OFFLINE_TEST_HOOKS
+        ++testhooks::inv_high;
+#endif
         idx = j + 1;
         lo = b;
         hi = L2(j + 2);
     } else {
+#ifdef DVTRIM_OFFLINE_TEST_HOOKS
+        ++testhooks::inv_mid;
+#endif
         idx = j;
         lo = a;
         hi = b;
     }
     float z;
     if (fr <= c::A_FB_LO || fr >= c::A_FB_HI) {
+#ifdef DVTRIM_OFFLINE_TEST_HOOKS
+        if (fr <= c::A_FB_LO) {
+            ++testhooks::fallback_low;
+        } else {
+            ++testhooks::fallback_high;
+        }
+#endif
         z = z0;
     } else {
         const float den = hi - lo;

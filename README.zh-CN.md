@@ -41,10 +41,10 @@ sdr.set_output()
 - 固定目标 0.005–100 nit、BT.709/BT.1886。L5 边距只旁路 L2 trim（改用中性 trim），仍执行 base curve 与 LUT；L5 几何、空有效区报错和 R07 右缘沿用 1.1.0。
 - cm_offline 引擎内部先算 RGB16：YUV420P12 → RGB16（DVTrim 约定）、kernel A/B 与 65³ LUT，再用 1.1.0 的 RGB→YUV 矩阵/偏置、色度下采样与 `<< 6` 输出 YUV420P16。低 6 位为零，无抖动或范围拉伸。
 - 输出标记为 BT.709、Limited、Chroma Left。清除过时的 HDR、HDR10+ 和 Dolby Vision 属性，保留时序、SAR 等。由 VS 调度帧级并发。
-- 本版本的 offline AVX2 内核尚未实现：默认与标量内核选择都走标量 offline 内核。
+- offline 引擎提供 AVX2 行内核（kernel A/B、65³ LUT 采样、YUV↔RGB16 行；每次 8 像素 + 标量尾部），并作为默认路径（`opts == NULL`）；`opts->kernel == 0`（`DVT_KERNEL_SCALAR`）选择标量参考内核。两条路径逐位一致（RGB16 与 YUV 输出均 0 LSB）。L5 行分段与 1.1.0 整数色度上/下采样仍为标量。
 
 ## 构建与限制
 
 源码包已包含 `cm29_data/` 下的四张固定 CM 2.9 表以及 offline 65³ LUT/PQ/矩阵数据，正式构建不需要额外数据文件。仍可用 `DVTRIM_KOBJ` 覆盖四张 DEE 固定表；它与影片的 `RPU.bin` 是两种文件。详见[构建说明](docs/BUILD.md)和[数据声明](NOTICE.md)。
 
-本地验证环境为 Linux x86-64、VapourSynth R82。Windows 配置尚未实机验证。RGB16 验收对比的是 cm_offline 对 RPU 重建参考 XML 的输出（P0-6 验收集 0 LSB）；YUV 路径是 DVTrim 自身约定，不声称与 cm_offline 的 YUV420 输出一致。不保证任意素材逐位一致。见[已知问题](docs/V1_1_ISSUES.md)、[1.1.0 决策](docs/V1_1_DECISIONS.md)和 [1.2.0 计划](docs/V1_2_PLAN.md)。
+本地验证环境为 Linux x86-64、VapourSynth R82。Windows 配置尚未实机验证。RGB16 验收对比的是 cm_offline 对 RPU 重建参考 XML 的输出（P0-6 验收集 0 LSB）；YUV 路径是 DVTrim 自身约定，不声称与 cm_offline 的 YUV420 输出一致。不声称与外部 cm_offline 输出逐位一致；AVX2 与标量内核之间逐位一致（0 LSB）。见[已知问题](docs/V1_1_ISSUES.md)、[1.1.0 决策](docs/V1_1_DECISIONS.md)和 [1.2.0 计划](docs/V1_2_PLAN.md)。

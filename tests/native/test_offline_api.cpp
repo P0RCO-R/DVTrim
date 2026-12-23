@@ -371,6 +371,31 @@ int main() {
         dvt_destroy(clip);
     }
 
+    // ---- default (AVX2) and scalar kernel render are bit-identical -----------
+    {
+        dvt_clip *clip = nullptr;
+        char err[512];
+        int rc = dvt_create_ex(rpu_l2.c_str(), 1, nullptr, nullptr, nullptr, &clip, err,
+                               sizeof err);
+        expect(rc == DVT_OK, "create for default/scalar kernel equality");
+        if (clip != nullptr) {
+            for (const std::uint32_t w : {8u, 16u, 34u}) {
+                const std::uint32_t h = 8;
+                YuvFrame a = make_yuv(w, h);
+                YuvFrame b = make_yuv(w, h);
+                rc = dvt_render(clip, 0, w, h, &a.in, &a.out, nullptr, err, sizeof err);
+                expect(rc == DVT_OK, "default kernel render ok");
+                dvt_render_opts ro{};
+                rc = dvt_render(clip, 0, w, h, &b.in, &b.out, &ro, err, sizeof err);
+                expect(rc == DVT_OK, "scalar kernel render ok");
+                expect(a.y == b.y && a.u == b.u && a.v == b.v,
+                       "default (AVX2) vs scalar C ABI output 0 LSB");
+                expect(low6_zero(a), "default kernel output low 6 bits zero");
+            }
+            dvt_destroy(clip);
+        }
+    }
+
     // ---- concurrent renders on one clip --------------------------------------
     {
         dvt_clip *clip = nullptr;

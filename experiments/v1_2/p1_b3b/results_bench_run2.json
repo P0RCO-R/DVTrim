@@ -1,0 +1,45 @@
+{
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+  "compiler": "16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "width": 1920, "height": 1080, "frames_timed": 10, "warmup": 2,
+  "lut": {"elements": 823875, "bytes": 3295500, "mib": 3.1428, "sizeof_offline_lut": 3295500},
+  "rss_kib_start": 3872, "rss_kib_after_lut": 8752, "rss_kib_before_inputs": 51616, "rss_kib_after": 55928,
+  "results": {
+  "yuv_full_no_l5": {
+    "scalar": {"mean_ms": 494.9476, "median_ms": 494.8735, "min_ms": 484.9678},
+    "avx2": {"mean_ms": 172.4348, "median_ms": 172.4351, "min_ms": 168.8736},
+    "speedup_median": 2.870,
+    "speedup_mean": 2.870,
+    "equal": true,
+    "alloc_scalar": {"calls": 12, "bytes": 96000},
+    "alloc_avx2": {"calls": 12, "bytes": 96000}
+  },
+  "yuv_full_l5": {
+    "scalar": {"mean_ms": 497.8440, "median_ms": 500.1570, "min_ms": 488.4201},
+    "avx2": {"mean_ms": 173.5613, "median_ms": 173.4930, "min_ms": 170.1166},
+    "speedup_median": 2.883,
+    "speedup_mean": 2.868,
+    "equal": true,
+    "alloc_scalar": {"calls": 12, "bytes": 96000},
+    "alloc_avx2": {"calls": 12, "bytes": 96000}
+  },
+  "rgb16_core_no_l5": {
+    "scalar": {"mean_ms": 436.0627, "median_ms": 430.8836, "min_ms": 424.7255},
+    "avx2": {"mean_ms": 140.7902, "median_ms": 142.1549, "min_ms": 138.1782},
+    "speedup_median": 3.031,
+    "speedup_mean": 3.097,
+    "equal": true,
+    "alloc_scalar": {"calls": 0, "bytes": 0},
+    "alloc_avx2": {"calls": 0, "bytes": 0}
+  },
+  "rgb16_core_l5": {
+    "scalar": {"mean_ms": 428.1475, "median_ms": 426.8998, "min_ms": 422.9942},
+    "avx2": {"mean_ms": 142.7692, "median_ms": 144.1006, "min_ms": 135.8905},
+    "speedup_median": 2.963,
+    "speedup_mean": 2.999,
+    "equal": true,
+    "alloc_scalar": {"calls": 0, "bytes": 0},
+    "alloc_avx2": {"calls": 0, "bytes": 0}
+  }
+  }
+}
