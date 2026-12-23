@@ -1,0 +1,13 @@
+== test binaries (static report, prebuilt v110-full) 2026-12-23T11:17:54Z ==
+sha256:
+bdd71c4d2254b92b8f8ffdc30ddc64c02c77a963d225136312cfbaae49bef9b2  build/v110-full/test_frame
+175082be73dc04a262cc4a77befa1497ad6cfc635d244152aa0eba05836d65f4  build/v110-full/test_avx2
+
+-- test_frame --
+PASS: test_frame (60 size/pattern cases + validation + L5 + fp env + injectable row)
+rc=0
+
+-- test_avx2 --
+rows=2464 pixels_full=2546920 pixels_bypass=2544940 mismatches=0
+PASS
+rc=0

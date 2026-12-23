@@ -1,0 +1,7 @@
+mul(1023/65535)              unique=65536 min=0 max=1023
+mul(1/65535) then mul 1023   unique=65536 min=0 max=1023
+div 65535 then mul 1023      unique=65536 min=0 max=1023
+float64 then cast            unique=65536 min=0 max=1023
+max|a-b| = 6.103515625e-05  count(a!=b)= 188201
+max|a-c| = 6.103515625e-05  count(a!=c)= 195862
+max|a-d| = 6.103515625e-05  count(a!=d)= 184140

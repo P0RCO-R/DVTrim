@@ -1,0 +1,5 @@
+n = 1000000
+vs mul_f32_const, div_then_mul_f32   max=1 differing=29/3000000
+vs mul_f32_const, div_f64_then_cast  max=1 differing=20/3000000
+vs mul_f32_const, mul_then_div_f32   max=1 differing=25/3000000
+16-bit input quantization vs continuous: max 10-bit pre-round diff = 0.0 code-equivalent

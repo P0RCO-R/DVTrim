@@ -240,7 +240,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - 测试需覆盖：TID28/TID49 回退、按帧 L2/L8 混合、重复 L2、无 L2/L8、L8 多块、L8Trim 非零时 mid/clip/vectors 忽略、shot/frame 覆盖。
 
 
-## 11. P1 设计（P1-A，2026-12-23，独立复核中；用户决策已确认）
+## 11. P1 设计（P1-A，2026-12-23，独立复核完成；用户决策已确认，部分待修订）
 
 设计报告：[P1_design.md](P1_design.md)；材料 `experiments/v1_2/p1_design/`。核心设计：
 
@@ -266,4 +266,36 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 7. CM29Params C++ 求解器：与 Python 参考网格对照；c3 条件数 260–1120；实现时验证。
 8. 构建模式：`DVTRIM_CORE_TESTS_ONLY` 下 offline 数据/测试的处理在 P1-B 实现时确定。
 
-**待独立复核**：P1-A 设计报告的事实性声明（L8 顺序、TID 推断、L8Trim 编码、v40、L8 缺省值等）正在由 `p1-design-review` 复核；确认后进入 P1-B 实现。
+**P1-A 独立复核（2026-12-23，`p1-design-review`）**：10 条关键事实性声明全部 **confirmed**；详见 [P1_design_review.md](P1_design_review.md)。需修正/补充：
+1. 65³ LUT：`0x11c44a0` 是**含 31 字节头的块起点**；payload 在 `0x11c44bf`，1,647,750 B 的 sha256 `c0ecf235…` 才匹配。
+2. 参考 XML 重建必须把 **shot/frame 扁平化到同一作用域** 并保留 RPU 顺序；原始 XML 对 shot+frame 混合 TID 会与 DVTrim 不一致（如 shot T28 + frame T1：原始 XML→0.4，RPU 顺序→0.2）。验收不能用原始 XML。
+3. 官方对非 `{1,28,49}` target 并不视为“不可用”：L2 T42/T37/T16、L8 TID16/27/37/42/48 都会被使用；L2 近似“较小 target 优先”，T16 组合可能插值（`[尚未确认]`）；任何 L2（含未知 target）都禁用 L8。用户决策 ② 的“未知→中性”是**有意偏差**；L8 白名单 `{1,28,49}` 会误伤标准 TID27/48。建议 L8 至少纳入标准 TID27/48（或首块 TID 一律使用）；L2 对任何非 `{1,28,49}` target 发 warning（不仅无已知 TID 时）。
+4. L2 TID 映射非单射：27/28→2851、48/49→3079、16/18/21→1787、42→2112、37/38→3388；L2 优先级宜表述为 target 优先并注明非单射。
+5. libdovi validate 上限 L2=8、L8=5；bridge `MAX=16` 的 overflow 不可达，建议改 8/5 或注明。
+6. `dvt_create_ex(engine=DEE)` 只发 SHORT_RPU；旧 `dvt_create` 默认 offline 会静默改变旧 C 调用方输出，需在 CHANGELOG/README 说明。
+7. 无 L5 夹具仍需更干净的官方签收（当前无 L5 XML 触发 validation FAIL，但 cm_offline 输出与有 L5 相同）。
+
+**待用户确认（因复核新发现）**：
+- 未知 target / L8 TID 白名单是否修订：保持 `{1,28,49}`（有意偏差）或扩展 L8 首块 TID/标准 TID27/48 等。
+- 新 cm_offline 的 L5 bypass 语义（见 §12）。
+
+确认后进入 P1-B 实现。
+
+
+## 12. P0-5 输出阶段与 L5 审计（2026-12-23，另一会话 spec-only）
+
+报告：[P0_5_output_L5.md](P0_5_output_L5.md)；材料 `experiments/v1_2/p0_5/`；只读审计，未改生产源码。
+
+关键事实：
+- 1.1.0 的 RGB→YUV 矩阵/量化/4:2:0 下采样嵌在 `color_row` + `render_frame` 中，无独立 output-stage 函数；新路径应从 step 12 开始，不能整行复用旧 `color_row`（会重复 BT.1886）。
+- 1.1.0 固定输出常量：`rgb_to_yuv` 3×3、`out_scale=1023`、`out_off=0`、`y_off=64`、`u/v_off=512`、clamp `[0,1023]`；顺序：`R/G/B = fma(RGB,1023,0)` → 3 次乘/FMA → +offsets → clamp → +0.5/trunc → 10-bit 4:4:4 → **先量化后下采样** → H 9-tap（`>>12`、clamp）→ V 12-tap（`+256>>9`、clamp）→ `<<6`；边缘 replicate；全帧下采样。
+- L5：active rect 内完整 tone；区外 1.1.0 只旁路 DEE step 7（T1/T2/T3+增益），其余仍执行；空有效区在写前报错；原始 L5 不取偶/不裁剪；R07 右缘 `right_eff` 只影响 tone 分段；全帧 chroma 下采样会串扰约 3 个色度样本。
+- `select_trims` 的无 L5 `trim_offset>2048` 夹取是 DEE 专属；offline 不采用（P0-2 的 lift=0.4 无 L5 用例与 P1-A 复核支持）。
+- 新路径的 L5 bypass 数学**未定义**：1.1.0 的“跳过 DEE tone”不能直接套到 base rational/L2 trim/65³ LUT。
+- RGB16→0..1023 的归一化顺序需唯一化；P0-5 建议写死一个公式（如 `f32(rgb16) * f32(1023.0/65535.0)`）并做 scalar/AVX2 一致性。
+- 新路径输出常量建议嵌入 offline 数据（与 1.1.0 fixed tables 同 bit pattern），加相等性测试；不运行时依赖 DEE 数据。
+
+**建议（待用户确认）**：
+- L5 区外：使用 **neutral L2 trim**（slope=1/offset=0/power=1/chromaWeight=0/edgeWeight=1），但**仍应用 base rational curve + 65³ LUT**；L5 几何/R07 沿用 1.1.0。这样 L5 限制 L2 trim，保留 CM2.9 基础映射；与 1.1.0“跳过整个 DEE tone”不同，需明确记录。
+- RGB16 归一化：`f32(rgb16) * f32(1023.0/65535.0)`（单次 float32 乘），随后走 1.1.0 的矩阵/偏移/量化顺序。
+- 输出阶段不感知 L5；上游按 full/bypass 行模式给出 RGB16 行。

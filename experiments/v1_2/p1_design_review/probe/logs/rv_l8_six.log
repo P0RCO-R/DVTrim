@@ -1,0 +1,12 @@
+== dovi_tool generate -x /mnt/data/DV/work/v1_2/p1_design_review/probe/xml/rv_l8_six.xml -o /mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_six.rpu
+Parsing XML metadata...
+Generating metadata: Profile 8.1 (HDR10)...
+Error: CM v4.0
+
+Caused by:
+    There must be at most 5 L8 metadata blocks
+generate_exit=1
+== (cd /mnt/data/DV/work/v1_2/p1_design_review/probe/json && dovi_tool export -d all=json=rv_l8_six.json /mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_six.rpu)
+Parsing RPU file...
+Error: No RPU found
+export_exit=1

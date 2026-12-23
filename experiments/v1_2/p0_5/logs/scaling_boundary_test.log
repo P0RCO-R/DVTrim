@@ -1,0 +1,2 @@
+mul_inv_then_1023 max 1 diff 3 / 600000
+div_then_mul max 1 diff 3 / 600000

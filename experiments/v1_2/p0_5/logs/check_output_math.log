@@ -1,0 +1,65 @@
+== fixed matrix ==
+BT.709 primaries-derived Kr,Kg,Kb = 0.2126390059 0.7151686788 0.07219231536
+rgb_to_yuv rows (float32 from generator):
+   0.1820838451 0.6124024987 0.06181864068  row_sum=0.8563049845
+   -0.1003661677 -0.3375614882 0.4379276633  row_sum=7.450580597e-09
+   0.4379276633 -0.3977745175 -0.04015313461  row_sum=1.11758709e-08
+max |matrix - BT.709 limited (10-bit code scale)| = 1.1560546631095292e-08
+max |matrix - 4-decimal Kr/Kg/Kb approximation| = 3.340525585185383e-05
+out_scale=1023 out_off=0 y_off_out=64 u_off_out=512 v_off_out=512 out_min=0 out_max=1023 (big-endian float32 bits decoded)
+
+== shifts ==
+acc=-1  acc>>12=-1  (acc+2048)>>12=0
+acc=-4096  acc>>12=-1  (acc+2048)>>12=-1
+acc=-4097  acc>>12=-2  (acc+2048)>>12=-1
+acc=0  acc>>12=0  (acc+2048)>>12=0
+acc=4095  acc>>12=0  (acc+2048)>>12=1
+acc=4096  acc>>12=1  (acc+2048)>>12=1
+
+== downsample formula cross-check ==
+4:4:4->4:2:0 formula vs repo reference max|diff| = 0
+
+== L5 right margin ==
+effective right margin (w, r, r_eff) samples:
+   (128, 0, 0)
+   (128, 1, 1)
+   (128, 2, 2)
+   (128, 7, 7)
+   (128, 8, 8)
+   (128, 12, 12)
+   (1366, 0, 2)
+   (1366, 1, 3)
+   (1366, 2, 4)
+   (1366, 7, 8)
+   (1366, 8, 8)
+   (1366, 12, 12)
+   (1918, 0, 2)
+   (1918, 1, 3)
+   (1918, 2, 4)
+   (1918, 7, 8)
+   (1918, 8, 8)
+   (1918, 12, 12)
+   (1918, 0, 2)
+   (1918, 1, 3)
+   (1918, 2, 4)
+   (1918, 7, 8)
+   (1918, 8, 8)
+   (1918, 12, 12)
+   (10, 0, 6)
+   (10, 1, 7)
+   (10, 2, 8)
+   (10, 7, 8)
+   (10, 8, 8)
+   (10, 12, 12)
+   (6, 0, 0)
+   (6, 1, 1)
+   (6, 2, 2)
+   (6, 7, 7)
+   (6, 8, 8)
+   (6, 12, 12)
+
+== constant precision sensitivity ==
+constant-rounding sensitivity on 200000 random RGB16 values:
+  max |10-bit difference| = 1
+  count differing = 14
+  (rounding in this helper is rint, not the 1.1.0 +0.5/trunc path)

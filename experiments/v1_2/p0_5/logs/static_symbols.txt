@@ -1,0 +1,46 @@
+== P0-5 static symbols 2026-12-23T11:14:29Z ==
+git_head=35b8ad6d76bd658637b34281dcb798565c25d163
+git_status:
+
+-- source sha256 --
+7c6388b936e7f2cc357b8d7b5ba24aecc2084d359b7bf7d0fb4a61e93a3fefd9  src/cm29_frame.cpp
+109c037a11de5ea17111d374223270962af5d50e20556884088ce3eb8a353182  src/cm29_frame.hpp
+0692b0be07f3b9c5812e1a883dc93010becb8feef299cdcd517e9f260b442da6  src/cm29_color.cpp
+44f9b207eb494cff2370e143f1673cc96948f6ab88199b2b821a9aa4c9833d69  src/cm29_color.hpp
+760cc7a76f08aa807457dd61d39e9c075084ded3eb36cecae812668d0eccb30d  src/cm29_avx2.cpp
+6cf86143a87d5156f2883d3ebf9c78b2c00fd074e3570881d0af3af0f6ae036d  src/cm29_fixed.hpp
+939e070d96217696183ddd23025b46028b00e0a7b53474e2afbeea7931107b5e  src/cm29_api.h
+e030c66d9fd435068a0575267325f9d14c1b678f2922fb18e7356d7e5713c4e1  src/cm29_api.cpp
+99012f4990c26a3e74d49b66f0116a9772db9b1da021d8a283e5cb2de1cce7c0  DVTrim.py
+eb00b0d94665a01b666c72f7e8ce6ea1af3b93a9c2db2817d4c515aa7aa8f71e  docs/V1_1_DECISIONS.md
+a9efceda8d9c30ee57e10e331b1c8f4b3ae8b30a78e417b9a45f0ddd707fb062  docs/V1_2_PLAN.md
+
+-- sha256 of key constant lines --
+21:constexpr std::int32_t kUpH[8] = {22, 94, -524, 2456, 2456, -524, 94, 22};
+22:constexpr std::int32_t kDownH[9] = {11, 47, -262, 1228, 2048, 1228, -262, 47, 11};
+23:constexpr std::int32_t kDownV[12] = {2, 6, -16, -30, 69, 225, 225, 69, -30, -16, 6, 2};
+26:constexpr std::size_t kDownRing = 12;
+129:            acc += kUpH[t] * static_cast<std::int32_t>(v[idx]);
+147:            acc += kDownH[t] * static_cast<std::int32_t>(src[idx]);
+229:    std::vector<std::uint16_t> hd_u(kDownRing * cw);
+230:    std::vector<std::uint16_t> hd_v(kDownRing * cw);
+244:                    clamp_idx(base + (t - 5), height) % kDownRing;
+245:                acc_u += kDownV[t] * static_cast<std::int32_t>(hd_u[rr * cw + k]);
+246:                acc_v += kDownV[t] * static_cast<std::int32_t>(hd_v[rr * cw + k]);
+306:        const std::size_t slot = lr % kDownRing;
+107:inline std::uint16_t quantize(float x) noexcept {
+292:        const float so = c.pq_out_scale;
+321:        const float os_ = c.out_scale;
+336:        Yf = Yf + c.y_off_out;
+339:        Yf = vmax(vmin(Yf, c.out_max), c.out_min);
+340:        Uf = vmax(vmin(Uf, c.out_max), c.out_min);
+341:        Vf = vmax(vmin(Vf, c.out_max), c.out_min);
+344:        yo[i] = quantize(Yf);
+345:        uo[i] = quantize(Uf);
+346:        vo[i] = quantize(Vf);
+
+-- tests present --
+-rwx------. 1 shad shad 433496 12月22日 14:06 build/v110-full/test_avx2
+-rwx------. 1 shad shad 153320 12月22日 14:06 build/v110-full/test_cache
+-rwx------. 1 shad shad 688416 12月22日 14:06 build/v110-full/test_frame
+-rwx------. 1 shad shad 138880 12月22日 14:06 build/v110-full/test_tables

@@ -1,0 +1,4 @@
+pattern: full-scale 2-column spikes
+raw horizontal >>12 min/max: -66 818
+samples outside [0,1023]: 32 of 256
+random plane: min/max -4 1036 clamped samples 4 of 2048

@@ -1,0 +1,8 @@
+rgb_to_yuv:
+  0.1820838451 0.6124024987 0.06181864068
+  -0.1003661677 -0.3375614882 0.4379276633
+  0.4379276633 -0.3977745175 -0.04015313461
+out_scale=1023 out_off=0 y_off_out=64 u_off_out=512 v_off_out=512 out_min=0 out_max=1023
+bt1886_scale=163.828 bt1886_off=0.005 rgb_lo=0.005 rgb_hi=100
+max|matrix - BT.709 limited(10-bit)| = 1.16e-08
+rc=0

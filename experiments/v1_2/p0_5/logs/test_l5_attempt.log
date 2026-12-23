@@ -1,0 +1,11 @@
+== P0-5 tests/reference/test_l5.py: inspect only; requires cm29_fixed_data.o ==
+4aa89288c493da4264132603e5fbed7cb8b1437ca344de4514e429d62c5eae38  build/v110-full/generated/cm29_fixed_data.cpp
+run? ----
+PASS: binary RPU L5 parse via dovi_tool
+PASS: native vs Python L5 12x8 (7 dynamic frames)
+PASS: native vs Python L5 18x10 (7 dynamic frames)
+PASS: native vs Python L5 10x6 (7 dynamic frames)
+PASS: R07 tail widths 130/132/134/136, R=0/1/3/7/8/12, narrow and no-L5 neutral
+PASS: invalid L5 rejected (Python ValueError, native invalid_argument, input unchanged)
+PASS: test_l5 (JSON parse, binary parse, odd/dynamic native parity, invalid margins)
+rc=0

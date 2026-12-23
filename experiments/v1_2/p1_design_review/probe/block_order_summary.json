@@ -1,0 +1,3205 @@
+{
+ "rv_dup_l2_2081": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 819,
+      "trim_offset": 3277,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3079,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 820,
+      "trim_offset": 3277,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_dup_l8_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1639,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_allfields": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1393,
+      "trim_offset": 2908,
+      "trim_power": 1676,
+      "trim_chroma_weight": 2662,
+      "trim_saturation_gain": 2867,
+      "ms_weight": 3072
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_dup_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_dup_t28_shot_frame": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_lift04_l5": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_lift04_nol5": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_ms_minus1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": -1
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_ms_neg0p5": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 1024
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_nine": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3079,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_only_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_order_t49_t28_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 819,
+      "trim_offset": 3277,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3079,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t16_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t16_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t16_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t16_t42": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t16_zero": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 2048,
+      "trim_offset": 2048,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t1_t16": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t28_l8_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t28_t42": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t37_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3388,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t37_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3388,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_l8_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_l8_t1_swapped": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_t16": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 1787,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_t49": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3079,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t42_zero": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 2048,
+      "trim_offset": 2048,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l2_t49_t42": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2112,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 3079,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_allfields": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1393,
+      "trim_offset": 2908,
+      "trim_power": 1676,
+      "trim_chroma_weight": 2662,
+      "trim_saturation_gain": 2867,
+      "ms_weight": 3072
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_dup_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_extras": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 25,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048,
+      "target_mid_contrast": 2458,
+      "clip_trim": 2253,
+      "saturation_vector_field0": 141,
+      "saturation_vector_field5": 141,
+      "hue_vector_field0": 154,
+      "hue_vector_field5": 154
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_len12": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 12,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048,
+      "target_mid_contrast": 2253
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_len13": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 13,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048,
+      "target_mid_contrast": 2048,
+      "clip_trim": 2253
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_len19": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 19,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048,
+      "target_mid_contrast": 2048,
+      "clip_trim": 2048,
+      "saturation_vector_field0": 141,
+      "saturation_vector_field5": 141
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_len25": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 25,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048,
+      "target_mid_contrast": 2458,
+      "clip_trim": 2253,
+      "saturation_vector_field0": 141,
+      "saturation_vector_field5": 141,
+      "hue_vector_field0": 154,
+      "hue_vector_field5": 154
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_ms1p0": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 4095
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_ms_neg0p5": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 1024
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_order_t1_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_order_t28_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_order_t42_t28_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 819,
+      "trim_offset": 3277,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 42,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_order_t49_t28_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 819,
+      "trim_offset": 3277,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 49,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_shot_t28_frame_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t16_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 16,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t16_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 16,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t1_then_t42": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 42,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t27_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 27,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t37_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 37,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t42_then_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 42,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_t48_only": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 48,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_l8_tid42": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 42,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_shot2_l2_t28_frame1_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   },
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 0,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2081,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 2,
+      "target_max_pq": 2851,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_shot2_l8_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   },
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 0,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_shot2_l8_t28_frame1_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   },
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 0,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_shot2_l8_t28_frame1_t28": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   },
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 0,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ },
+ "rv_unsorted_l8_t28_then_t1": {
+  "frames": [
+   {
+    "has_v29": true,
+    "has_v40": true,
+    "scene_refresh_flag": 1,
+    "v29": [
+     {
+      "level": "Level1"
+     },
+     {
+      "level": "Level5"
+     },
+     {
+      "level": "Level6"
+     }
+    ],
+    "v40": [
+     {
+      "level": "Level3"
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": 8,
+      "length": 10,
+      "target_display_index": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458,
+      "trim_power": 2048,
+      "trim_chroma_weight": 2048,
+      "trim_saturation_gain": 2048,
+      "ms_weight": 2048
+     },
+     {
+      "level": "Level9"
+     },
+     {
+      "level": "Level11"
+     },
+     {
+      "level": "Level254"
+     }
+    ]
+   }
+  ]
+ }
+}

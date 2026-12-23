@@ -1,3 +1,5 @@
+> **复核修正（2026-12-23，P1_design_review）**：10 条关键事实声明 confirmed；需修正：① 65³ LUT `0x11c44a0` 是含 31 B 头的块起点，payload 在 `0x11c44bf`；② 参考 XML 必须扁平化 shot/frame + 保留 RPU 顺序（原始 XML 对 shot+frame 混合 TID 会不一致）；③ 官方对非 `{1,28,49}` target 会使用 L2/L8 trim（L2 近似较小 target 优先，T16 组合可能插值），用户决策 ② 的“未知→中性”是有意偏差；L8 白名单 `{1,28,49}` 会误伤标准 TID27/48；L2 未知+已知并存时需 warning；④ libdovi validate 上限 L2=8/L8=5；⑤ `dvt_create_ex(engine=DEE)` 只发 SHORT_RPU；⑥ L2 TID 映射非单射。详见 [P1_design_review.md](P1_design_review.md)。
+>
 > **用户决策（2026-12-23 19:27）**：① L8 多块按 RPU 位流顺序，参考 XML 重建保留 RPU 顺序；② 未知 L2 target / 未知 L8 TID 视为不可用，无已知 TID 则中性 + warning，不报错；③ 65³ LUT + PQ 表允许嵌入并分发（按现有四表同样方式，附来源/NOTICE）；④ 先 test-only RGB16→RGB16 验收，再 YUV420P12→RGB16；⑤ warning ABI 用 `dvt_create_ex`/`dvt_warning_event`，旧 `dvt_create` 默认 cm_offline，DEE legacy 用 `engine=1`；⑥ L5 bypass 等 P0-5；⑦ CM29Params C++ 求解器与 Python 参考网格对照。
 >
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p1_design/REPORT_p1_design.md`。P1-A 设计（元数据选择层决策 C、warning 机制、模块架构、C++/AVX2 接口、测试矩阵、风险）。**待独立复核**；未修改 `DVTrim/src`、`DVTrim.py`、构建文件或 git。材料（`interface_draft.hpp`、`results_p1_design.json`、`probe/`）已提交在 `experiments/v1_2/p1_design/`。

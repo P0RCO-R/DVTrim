@@ -1,0 +1,19 @@
+date_utc=2026-12-23T11:14:18Z
+user=uid=1000(shad) gid=1000(shad) 组=1000(shad),10(wheel),967(docker),969(wireshark) 上下文=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+uname=Linux fedora 7.3.8-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:00:04 UTC 2026 x86_64 GNU/Linux
+nproc=8
+--- env selection ---
+ANTHROPIC_DEFAULT_FABLE_MODEL=cn:deepseek-v4.1-flash
+ANTHROPIC_DEFAULT_HAIKU_MODEL=cn:deepseek-v4.1-flash
+ANTHROPIC_DEFAULT_OPUS_MODEL=global:deepseek-v4.1-flash
+ANTHROPIC_DEFAULT_SONNET_MODEL=global:deepseek-v4.1-flash
+ANTHROPIC_MODEL=cn:deepseek-v4.1-flash
+CLAUDE_CODE_CHILD_SESSION=1
+CLAUDE_CODE_ENTRYPOINT=sdk-ts
+CLAUDE_CODE_SESSION_ID=d8822304-8d0c-437b-a17e-a81b4fe3a906
+CLAUDE_EFFORT=high
+--- argv ---
+/home/shad/.dsh/profiles/web/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude --output-format stream-json --verbose --input-format stream-json --disallowedTools AskUserQuestion --permission-mode bypassPermissions --allow-dangerously-skip-permissions --no-session-persistence 
+--- settings ---
+-rw-------. 1 shad shad 993 12月21日 15:46 /home/shad/.claude/settings.json
+20:  "model": "sonnet",

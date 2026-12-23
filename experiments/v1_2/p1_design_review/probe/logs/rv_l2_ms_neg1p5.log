@@ -1,0 +1,13 @@
+== dovi_tool generate -x /mnt/data/DV/work/v1_2/p1_design_review/probe/xml/rv_l2_ms_neg1p5.xml -o /mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_ms_neg1p5.rpu
+Parsing XML metadata...
+Generating metadata: Profile 8.1 (HDR10)...
+Error: CM v2.9
+
+Caused by:
+    0: Level 2
+    1: Condition failed: `self.ms_weight >= -1 && self.ms_weight <= (MAX_12_BIT_VALUE as i16)`
+generate_exit=1
+== (cd /mnt/data/DV/work/v1_2/p1_design_review/probe/json && dovi_tool export -d all=json=rv_l2_ms_neg1p5.json /mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_ms_neg1p5.rpu)
+Parsing RPU file...
+Error: No RPU found
+export_exit=1

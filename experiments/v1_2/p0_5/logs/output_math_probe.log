@@ -1,0 +1,10 @@
+N = 200000
+mul_inv_then_1023  vs mul_1023_over_65535: max=1 differing=3/600000
+div_then_mul_1023  vs mul_1023_over_65535: max=1 differing=2/600000
+f64_then_f32       vs mul_1023_over_65535: max=1 differing=3/600000
+neutral code     0 -> (Y,U,V)10 = [64, 512, 512]
+neutral code     1 -> (Y,U,V)10 = [64, 512, 512]
+neutral code  4095 -> (Y,U,V)10 = [119, 512, 512]
+neutral code  4096 -> (Y,U,V)10 = [119, 512, 512]
+neutral code 65534 -> (Y,U,V)10 = [940, 512, 512]
+neutral code 65535 -> (Y,U,V)10 = [940, 512, 512]

@@ -1,0 +1,11 @@
+[package]
+name = "rpu_harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+dolby_vision = { version = "=3.3.2", default-features = false }
+
+[profile.release]
+debug = false
