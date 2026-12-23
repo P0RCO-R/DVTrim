@@ -1,0 +1,49 @@
+{
+ "neutral_modelA": {
+  "max_lsb": 0,
+  "nonzero_cases": 0,
+  "max_per_channel": [
+   0,
+   0,
+   0
+  ]
+ },
+ "neutral_capA": {
+  "max_lsb": 0,
+  "nonzero_cases": 0,
+  "max_per_channel": [
+   0,
+   0,
+   0
+  ]
+ },
+ "L2_modelA": {
+  "max_lsb": 0,
+  "nonzero_cases": 0,
+  "max_per_channel": [
+   0,
+   0,
+   0
+  ]
+ },
+ "L2_capA": {
+  "max_lsb": 0,
+  "nonzero_cases": 0,
+  "max_per_channel": [
+   0,
+   0,
+   0
+  ]
+ },
+ "L2_params": {
+  "slope": 0.8,
+  "offset": 0.2,
+  "power": 0.8333333333333334,
+  "chroma_weight": 0.0,
+  "edge_weight": 1.0
+ },
+ "refs": {
+  "neutral_sha256": "fdc124072c71d7c0dd270d80daca449c33a3378d77b307c6f3b12b7499db0a87",
+  "lift_sha256": "73628bc08baf9f42fb253bdd468b277510fc525b82c5c71a46f0968f66f9b62f"
+ }
+}

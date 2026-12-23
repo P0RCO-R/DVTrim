@@ -1,0 +1,11 @@
+{
+ "maxabs": 0.0,
+ "per_plane_max": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "nonzero_cases": 0,
+ "bit_diffs": 0,
+ "n": 64
+}

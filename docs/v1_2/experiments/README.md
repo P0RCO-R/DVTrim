@@ -9,5 +9,6 @@
 | P0-2-review | 独立复核 P0-2（10 个新 case、35 次运行、29 次 GDB；闭合 sourceMid clamp；发现 dovi_tool L1 clamp） | [P0_2_review.md](P0_2_review.md) | `experiments/v1_2/p0_2_review/` | 已完成：主结论 confirmed；一般化修正；sourceMid 公式闭合 |
 | P0-3a | kernel A 精确输入 stage（LUT0/LUT1/LUT2、快速数学、FMA）；LUT2 为最终 z 来源；端到端 0 LSB（64/64） | [P0_3a_input_exact.md](P0_3a_input_exact.md) | `experiments/v1_2/p0_3a/` | 已完成，**已独立复核** |
 | P0-3a-review | 独立复核 P0-3a（3 组新输入、GDB、LUT/矩阵/分支/端到端）；常规域 6/6 confirmed；新增 frac(u) 回退条件与 fast_ln caveat | [P0_3a_review.md](P0_3a_review.md) | `experiments/v1_2/p0_3a_review/` | 已完成；全局位精确需 P0-3b |
+| P0-3b | 输入 stage 边界闭合：kernel-A fast_ln（t^8 符号）、frac(u) 回退、L/M/S 掩码；pre-tone 320+64 case 0.0；端到端 0 LSB | [P0_3b_input_boundary.md](P0_3b_input_boundary.md) | `experiments/v1_2/p0_3b/` | 已完成，**待独立复核** |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

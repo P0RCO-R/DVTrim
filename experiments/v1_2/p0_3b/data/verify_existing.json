@@ -1,0 +1,46 @@
+{
+ "regular64": {
+  "maxabs": 0.0,
+  "per_plane_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "nonzero_cases": 0,
+  "n": 64,
+  "bit_diffs": 0
+ },
+ "new64": {
+  "maxabs": 0.0,
+  "per_plane_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "nonzero_cases": 0,
+  "n": 64,
+  "bit_diffs": 0
+ },
+ "frac64": {
+  "maxabs": 0.0,
+  "per_plane_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "nonzero_cases": 0,
+  "n": 64,
+  "bit_diffs": 0
+ },
+ "mf64": {
+  "maxabs": 0.0,
+  "per_plane_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "nonzero_cases": 0,
+  "n": 64,
+  "bit_diffs": 0
+ }
+}

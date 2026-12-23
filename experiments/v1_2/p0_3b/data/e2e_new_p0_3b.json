@@ -1,0 +1,38 @@
+{
+ "neutral_E1": {
+  "max_lsb": 3,
+  "nonzero_cases": 5,
+  "max_per_channel": [
+   3,
+   1,
+   0
+  ]
+ },
+ "neutral_input_exact_v2": {
+  "max_lsb": 0,
+  "nonzero_cases": 0,
+  "max_per_channel": [
+   0,
+   0,
+   0
+  ]
+ },
+ "L2_E1": {
+  "max_lsb": 3,
+  "nonzero_cases": 6,
+  "max_per_channel": [
+   3,
+   1,
+   1
+  ]
+ },
+ "L2_input_exact_v2": {
+  "max_lsb": 0,
+  "nonzero_cases": 0,
+  "max_per_channel": [
+   0,
+   0,
+   0
+  ]
+ }
+}
