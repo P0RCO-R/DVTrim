@@ -275,9 +275,11 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 6. `dvt_create_ex(engine=DEE)` 只发 SHORT_RPU；旧 `dvt_create` 默认 offline 会静默改变旧 C 调用方输出，需在 CHANGELOG/README 说明。
 7. 无 L5 夹具仍需更干净的官方签收（当前无 L5 XML 触发 validation FAIL，但 cm_offline 输出与有 L5 相同）。
 
-**待用户确认（因复核新发现）**：
-- 未知 target / L8 TID 白名单是否修订：保持 `{1,28,49}`（有意偏差）或扩展 L8 首块 TID/标准 TID27/48 等。
-- 新 cm_offline 的 L5 bypass 语义（见 §12）。
+**已确认（2026-12-23 19:52 用户）**：
+1. **未知 target / L8 TID：选项 A**：**L8 首块 TID 一律使用**（TID16/27/37/42/48 等都生效）；**L2 仍只认 {1,28,49}**（target 2081/2851/3079），其他 L2 target 不用于 trim + warning（任何非白名单 L2 target 都发 warning，即使同时存在已知 L2）。**任何 L2（含未知 target）仍禁用该帧 L8**；若没有已知 L2 则中性 + warning。非标准 L2 target 的官方行为（T42/T37/T16、可能插值）作为**有意偏差**记录，不在 1.2.0 验收范围。
+2. **L5 bypass：选项 A**：L5 区外使用 **neutral L2 trim**（slope=1/offset=0/power=1/chromaWeight=0/edgeWeight=1），但**仍应用 base rational curve + 65³ LUT**；L5 几何/R07 沿用 1.1.0。
+3. **RGB16→0..1023 归一化**：采用 `f32(rgb16) * f32(1023.0/65535.0)`（单次 float32 乘），随后走 1.1.0 的矩阵/偏移/量化顺序；scalar/AVX2 一致。
+4. **其他技术修正**：65³ LUT 块起点 `0x11c44a0`（含 31 B 头）/payload `0x11c44bf`；参考 XML 重建必须扁平化 shot/frame + 保留 RPU 顺序；bridge max L2=8/L8=5；`dvt_create_ex(engine=DEE)` 只发 SHORT_RPU；旧 `dvt_create` 默认 offline 的静默行为变化写入 CHANGELOG/README。
 
 确认后进入 P1-B 实现。
 
