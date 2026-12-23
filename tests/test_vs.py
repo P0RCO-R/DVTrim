@@ -359,9 +359,12 @@ def test_properties(ctx):
         "_DurationNum": 100,
         "_DurationDen": 1001,
         "DolbyVisionRPU": b"\x01\x02",
+        "_DolbyVisionRPU": b"\x03\x04",
         "DolbyVisionConfig": b"cfg",
         "HDR10Plus": b"hdr10plus-payload",
+        "_HDR10Plus": b"hdr10plus-payload-underscore",
         "HDR10": b"hdr10-payload",
+        "_HDR10": b"hdr10-payload-underscore",
         "_MasteringDisplayMaxLuminance": 1000,
         "_MasteringDisplayMinLuminance": 0,
         "_MasteringDisplayPrimariesX": [0.1, 0.2, 0.3],
@@ -369,48 +372,76 @@ def test_properties(ctx):
         "_ContentLightLevelAverage": 400,
         "_MaxCLL": 1000,
         "_MaxFALL": 400,
+        "MasteringDisplayMaxLuminance": 1000,
+        "MasteringDisplayMinLuminance": 0,
+        "MasteringDisplayPrimariesX": [0.1, 0.2, 0.3],
+        "ContentLightLevelMax": 1000,
+        "ContentLightLevelAverage": 400,
+        "MaxCLL": 1000,
+        "MaxFALL": 400,
         "KeepMe": "custom-value",
         "KeepMeInt": 7,
+        "HDRNote": "not-a-metadata-key",
+        "_KeepUnderscore": "not-a-metadata-key",
     }
     src = make_src_clip(W, H, lambda n: (
         [[(r * 37 + c * 11) % 4096 for c in range(W)] for r in range(H)],
         [[(r * 17 + c * 5) % 4096 for c in range(W // 2)] for r in range(H // 2)],
         [[(r * 29 + c * 7) % 4096 for c in range(W // 2)] for r in range(H // 2)],
-    ), 2, fps=(30000, 1001), props=extra)
-    out = D.DVTrim(src, ctx.assets / "rpu_l2_neutral.bin")
-    check(out.format.id == vs.YUV420P16, "output format %s" % out.format.name)
-    check((out.width, out.height, out.num_frames) == (W, H, 2), "geometry/length changed")
-    check((out.fps_num, out.fps_den) == (30000, 1001), "fps not preserved")
-    for n in range(2):
-        frame = out.get_frame(n)
-        check(frame.format.id == vs.YUV420P16, "frame format %s" % frame.format.name)
-        p = frame.props
-        check(p["_Matrix"] == vs.MATRIX_BT709, "_Matrix=%r" % p.get("_Matrix"))
-        check(p["_Transfer"] == vs.TRANSFER_BT709, "_Transfer=%r" % p.get("_Transfer"))
-        check(p["_Primaries"] == vs.PRIMARIES_BT709, "_Primaries=%r" % p.get("_Primaries"))
-        check(p["_Range"] == vs.RANGE_LIMITED, "_Range=%r" % p.get("_Range"))
-        check(p["_ChromaLocation"] == vs.CHROMA_LEFT,
-              "_ChromaLocation=%r" % p.get("_ChromaLocation"))
-        for key in ("DolbyVisionRPU", "DolbyVisionConfig", "HDR10Plus", "HDR10",
-                    "_MasteringDisplayMaxLuminance", "_MasteringDisplayMinLuminance",
-                    "_MasteringDisplayPrimariesX", "_ContentLightLevelMax",
-                    "_ContentLightLevelAverage", "_MaxCLL", "_MaxFALL"):
-            check(key not in p, "stale HDR/DV property survived: %s" % key)
-        # On R55+ _ColorRange is an alias for _Range, so ``in`` cannot tell
-        # them apart; inspect the stored key set instead.
-        stored_keys = tuple(p.keys())
-        check("_ColorRange" not in stored_keys,
-              "obsolete _ColorRange key survived beside _Range: %r" %
-              (stored_keys,))
-        check("_Range" in stored_keys and p["_Range"] == vs.RANGE_LIMITED,
-              "_Range missing or wrong in stored keys %r" % (stored_keys,))
-        check(p.get("_SARNum") == 4 and p.get("_SARDen") == 3, "SAR not preserved")
-        check(p.get("_FieldBased") == vs.FIELD_TOP, "field order not preserved")
-        check(p.get("_DurationNum") == 100 and p.get("_DurationDen") == 1001,
-              "duration not preserved: %r" % dict(p))
-        check(p.get("KeepMe") == "custom-value" and p.get("KeepMeInt") == 7,
-              "unrelated properties not preserved")
-    return ["BT.709/limited/ChromaLeft set; HDR/DV/HDR10+ cleared; timing/SAR/other kept"]
+    ), 1, fps=(30000, 1001), props=extra)
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    stale = (
+        "DolbyVisionRPU", "_DolbyVisionRPU", "DolbyVisionConfig",
+        "HDR10Plus", "_HDR10Plus", "HDR10", "_HDR10",
+        "_MasteringDisplayMaxLuminance", "_MasteringDisplayMinLuminance",
+        "_MasteringDisplayPrimariesX", "_ContentLightLevelMax",
+        "_ContentLightLevelAverage", "_MaxCLL", "_MaxFALL",
+        "MasteringDisplayMaxLuminance", "MasteringDisplayMinLuminance",
+        "MasteringDisplayPrimariesX", "ContentLightLevelMax",
+        "ContentLightLevelAverage", "MaxCLL", "MaxFALL",
+    )
+    for engine in ("cm_offline", "dee"):
+        out = D.DVTrim(src, rpu, engine=engine)
+        check(out.format.id == vs.YUV420P16, "%s: output format %s" % (engine, out.format.name))
+        check((out.width, out.height, out.num_frames) == (W, H, 1),
+              "%s: geometry/length changed" % engine)
+        check((out.fps_num, out.fps_den) == (30000, 1001), "%s: fps not preserved" % engine)
+        for n in range(1):
+            frame = out.get_frame(n)
+            check(frame.format.id == vs.YUV420P16,
+                  "%s: frame format %s" % (engine, frame.format.name))
+            p = frame.props
+            check(p["_Matrix"] == vs.MATRIX_BT709, "%s: _Matrix=%r" % (engine, p.get("_Matrix")))
+            check(p["_Transfer"] == vs.TRANSFER_BT709,
+                  "%s: _Transfer=%r" % (engine, p.get("_Transfer")))
+            check(p["_Primaries"] == vs.PRIMARIES_BT709,
+                  "%s: _Primaries=%r" % (engine, p.get("_Primaries")))
+            check(p["_Range"] == vs.RANGE_LIMITED, "%s: _Range=%r" % (engine, p.get("_Range")))
+            check(p["_ChromaLocation"] == vs.CHROMA_LEFT,
+                  "%s: _ChromaLocation=%r" % (engine, p.get("_ChromaLocation")))
+            for key in stale:
+                check(key not in p, "%s: stale HDR/DV property survived: %s" % (engine, key))
+            # On R55+ _ColorRange is an alias for _Range, so ``in`` cannot tell
+            # them apart; inspect the stored key set instead.
+            stored_keys = tuple(p.keys())
+            check("_ColorRange" not in stored_keys,
+                  "%s: obsolete _ColorRange key survived beside _Range: %r" %
+                  (engine, stored_keys))
+            check("_Range" in stored_keys and p["_Range"] == vs.RANGE_LIMITED,
+                  "%s: _Range missing or wrong in stored keys %r" % (engine, stored_keys))
+            check(p.get("_SARNum") == 4 and p.get("_SARDen") == 3,
+                  "%s: SAR not preserved" % engine)
+            check(p.get("_FieldBased") == vs.FIELD_TOP,
+                  "%s: field order not preserved" % engine)
+            check(p.get("_DurationNum") == 100 and p.get("_DurationDen") == 1001,
+                  "%s: duration not preserved: %r" % (engine, dict(p)))
+            check(p.get("KeepMe") == "custom-value" and p.get("KeepMeInt") == 7,
+                  "%s: unrelated properties not preserved" % engine)
+            check(p.get("HDRNote") == "not-a-metadata-key" and
+                  p.get("_KeepUnderscore") == "not-a-metadata-key",
+                  "%s: over-broad property clearing" % engine)
+    return ["both engines: BT.709/limited/ChromaLeft set; prefixed and unprefixed "
+            "HDR/DV cleared; timing/SAR/unrelated kept"]
 
 
 def test_short_rpu_warning(ctx):

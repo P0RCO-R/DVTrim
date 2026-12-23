@@ -317,22 +317,30 @@ class _NativeClip:
 # Property handling
 # ---------------------------------------------------------------------------
 _OUTPUT_FORMAT = vs.YUV420P16
+# HDR/DV keys are matched after stripping at most one leading underscore, so
+# both "MasteringDisplayMaxLuminance" and "_MasteringDisplayMaxLuminance" are
+# cleared.  The match stays anchored: unrelated keys that merely contain
+# "HDR" or start with another underscore are preserved.
 _CLEARED_PREFIXES = (
     "DolbyVision",          # DolbyVisionRPU, DolbyVisionConfig, ...
-    "HDR10Plus",            # HDR10Plus metadata payloads
-    "HDR10",                # HDR10 metadata payloads
-    "_MasteringDisplay",    # _MasteringDisplayPrimariesX/Y, ...MaxLuminance, ...
-    "_ContentLightLevel",   # _ContentLightLevelMax, _ContentLightLevelAverage
-    "_MaxCLL",
-    "_MaxFALL",
-    "_HDR10Plus",
-    "_DolbyVision",
-    "_ColorRange",          # obsolete range key; never emit beside _Range
+    "HDR10",                # HDR10, HDR10Plus and HDR10Plus* payloads
+    "MasteringDisplay",     # MasteringDisplayPrimariesX/Y, ...MaxLuminance, ...
+    "ContentLightLevel",    # ContentLightLevelMax, ContentLightLevelAverage
 )
+_CLEARED_EXACT = (
+    "MaxCLL",
+    "MaxFALL",
+)
+# Obsolete range key; never emit beside _Range.  Only the underscore spelling
+# is legacy here, so ColorRange is not swept up by the generic rule.
+_LEGACY_CLEARED = ("_ColorRange",)
 
 
 def _is_cleared_prop(key):
-    return key.startswith(_CLEARED_PREFIXES)
+    if key in _LEGACY_CLEARED:
+        return True
+    base = key[1:] if key.startswith("_") else key
+    return base in _CLEARED_EXACT or base.startswith(_CLEARED_PREFIXES)
 
 
 def _output_props(src_props):
