@@ -1,0 +1,176 @@
+{
+  "audit": "DVTrim 1.2.0 independent review of P1-B3 (a/b/c)",
+  "date": "2026-12-23",
+  "reviewer": "p1-b3-review (independent subagent; read-only on DVTrim, writes only work/v1_2/p1_b3_review)",
+  "repo": {
+    "path": "/mnt/data/DV/DVTrim",
+    "branch": "v1.2.0",
+    "head": "a6a6d11ed0ec0a4d1ac527fa9496c2ba94325525",
+    "tag_v1_1_0": "e8b12ec",
+    "worktree_clean_at_end": true,
+    "pushed": false
+  },
+  "build": {
+    "full": {
+      "dir": "work/v1_2/p1_b3_review/build_full",
+      "configure": "cmake -S DVTrim -B build_full -G Ninja -DCMAKE_BUILD_TYPE=Release -DDVTRIM_BUILD_TESTS=ON",
+      "targets": 80,
+      "compiler_warnings": 0,
+      "ctest": "12/12 passed (4.01 s)",
+      "tests": ["test_tables", "test_cache", "test_rpu", "test_offline_params", "test_offline_core", "test_offline_meta", "test_offline_rpu", "test_offline_frame", "test_offline_avx2", "test_avx2", "test_frame", "test_offline_api"],
+      "artifacts": {
+        "shared_library": "build_full/runtime/libdvtrim.so (4,398,000 B, 5 exported symbols)",
+        "generated": ["cm29_fixed_data.cpp", "cm_offline_data.cpp"]
+      }
+    },
+    "core_only": {
+      "dir": "work/v1_2/p1_b3_review/build_core",
+      "configure": "cmake -S DVTrim -B build_core -G Ninja -DCMAKE_BUILD_TYPE=Release -DDVTRIM_CORE_TESTS_ONLY=ON",
+      "targets": 61,
+      "ctest": "9/9 passed (3.52 s)",
+      "artifacts": {
+        "cm29_fixed_data.cpp": "absent (as required)",
+        "cm_offline_data.cpp": "present (4,980,708 B)",
+        "shared_library": "absent",
+        "runtime_dir": "absent",
+        "tests": ["test_tables", "test_cache", "test_rpu", "test_offline_params", "test_offline_core", "test_offline_meta", "test_offline_rpu", "test_offline_frame", "test_offline_avx2"]
+      },
+      "precedence_both_options_on": "core-only wins: no dvtrim shared target, no dvtrim_fixed"
+    },
+    "flags_verified": {
+      "offline_scalar_tu": "-O3 -mavx2 -mfma -mno-avx512f -fno-fast-math -ffp-contract=off",
+      "offline_avx2_tu": "-O3 -mavx2 -mfma -mf16c -mno-avx512f -fno-fast-math -ffp-contract=off",
+      "cm29_avx2_tu": "-mavx2 -mfma -mf16c -mno-avx512f -fno-fast-math -ffp-contract=off",
+      "offline_scalar_fma": "45 vfmadd instructions, 0 fmaf calls",
+      "offline_avx2_fma": "231 vfmadd instructions",
+      "approximate_instructions": "0 (no rsqrtps/rcpps)",
+      "f16c_in_offline_avx2": "0 instructions (flag only; docs claim it is used)"
+    }
+  },
+  "rgb16_acceptance": {
+    "script": "work/v1_2/p1_b3_review/scripts/accept_rgb16.py",
+    "reference": "P0-6 cm_offline outputs from RPU-reconstructed XML (work/v1_2/p0_6_refxml/out, 73 TIFFs, all sha256 verified)",
+    "cases": {
+      "accept": 43,
+      "accept_breakdown": {"id_accept": 16, "flatten_accept": 5, "rpu_order_accept": 3, "extras": 5, "dedup_note": 2, "p02": 12},
+      "unknown_target": 26
+    },
+    "kernels": ["default (AVX2 row kernels)", "scalar"],
+    "pixels": {"accept_per_kernel": 192512, "unknown_per_kernel": 106496},
+    "result": {"bad_accept": 0, "maxdiff_accept": 0, "bad_unknown_vs_decision_c_expected": 0, "maxdiff_unknown": 0, "scalar_vs_default_mismatch": 0},
+    "unknown_target_behaviour": {
+      "all_26_match_decision_c_expected": true,
+      "differ_from_cm_offline": 12,
+      "coincide_with_cm_offline": 14,
+      "differing_cases": ["rv_l2_t16_only", "rv_l2_t16_t28", "rv_l2_t16_t42", "rv_l2_t28_t42", "rv_l2_t37_only", "rv_l2_t42_l8_t1", "rv_l2_t42_l8_t1_swapped", "rv_l2_t42_only", "rv_l2_t42_t16", "rv_l2_t42_t28", "rv_l2_t42_t49", "rv_l2_t49_t42"]
+    },
+    "note": "Expectation for unknown cases derived from dovi_tool JSON + decision C: whitelist {2081,2851,3079}, TID1>28>49, last same TID, any L2 disables L8, unknown L2 ignored, L8 first TID any, same TID last. Expected output = P0-6 output of an accepted case with identical base metadata and effective trim."
+  },
+  "metadata": {
+    "unit_probe": {
+      "script": "work/v1_2/p1_b3_review/scripts/meta_probe.cpp",
+      "checks": 107,
+      "failed": 0,
+      "covers": ["selection rules", "TID priority/last-wins", "unknown target warning variants", "L8 first-TID lock", "L8 extras flags", "short/long RPU", "no-DM inheritance", "compressed DM", "error texts", "warning modes", "per-frame cap + TRUNCATED", "warning_mask", "messages"]
+    },
+    "c_abi_probe": {
+      "script": "work/v1_2/p1_b3_review/scripts/probe_meta_abi.py",
+      "checks": 340,
+      "failed": 0,
+      "corpus_rpus": 59,
+      "modes_per_rpu": ["per-frame+verbose", "aggregate", "verbose aggregate", "none"],
+      "expectation_source": "independent re-derivation from dovi_tool export JSON (not repository tests)",
+      "crafted_timeline_inputs": ["no_dm_first", "compressed_first", "empty_nal_first", "corrupt_tail", "concat_l2_plus_no_dm", "concat_l8_plus_no_dm", "concat_l2_plus_compressed", "concat_l8_plus_compressed", "no_dm_tail (2/3/4 frames)", "no_v40"],
+      "short_long_rpu": "short RPU one clip-level event (aggregate and per-frame), none suppresses; long RPU tail ignored",
+      "old_dvt_create": "short-RPU only, 1.1.0 text; no metadata warnings; accepts non-2081 RPU (cm_offline default)",
+      "dee_engine": "accepts T1+T28+T49; rejects no-2081 (incl. L8-only / T28-only / T42+L8); rejects duplicate 2081; emits only SHORT_RPU; none suppresses it",
+      "opts_validation": "small struct_size, unknown engine, reserved != 0, unknown mode bits, per-frame+none rejected; larger struct_size and NULL accepted",
+      "extra_checks": ["dvt_create == dvt_create_ex(offline) YUV output", "no-DM inherits L5+trim (concat full_tb + no_dm)", "short RPU copies T28 trim to padded frames"]
+    }
+  },
+  "yuv_path": {
+    "script": "work/v1_2/p1_b3_review/scripts/yuv_oracle.py",
+    "checks": 42,
+    "failed": 0,
+    "cases": ["66x64 L5 left/right=1/1 (R07 widens right to 7), T1 lift 0.4", "64x64 L5 top/bottom=8/8, T1 lift 0.4", "66x64 neutral, no L2/L8"],
+    "seeds_per_case": 2,
+    "kernels": ["AVX2", "scalar"],
+    "method": "independent implementation of documented 1.1.0 integer upsample, RPU ycc_to_rgb + f32(1/65535) + clamp + RGB16 quantize, production RGB16 core (full-trim and neutral-trim CLI renders composed by L5 geometry + R07), documented RGB16->YUV matrix/quantization and 1.1.0 9-tap H / 12-tap V downsampler",
+    "result": "Y/U/V planes bit-identical to oracle for all cases/seeds/kernels; padding untouched; low 6 bits zero; AVX2 == scalar",
+    "discriminating": "L5 full vs neutral RGB16 differ on 3683/4224 and 3052/4096 pixels; oracle still matches"
+  },
+  "legacy_dee": {
+    "source_files_changed_since_v1_1_0": ["src/cm29_api.cpp", "src/cm29_api.h", "src/cm29_exports.map", "rpu_bridge/src/lib.rs (append-only)"],
+    "source_files_unchanged": ["src/cm29_avx2.cpp", "src/cm29_cache.cpp", "src/cm29_color.cpp", "src/cm29_frame.cpp", "src/cm29_rpu.cpp", "src/cm29_tables.cpp", "src/cm29_fixed.hpp", "src/cm29_types.hpp", "src/cm29_avx2.hpp", "src/cm29_cache.hpp", "src/cm29_color.hpp", "src/cm29_frame.hpp", "src/cm29_rpu.hpp", "src/cm29_tables.hpp"],
+    "fixed_luts_unchanged": {"t_pq_in": "f22122d0a98bab55", "t_oetf": "ee56a2ef5382aa9f", "t_pq_out": "8c5c8be6f175fcec", "t_bt1886": "3aac1bc9f3f7ba95"},
+    "dee_official_md5": {"value": "17833e085b47bfb2c5329f8ebd06c5a4", "verified_via": "test_api.py engine=dee and test_vs.py engine=dee"},
+    "tests": {
+      "test_tables": "254 checks, 0 failures",
+      "test_cache": "100 checks, 0 failures",
+      "test_rpu": "99 checks 0 failures without assets; 124 checks 0 failures with DVTRIM_RPU_ASSETS_DIR; R04/R05 reference dirs absent -> SKIP",
+      "test_avx2": "2,546,920 + 2,544,940 pixels, 0 mismatches",
+      "test_frame": "PASS (60 size/pattern cases + validation + L5 + fp env)",
+      "test_fixed.py": "11 tests OK",
+      "test_color.py": "11 cases, 0 failures (fixed-data object + kobj_baseline)",
+      "test_reference_cm29.py": "10 tests OK (207 s)",
+      "test_native12.py": "13 tests OK",
+      "test_l5.py": "5 PASS (with fixed-data object)",
+      "test_offset.py": "12 tests OK"
+    },
+    "dee_metadata_policy": "only 2081; no-2081 and duplicate-2081 error; L8 ignored (verified: rv_l2_t28_l8_t1 rejected as no 2081)",
+    "exports": "5 symbols only: dvt_version, dvt_create, dvt_create_ex, dvt_destroy, dvt_render; no mangled C++/Rust leaks"
+  },
+  "python": {
+    "test_api": {"result": "13 passed, 0 failed", "dee_md5": "17833e085b47bfb2c5329f8ebd06c5a4", "offline_md5": "7b1d3e2b4b708c70c562c3716d582313", "offline_md5_is_official": false},
+    "test_vs": {"result": "12 passed, 0 failed", "vapoursynth": "R82"},
+    "assertions": "expanded vs 1.1.0 (10 -> 13 tests in test_api; MD5 check still asserts DEE official + adds offline regression; no test removed; only optional skip is the nm export check when nm is absent)"
+  },
+  "packaging": {
+    "source_at_head": {"files": 134, "bytes": 1686233, "sha256": "5a7c1142cfabaf25f55a60acb8b3550e7b19d141b74ffc8247e3f915230eabe4", "inspect": "OK (source 1.2.0, 134 files)"},
+    "source_documented_in_reports": {"files": 133, "bytes": 1677514, "sha256": "177fd989c91ca6041def8205b3348242613c932fcd390476215a6027ac8e6891", "matches_old_work_zip": true, "matches_head": false},
+    "linux_package": {"files": 11, "bytes": 1891718, "sha256": "d356decd722eaeb909dcb725c8349ace2166453c56c00da4ad70fab582b62603", "inspect": "OK"},
+    "binary_files_in_source_package": 29,
+    "no_experiments_or_github_or_work_paths": true,
+    "tests_native_data_sha256sums": "26/26 OK",
+    "ci_yaml": {"parses": true, "jobs": ["native-tests", "source-package"], "steps": {"native-tests": 14, "source-package": 6}, "generated_hash_checks_match_local_build": true}
+  },
+  "docs": {
+    "relative_links_checked": 62,
+    "broken_links": 0,
+    "findings": [
+      {"severity": "Minor", "where": "README.md:37, README.zh-CN.md:37", "issue": "claims dvt_create / DVTrim emit metadata warnings through Python warnings.warn; dvt_create only delivers SHORT_RPU through the old callback; only DVTrim (which calls dvt_create_ex) emits metadata warnings"},
+      {"severity": "Minor", "where": "docs/V1_2_PLAN.md:402, docs/v1_2/P1_b3c_finalize.md:3,23,51,52,163, experiments/v1_2/p1_b3c/REPORT_p1_b3c.md:17,45,46,157", "issue": "source package evidence is stale: 133 files / 1,677,514 B / sha256 177fd989... vs HEAD 134 files / 1,686,233 B / sha256 5a7c1142... (P1_b3c_finalize.md and PLAN changed after the package was built)"},
+      {"severity": "Minor", "where": "README.md:29, README.zh-CN.md:29, docs/ALGORITHM.md:165-166", "issue": "explicit zero L5 margins vs no L5 'can change positive-offset behaviour' is DEE-only; cm_offline has no L5-dependent trim clamp; rv_l2_lift04_l5 and rv_l2_lift04_nol5 both match the same 0-LSB reference 80afc6eb988f"},
+      {"severity": "Minor", "where": "docs/ALGORITHM.md:183-184, docs/BUILD.md:9-10, docs/V1_2_ISSUES.md:31,35", "issue": "says the AVX2 TU uses/requires F16C and 'no CPUID fallback as in 1.1.0'. Offline AVX2 TU emits 0 F16C instructions; 1.1.0 DEE color row has a CPUID fallback (cm29_avx2.hpp:48), although the library overall still requires AVX2 (cm29 scalar TU contains YMM instructions)"},
+      {"severity": "Minor", "where": "NOTICE.md:28 vs docs/V1_2_ISSUES.md:40", "issue": "NOTICE says the project owner confirms the offline data has the same distribution permission; ISSUES says final distribution authorization still needs the project owner's confirmation. Reconcile before release."},
+      {"severity": "Minor", "where": "git ls-files", "issue": "22.5 MB of experiments/v1_2 tracked, incl. 126 TIFFs (3.1 MB), a 1.12 MB GDB log and 828 KB JSON; P0 plan said large TIFFs/GDB dumps stay in work/. Not introduced by B3 commits (only the 1.65 MB LUT is >100 KB there)."},
+      {"severity": "Minor", "where": "docs/V1_2_ISSUES.md (missing)", "issue": "source PQ 0/0 or min>=max and non-monotonic L1 are errors at create (same as 1.1.0), not listed in known issues"},
+      {"severity": "Minor", "where": "tests/native/test_rpu.cpp R04/R05", "issue": "R04/R05 external reference cases SKIP because their directories are absent in this environment (124 checks with assets vs 141 documented in V1_1_VALIDATION); coverage gap, not a 1.2.0 regression"},
+      {"severity": "Nit", "where": ".gitignore:1", "issue": "header still says DVTrim 1.1.0"},
+      {"severity": "Nit", "where": "src/cm_offline_kernels.cpp:77-86, src/cm_offline_avx2.cpp:171-181", "issue": "decode_pq_A clamps i to 1023 but LUT0 has 932 entries; v in (1.0,1.1] would read LUT0[932..1024]. Unreachable through the public API because r = rgb16/65535 <= 1.0."}
+    ]
+  },
+  "findings": {
+    "critical": [],
+    "major": [
+      {"id": "M-1", "area": "CI (Windows)", "where": ".github/workflows/ci.yml:118-123, CMakeLists.txt:335-337,500", "summary": "Windows CI test_offline_api likely cannot start: dvtrim.dll is written to build/ci/out but the test executable is in build/ci and CTest gets no PATH entry; Windows has no RPATH. Fix: set_tests_properties(test_offline_api PROPERTIES ENVIRONMENT \"PATH=$<TARGET_FILE_DIR:dvtrim>;$ENV{PATH}\") (or ENVIRONMENT_MODIFICATION path_list_prepend), or copy the DLL next to the test.", "reproduced_locally": false, "confidence": "high (CMake/Windows DLL search rules); Windows toolchain unavailable here"}
+    ],
+    "minor": ["README dvt_create warning claim", "stale package count/size/hash", "L5 zero-margin caveat is DEE-only", "F16C/CPUID doc precision", "NOTICE vs ISSUES licensing wording", "tracked experiment artifacts", "source PQ/L1 validation not in known issues", "test_rpu R04/R05 skipped"],
+    "nit": ["decode_pq_A latent LUT0 OOB for v>1.0", ".gitignore header"]
+  },
+  "unconfirmed": [
+    "rational denominator 1+c3*x can cross zero for unusual L1 (c3 < -1 in ~33% of 151,992 random L1 triples; c3 as low as -2.19e16 for L1 (0,3355,3355)); no guard in scalar/AVX2 (matches JIT reference); exact den==0 not found in 300k random L1 triples (needs c3 to be a negative power of two and x to hit its reciprocal); if it occurs, rat=+inf -> NaN -> LUT index conversion UB / OOB gather",
+    "Windows MSVC/MinGW build and CI not run here",
+    "non-neutral L1 sourceMid generalization beyond P0-6 p02_other + P0-2 cases",
+    "YUV path has no external cm_offline YUV420 reference (documented non-claim)",
+    "performance claims (2.92x/2.96x) not independently benchmarked",
+    "65^3 LUT/PQ data distribution authorization"
+  ],
+  "refuted": [
+    "README claim that dvt_create emits metadata warnings",
+    "README/ALGORITHM claim that zero L5 margins can change positive-offset behaviour in the default cm_offline engine",
+    "documentation claim that the offline AVX2 TU uses/requires F16C",
+    "documentation claim 'no CPUID runtime fallback ... as in 1.1.0' (DEE has a CPUID fallback for its color row; offline does not)",
+    "documented source package 133 files / 1,677,514 B / sha256 177fd989... for HEAD"
+  ]
+}
