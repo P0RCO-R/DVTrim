@@ -1,0 +1,1342 @@
+{
+  "phase": "P0-1a",
+  "tool": "cm_offline 6.0.0-alpha1 (official Dolby tool, extracted/cm_offline)",
+  "target": 1,
+  "target_name": "100-nit, BT.709, BT.1886, Full (HOME)",
+  "input": "input/small.tif",
+  "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+  "flags": [
+    "--targ 1",
+    "--disable-gpu",
+    "--disable-validation"
+  ],
+  "source_format": "rgb bt2020 pq u16 full 64x64 24fps",
+  "output_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+  "runs": [
+    {
+      "case": "alpha",
+      "xml": "work/v1_2/p0_1_l2l8/xml/alpha.xml",
+      "xml_sha256": "fac98dc45485e10cb0521d8c186f2ee563ae8b84cc8d590f52020b7724d8ca35",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/alpha.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/alpha.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/alpha.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.31,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "log": "logs/alpha.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/alpha.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/alpha.tif",
+        "time": "20.9723 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 2,
+        "level8_count": 0,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [
+          "0 0 0 0 0 0 0 0 0",
+          "0 0 0 0 0 0 0 0 0"
+        ],
+        "l8_trim": [],
+        "l8_mid": [],
+        "l8_clip": [],
+        "l8_sat": [],
+        "l8_hue": []
+      }
+    },
+    {
+      "case": "bravo",
+      "xml": "work/v1_2/p0_1_l2l8/xml/bravo.xml",
+      "xml_sha256": "37a63cc6500a87d9b07851cbff046fe227e5a60898064eac7ece7821792caa80",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/bravo.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/bravo.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/bravo.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 12.92,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+      "log": "logs/bravo.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/bravo.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/bravo.tif",
+        "time": "21.2445 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 2,
+        "level8_count": 0,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [
+          "0 0 0 0.4 0 0 0 0 0",
+          "0 0 0 0.4 0 0 0 0 0"
+        ],
+        "l8_trim": [],
+        "l8_mid": [],
+        "l8_clip": [],
+        "l8_sat": [],
+        "l8_hue": []
+      }
+    },
+    {
+      "case": "charlie",
+      "xml": "work/v1_2/p0_1_l2l8/xml/charlie.xml",
+      "xml_sha256": "c6146d2b49860f5cb581d197ca03d0b80bdf7dd606497d7d8ca060352cac7f5c",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/charlie.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/charlie.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/charlie.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 12.91,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "fef2c2ffca0f8e4d5366c65319a56e3a83824a8fe113a80c717116e89ab78556",
+      "log": "logs/charlie.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/charlie.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/charlie.tif",
+        "time": "20.3626 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 2,
+        "level8_count": 0,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [
+          "0 0 0 0.4 0.2 0.3 0.4 0.5 0.6",
+          "0 0 0 0.4 0.2 0.3 0.4 0.5 0.6"
+        ],
+        "l8_trim": [],
+        "l8_mid": [],
+        "l8_clip": [],
+        "l8_sat": [],
+        "l8_hue": []
+      }
+    },
+    {
+      "case": "delta",
+      "xml": "work/v1_2/p0_1_l2l8/xml/delta.xml",
+      "xml_sha256": "6554db92fb9862e3f82e779ffb0976931a968153c73016b7e52b2843bcca19e7",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/delta.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/delta.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/delta.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.26,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "log": "logs/delta.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/delta.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/delta.tif",
+        "time": "20.9269 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 2,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "l2_trim": [
+          "0 0 0 0 0 0 0 0 0",
+          "0 0 0 0 0 0 0 0 0"
+        ],
+        "l8_trim": [
+          "0.4 0 0 0 0 0",
+          "0.4 0 0 0 0 0"
+        ],
+        "l8_mid": [
+          "0",
+          "0"
+        ],
+        "l8_clip": [
+          "0",
+          "0"
+        ],
+        "l8_sat": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "echo",
+      "xml": "work/v1_2/p0_1_l2l8/xml/echo.xml",
+      "xml_sha256": "b32b5ed79bf27ba993e1e4eed0a20c3852eca310c15973224595df3a3ca83942",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/echo.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/echo.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/echo.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.55,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+      "log": "logs/echo.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/echo.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": null,
+        "finished_writing": null,
+        "time": null,
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 2,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "l2_trim": [
+          "0 0 0 0.4 0 0 0 0 0",
+          "0 0 0 0.4 0 0 0 0 0"
+        ],
+        "l8_trim": [
+          "0.2 0 0 0 0 0",
+          "0.2 0 0 0 0 0"
+        ],
+        "l8_mid": [
+          "0",
+          "0"
+        ],
+        "l8_clip": [
+          "0",
+          "0"
+        ],
+        "l8_sat": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "foxtrot",
+      "xml": "work/v1_2/p0_1_l2l8/xml/foxtrot.xml",
+      "xml_sha256": "bd65e4f1241884ffb9cfcd1c328667bcc1f438986224246f3f7c922e70ac1b7a",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/foxtrot.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/foxtrot.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/foxtrot.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.48,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+      "log": "logs/foxtrot.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/foxtrot.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": null,
+        "finished_writing": null,
+        "time": null,
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 0,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [],
+        "l8_trim": [
+          "0.4 0 0 0 0 0",
+          "0.4 0 0 0 0 0"
+        ],
+        "l8_mid": [
+          "0",
+          "0"
+        ],
+        "l8_clip": [
+          "0",
+          "0"
+        ],
+        "l8_sat": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "golf",
+      "xml": "work/v1_2/p0_1_l2l8/xml/golf.xml",
+      "xml_sha256": "af756487f80a3b7d7e072157149d095b453e9ee80156024221da2243291bba07",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/golf.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/golf.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/golf.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 14.84,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "fef2c2ffca0f8e4d5366c65319a56e3a83824a8fe113a80c717116e89ab78556",
+      "log": "logs/golf.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/golf.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": null,
+        "finished_writing": null,
+        "time": null,
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 0,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [],
+        "l8_trim": [
+          "0.4 0.2 0.3 0.4 0.5 0.6",
+          "0.4 0.2 0.3 0.4 0.5 0.6"
+        ],
+        "l8_mid": [
+          "0",
+          "0"
+        ],
+        "l8_clip": [
+          "0",
+          "0"
+        ],
+        "l8_sat": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "hotel",
+      "xml": "work/v1_2/p0_1_l2l8/xml/hotel.xml",
+      "xml_sha256": "0b2cb87ffe25235e5d1bc8ac212b502887298bae7c3de82e548b5aa216b25369",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/hotel.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/hotel.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/hotel.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 14.52,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "log": "logs/hotel.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/hotel.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": null,
+        "finished_writing": null,
+        "time": null,
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 0,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [],
+        "l8_trim": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_mid": [
+          "0.07",
+          "0.07"
+        ],
+        "l8_clip": [
+          "0.08",
+          "0.08"
+        ],
+        "l8_sat": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "india",
+      "xml": "work/v1_2/p0_1_l2l8/xml/india.xml",
+      "xml_sha256": "6132f1605f83caca1e32e3154bafea945e535b4e1235771e0c0b0384724ef52d",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/india.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/india.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/india.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.04,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "log": "logs/india.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/india.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/india.tif",
+        "time": "13.0296 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 0,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [],
+        "l8_trim": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_mid": [
+          "0",
+          "0"
+        ],
+        "l8_clip": [
+          "0",
+          "0"
+        ],
+        "l8_sat": [
+          "0.5 0 0 0 0 0",
+          "0.5 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0.5 0 0 0 0 0",
+          "0.5 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "juliet",
+      "xml": "work/v1_2/p0_1_l2l8/xml/juliet.xml",
+      "xml_sha256": "e4cd32a1ab3631e0f43297b9cfe29ccf1da1173c9bb22566170af17b85ac282e",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/juliet.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/juliet.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/juliet.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 12.68,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "log": "logs/juliet.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/juliet.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/juliet.tif",
+        "time": "12.6652 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 0,
+        "level8_count": 2,
+        "level2_tid": [
+          "1",
+          "1"
+        ],
+        "l2_trim": [],
+        "l8_trim": [
+          "0 0 0 0 0 0",
+          "0 0 0 0 0 0"
+        ],
+        "l8_mid": [
+          "0.07",
+          "0.07"
+        ],
+        "l8_clip": [
+          "0.08",
+          "0.08"
+        ],
+        "l8_sat": [
+          "0.5 0 0 0 0 0",
+          "0.5 0 0 0 0 0"
+        ],
+        "l8_hue": [
+          "0.5 0 0 0 0 0",
+          "0.5 0 0 0 0 0"
+        ]
+      }
+    },
+    {
+      "case": "kilo",
+      "xml": "work/v1_2/p0_1_l2l8/xml/kilo.xml",
+      "xml_sha256": "dc252acac0c15dfd5fd62d967bfab0e617a73c07ce611baf62c1bb1e9e64870d",
+      "input": "work/v1_2/p0_1_l2l8/input/small.tif",
+      "input_sha256": "5d252c9cd3894d937941626bca95db0c81a1267c53fb457d138991ef69ab8afd",
+      "output": "work/v1_2/p0_1_l2l8/out/kilo.tif",
+      "cmd": [
+        "/mnt/data/DV/extracted/cm_offline",
+        "-m",
+        "work/v1_2/p0_1_l2l8/xml/kilo.xml",
+        "work/v1_2/p0_1_l2l8/input/small.tif",
+        "work/v1_2/p0_1_l2l8/out/kilo.tif",
+        "--source-format",
+        "rgb bt2020 pq u16 full 64x64 24fps",
+        "--output-format",
+        "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "src_format": "rgb bt2020 pq u16 full 64x64 24fps",
+      "out_format": "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+      "flags": [
+        "--targ",
+        "1",
+        "--disable-gpu",
+        "--disable-validation"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 12.63,
+      "output_exists": true,
+      "output_size": 24746,
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "log": "logs/kilo.log",
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "output_dtype": "uint16",
+      "log_summary": {
+        "cm_version": "3f9c4cea89ff043b8f4385ea7031c6bf645bc8da",
+        "metadata_ingested": "work/v1_2/p0_1_l2l8/xml/kilo.xml",
+        "target": "1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+        "validation": "Metadata Validation has been disabled. Verify the output is correct.",
+        "validation_errors": null,
+        "content_mapping_algorithm": "CM 2.9",
+        "wrote_frame": "Wrote frame 0",
+        "finished_writing": "work/v1_2/p0_1_l2l8/out/kilo.tif",
+        "time": "12.6156 s",
+        "fail_count": 0,
+        "error_count": 0,
+        "warn_lines": [
+          "cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.",
+          "cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it."
+        ],
+        "cmd_line": null
+      },
+      "xml_fields": {
+        "version": [
+          "5.1.0"
+        ],
+        "cmversion": [
+          "2 2"
+        ],
+        "level2_count": 0,
+        "level8_count": 0,
+        "level2_tid": [],
+        "l2_trim": [],
+        "l8_trim": [],
+        "l8_mid": [],
+        "l8_clip": [],
+        "l8_sat": [],
+        "l8_hue": []
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "bit_identical": false,
+      "max_abs_diff": 47956,
+      "mean_abs_diff": 12684.33724,
+      "changed_samples": 8896,
+      "total_samples": 12288,
+      "left": "alpha",
+      "right": "bravo",
+      "question": "L2 lift=0.4 changes output vs neutral (baseline sanity)"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "delta",
+      "right": "alpha",
+      "question": "L2 present: L8 lift=0.4 ignored?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "echo",
+      "right": "bravo",
+      "question": "L2 present: L8 lift=0.2 ignored?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "foxtrot",
+      "right": "bravo",
+      "question": "no L2: L8 lift=0.4 fallback == L2 lift=0.4?"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 47956,
+      "mean_abs_diff": 12684.33724,
+      "changed_samples": 8896,
+      "total_samples": 12288,
+      "left": "foxtrot",
+      "right": "alpha",
+      "question": "no L2: L8 lift=0.4 actually changes output?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "golf",
+      "right": "charlie",
+      "question": "no L2: L8 full fallback == L2 full?"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 58363,
+      "mean_abs_diff": 18515.092448,
+      "changed_samples": 9136,
+      "total_samples": 12288,
+      "left": "golf",
+      "right": "alpha",
+      "question": "no L2: L8 full actually changes output?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "hotel",
+      "right": "alpha",
+      "question": "no L2: L8 mid/clip (L8Trim=0) ignored?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "india",
+      "right": "alpha",
+      "question": "no L2: L8 vectors (L8Trim=0) ignored?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "juliet",
+      "right": "alpha",
+      "question": "no L2: L8 mid/clip/vectors (L8Trim=0) ignored?"
+    },
+    {
+      "bit_identical": true,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "changed_samples": 0,
+      "total_samples": 12288,
+      "left": "kilo",
+      "right": "alpha",
+      "question": "no L2/no L8: neutral output vs L2-neutral?"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 47956,
+      "mean_abs_diff": 12684.33724,
+      "changed_samples": 8896,
+      "total_samples": 12288,
+      "left": "hotel",
+      "right": "foxtrot",
+      "question": "mid/clip case vs L8 lift (context only)"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 47956,
+      "mean_abs_diff": 12684.33724,
+      "changed_samples": 8896,
+      "total_samples": 12288,
+      "left": "india",
+      "right": "foxtrot",
+      "question": "vectors case vs L8 lift (context only)"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 47956,
+      "mean_abs_diff": 12684.33724,
+      "changed_samples": 8896,
+      "total_samples": 12288,
+      "left": "juliet",
+      "right": "foxtrot",
+      "question": "mid/clip/vec case vs L8 lift (context only)"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 30334,
+      "mean_abs_diff": 7789.123698,
+      "changed_samples": 12080,
+      "total_samples": 12288,
+      "left": "kilo",
+      "right": "input",
+      "question": "no L2/no L8 output vs source input (is base CM applied?)"
+    },
+    {
+      "bit_identical": false,
+      "max_abs_diff": 30334,
+      "mean_abs_diff": 7789.123698,
+      "changed_samples": 12080,
+      "total_samples": 12288,
+      "left": "alpha",
+      "right": "input",
+      "question": "L2-neutral output vs source input (is base CM applied?)"
+    }
+  ],
+  "supplementary_validation_on": [
+    {
+      "case": "kilo",
+      "flags": [
+        "--targ 1",
+        "--disable-gpu"
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "same_as_main_run": true,
+      "log": "logs/noval_kilo.log",
+      "validate_fail_lines": [
+        "level 9 is not supported",
+        "level 11 is not supported"
+      ],
+      "validate_warn": [
+        "Metadata validation reported errors; continuing anyway. Verify the output is correct."
+      ],
+      "content_mapping_algorithm": "CM 2.9"
+    },
+    {
+      "case": "juliet",
+      "flags": [
+        "--targ 1",
+        "--disable-gpu"
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "same_as_main_run": true,
+      "log": "logs/noval_juliet.log",
+      "validate_fail_lines": [
+        "level 9 is not supported",
+        "level 11 is not supported"
+      ],
+      "validate_warn": [
+        "Metadata validation reported errors; continuing anyway. Verify the output is correct."
+      ],
+      "content_mapping_algorithm": "CM 2.9"
+    },
+    {
+      "case": "foxtrot",
+      "flags": [
+        "--targ 1",
+        "--disable-gpu"
+      ],
+      "output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+      "same_as_main_run": true,
+      "log": "logs/noval_foxtrot.log",
+      "validate_fail_lines": [
+        "level 9 is not supported",
+        "level 11 is not supported"
+      ],
+      "validate_warn": [
+        "Metadata validation reported errors; continuing anyway. Verify the output is correct."
+      ],
+      "content_mapping_algorithm": "CM 2.9"
+    },
+    {
+      "case": "delta",
+      "flags": [
+        "--targ 1",
+        "--disable-gpu"
+      ],
+      "output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+      "same_as_main_run": true,
+      "log": "logs/noval_delta.log",
+      "validate_fail_lines": [
+        "level 9 is not supported",
+        "level 11 is not supported"
+      ],
+      "validate_warn": [
+        "Metadata validation reported errors; continuing anyway. Verify the output is correct."
+      ],
+      "content_mapping_algorithm": "CM 2.9"
+    }
+  ]
+}

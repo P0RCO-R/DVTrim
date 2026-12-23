@@ -140,3 +140,9 @@
 4. 1.1.0 的四张固定 LUT 保留给 legacy DEE 代码；cm_offline 路径新增 PQ 表 + 65³ LUT。
 5. L5 保留 1.1.0 规则；cm_offline 的 L5 行为不纳入 1.2.0，除非后续要求完全对齐。
 6. L2/L8 fallback 采用 **方案 A**：有任何 L2（全局）则 L8 不参与；只有完全没有 L2 时才用 L8 fallback；无 L2 且无 L8 时报错。
+
+
+## 9. 阶段 0 实验记录
+
+- P0-1a（L2/L8 核心 fallback，alpha–kilo）：[P0_1a_L2L8_core.md](v1_2/experiments/P0_1a_L2L8_core.md)；材料 `experiments/v1_2/p0_1a/`。
+- P0-1b（全局 L2/跨 target/重复/多帧/v2.0.5 边界，lima–tango）：待完成。
