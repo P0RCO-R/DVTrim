@@ -1,0 +1,1413 @@
+{
+ "generated": [
+  {
+   "name": "rv_l8_order_t1_t28",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "2 L8 blocks T1=0.2,T28=0.4; RPU order T1,T28; first L8 TID=1",
+   "unknown": [],
+   "recon_xml_sha": "57b53425dd0fd042b822b0812e56e221707770710278da0471d1a601fd5a1714",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_order_t28_t1",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "XML T28=0.4,T1=0.2; RPU is TID-sorted T1,T28; first TID=1 (0.2)",
+   "unknown": [],
+   "recon_xml_sha": "57b53425dd0fd042b822b0812e56e221707770710278da0471d1a601fd5a1714",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_order_t49_t28_t1",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "3 L8 blocks T49/T28/T1; RPU order T1,T28,T49",
+   "unknown": [],
+   "recon_xml_sha": "171a2230b92188d2a6a3420d378a1a405ce2f2fe1c357dc720440a9740ba89e9",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "e7eee79a478717ccd7fe8f7c611f4d05a95c20b261ef6c0885e0fdd72c25665b"
+   ],
+   "output_shas12": [
+    "e7eee79a4787"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_shot_t28_frame_t1",
+   "cls": "flatten_accept",
+   "version": "v510",
+   "note": "shot L8 T28=0.4 + frame L8 T1=0.2 -> RPU flattened [T1,T28]; original XML first-TID=28, RPU first-TID=1",
+   "unknown": [],
+   "recon_xml_sha": "57b53425dd0fd042b822b0812e56e221707770710278da0471d1a601fd5a1714",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_only",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "single L8 T1=0.4",
+   "unknown": [],
+   "recon_xml_sha": "b15ba1f0d5928292dde16a6c379b9aebf55a0435b79c04e9a3354d80e9f7c8e8",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_dup_t28",
+   "cls": "dedup_note",
+   "version": "v510",
+   "note": "XML duplicate T28 0.4,0.2 collapsed by dovi_tool to one T28=0.2",
+   "unknown": [],
+   "recon_xml_sha": "293c21f7f299d955101df4b266a414f1766e941dd5c44598e469e8b3942c7a01",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_allfields",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "L8Trim all six non-neutral (1393,2908,1676,2662,2867,3072)",
+   "unknown": [],
+   "recon_xml_sha": "c4b54316f59d1bd34bdb44ddfdd71682beb867493e4bef274c0804b4cad5dda9",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "5c977e6bdfe8d8fc5ae579a946ee7e292065b57f4364a80369cf98ba0a4356b0"
+   ],
+   "output_shas12": [
+    "5c977e6bdfe8"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_ms1p0",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "L8 ms=1.0 -> 4095",
+   "unknown": [],
+   "recon_xml_sha": "9c09a8020e0cfae282c4681552ee14f646091f0f23b52be887e418eb95102603",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_ms_neg0p5",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "L8 ms=-0.5 -> 1024",
+   "unknown": [],
+   "recon_xml_sha": "80ed2650654083aa556458b0fd5e31e3a439e40002b365ad37f19a4b820beb28",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_extras",
+   "cls": "extras",
+   "version": "v510",
+   "note": "L8 mid/clip/satvec/huevec non-zero; CM2.9 ignores (P0-1b review)",
+   "unknown": [],
+   "recon_xml_sha": "2e510ce2705175faa84a2831888af7237a2e2a238ea6accd789af5a367ccc03c",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_len12",
+   "cls": "extras",
+   "version": "v510",
+   "note": "L8 length 12: mid field",
+   "unknown": [],
+   "recon_xml_sha": "f68df3e9180843f4b7f43095bb51243c06e1635af6c4665090a4eb40535a9e14",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_len13",
+   "cls": "extras",
+   "version": "v510",
+   "note": "L8 length 13: clip field",
+   "unknown": [],
+   "recon_xml_sha": "ef56afbd4c30137ed212d0071b3c4220836b887504f942eca70a8328d4d99028",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_len19",
+   "cls": "extras",
+   "version": "v510",
+   "note": "L8 length 19: satvec",
+   "unknown": [],
+   "recon_xml_sha": "2cde799bba373ed3b3e9c263c7c19088d010f0fe31e45170ef0931da52f6b410",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_len25",
+   "cls": "extras",
+   "version": "v510",
+   "note": "L8 length 25: all extras",
+   "unknown": [],
+   "recon_xml_sha": "2e510ce2705175faa84a2831888af7237a2e2a238ea6accd789af5a367ccc03c",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l8_t16_only",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 TID16 (48 nit) only",
+   "unknown": [
+    16
+   ],
+   "recon_xml_sha": "aae7d4667162190770d7d186584c6d97f93d26bc19a219a618f05d029e7521c3",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l8_t27_only",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 TID27 (600 nit) only",
+   "unknown": [
+    27
+   ],
+   "recon_xml_sha": "9d56988bf5973d6bf813082feb218b2504f9f2bc4365d141fcc01a5563836840",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l8_t48_only",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 TID48 (1000 nit) only",
+   "unknown": [
+    48
+   ],
+   "recon_xml_sha": "83a0e218c40362532d368a7afafbac979da7c0c169dbc6059bc26c7370ce7acc",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l8_t37_only",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 TID37 (2000 nit) only",
+   "unknown": [
+    37
+   ],
+   "recon_xml_sha": "aeb6d60d67f365efa1fb7fd9ec8e3a98e4ddf3b5f1dce13b890e2dd03bee4ce5",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l8_t42_then_t1",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 T42 first then T1 (RPU T1,T42)",
+   "unknown": [
+    42
+   ],
+   "recon_xml_sha": "c17bd35e7a2e6a79407a5407482f265021117d804c75cb8db30f70a570777df7",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l8_t1_then_t42",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 T1 first then T42 (RPU T1,T42)",
+   "unknown": [
+    42
+   ],
+   "recon_xml_sha": "c17bd35e7a2e6a79407a5407482f265021117d804c75cb8db30f70a570777df7",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l8_t16_t1",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L8 T16 first then T1 (RPU T1,T16)",
+   "unknown": [
+    16
+   ],
+   "recon_xml_sha": "6f3782e9a291dca01bdecd7e2709e9f1eaa66265fc107629e41f352f1acf34e4",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_order_t49_t28_t1",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 T49,T28,T1 -> RPU target-sorted 2081,2851,3079",
+   "unknown": [],
+   "recon_xml_sha": "a9f88384f7408d97d0e485fc1a4653a5d176eeec03648873a11420e81ee4fbf3",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "e7eee79a478717ccd7fe8f7c611f4d05a95c20b261ef6c0885e0fdd72c25665b"
+   ],
+   "output_shas12": [
+    "e7eee79a4787"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_only_t28",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 only T28",
+   "unknown": [],
+   "recon_xml_sha": "a313a891ff9f5bb37da43a94d89ac06dc0be57238f5d4e74d17ba2e55827bcfd",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_allfields",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 all six trim fields",
+   "unknown": [],
+   "recon_xml_sha": "4e5960fe9a0435440182b5deae44f6af51cfb0026d8579411db1c708353f9da2",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "5c977e6bdfe8d8fc5ae579a946ee7e292065b57f4364a80369cf98ba0a4356b0"
+   ],
+   "output_shas12": [
+    "5c977e6bdfe8"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_dup_t1",
+   "cls": "dedup_note",
+   "version": "v205",
+   "note": "XML duplicate T1 0.4,0.2 collapsed by dovi_tool to one 2081=0.2-code",
+   "unknown": [],
+   "recon_xml_sha": "fd73d274c02aa3f549574de1a9776fbd89c701e7abeae3674856dbdbd08f341d",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_dup_t28_shot_frame",
+   "cls": "flatten_accept",
+   "version": "v205",
+   "note": "shot L2 T28=0.4 + frame L2 T28=0.2 -> RPU one T28 (frame wins)",
+   "unknown": [],
+   "recon_xml_sha": "889067271079132e592fa8af64d10b9fbd5710cb19c7e381741f84f2100620fe",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_ms_minus1",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 ms_weight=-1 (13-bit signed)",
+   "unknown": [],
+   "recon_xml_sha": "62baf1d67426706139e7d3e1b3ce2f96120b30852e4ceba70d82c94a535c9c3c",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_ms_neg0p5",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 ms_weight=-0.5 -> 1024",
+   "unknown": [],
+   "recon_xml_sha": "e6837e1936e5c3eca7decfe6252509085d4745b9c1cc77fbf413d6dc7b172c08",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_lift04_l5",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 lift 0.4 with L5",
+   "unknown": [],
+   "recon_xml_sha": "068f4f4cd3e4d5be2bae46fe08a7c9c894d6eeb32a92c5c1e7226cf58e43b474",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_lift04_nol5",
+   "cls": "id_accept",
+   "version": "v205",
+   "note": "L2 lift 0.4 no L5 (validation-disabled)",
+   "unknown": [],
+   "recon_xml_sha": "068f4f4cd3e4d5be2bae46fe08a7c9c894d6eeb32a92c5c1e7226cf58e43b474",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_t28_l8_t1",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "L2 T28 + L8 T1; any L2 disables L8",
+   "unknown": [],
+   "recon_xml_sha": "25a677016e3da4420b7a1a8539370eb2b5f14509d33090ba772016d6c271577d",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_l2_nine",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "9 target displays -> 5 distinct L2 targets incl 1787,2112",
+   "unknown": [
+    1787,
+    2112
+   ],
+   "recon_xml_sha": "bf8f68fb9b1ac5eb5b5d659197223f8be041bc263119af4f0a43325ae830a89f",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1
+  },
+  {
+   "name": "rv_l2_t42_only",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T42 only",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "a472ee9a33f04d952c833ecf09bec3c5d95b8522da97ca9f1fcd9206017c5d87",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_t28",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T42+T28",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "517e87c69f41d299fa8bc08929a23269ebb73db422fd83a450373a276fccc506",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t28_t42",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T28+T42 (reversed)",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "517e87c69f41d299fa8bc08929a23269ebb73db422fd83a450373a276fccc506",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_t49",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T42+T49",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "5ca93b6d9947120fb335d34d66dc4cfcba67322af43b2239d8e044f7fadad97f",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t49_t42",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T49+T42 (reversed)",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "5ca93b6d9947120fb335d34d66dc4cfcba67322af43b2239d8e044f7fadad97f",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t16_only",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T16 only",
+   "unknown": [
+    1787
+   ],
+   "recon_xml_sha": "6111fea1852f1d9c554b707b8baddb93be241d744d5a3da6dc81e0a3f610a633",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "bb76cef3da178c7014d053ab912f84214373bebb5c343f12e34bae49e90bd8eb"
+   ],
+   "output_shas12": [
+    "bb76cef3da17"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "61acc58ef4b1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t16_t42",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T16+T42",
+   "unknown": [
+    1787,
+    2112
+   ],
+   "recon_xml_sha": "a1eab89b3d0c26a98865f7488e4ae1781e62733608ccc07506a498843b1ae31c",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "08a58ee567eb7e697c79154c7f49869a229b9ffd64a5528ae093f4cd6313e816"
+   ],
+   "output_shas12": [
+    "08a58ee567eb"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "72439c83fdb2",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_t16",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T42+T16 (reversed)",
+   "unknown": [
+    1787,
+    2112
+   ],
+   "recon_xml_sha": "a1eab89b3d0c26a98865f7488e4ae1781e62733608ccc07506a498843b1ae31c",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "08a58ee567eb7e697c79154c7f49869a229b9ffd64a5528ae093f4cd6313e816"
+   ],
+   "output_shas12": [
+    "08a58ee567eb"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "72439c83fdb2",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t16_t28",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T16+T28",
+   "unknown": [
+    1787
+   ],
+   "recon_xml_sha": "c5f2271ca48053914d369ea37224adb22efa64829e95654ae641efae12f00d61",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "6f7ec45e6701fc10049a8af097993f08c0001f51fee78febbeba1685e0163c70"
+   ],
+   "output_shas12": [
+    "6f7ec45e6701"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "175609d54fac",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t16_t1",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T16+T1",
+   "unknown": [
+    1787
+   ],
+   "recon_xml_sha": "a88be586fe0138c3274ee1a62cff308f9f0dc70d4dd847609839530c16965688",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t1_t16",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T1+T16 (reversed)",
+   "unknown": [
+    1787
+   ],
+   "recon_xml_sha": "a88be586fe0138c3274ee1a62cff308f9f0dc70d4dd847609839530c16965688",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_t1",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T42+T1",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "1b1bd91901b3262a5158b50df621b087db174d58da25808f1d96dc32fc5aaaab",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t37_only",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T37 only",
+   "unknown": [
+    3388
+   ],
+   "recon_xml_sha": "796cb2f802f1f7c3ab13dc61f9dfd85e0e757482e374b0c74b4efa1a390f14df",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t37_t28",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T37+T28",
+   "unknown": [
+    3388
+   ],
+   "recon_xml_sha": "3fab62b38759de0344798270f9bbc6b2f96dfb583ce75f8e4f366a9144b5f716",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t16_zero",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T16 neutral",
+   "unknown": [
+    1787
+   ],
+   "recon_xml_sha": "309f20e7f459795a9625d66fb0ed3b3456f57e7e08735719e461826af777fd29",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd"
+   ],
+   "output_shas12": [
+    "bb67eb501828"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "0aa7f6dd1874",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_zero",
+   "cls": "unknown_target",
+   "version": "v205",
+   "note": "L2 T42 neutral",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "ebee36f3cbc54aaa2e8b0e96a06fa74c7365ad3939e3144a0ec35a709fc2a026",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd"
+   ],
+   "output_shas12": [
+    "bb67eb501828"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "0aa7f6dd1874",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_l8_t1",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L2 T42 + L8 T1",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "fd3bd22c47bcfedd33d45b9d614f557b3e5907017fe887a9a5a5c1a3303dfba1",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_l2_t42_l8_t1_swapped",
+   "cls": "unknown_target",
+   "version": "v510",
+   "note": "L2 T42 + L8 T1 swapped order",
+   "unknown": [
+    2112
+   ],
+   "recon_xml_sha": "fd3bd22c47bcfedd33d45b9d614f557b3e5907017fe887a9a5a5c1a3303dfba1",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false
+  },
+  {
+   "name": "rv_shot2_l8_t28",
+   "cls": "id_accept",
+   "version": "v510",
+   "note": "2 frames, shot L8 T28 on both",
+   "unknown": [],
+   "recon_xml_sha": "f8b681b8716414dbefa18e4cddcddbe1771d301308af146b752e02aead0dfe1c",
+   "frames": 2,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f",
+    "80afc6eb988f"
+   ],
+   "n_outputs": 2,
+   "py_vs_cmoffline_maxdiff": [
+    0,
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "rv_shot2_l8_t28_frame1_t1",
+   "cls": "flatten_accept",
+   "version": "v510",
+   "note": "2 frames: f0 T28; f1 T1+T28 (merged)",
+   "unknown": [],
+   "recon_xml_sha": "543f71eae8100c0e4d6c4ff2c4233a12a477eff5a244ee270dcaa7ed9976e152",
+   "frames": 2,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "80afc6eb988f",
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 2,
+   "py_vs_cmoffline_maxdiff": [
+    0,
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "rv_shot2_l8_t28_frame1_t28",
+   "cls": "flatten_accept",
+   "version": "v510",
+   "note": "2 frames: f0 T28=0.4; f1 T28=0.2 (frame override)",
+   "unknown": [],
+   "recon_xml_sha": "031bf590051dd092610bced87d6af517a2398e9897fe6bc1974cd69e9b41d28f",
+   "frames": 2,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "80afc6eb988f",
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 2,
+   "py_vs_cmoffline_maxdiff": [
+    0,
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "rv_shot2_l2_t28_frame1_t1",
+   "cls": "flatten_accept",
+   "version": "v205",
+   "note": "2 frames: f0 L2 T28; f1 L2 T1+T28 (merged)",
+   "unknown": [],
+   "recon_xml_sha": "062485eef27f2b8911d58e656df332b6aa10d65aa479f4ce8ae7016f1fcd30f7",
+   "frames": 2,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_shas12": [
+    "80afc6eb988f",
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 2,
+   "py_vs_cmoffline_maxdiff": [
+    0,
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "rv_unsorted_l8_t28_then_t1",
+   "cls": "rpu_order_accept",
+   "version": "v510",
+   "note": "crafted RPU L8 order T28->T1 (not sorted); first TID=28",
+   "unknown": [],
+   "recon_xml_sha": "59245366ea87f09ecfbab0e3cfe1c14d09dd2cd3372cac67846abcdf6d2dd75b",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_shas12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_dup_l2_2081",
+   "cls": "rpu_order_accept",
+   "version": "v205",
+   "note": "crafted RPU: duplicate L2 target 2081 appended at end (slope+1)",
+   "unknown": [],
+   "recon_xml_sha": "1a069b274a7927173afd8f7d12d4e78f4c61350eec5dcbcf7c01d5571cf93783",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "984379c22d3147f4fab79910dddb4bbbb3bbd3382a80545701c224eb699f80be"
+   ],
+   "output_shas12": [
+    "984379c22d31"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  },
+  {
+   "name": "rv_dup_l8_t1",
+   "cls": "rpu_order_accept",
+   "version": "v510",
+   "note": "crafted RPU: duplicate L8 TID1 appended at end (slope+1)",
+   "unknown": [],
+   "recon_xml_sha": "6145c79eb0d202cb146b03624cc582eaa084781f09f61ddfb5916a937c5df9e1",
+   "frames": 1,
+   "rc": 0,
+   "output_shas": [
+    "bbe0c881b19ced2a0299886d52fb5af7a21a1d649cb3cde3a6c037734af51db1"
+   ],
+   "output_shas12": [
+    "bbe0c881b19c"
+   ],
+   "n_outputs": 1,
+   "py_vs_cmoffline_maxdiff": [
+    0
+   ],
+   "py_vs_cmoffline_badpix": [
+    0
+   ]
+  }
+ ],
+ "p02": [
+  {
+   "name": "p02_neutral_v510",
+   "case": "neutral",
+   "version": "v510",
+   "xml_sha": "1573f659973dc0fd172b0075e4763a43ac858699190092d7639c6b634ca98301",
+   "out_sha12": "bb67eb501828",
+   "p02_reffull_sha12": "bb67eb501828",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "0aa7f6dd1874"
+  },
+  {
+   "name": "p02_neutral_v205",
+   "case": "neutral",
+   "version": "v205",
+   "xml_sha": "73eb33195a720478bbaae50e4e5d0aeba228b631c65fadb0e0d1e6c8df318a3e",
+   "out_sha12": "bb67eb501828",
+   "p02_reffull_sha12": "bb67eb501828",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "0aa7f6dd1874"
+  },
+  {
+   "name": "p02_lift_v510",
+   "case": "lift",
+   "version": "v510",
+   "xml_sha": "0d21b0f52e6a2cdd06a7141d6c273fc7137784cd64cd7192448a598a124bcaf0",
+   "out_sha12": "80afc6eb988f",
+   "p02_reffull_sha12": "80afc6eb988f",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "23ddfecbc9e1"
+  },
+  {
+   "name": "p02_lift_v205",
+   "case": "lift",
+   "version": "v205",
+   "xml_sha": "068f4f4cd3e4d5be2bae46fe08a7c9c894d6eeb32a92c5c1e7226cf58e43b474",
+   "out_sha12": "80afc6eb988f",
+   "p02_reffull_sha12": "80afc6eb988f",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "23ddfecbc9e1"
+  },
+  {
+   "name": "p02_full_v510",
+   "case": "full",
+   "version": "v510",
+   "xml_sha": "464090fe76434971c0f74c9fb7daf7edef749731ffcdc41eddd1f51f590078aa",
+   "out_sha12": "5668a9333a99",
+   "p02_reffull_sha12": "5668a9333a99",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "fef2c2ffca0f"
+  },
+  {
+   "name": "p02_full_v205",
+   "case": "full",
+   "version": "v205",
+   "xml_sha": "de35893c2ae2942970d29a39061593e1731b2af75d6eefc906e0852160bc7a36",
+   "out_sha12": "5668a9333a99",
+   "p02_reffull_sha12": "5668a9333a99",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "fef2c2ffca0f"
+  },
+  {
+   "name": "p02_asym_v510",
+   "case": "asym",
+   "version": "v510",
+   "xml_sha": "72adccf79c08625795378fae831011181094bb6c5092254f769bc365c15e9aa2",
+   "out_sha12": "e45a8e25a7e1",
+   "p02_reffull_sha12": "e45a8e25a7e1",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "6fd3b026c798"
+  },
+  {
+   "name": "p02_asym_v205",
+   "case": "asym",
+   "version": "v205",
+   "xml_sha": "a194ee7d476bedc4bd008f05103100f03137552ac26ecaf95fc42a3021e5fcf3",
+   "out_sha12": "e45a8e25a7e1",
+   "p02_reffull_sha12": "e45a8e25a7e1",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "6fd3b026c798"
+  },
+  {
+   "name": "p02_other_v510",
+   "case": "other",
+   "version": "v510",
+   "xml_sha": "32bf32c9ef9eb1da3e8e7e181c8567aa88bc0d3ead6efdd9fcbe4806969cda6c",
+   "out_sha12": "d45137939852",
+   "p02_reffull_sha12": "d45137939852",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "8a47118f3d92"
+  },
+  {
+   "name": "p02_other_v205",
+   "case": "other",
+   "version": "v205",
+   "xml_sha": "82540cca7dfd18c5f60c19fdfbf3e0c7817d0eb95e590412b1c989b8b80c0131",
+   "out_sha12": "d45137939852",
+   "p02_reffull_sha12": "d45137939852",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "8a47118f3d92"
+  },
+  {
+   "name": "p02_wide_v510",
+   "case": "wide",
+   "version": "v510",
+   "xml_sha": "06f38b80edd8343a9e3e7a9601fb76263dd6be18a90390d46e6900e3365dd430",
+   "out_sha12": "328dc53ec219",
+   "p02_reffull_sha12": "328dc53ec219",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "12fcfbed6cd6"
+  },
+  {
+   "name": "p02_wide_v205",
+   "case": "wide",
+   "version": "v205",
+   "xml_sha": "3d21bbb1ae7a8706d9dc1e4abdeb78c0187639b8fb75962b0173daff010ce828",
+   "out_sha12": "328dc53ec219",
+   "p02_reffull_sha12": "328dc53ec219",
+   "matches_p02_reffull": true,
+   "p02_orig_sha12": "12fcfbed6cd6"
+  }
+ ],
+ "note": "py_vs_cmoffline only computed for acceptance-eligible classes; source codes from manifest; L1 parsed from reconstructed XML"
+}

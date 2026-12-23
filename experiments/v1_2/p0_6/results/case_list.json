@@ -1,0 +1,2232 @@
+{
+ "cases": [
+  {
+   "name": "rv_l2_allfields",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_allfields.xml",
+   "xml_sha256": "4e5960fe9a0435440182b5deae44f6af51cfb0026d8579411db1c708353f9da2",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_allfields.json",
+   "rpu_json_sha256": "40e14fbd9b870b2b6112c8937943546ed5c23ec95303483ca188bebbd3adf1d4",
+   "rc": 0,
+   "output_sha256": [
+    "5c977e6bdfe8d8fc5ae579a946ee7e292065b57f4364a80369cf98ba0a4356b0"
+   ],
+   "output_sha12": [
+    "5c977e6bdfe8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 all six trim fields"
+  },
+  {
+   "name": "rv_l2_lift04_l5",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_lift04_l5.xml",
+   "xml_sha256": "068f4f4cd3e4d5be2bae46fe08a7c9c894d6eeb32a92c5c1e7226cf58e43b474",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_lift04_l5.json",
+   "rpu_json_sha256": "09b5ba281d6448d4d2d6292ecc9fb0a77ffe45cf33b0909bf1720270390121e9",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 lift 0.4 with L5"
+  },
+  {
+   "name": "rv_l2_lift04_nol5",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_lift04_nol5.xml",
+   "xml_sha256": "068f4f4cd3e4d5be2bae46fe08a7c9c894d6eeb32a92c5c1e7226cf58e43b474",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_lift04_nol5.json",
+   "rpu_json_sha256": "09b5ba281d6448d4d2d6292ecc9fb0a77ffe45cf33b0909bf1720270390121e9",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 lift 0.4 no L5 (validation-disabled)"
+  },
+  {
+   "name": "rv_l2_ms_minus1",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_ms_minus1.xml",
+   "xml_sha256": "62baf1d67426706139e7d3e1b3ce2f96120b30852e4ceba70d82c94a535c9c3c",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_ms_minus1.json",
+   "rpu_json_sha256": "b7fb09e7a6548b92faa1a35fe31a453757fc82331930898e5e863418d798b21c",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 ms_weight=-1 (13-bit signed)"
+  },
+  {
+   "name": "rv_l2_ms_neg0p5",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_ms_neg0p5.xml",
+   "xml_sha256": "e6837e1936e5c3eca7decfe6252509085d4745b9c1cc77fbf413d6dc7b172c08",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_ms_neg0p5.json",
+   "rpu_json_sha256": "30140ae5281b02d97f4f5bd9d5628a5857b3369a34da73ba8bbab1da84c3ed7b",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 ms_weight=-0.5 -> 1024"
+  },
+  {
+   "name": "rv_l2_only_t28",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2851
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_only_t28.xml",
+   "xml_sha256": "a313a891ff9f5bb37da43a94d89ac06dc0be57238f5d4e74d17ba2e55827bcfd",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_only_t28.json",
+   "rpu_json_sha256": "7941bd3ba00cf39e1dc0be87e069e36412cfd1be22e5d23863fd528f41c7d161",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 only T28"
+  },
+  {
+   "name": "rv_l2_order_t49_t28_t1",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081,
+     2851,
+     3079
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_order_t49_t28_t1.xml",
+   "xml_sha256": "a9f88384f7408d97d0e485fc1a4653a5d176eeec03648873a11420e81ee4fbf3",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_order_t49_t28_t1.json",
+   "rpu_json_sha256": "a5caa14a8271694b0dff65a508419195818c7c881773dd52da94ee8baa0a9485",
+   "rc": 0,
+   "output_sha256": [
+    "e7eee79a478717ccd7fe8f7c611f4d05a95c20b261ef6c0885e0fdd72c25665b"
+   ],
+   "output_sha12": [
+    "e7eee79a4787"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 T49,T28,T1 -> RPU target-sorted 2081,2851,3079"
+  },
+  {
+   "name": "rv_l2_t28_l8_t1",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    [
+     2851
+    ]
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_t28_l8_t1.xml",
+   "xml_sha256": "25a677016e3da4420b7a1a8539370eb2b5f14509d33090ba772016d6c271577d",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t28_l8_t1.json",
+   "rpu_json_sha256": "de8ad889e5b22828a9e014b3d94fe1ed1f7d746abcf7602ab5c73da6c761fd3e",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L2 T28 + L8 T1; any L2 disables L8"
+  },
+  {
+   "name": "rv_l8_allfields",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_allfields.xml",
+   "xml_sha256": "c4b54316f59d1bd34bdb44ddfdd71682beb867493e4bef274c0804b4cad5dda9",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_allfields.json",
+   "rpu_json_sha256": "e644efd303efd14a72897539663ee67d9107920841ff19f12e06a4db59d0987f",
+   "rc": 0,
+   "output_sha256": [
+    "5c977e6bdfe8d8fc5ae579a946ee7e292065b57f4364a80369cf98ba0a4356b0"
+   ],
+   "output_sha12": [
+    "5c977e6bdfe8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8Trim all six non-neutral (1393,2908,1676,2662,2867,3072)"
+  },
+  {
+   "name": "rv_l8_ms1p0",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_ms1p0.xml",
+   "xml_sha256": "9c09a8020e0cfae282c4681552ee14f646091f0f23b52be887e418eb95102603",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_ms1p0.json",
+   "rpu_json_sha256": "9e726bbf9350a7f30a5402c26ff9fb4c821fefdb9ec90af78056eb3277f6758b",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 ms=1.0 -> 4095"
+  },
+  {
+   "name": "rv_l8_ms_neg0p5",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_ms_neg0p5.xml",
+   "xml_sha256": "80ed2650654083aa556458b0fd5e31e3a439e40002b365ad37f19a4b820beb28",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_ms_neg0p5.json",
+   "rpu_json_sha256": "1e3b791f5249032e5361677eec27f1c4a91dde518b2fc35ab95eb75141e6ca37",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 ms=-0.5 -> 1024"
+  },
+  {
+   "name": "rv_l8_only",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_only.xml",
+   "xml_sha256": "b15ba1f0d5928292dde16a6c379b9aebf55a0435b79c04e9a3354d80e9f7c8e8",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_only.json",
+   "rpu_json_sha256": "945c25d29c1890536ca848933bfe71736d364da109ebaaca20c2d97ffc334d7e",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "single L8 T1=0.4"
+  },
+  {
+   "name": "rv_l8_order_t1_t28",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_order_t1_t28.xml",
+   "xml_sha256": "57b53425dd0fd042b822b0812e56e221707770710278da0471d1a601fd5a1714",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_order_t1_t28.json",
+   "rpu_json_sha256": "b0afa5118c2ff90f35461fb8cf88849e4e803b260146e6ea13a979375d3b5c9c",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "2 L8 blocks T1=0.2,T28=0.4; RPU order T1,T28; first L8 TID=1"
+  },
+  {
+   "name": "rv_l8_order_t28_t1",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_order_t28_t1.xml",
+   "xml_sha256": "57b53425dd0fd042b822b0812e56e221707770710278da0471d1a601fd5a1714",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_order_t28_t1.json",
+   "rpu_json_sha256": "b0afa5118c2ff90f35461fb8cf88849e4e803b260146e6ea13a979375d3b5c9c",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "XML T28=0.4,T1=0.2; RPU is TID-sorted T1,T28; first TID=1 (0.2)"
+  },
+  {
+   "name": "rv_l8_order_t49_t28_t1",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     28,
+     49
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_order_t49_t28_t1.xml",
+   "xml_sha256": "171a2230b92188d2a6a3420d378a1a405ce2f2fe1c357dc720440a9740ba89e9",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_order_t49_t28_t1.json",
+   "rpu_json_sha256": "a4f09d4e001a989746221564b8ec7f44fe911d2fb4336ba32750a20263be5713",
+   "rc": 0,
+   "output_sha256": [
+    "e7eee79a478717ccd7fe8f7c611f4d05a95c20b261ef6c0885e0fdd72c25665b"
+   ],
+   "output_sha12": [
+    "e7eee79a4787"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "3 L8 blocks T49/T28/T1; RPU order T1,T28,T49"
+  },
+  {
+   "name": "rv_shot2_l8_t28",
+   "cls": "id_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 2,
+   "l2_order": [
+    [],
+    []
+   ],
+   "l8_order": [
+    [
+     28
+    ],
+    [
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_shot2_l8_t28.xml",
+   "xml_sha256": "f8b681b8716414dbefa18e4cddcddbe1771d301308af146b752e02aead0dfe1c",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_shot2_l8_t28.json",
+   "rpu_json_sha256": "60bd6ecbf732f1c889aef82d29c8a468fbd68dcba6244c435fefc40a8d3f03d7",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f",
+    "80afc6eb988f"
+   ],
+   "n_outputs": 2,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0,
+    0
+   ],
+   "py_ref_badpixels": [
+    0,
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "2 frames, shot L8 T28 on both"
+  },
+  {
+   "name": "rv_l2_dup_t28_shot_frame",
+   "cls": "flatten_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2851
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_dup_t28_shot_frame.xml",
+   "xml_sha256": "889067271079132e592fa8af64d10b9fbd5710cb19c7e381741f84f2100620fe",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_dup_t28_shot_frame.json",
+   "rpu_json_sha256": "9bb4e06f23394d3a1e85b89984bae805aed85dd75b84ab9dfd0f626ecd0e15fc",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "shot L2 T28=0.4 + frame L2 T28=0.2 -> RPU one T28 (frame wins)"
+  },
+  {
+   "name": "rv_l8_shot_t28_frame_t1",
+   "cls": "flatten_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_shot_t28_frame_t1.xml",
+   "xml_sha256": "57b53425dd0fd042b822b0812e56e221707770710278da0471d1a601fd5a1714",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_shot_t28_frame_t1.json",
+   "rpu_json_sha256": "b0afa5118c2ff90f35461fb8cf88849e4e803b260146e6ea13a979375d3b5c9c",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "shot L8 T28=0.4 + frame L8 T1=0.2 -> RPU flattened [T1,T28]; original XML first-TID=28, RPU first-TID=1"
+  },
+  {
+   "name": "rv_shot2_l2_t28_frame1_t1",
+   "cls": "flatten_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v205",
+   "frames": 2,
+   "l2_order": [
+    [
+     2851
+    ],
+    [
+     2081,
+     2851
+    ]
+   ],
+   "l8_order": [
+    [],
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_shot2_l2_t28_frame1_t1.xml",
+   "xml_sha256": "062485eef27f2b8911d58e656df332b6aa10d65aa479f4ce8ae7016f1fcd30f7",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_shot2_l2_t28_frame1_t1.json",
+   "rpu_json_sha256": "1f3670ce2d15f5dff32f1c1dfe6133c6d5971d66acfdea1b579530f6d7ce1e44",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "80afc6eb988f",
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 2,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0,
+    0
+   ],
+   "py_ref_badpixels": [
+    0,
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "2 frames: f0 L2 T28; f1 L2 T1+T28 (merged)"
+  },
+  {
+   "name": "rv_shot2_l8_t28_frame1_t1",
+   "cls": "flatten_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 2,
+   "l2_order": [
+    [],
+    []
+   ],
+   "l8_order": [
+    [
+     28
+    ],
+    [
+     1,
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_shot2_l8_t28_frame1_t1.xml",
+   "xml_sha256": "543f71eae8100c0e4d6c4ff2c4233a12a477eff5a244ee270dcaa7ed9976e152",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_shot2_l8_t28_frame1_t1.json",
+   "rpu_json_sha256": "49417ff9a0ee97bb36802754fab1d0a9f802a5226824047b07d2c5186b64e8ae",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "80afc6eb988f",
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 2,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0,
+    0
+   ],
+   "py_ref_badpixels": [
+    0,
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "2 frames: f0 T28; f1 T1+T28 (merged)"
+  },
+  {
+   "name": "rv_shot2_l8_t28_frame1_t28",
+   "cls": "flatten_accept",
+   "accept_scope": "ACCEPT-CORE",
+   "version": "v510",
+   "frames": 2,
+   "l2_order": [
+    [],
+    []
+   ],
+   "l8_order": [
+    [
+     28
+    ],
+    [
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_shot2_l8_t28_frame1_t28.xml",
+   "xml_sha256": "031bf590051dd092610bced87d6af517a2398e9897fe6bc1974cd69e9b41d28f",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_shot2_l8_t28_frame1_t28.json",
+   "rpu_json_sha256": "a71210f0304bc1d7d5d94ce31ec41f85eea4d137438357b747bc238b4104b90b",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "80afc6eb988f",
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 2,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0,
+    0
+   ],
+   "py_ref_badpixels": [
+    0,
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "2 frames: f0 T28=0.4; f1 T28=0.2 (frame override)"
+  },
+  {
+   "name": "rv_dup_l2_2081",
+   "cls": "rpu_order_accept",
+   "accept_scope": "ACCEPT-RPUORDER (crafted RPU)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081,
+     2851,
+     3079,
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_dup_l2_2081.xml",
+   "xml_sha256": "1a069b274a7927173afd8f7d12d4e78f4c61350eec5dcbcf7c01d5571cf93783",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_dup_l2_2081.json",
+   "rpu_json_sha256": "ce05c7d68bebaa1df961d84481281f0831f436fa03d76501978872d3830a6bfe",
+   "rc": 0,
+   "output_sha256": [
+    "984379c22d3147f4fab79910dddb4bbbb3bbd3382a80545701c224eb699f80be"
+   ],
+   "output_sha12": [
+    "984379c22d31"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "crafted RPU: duplicate L2 target 2081 appended at end (slope+1)"
+  },
+  {
+   "name": "rv_dup_l8_t1",
+   "cls": "rpu_order_accept",
+   "accept_scope": "ACCEPT-RPUORDER (crafted RPU)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     28,
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_dup_l8_t1.xml",
+   "xml_sha256": "6145c79eb0d202cb146b03624cc582eaa084781f09f61ddfb5916a937c5df9e1",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_dup_l8_t1.json",
+   "rpu_json_sha256": "3f4774502e3c52ee7881b54bd73d6f31c5fbb332969d65e6f0f5868eb7663514",
+   "rc": 0,
+   "output_sha256": [
+    "bbe0c881b19ced2a0299886d52fb5af7a21a1d649cb3cde3a6c037734af51db1"
+   ],
+   "output_sha12": [
+    "bbe0c881b19c"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "crafted RPU: duplicate L8 TID1 appended at end (slope+1)"
+  },
+  {
+   "name": "rv_unsorted_l8_t28_then_t1",
+   "cls": "rpu_order_accept",
+   "accept_scope": "ACCEPT-RPUORDER (crafted RPU)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     28,
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_unsorted_l8_t28_then_t1.xml",
+   "xml_sha256": "59245366ea87f09ecfbab0e3cfe1c14d09dd2cd3372cac67846abcdf6d2dd75b",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_unsorted_l8_t28_then_t1.json",
+   "rpu_json_sha256": "5bc6a74d776a9f49e4fdd9e6a411ebf93b30bb32919b1fd8affe50cff00a5d2f",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "crafted RPU L8 order T28->T1 (not sorted); first TID=28"
+  },
+  {
+   "name": "rv_l8_extras",
+   "cls": "extras",
+   "accept_scope": "ACCEPT-AUX (CM2.9 ignores extras)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_extras.xml",
+   "xml_sha256": "2e510ce2705175faa84a2831888af7237a2e2a238ea6accd789af5a367ccc03c",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_extras.json",
+   "rpu_json_sha256": "b65c7d47a08470de25a5359caaae9afbf5f79c3b527881a8bdb913639db48312",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 mid/clip/satvec/huevec non-zero; CM2.9 ignores (P0-1b review)"
+  },
+  {
+   "name": "rv_l8_len12",
+   "cls": "extras",
+   "accept_scope": "ACCEPT-AUX (CM2.9 ignores extras)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_len12.xml",
+   "xml_sha256": "f68df3e9180843f4b7f43095bb51243c06e1635af6c4665090a4eb40535a9e14",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_len12.json",
+   "rpu_json_sha256": "3f2cea685c0b9fac608cc1c9120187a12012d153dcfb43c30f57edfa575bd821",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 length 12: mid field"
+  },
+  {
+   "name": "rv_l8_len13",
+   "cls": "extras",
+   "accept_scope": "ACCEPT-AUX (CM2.9 ignores extras)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_len13.xml",
+   "xml_sha256": "ef56afbd4c30137ed212d0071b3c4220836b887504f942eca70a8328d4d99028",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_len13.json",
+   "rpu_json_sha256": "da9dd3558571dae67b61efd1a4bd88f86259cbd9e513d1765200e39d192cf4ca",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 length 13: clip field"
+  },
+  {
+   "name": "rv_l8_len19",
+   "cls": "extras",
+   "accept_scope": "ACCEPT-AUX (CM2.9 ignores extras)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_len19.xml",
+   "xml_sha256": "2cde799bba373ed3b3e9c263c7c19088d010f0fe31e45170ef0931da52f6b410",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_len19.json",
+   "rpu_json_sha256": "342bbf537af54088538e24f2a0fd9e5112abc797e4b807b1b90885a6e9ce6ad7",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 length 19: satvec"
+  },
+  {
+   "name": "rv_l8_len25",
+   "cls": "extras",
+   "accept_scope": "ACCEPT-AUX (CM2.9 ignores extras)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_len25.xml",
+   "xml_sha256": "2e510ce2705175faa84a2831888af7237a2e2a238ea6accd789af5a367ccc03c",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_len25.json",
+   "rpu_json_sha256": "b65c7d47a08470de25a5359caaae9afbf5f79c3b527881a8bdb913639db48312",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "L8 length 25: all extras"
+  },
+  {
+   "name": "rv_l2_dup_t1",
+   "cls": "dedup_note",
+   "accept_scope": "DOC-ONLY (dovi_tool already collapsed duplicate)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l2_dup_t1.xml",
+   "xml_sha256": "fd73d274c02aa3f549574de1a9776fbd89c701e7abeae3674856dbdbd08f341d",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_dup_t1.json",
+   "rpu_json_sha256": "2de523c37f5caf00fc533fe97a666ec813d0a5787e6f2c19a26dfa23e4b2e335",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "XML duplicate T1 0.4,0.2 collapsed by dovi_tool to one 2081=0.2-code"
+  },
+  {
+   "name": "rv_l8_dup_t28",
+   "cls": "dedup_note",
+   "accept_scope": "DOC-ONLY (dovi_tool already collapsed duplicate)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     28
+    ]
+   ],
+   "unknown": [],
+   "xml": "xml/recon/rv_l8_dup_t28.xml",
+   "xml_sha256": "293c21f7f299d955101df4b266a414f1766e941dd5c44598e469e8b3942c7a01",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_dup_t28.json",
+   "rpu_json_sha256": "7bbbf7b6acd6ed9abb6916efc924f51e91061cdda9aa4dc27d511b3bf2c2f31b",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": [
+    0
+   ],
+   "py_ref_badpixels": [
+    0
+   ],
+   "py_ref_0lsb": true,
+   "note": "XML duplicate T28 0.4,0.2 collapsed by dovi_tool to one T28=0.2"
+  },
+  {
+   "name": "rv_l2_nine",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787,
+     2081,
+     2112,
+     2851,
+     3079
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787,
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_nine.xml",
+   "xml_sha256": "bf8f68fb9b1ac5eb5b5d659197223f8be041bc263119af4f0a43325ae830a89f",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_nine.json",
+   "rpu_json_sha256": "7d00e76ac49bb25dba0cbe304fa69c648141559e35fbdf6940c8e14c2dea497c",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": null,
+   "same_as_orig_xml": null,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "9 target displays -> 5 distinct L2 targets incl 1787,2112"
+  },
+  {
+   "name": "rv_l2_t16_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787
+   ],
+   "xml": "xml/recon/rv_l2_t16_only.xml",
+   "xml_sha256": "6111fea1852f1d9c554b707b8baddb93be241d744d5a3da6dc81e0a3f610a633",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t16_only.json",
+   "rpu_json_sha256": "e26b065c4b70b4073814178ad04a5ea6fd79e92102621d7a4a3e44a47bb4dd3d",
+   "rc": 0,
+   "output_sha256": [
+    "bb76cef3da178c7014d053ab912f84214373bebb5c343f12e34bae49e90bd8eb"
+   ],
+   "output_sha12": [
+    "bb76cef3da17"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "61acc58ef4b1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T16 only"
+  },
+  {
+   "name": "rv_l2_t16_t1",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787,
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787
+   ],
+   "xml": "xml/recon/rv_l2_t16_t1.xml",
+   "xml_sha256": "a88be586fe0138c3274ee1a62cff308f9f0dc70d4dd847609839530c16965688",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t16_t1.json",
+   "rpu_json_sha256": "2ead8be75282e9573c89549db777542f46fd8e39c583cc1106af96a81e985e01",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T16+T1"
+  },
+  {
+   "name": "rv_l2_t16_t28",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787,
+     2851
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787
+   ],
+   "xml": "xml/recon/rv_l2_t16_t28.xml",
+   "xml_sha256": "c5f2271ca48053914d369ea37224adb22efa64829e95654ae641efae12f00d61",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t16_t28.json",
+   "rpu_json_sha256": "5a83b8dd16607dc86ae1f66fb23bf8ffb8d786276512e464ada849d595f19a66",
+   "rc": 0,
+   "output_sha256": [
+    "6f7ec45e6701fc10049a8af097993f08c0001f51fee78febbeba1685e0163c70"
+   ],
+   "output_sha12": [
+    "6f7ec45e6701"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "175609d54fac",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T16+T28"
+  },
+  {
+   "name": "rv_l2_t16_t42",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787,
+     2112
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787,
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t16_t42.xml",
+   "xml_sha256": "a1eab89b3d0c26a98865f7488e4ae1781e62733608ccc07506a498843b1ae31c",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t16_t42.json",
+   "rpu_json_sha256": "0a3644f1d03c1f3feb252edbffe710307e52edde9c9a094423fbcb3e1731d15c",
+   "rc": 0,
+   "output_sha256": [
+    "08a58ee567eb7e697c79154c7f49869a229b9ffd64a5528ae093f4cd6313e816"
+   ],
+   "output_sha12": [
+    "08a58ee567eb"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "72439c83fdb2",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T16+T42"
+  },
+  {
+   "name": "rv_l2_t16_zero",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787
+   ],
+   "xml": "xml/recon/rv_l2_t16_zero.xml",
+   "xml_sha256": "309f20e7f459795a9625d66fb0ed3b3456f57e7e08735719e461826af777fd29",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t16_zero.json",
+   "rpu_json_sha256": "0d5724150758ee6159c4dabe36d6ef9e64cc1a44a4b1b552c3851c44b5896473",
+   "rc": 0,
+   "output_sha256": [
+    "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd"
+   ],
+   "output_sha12": [
+    "bb67eb501828"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "0aa7f6dd1874",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T16 neutral"
+  },
+  {
+   "name": "rv_l2_t1_t16",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787,
+     2081
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787
+   ],
+   "xml": "xml/recon/rv_l2_t1_t16.xml",
+   "xml_sha256": "a88be586fe0138c3274ee1a62cff308f9f0dc70d4dd847609839530c16965688",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t1_t16.json",
+   "rpu_json_sha256": "2ead8be75282e9573c89549db777542f46fd8e39c583cc1106af96a81e985e01",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T1+T16 (reversed)"
+  },
+  {
+   "name": "rv_l2_t28_t42",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112,
+     2851
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t28_t42.xml",
+   "xml_sha256": "517e87c69f41d299fa8bc08929a23269ebb73db422fd83a450373a276fccc506",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t28_t42.json",
+   "rpu_json_sha256": "2c45a47e33e319d01503628cb5a6288cf5bbeecdaf5b4e22a0063c3640cf551f",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T28+T42 (reversed)"
+  },
+  {
+   "name": "rv_l2_t37_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     3388
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    3388
+   ],
+   "xml": "xml/recon/rv_l2_t37_only.xml",
+   "xml_sha256": "796cb2f802f1f7c3ab13dc61f9dfd85e0e757482e374b0c74b4efa1a390f14df",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t37_only.json",
+   "rpu_json_sha256": "d760775b84bf5203fb892ac95525f699b304fb071695303093b1ae9a91a6a83a",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T37 only"
+  },
+  {
+   "name": "rv_l2_t37_t28",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2851,
+     3388
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    3388
+   ],
+   "xml": "xml/recon/rv_l2_t37_t28.xml",
+   "xml_sha256": "3fab62b38759de0344798270f9bbc6b2f96dfb583ce75f8e4f366a9144b5f716",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t37_t28.json",
+   "rpu_json_sha256": "78383692c3a1dd0d23ccd54f76559f23abb65149d49a75f6883a7849fa6684f2",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T37+T28"
+  },
+  {
+   "name": "rv_l2_t42_l8_t1",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112
+    ]
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_l8_t1.xml",
+   "xml_sha256": "fd3bd22c47bcfedd33d45b9d614f557b3e5907017fe887a9a5a5c1a3303dfba1",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_l8_t1.json",
+   "rpu_json_sha256": "cdb510b620d31f4622d2aeb0c00851e1dbd9ab849c99c1dcdae871cbc6b6df21",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42 + L8 T1"
+  },
+  {
+   "name": "rv_l2_t42_l8_t1_swapped",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112
+    ]
+   ],
+   "l8_order": [
+    [
+     1
+    ]
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_l8_t1_swapped.xml",
+   "xml_sha256": "fd3bd22c47bcfedd33d45b9d614f557b3e5907017fe887a9a5a5c1a3303dfba1",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_l8_t1_swapped.json",
+   "rpu_json_sha256": "cdb510b620d31f4622d2aeb0c00851e1dbd9ab849c99c1dcdae871cbc6b6df21",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42 + L8 T1 swapped order"
+  },
+  {
+   "name": "rv_l2_t42_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_only.xml",
+   "xml_sha256": "a472ee9a33f04d952c833ecf09bec3c5d95b8522da97ca9f1fcd9206017c5d87",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_only.json",
+   "rpu_json_sha256": "a187e3fedfb2620d043dd33d49d821934c88c0b6c6aa627b168b3bb6c8f2eba0",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42 only"
+  },
+  {
+   "name": "rv_l2_t42_t1",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2081,
+     2112
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_t1.xml",
+   "xml_sha256": "1b1bd91901b3262a5158b50df621b087db174d58da25808f1d96dc32fc5aaaab",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_t1.json",
+   "rpu_json_sha256": "82ff1b4a8137e5e62a940b7e363f1f03a9011618b764c93e853378d1583c8011",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42+T1"
+  },
+  {
+   "name": "rv_l2_t42_t16",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     1787,
+     2112
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    1787,
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_t16.xml",
+   "xml_sha256": "a1eab89b3d0c26a98865f7488e4ae1781e62733608ccc07506a498843b1ae31c",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_t16.json",
+   "rpu_json_sha256": "0a3644f1d03c1f3feb252edbffe710307e52edde9c9a094423fbcb3e1731d15c",
+   "rc": 0,
+   "output_sha256": [
+    "08a58ee567eb7e697c79154c7f49869a229b9ffd64a5528ae093f4cd6313e816"
+   ],
+   "output_sha12": [
+    "08a58ee567eb"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "72439c83fdb2",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42+T16 (reversed)"
+  },
+  {
+   "name": "rv_l2_t42_t28",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112,
+     2851
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_t28.xml",
+   "xml_sha256": "517e87c69f41d299fa8bc08929a23269ebb73db422fd83a450373a276fccc506",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_t28.json",
+   "rpu_json_sha256": "2c45a47e33e319d01503628cb5a6288cf5bbeecdaf5b4e22a0063c3640cf551f",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42+T28"
+  },
+  {
+   "name": "rv_l2_t42_t49",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112,
+     3079
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_t49.xml",
+   "xml_sha256": "5ca93b6d9947120fb335d34d66dc4cfcba67322af43b2239d8e044f7fadad97f",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_t49.json",
+   "rpu_json_sha256": "44c1a6abf3c1dc383e795ee4d9b0380d55dc8a9440824ce13383a468e4d26f12",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42+T49"
+  },
+  {
+   "name": "rv_l2_t42_zero",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t42_zero.xml",
+   "xml_sha256": "ebee36f3cbc54aaa2e8b0e96a06fa74c7365ad3939e3144a0ec35a709fc2a026",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t42_zero.json",
+   "rpu_json_sha256": "12dd9b3ddefcb5f847318f7a4c338ed615c8f9aaf32638cde28948c53a49f67b",
+   "rc": 0,
+   "output_sha256": [
+    "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd"
+   ],
+   "output_sha12": [
+    "bb67eb501828"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "0aa7f6dd1874",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T42 neutral"
+  },
+  {
+   "name": "rv_l2_t49_t42",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v205",
+   "frames": 1,
+   "l2_order": [
+    [
+     2112,
+     3079
+    ]
+   ],
+   "l8_order": [
+    []
+   ],
+   "unknown": [
+    2112
+   ],
+   "xml": "xml/recon/rv_l2_t49_t42.xml",
+   "xml_sha256": "5ca93b6d9947120fb335d34d66dc4cfcba67322af43b2239d8e044f7fadad97f",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l2_t49_t42.json",
+   "rpu_json_sha256": "44c1a6abf3c1dc383e795ee4d9b0380d55dc8a9440824ce13383a468e4d26f12",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L2 T49+T42 (reversed)"
+  },
+  {
+   "name": "rv_l8_t16_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     16
+    ]
+   ],
+   "unknown": [
+    16
+   ],
+   "xml": "xml/recon/rv_l8_t16_only.xml",
+   "xml_sha256": "aae7d4667162190770d7d186584c6d97f93d26bc19a219a618f05d029e7521c3",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t16_only.json",
+   "rpu_json_sha256": "2f1408ced3de1a8be9d894a24b62a7d031d76c2320e75c263666cb5240cb4a4f",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 TID16 (48 nit) only"
+  },
+  {
+   "name": "rv_l8_t16_t1",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     16
+    ]
+   ],
+   "unknown": [
+    16
+   ],
+   "xml": "xml/recon/rv_l8_t16_t1.xml",
+   "xml_sha256": "6f3782e9a291dca01bdecd7e2709e9f1eaa66265fc107629e41f352f1acf34e4",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t16_t1.json",
+   "rpu_json_sha256": "3c99820fad67af9264ec41bc17e048cec6326af665fae201329c0db2a3e730f5",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 T16 first then T1 (RPU T1,T16)"
+  },
+  {
+   "name": "rv_l8_t1_then_t42",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     42
+    ]
+   ],
+   "unknown": [
+    42
+   ],
+   "xml": "xml/recon/rv_l8_t1_then_t42.xml",
+   "xml_sha256": "c17bd35e7a2e6a79407a5407482f265021117d804c75cb8db30f70a570777df7",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t1_then_t42.json",
+   "rpu_json_sha256": "12b7981caa4e131858decd49d3375f46c46c0259fb547dbb1a442fa44af889b5",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "b89b5b45fdd6",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 T1 first then T42 (RPU T1,T42)"
+  },
+  {
+   "name": "rv_l8_t27_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     27
+    ]
+   ],
+   "unknown": [
+    27
+   ],
+   "xml": "xml/recon/rv_l8_t27_only.xml",
+   "xml_sha256": "9d56988bf5973d6bf813082feb218b2504f9f2bc4365d141fcc01a5563836840",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t27_only.json",
+   "rpu_json_sha256": "4d70ca790830aab7367646c081d392bb03f59d60eb94d0913999b97d5708c1c2",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 TID27 (600 nit) only"
+  },
+  {
+   "name": "rv_l8_t37_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     37
+    ]
+   ],
+   "unknown": [
+    37
+   ],
+   "xml": "xml/recon/rv_l8_t37_only.xml",
+   "xml_sha256": "aeb6d60d67f365efa1fb7fd9ec8e3a98e4ddf3b5f1dce13b890e2dd03bee4ce5",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t37_only.json",
+   "rpu_json_sha256": "68076cc40f9803000fbac21794de7f3fce78935ee3164da2262192da533f853d",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 TID37 (2000 nit) only"
+  },
+  {
+   "name": "rv_l8_t42_then_t1",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     1,
+     42
+    ]
+   ],
+   "unknown": [
+    42
+   ],
+   "xml": "xml/recon/rv_l8_t42_then_t1.xml",
+   "xml_sha256": "c17bd35e7a2e6a79407a5407482f265021117d804c75cb8db30f70a570777df7",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t42_then_t1.json",
+   "rpu_json_sha256": "12b7981caa4e131858decd49d3375f46c46c0259fb547dbb1a442fa44af889b5",
+   "rc": 0,
+   "output_sha256": [
+    "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5"
+   ],
+   "output_sha12": [
+    "467e1fa0ced8"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 T42 first then T1 (RPU T1,T42)"
+  },
+  {
+   "name": "rv_l8_t48_only",
+   "cls": "unknown_target",
+   "accept_scope": "EXCLUDE (unknown target/TID deviation)",
+   "version": "v510",
+   "frames": 1,
+   "l2_order": [
+    []
+   ],
+   "l8_order": [
+    [
+     48
+    ]
+   ],
+   "unknown": [
+    48
+   ],
+   "xml": "xml/recon/rv_l8_t48_only.xml",
+   "xml_sha256": "83a0e218c40362532d368a7afafbac979da7c0c169dbc6059bc26c7370ce7acc",
+   "rpu_json": "work/v1_2/p1_design_review/probe/json/rv_l8_t48_only.json",
+   "rpu_json_sha256": "c8f373b080184e2b4afde22b11d34a8213cc5f7e4d303153c0afaaa155cac585",
+   "rc": 0,
+   "output_sha256": [
+    "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6"
+   ],
+   "output_sha12": [
+    "80afc6eb988f"
+   ],
+   "n_outputs": 1,
+   "orig_xml_out_sha12": "23ddfecbc9e1",
+   "same_as_orig_xml": false,
+   "py_ref_maxdiff": null,
+   "py_ref_badpixels": null,
+   "py_ref_0lsb": null,
+   "note": "L8 TID48 (1000 nit) only"
+  }
+ ],
+ "class_summary": {
+  "id_accept": {
+   "n": 16,
+   "py0": 16,
+   "rc0": 16
+  },
+  "flatten_accept": {
+   "n": 5,
+   "py0": 5,
+   "rc0": 5
+  },
+  "rpu_order_accept": {
+   "n": 3,
+   "py0": 3,
+   "rc0": 3
+  },
+  "extras": {
+   "n": 5,
+   "py0": 5,
+   "rc0": 5
+  },
+  "dedup_note": {
+   "n": 2,
+   "py0": 2,
+   "rc0": 2
+  },
+  "unknown_target": {
+   "n": 26,
+   "py0": 0,
+   "rc0": 26
+  }
+ },
+ "order": [
+  "id_accept",
+  "flatten_accept",
+  "rpu_order_accept",
+  "extras",
+  "dedup_note",
+  "unknown_target"
+ ]
+}

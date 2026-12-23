@@ -1,0 +1,2667 @@
+{
+ "p02_asym_v205": {
+  "name": "p02_asym_v205",
+  "alias": "kcm",
+  "xml": "xml/recon/p02_asym_v205.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 16.37,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_asym_v205.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcm.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcm.log",
+  "outputs": [
+   {
+    "path": "out/kcm.tif",
+    "sha256": "e45a8e25a7e12285e320bf143289793f3ec6489fc421cd47716836c07b2c5255",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:24.042 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:24.042 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:24.043 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:39.426 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_asym_v510": {
+  "name": "p02_asym_v510",
+  "alias": "kcl",
+  "xml": "xml/recon/p02_asym_v510.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.45,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_asym_v510.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcl.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcl.log",
+  "outputs": [
+   {
+    "path": "out/kcl.tif",
+    "sha256": "e45a8e25a7e12285e320bf143289793f3ec6489fc421cd47716836c07b2c5255",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:15.425 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:15.425 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:15.425 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:28.895 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_full_v205": {
+  "name": "p02_full_v205",
+  "alias": "kck",
+  "xml": "xml/recon/p02_full_v205.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.25,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_full_v205.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kck.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kck.log",
+  "outputs": [
+   {
+    "path": "out/kck.tif",
+    "sha256": "5668a9333a99b2270dc2f81b65d8acd591254b2d4114500822272c3e81646b04",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:13.563 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:13.563 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:13.564 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:26.827 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_full_v510": {
+  "name": "p02_full_v510",
+  "alias": "kcj",
+  "xml": "xml/recon/p02_full_v510.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.04,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_full_v510.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcj.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcj.log",
+  "outputs": [
+   {
+    "path": "out/kcj.tif",
+    "sha256": "5668a9333a99b2270dc2f81b65d8acd591254b2d4114500822272c3e81646b04",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:10.689 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:10.689 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:10.689 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:23.759 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_lift_v205": {
+  "name": "p02_lift_v205",
+  "alias": "kci",
+  "xml": "xml/recon/p02_lift_v205.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.99,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_lift_v205.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kci.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kci.log",
+  "outputs": [
+   {
+    "path": "out/kci.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:09.992 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:09.992 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:09.992 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:23.022 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_lift_v510": {
+  "name": "p02_lift_v510",
+  "alias": "kch",
+  "xml": "xml/recon/p02_lift_v510.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.94,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_lift_v510.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kch.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kch.log",
+  "outputs": [
+   {
+    "path": "out/kch.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:01.475 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:01.476 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:01.476 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:14.454 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_neutral_v205": {
+  "name": "p02_neutral_v205",
+  "alias": "kcg",
+  "xml": "xml/recon/p02_neutral_v205.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.04,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_neutral_v205.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcg.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcg.log",
+  "outputs": [
+   {
+    "path": "out/kcg.tif",
+    "sha256": "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:59.503 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:59.503 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:59.503 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:12.576 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_neutral_v510": {
+  "name": "p02_neutral_v510",
+  "alias": "kcf",
+  "xml": "xml/recon/p02_neutral_v510.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.99,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_neutral_v510.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcf.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcf.log",
+  "outputs": [
+   {
+    "path": "out/kcf.tif",
+    "sha256": "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:56.751 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:56.751 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:56.752 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:09.746 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_other_v205": {
+  "name": "p02_other_v205",
+  "alias": "kco",
+  "xml": "xml/recon/p02_other_v205.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.77,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_other_v205.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kco.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kco.log",
+  "outputs": [
+   {
+    "path": "out/kco.tif",
+    "sha256": "d45137939852e207e48fd75873b2325c0e63c0ef4341326dda24313ad9e282dd",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:27.849 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:27.849 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:27.850 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:42.613 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_other_v510": {
+  "name": "p02_other_v510",
+  "alias": "kcn",
+  "xml": "xml/recon/p02_other_v510.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 16.01,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_other_v510.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcn.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcn.log",
+  "outputs": [
+   {
+    "path": "out/kcn.tif",
+    "sha256": "d45137939852e207e48fd75873b2325c0e63c0ef4341326dda24313ad9e282dd",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:24.817 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:24.817 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:24.817 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:39.781 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_wide_v205": {
+  "name": "p02_wide_v205",
+  "alias": "kcq",
+  "xml": "xml/recon/p02_wide_v205.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 11.94,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_wide_v205.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcq.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcq.log",
+  "outputs": [
+   {
+    "path": "out/kcq.tif",
+    "sha256": "328dc53ec219b20df5190b41220dc144ba2168d06f053ba27fb4ddec70762141",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:40.393 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:40.393 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:40.393 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:51.348 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "p02_wide_v510": {
+  "name": "p02_wide_v510",
+  "alias": "kcp",
+  "xml": "xml/recon/p02_wide_v510.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.71,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/p02_wide_v510.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcp.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcp.log",
+  "outputs": [
+   {
+    "path": "out/kcp.tif",
+    "sha256": "328dc53ec219b20df5190b41220dc144ba2168d06f053ba27fb4ddec70762141",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:58:30.385 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:58:30.385 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:58:30.385 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:44.605 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_dup_l2_2081": {
+  "name": "rv_dup_l2_2081",
+  "alias": "kcd",
+  "xml": "xml/recon/rv_dup_l2_2081.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.5,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_dup_l2_2081.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcd.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcd.log",
+  "outputs": [
+   {
+    "path": "out/kcd.tif",
+    "sha256": "984379c22d3147f4fab79910dddb4bbbb3bbd3382a80545701c224eb699f80be",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:46.940 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:46.940 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:46.941 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:58:00.506 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_dup_l8_t1": {
+  "name": "rv_dup_l8_t1",
+  "alias": "kce",
+  "xml": "xml/recon/rv_dup_l8_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.05,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_dup_l8_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kce.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kce.log",
+  "outputs": [
+   {
+    "path": "out/kce.tif",
+    "sha256": "bbe0c881b19ced2a0299886d52fb5af7a21a1d649cb3cde3a6c037734af51db1",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:55.960 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:55.960 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:55.961 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:55.961 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:58:09.043 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_allfields": {
+  "name": "rv_l2_allfields",
+  "alias": "kx",
+  "xml": "xml/recon/rv_l2_allfields.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 16.45,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_allfields.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kx.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kx.log",
+  "outputs": [
+   {
+    "path": "out/kx.tif",
+    "sha256": "5c977e6bdfe8d8fc5ae579a946ee7e292065b57f4364a80369cf98ba0a4356b0",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:47.689 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:47.689 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:47.689 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:02.634 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_dup_t1": {
+  "name": "rv_l2_dup_t1",
+  "alias": "ky",
+  "xml": "xml/recon/rv_l2_dup_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 16.05,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_dup_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ky.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ky.log",
+  "outputs": [
+   {
+    "path": "out/ky.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:58.327 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:58.327 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:58.327 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:13.304 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_dup_t28_shot_frame": {
+  "name": "rv_l2_dup_t28_shot_frame",
+  "alias": "kz",
+  "xml": "xml/recon/rv_l2_dup_t28_shot_frame.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.14,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_dup_t28_shot_frame.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kz.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kz.log",
+  "outputs": [
+   {
+    "path": "out/kz.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:00.303 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:00.303 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:00.304 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:13.477 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_lift04_l5": {
+  "name": "rv_l2_lift04_l5",
+  "alias": "kbc",
+  "xml": "xml/recon/rv_l2_lift04_l5.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.71,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_lift04_l5.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbc.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbc.log",
+  "outputs": [
+   {
+    "path": "out/kbc.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:14.277 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:14.277 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:14.277 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:29.015 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_lift04_nol5": {
+  "name": "rv_l2_lift04_nol5",
+  "alias": "kbd",
+  "xml": "xml/recon/rv_l2_lift04_nol5.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.35,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_lift04_nol5.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbd.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbd.log",
+  "outputs": [
+   {
+    "path": "out/kbd.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:14.971 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:14.972 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:14.972 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:28.846 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_ms_minus1": {
+  "name": "rv_l2_ms_minus1",
+  "alias": "kba",
+  "xml": "xml/recon/rv_l2_ms_minus1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.29,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_ms_minus1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kba.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kba.log",
+  "outputs": [
+   {
+    "path": "out/kba.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:01.348 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:01.348 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:01.348 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:01.348 FAIL cm_offline/CM29Config: setTrim: expected -1 <= MultiScale <= 1",
+   "2026-12-23 12:56:14.564 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_ms_neg0p5": {
+  "name": "rv_l2_ms_neg0p5",
+  "alias": "kbb",
+  "xml": "xml/recon/rv_l2_ms_neg0p5.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.94,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_ms_neg0p5.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbb.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbb.log",
+  "outputs": [
+   {
+    "path": "out/kbb.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:03.609 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:03.609 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:03.609 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:16.601 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_nine": {
+  "name": "rv_l2_nine",
+  "alias": "kbf",
+  "xml": "xml/recon/rv_l2_nine.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 17.32,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_nine.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbf.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbf.log",
+  "outputs": [
+   {
+    "path": "out/kbf.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:17.603 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:17.603 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:17.603 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:33.931 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_only_t28": {
+  "name": "rv_l2_only_t28",
+  "alias": "kw",
+  "xml": "xml/recon/rv_l2_only_t28.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.75,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_only_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kw.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kw.log",
+  "outputs": [
+   {
+    "path": "out/kw.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:45.639 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:45.639 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:45.639 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:59.360 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_order_t49_t28_t1": {
+  "name": "rv_l2_order_t49_t28_t1",
+  "alias": "kv",
+  "xml": "xml/recon/rv_l2_order_t49_t28_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 16.65,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_order_t49_t28_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kv.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kv.log",
+  "outputs": [
+   {
+    "path": "out/kv.tif",
+    "sha256": "e7eee79a478717ccd7fe8f7c611f4d05a95c20b261ef6c0885e0fdd72c25665b",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:44.616 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:44.616 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:44.617 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:00.241 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t16_only": {
+  "name": "rv_l2_t16_only",
+  "alias": "kbl",
+  "xml": "xml/recon/rv_l2_t16_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.45,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t16_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbl.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbl.log",
+  "outputs": [
+   {
+    "path": "out/kbl.tif",
+    "sha256": "bb76cef3da178c7014d053ab912f84214373bebb5c343f12e34bae49e90bd8eb",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:45.505 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:45.505 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:45.505 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:58.908 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t16_t1": {
+  "name": "rv_l2_t16_t1",
+  "alias": "kbp",
+  "xml": "xml/recon/rv_l2_t16_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.95,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t16_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbp.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbp.log",
+  "outputs": [
+   {
+    "path": "out/kbp.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:59.889 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:59.889 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:59.889 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:12.826 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t16_t28": {
+  "name": "rv_l2_t16_t28",
+  "alias": "kbo",
+  "xml": "xml/recon/rv_l2_t16_t28.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.0,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t16_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbo.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbo.log",
+  "outputs": [
+   {
+    "path": "out/kbo.tif",
+    "sha256": "6f7ec45e6701fc10049a8af097993f08c0001f51fee78febbeba1685e0163c70",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:59.547 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:59.547 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:59.548 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:12.501 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t16_t42": {
+  "name": "rv_l2_t16_t42",
+  "alias": "kbm",
+  "xml": "xml/recon/rv_l2_t16_t42.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.94,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t16_t42.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbm.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbm.log",
+  "outputs": [
+   {
+    "path": "out/kbm.tif",
+    "sha256": "08a58ee567eb7e697c79154c7f49869a229b9ffd64a5528ae093f4cd6313e816",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:48.441 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:48.441 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:48.441 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:01.393 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t16_zero": {
+  "name": "rv_l2_t16_zero",
+  "alias": "kbu",
+  "xml": "xml/recon/rv_l2_t16_zero.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.14,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t16_zero.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbu.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbu.log",
+  "outputs": [
+   {
+    "path": "out/kbu.tif",
+    "sha256": "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:16.769 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:16.769 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:16.770 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:29.902 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t1_t16": {
+  "name": "rv_l2_t1_t16",
+  "alias": "kbq",
+  "xml": "xml/recon/rv_l2_t1_t16.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.35,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t1_t16.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbq.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbq.log",
+  "outputs": [
+   {
+    "path": "out/kbq.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:02.350 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:02.350 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:02.350 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:15.769 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t28_l8_t1": {
+  "name": "rv_l2_t28_l8_t1",
+  "alias": "kbe",
+  "xml": "xml/recon/rv_l2_t28_l8_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 17.91,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t28_l8_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbe.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbe.log",
+  "outputs": [
+   {
+    "path": "out/kbe.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:15.538 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:15.538 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:15.538 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:32.434 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t28_t42": {
+  "name": "rv_l2_t28_t42",
+  "alias": "kbi",
+  "xml": "xml/recon/rv_l2_t28_t42.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.01,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t28_t42.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbi.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbi.log",
+  "outputs": [
+   {
+    "path": "out/kbi.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:33.578 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:33.578 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:33.578 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:47.473 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t37_only": {
+  "name": "rv_l2_t37_only",
+  "alias": "kbs",
+  "xml": "xml/recon/rv_l2_t37_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.04,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t37_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbs.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbs.log",
+  "outputs": [
+   {
+    "path": "out/kbs.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:13.461 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:13.461 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:13.461 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:26.551 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t37_t28": {
+  "name": "rv_l2_t37_t28",
+  "alias": "kbt",
+  "xml": "xml/recon/rv_l2_t37_t28.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.14,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t37_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbt.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbt.log",
+  "outputs": [
+   {
+    "path": "out/kbt.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:13.778 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:13.778 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:13.778 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:26.993 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_l8_t1": {
+  "name": "rv_l2_t42_l8_t1",
+  "alias": "kbw",
+  "xml": "xml/recon/rv_l2_t42_l8_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.0,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_l8_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbw.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbw.log",
+  "outputs": [
+   {
+    "path": "out/kbw.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:27.512 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:27.512 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:27.512 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:40.556 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_l8_t1_swapped": {
+  "name": "rv_l2_t42_l8_t1_swapped",
+  "alias": "kbx",
+  "xml": "xml/recon/rv_l2_t42_l8_t1_swapped.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.19,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_l8_t1_swapped.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbx.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbx.log",
+  "outputs": [
+   {
+    "path": "out/kbx.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:27.948 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:27.948 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:27.948 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:41.207 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_only": {
+  "name": "rv_l2_t42_only",
+  "alias": "kbg",
+  "xml": "xml/recon/rv_l2_t42_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.6,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbg.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbg.log",
+  "outputs": [
+   {
+    "path": "out/kbg.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:29.884 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:29.884 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:29.884 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:44.446 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_t1": {
+  "name": "rv_l2_t42_t1",
+  "alias": "kbr",
+  "xml": "xml/recon/rv_l2_t42_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.04,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbr.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbr.log",
+  "outputs": [
+   {
+    "path": "out/kbr.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:03.994 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:03.994 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:03.994 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:17.089 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_t16": {
+  "name": "rv_l2_t42_t16",
+  "alias": "kbn",
+  "xml": "xml/recon/rv_l2_t42_t16.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 13.79,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_t16.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbn.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbn.log",
+  "outputs": [
+   {
+    "path": "out/kbn.tif",
+    "sha256": "08a58ee567eb7e697c79154c7f49869a229b9ffd64a5528ae093f4cd6313e816",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:50.170 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:50.170 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:50.170 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:03.047 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_t28": {
+  "name": "rv_l2_t42_t28",
+  "alias": "kbh",
+  "xml": "xml/recon/rv_l2_t42_t28.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.6,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbh.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbh.log",
+  "outputs": [
+   {
+    "path": "out/kbh.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:30.222 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:30.222 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:30.222 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:43.624 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_t49": {
+  "name": "rv_l2_t42_t49",
+  "alias": "kbj",
+  "xml": "xml/recon/rv_l2_t42_t49.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.31,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_t49.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbj.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbj.log",
+  "outputs": [
+   {
+    "path": "out/kbj.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:34.852 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:34.852 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:34.853 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:48.970 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t42_zero": {
+  "name": "rv_l2_t42_zero",
+  "alias": "kbv",
+  "xml": "xml/recon/rv_l2_t42_zero.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.19,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t42_zero.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbv.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbv.log",
+  "outputs": [
+   {
+    "path": "out/kbv.tif",
+    "sha256": "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:18.055 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:18.055 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:18.056 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:31.246 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l2_t49_t42": {
+  "name": "rv_l2_t49_t42",
+  "alias": "kbk",
+  "xml": "xml/recon/rv_l2_t49_t42.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.89,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l2_t49_t42.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kbk.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbk.log",
+  "outputs": [
+   {
+    "path": "out/kbk.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:56:44.604 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:56:44.604 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:56:44.605 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:56:58.530 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_allfields": {
+  "name": "rv_l8_allfields",
+  "alias": "kg",
+  "xml": "xml/recon/rv_l8_allfields.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 22.35,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_allfields.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kg.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kg.log",
+  "outputs": [
+   {
+    "path": "out/kg.tif",
+    "sha256": "5c977e6bdfe8d8fc5ae579a946ee7e292065b57f4364a80369cf98ba0a4356b0",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:33.201 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:33.201 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:33.201 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:53.359 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_dup_t28": {
+  "name": "rv_l8_dup_t28",
+  "alias": "kf",
+  "xml": "xml/recon/rv_l8_dup_t28.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 22.22,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_dup_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kf.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kf.log",
+  "outputs": [
+   {
+    "path": "out/kf.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:30.133 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:30.133 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:30.133 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:50.953 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_extras": {
+  "name": "rv_l8_extras",
+  "alias": "kj",
+  "xml": "xml/recon/rv_l8_extras.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 18.4,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_extras.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kj.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kj.log",
+  "outputs": [
+   {
+    "path": "out/kj.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:52.297 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:52.297 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:52.297 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:09.350 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_len12": {
+  "name": "rv_l8_len12",
+  "alias": "kk",
+  "xml": "xml/recon/rv_l8_len12.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 17.79,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_len12.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kk.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kk.log",
+  "outputs": [
+   {
+    "path": "out/kk.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:53.981 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:53.981 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:53.981 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:10.224 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_len13": {
+  "name": "rv_l8_len13",
+  "alias": "kl",
+  "xml": "xml/recon/rv_l8_len13.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 18.34,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_len13.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kl.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kl.log",
+  "outputs": [
+   {
+    "path": "out/kl.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:55.296 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:55.296 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:55.296 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:11.708 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_len19": {
+  "name": "rv_l8_len19",
+  "alias": "km",
+  "xml": "xml/recon/rv_l8_len19.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.3,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_len19.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/km.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/km.log",
+  "outputs": [
+   {
+    "path": "out/km.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:10.338 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:10.338 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:10.338 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:23.655 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_len25": {
+  "name": "rv_l8_len25",
+  "alias": "kn",
+  "xml": "xml/recon/rv_l8_len25.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.4,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_len25.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kn.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kn.log",
+  "outputs": [
+   {
+    "path": "out/kn.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:10.354 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:10.354 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:10.354 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:23.753 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_ms1p0": {
+  "name": "rv_l8_ms1p0",
+  "alias": "kh",
+  "xml": "xml/recon/rv_l8_ms1p0.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 21.3,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_ms1p0.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kh.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kh.log",
+  "outputs": [
+   {
+    "path": "out/kh.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:33.323 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:33.323 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:33.324 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:52.419 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_ms_neg0p5": {
+  "name": "rv_l8_ms_neg0p5",
+  "alias": "ki",
+  "xml": "xml/recon/rv_l8_ms_neg0p5.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 18.87,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_ms_neg0p5.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ki.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ki.log",
+  "outputs": [
+   {
+    "path": "out/ki.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:51.585 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:51.585 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:51.585 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:09.365 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_only": {
+  "name": "rv_l8_only",
+  "alias": "ke",
+  "xml": "xml/recon/rv_l8_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 21.89,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ke.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ke.log",
+  "outputs": [
+   {
+    "path": "out/ke.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:30.061 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:30.061 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:30.062 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:50.530 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_order_t1_t28": {
+  "name": "rv_l8_order_t1_t28",
+  "alias": "ka",
+  "xml": "xml/recon/rv_l8_order_t1_t28.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 19.56,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_order_t1_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ka.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ka.log",
+  "outputs": [
+   {
+    "path": "out/ka.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:10.148 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:10.148 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:10.149 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:10.149 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:54:28.738 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_order_t28_t1": {
+  "name": "rv_l8_order_t28_t1",
+  "alias": "kb",
+  "xml": "xml/recon/rv_l8_order_t28_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 21.94,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_order_t28_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kb.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kb.log",
+  "outputs": [
+   {
+    "path": "out/kb.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:10.398 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:10.398 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:10.398 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:10.399 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:54:31.124 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_order_t49_t28_t1": {
+  "name": "rv_l8_order_t49_t28_t1",
+  "alias": "kc",
+  "xml": "xml/recon/rv_l8_order_t49_t28_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 21.85,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_order_t49_t28_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kc.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kc.log",
+  "outputs": [
+   {
+    "path": "out/kc.tif",
+    "sha256": "e7eee79a478717ccd7fe8f7c611f4d05a95c20b261ef6c0885e0fdd72c25665b",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:10.430 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:10.430 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:10.431 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:10.431 WARN cm_offline/CM29ParamsBuilder: 3 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:54:31.035 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_shot_t28_frame_t1": {
+  "name": "rv_l8_shot_t28_frame_t1",
+  "alias": "kd",
+  "xml": "xml/recon/rv_l8_shot_t28_frame_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 19.44,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_shot_t28_frame_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kd.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kd.log",
+  "outputs": [
+   {
+    "path": "out/kd.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:54:10.194 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:54:10.194 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:54:10.194 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:54:10.195 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:54:28.627 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t16_only": {
+  "name": "rv_l8_t16_only",
+  "alias": "ko",
+  "xml": "xml/recon/rv_l8_t16_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.45,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t16_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ko.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ko.log",
+  "outputs": [
+   {
+    "path": "out/ko.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:11.190 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:11.190 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:11.190 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:24.689 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t16_t1": {
+  "name": "rv_l8_t16_t1",
+  "alias": "ku",
+  "xml": "xml/recon/rv_l8_t16_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 16.4,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t16_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ku.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ku.log",
+  "outputs": [
+   {
+    "path": "out/ku.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:41.838 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:41.839 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:41.839 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:41.839 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:55:57.249 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t1_then_t42": {
+  "name": "rv_l8_t1_then_t42",
+  "alias": "kt",
+  "xml": "xml/recon/rv_l8_t1_then_t42.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 17.63,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t1_then_t42.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kt.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kt.log",
+  "outputs": [
+   {
+    "path": "out/kt.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:28.348 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:28.348 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:28.348 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:28.349 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:55:44.615 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t27_only": {
+  "name": "rv_l8_t27_only",
+  "alias": "kp",
+  "xml": "xml/recon/rv_l8_t27_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 15.25,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t27_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kp.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kp.log",
+  "outputs": [
+   {
+    "path": "out/kp.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:12.691 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:12.691 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:12.691 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:26.968 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t37_only": {
+  "name": "rv_l8_t37_only",
+  "alias": "kr",
+  "xml": "xml/recon/rv_l8_t37_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 17.08,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t37_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kr.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kr.log",
+  "outputs": [
+   {
+    "path": "out/kr.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:24.889 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:24.889 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:24.890 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:40.880 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t42_then_t1": {
+  "name": "rv_l8_t42_then_t1",
+  "alias": "ks",
+  "xml": "xml/recon/rv_l8_t42_then_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 21.54,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t42_then_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/ks.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/ks.log",
+  "outputs": [
+   {
+    "path": "out/ks.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:25.894 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:25.894 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:25.894 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:25.894 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=1.",
+   "2026-12-23 12:55:46.214 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_l8_t48_only": {
+  "name": "rv_l8_t48_only",
+  "alias": "kq",
+  "xml": "xml/recon/rv_l8_t48_only.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 19.93,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_l8_t48_only.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kq.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kq.log",
+  "outputs": [
+   {
+    "path": "out/kq.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:55:24.880 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:55:24.881 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:55:24.881 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:55:43.599 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ },
+ "rv_shot2_l2_t28_frame1_t1": {
+  "name": "rv_shot2_l2_t28_frame1_t1",
+  "alias": "kcb",
+  "xml": "xml/recon/rv_shot2_l2_t28_frame1_t1.xml",
+  "nframes": 2,
+  "rc": 0,
+  "seconds": 14.55,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_shot2_l2_t28_frame1_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/seq/frame_###.tif",
+   "out/kcb_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation",
+   "-f",
+   "0..1"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcb.log",
+  "outputs": [
+   {
+    "path": "out/kcb_000.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   },
+   {
+    "path": "out/kcb_001.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:42.200 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:42.200 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:42.201 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:55.720 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 12:57:55.720 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1"
+  ]
+ },
+ "rv_shot2_l8_t28": {
+  "name": "rv_shot2_l8_t28",
+  "alias": "kby",
+  "xml": "xml/recon/rv_shot2_l8_t28.xml",
+  "nframes": 2,
+  "rc": 0,
+  "seconds": 14.35,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_shot2_l8_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/seq/frame_###.tif",
+   "out/kby_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation",
+   "-f",
+   "0..1"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kby.log",
+  "outputs": [
+   {
+    "path": "out/kby_000.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   },
+   {
+    "path": "out/kby_001.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:30.829 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:30.829 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:30.830 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:44.235 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 12:57:44.235 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1"
+  ]
+ },
+ "rv_shot2_l8_t28_frame1_t1": {
+  "name": "rv_shot2_l8_t28_frame1_t1",
+  "alias": "kbz",
+  "xml": "xml/recon/rv_shot2_l8_t28_frame1_t1.xml",
+  "nframes": 2,
+  "rc": 0,
+  "seconds": 14.74,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_shot2_l8_t28_frame1_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/seq/frame_###.tif",
+   "out/kbz_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation",
+   "-f",
+   "0..1"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kbz.log",
+  "outputs": [
+   {
+    "path": "out/kbz_000.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   },
+   {
+    "path": "out/kbz_001.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:32.197 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:32.596 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:32.596 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:32.596 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 1, using trims for targetId=1.",
+   "2026-12-23 12:57:46.017 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 12:57:46.018 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1"
+  ]
+ },
+ "rv_shot2_l8_t28_frame1_t28": {
+  "name": "rv_shot2_l8_t28_frame1_t28",
+  "alias": "kca",
+  "xml": "xml/recon/rv_shot2_l8_t28_frame1_t28.xml",
+  "nframes": 2,
+  "rc": 0,
+  "seconds": 14.45,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_shot2_l8_t28_frame1_t28.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/seq/frame_###.tif",
+   "out/kca_###.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation",
+   "-f",
+   "0..1"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kca.log",
+  "outputs": [
+   {
+    "path": "out/kca_000.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   },
+   {
+    "path": "out/kca_001.tif",
+    "sha256": "467e1fa0ced867988cc4df3f3094ee04e6af49c4bf67c061e6ce646d56e5d7f5",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:41.528 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:41.528 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:41.528 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:55.011 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0",
+   "2026-12-23 12:57:55.012 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1"
+  ]
+ },
+ "rv_unsorted_l8_t28_then_t1": {
+  "name": "rv_unsorted_l8_t28_then_t1",
+  "alias": "kcc",
+  "xml": "xml/recon/rv_unsorted_l8_t28_then_t1.xml",
+  "nframes": 1,
+  "rc": 0,
+  "seconds": 14.31,
+  "cmd": [
+   "/mnt/data/DV/extracted/cm_offline",
+   "-m",
+   "xml/recon/rv_unsorted_l8_t28_then_t1.xml",
+   "/mnt/data/DV/work/v1_2/p0_1b_review/input/small.tif",
+   "out/kcc.tif",
+   "--source-format",
+   "rgb bt2020 pq u16 full 64x64 24fps",
+   "--output-format",
+   "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+   "--targ",
+   "1",
+   "--disable-gpu",
+   "--disable-validation"
+  ],
+  "cwd": "/mnt/data/DV/work/v1_2/p0_6_refxml",
+  "log": "logs/kcc.log",
+  "outputs": [
+   {
+    "path": "out/kcc.tif",
+    "sha256": "80afc6eb988f09b380a7966533caa57737e35e21a75c640f30d70e6adcfaf3e6",
+    "size": 24746
+   }
+  ],
+  "key_lines": [
+   "2026-12-23 12:57:45.240 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.",
+   "2026-12-23 12:57:45.240 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)",
+   "2026-12-23 12:57:45.240 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9",
+   "2026-12-23 12:57:45.241 WARN cm_offline/CM29ParamsBuilder: 2 Level8 trims found at frame 0, using trims for targetId=28.",
+   "2026-12-23 12:57:58.547 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0"
+  ]
+ }
+}

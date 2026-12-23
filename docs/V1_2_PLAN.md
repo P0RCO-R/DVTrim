@@ -351,3 +351,14 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 5. per-frame cap 默认 65536（不进 ABI）；`TRUNCATED` 语义按原型；`warning_mask` 为全部条件位（含 verbose，与 mode 无关）；no-DM 帧复制完整 meta（含计数）。**接受**。
 6. `dvt_create_ex(engine=DEE)` 生产只发 `SHORT_RPU`（不发元数据 warning）；原型拒绝 DEE 仅为原型限制。
 7. 生产实现时：长 RPU 只解析 active 前缀（`min(nals, video_frames)`），尾部错误忽略；`OfflineRawFrame::parse_error` 改为解析层错误处理。
+
+
+## 16. P0-6 RPU→cm_offline 参考 XML 重建（2026-12-23，另一会话，已完成）
+
+报告：[P0_6_refxml.md](P0_6_refxml.md)；材料 `experiments/v1_2/p0_6/`；未改生产源码。
+
+- **重建规则**：每帧一个 `<Shot>`（无 `<Frame>`）扁平化 shot/frame；L2/L8 按 RPU 位流顺序写出（不排序、不合并）；L1=`%.12g` 的 `code/4095`（float32 等价）；L2/L8 trim 用 cm_offline 参数化反解（gain=S+O、lift=2O/(S+2+O)、gamma=2(2/(P+2)-1)、chroma/sat/ms=(code-2048)/2048）；mastering nits=PQ_EOTF(source code/4095)；L2 target→TID `{2081→1,2851→28,3079→49}`（多对一；非标准 target 仅 research TID 并排除）；含 L8 → v5.1.0+L254 2 2，仅 L1/L2 → v2.0.5；L8 extras 四子节点必写（缺省 2048/128）。
+- **验证**：69/69 cm_offline 运行成功、69/69 RPU↔XML roundtrip；31 个 acceptance-eligible case 与 Python 参考 0 LSB；**29 个可作 1.2.0 RGB16 0-LSB 夹具候选**（16 id_accept、5 flatten_accept、3 rpu_order_accept、5 extras）；2 个 dedup DOC-ONLY；**26 个 unknown_target 排除**（L2 1787/2112/3388 或 L8 TID 16/27/37/42/48）。
+- **关键差异**：原 XML 与重建 XML 对 L8 多块/shot+frame 混合 TID 不一致（原 XML 按文档顺序、重建按 RPU 顺序）；`rv_l8_order_t1_t28` 原 XML 因 12-bit 量化仍差 66 LSB → 验收必须用重建 XML。
+- **注意**：`rv_l2_ms_minus1` 的 cm_offline 日志有 `FAIL ... expected -1 <= MultiScale <= 1` 但 rc=0、输出 0 LSB（ms 惰性）。
+- 验收夹具位置：`experiments/v1_2/p0_6/{xml,results}`；`results/acceptance_matrix.tsv` 列出每 case 分类。
