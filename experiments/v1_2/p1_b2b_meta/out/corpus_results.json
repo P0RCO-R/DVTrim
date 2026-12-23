@@ -1,0 +1,3148 @@
+{
+ "task": "P1-B2b offline metadata timeline + selection layer + warning ABI prototype",
+ "date": "2026-12-23",
+ "unit_tests": {
+  "suite": "p1_b2b_meta_unit",
+  "total": 51,
+  "failed": 0,
+  "cases": [
+   {
+    "id": "M1",
+    "description": "L2 TID priority T1>T28>T49, order independent",
+    "pass": true,
+    "checks": [
+     "ok order T28,T49,T1 -> T1 last block",
+     "ok T28,T49,T1 events=[]",
+     "ok order T49,T1,T28 -> T1",
+     "ok order T28,T49 -> T28",
+     "ok T28,T49 events=[2]",
+     "ok order T49,T28 -> T28 (last)",
+     "ok T49,T28 events=[2]",
+     "ok only T49",
+     "ok only T49 events=[2]"
+    ]
+   },
+   {
+    "id": "M2",
+    "description": "L2 T1 neutral + T28 lift + L8: T1 neutral wins, L8 unused",
+    "pass": true,
+    "checks": [
+     "ok T1 neutral",
+     "ok events=[12]"
+    ]
+   },
+   {
+    "id": "M3",
+    "description": "L2 T28 neutral + L8 T1 lift: L2 T28 wins, fallback warning",
+    "pass": true,
+    "checks": [
+     "ok T28 neutral",
+     "ok events=[2,12]"
+    ]
+   },
+   {
+    "id": "M4",
+    "description": "L2 T49 lift + L8 T1 lift: L2 T49 wins, fallback warning",
+    "pass": true,
+    "checks": [
+     "ok T49 lift",
+     "ok events=[2,12]"
+    ]
+   },
+   {
+    "id": "M5",
+    "description": "Only L2 T28 / only L2 T49",
+    "pass": true,
+    "checks": [
+     "ok only T28",
+     "ok only T28 events=[2]",
+     "ok only T49",
+     "ok only T49 events=[2]"
+    ]
+   },
+   {
+    "id": "M6",
+    "description": "No L2, single L8 T1/T28/T49: fallback trim + warnings",
+    "pass": true,
+    "checks": [
+     "ok L8 T1",
+     "ok L8 T1 events=[6]",
+     "ok L8 T28",
+     "ok L8 T28 events=[3,6]",
+     "ok L8 T49",
+     "ok L8 T49 events=[3,6]"
+    ]
+   },
+   {
+    "id": "M7",
+    "description": "No L2, multiple L8 (T1=0.2,T28=0.4) in both orders",
+    "pass": true,
+    "checks": [
+     "ok T1 first -> T1 0.2",
+     "ok T1 first events=[6,8]",
+     "ok T28 first -> T28 0.4",
+     "ok T28 first events=[3,6,8]",
+     "ok: L8_MULTIPLE tid=first TID, block_count=total"
+    ]
+   },
+   {
+    "id": "M8",
+    "description": "No L2, multiple L8 (T28=0.4,T1=0.2): first RPU TID locks",
+    "pass": true,
+    "checks": [
+     "ok T28 first -> 0.4",
+     "ok events=[3,6,8]"
+    ]
+   },
+   {
+    "id": "M9",
+    "description": "No L2, L8 same-TID duplicates: last wins; MULTIPLE+DUPLICATE",
+    "pass": true,
+    "checks": [
+     "ok last T1 0.4",
+     "ok events=[5,6,8]",
+     "ok L8_MULTIPLE",
+     "ok L8_DUPLICATE",
+     "ok last T1 0.4 with T28 dup",
+     "ok events with nonselected dup=[5,6,8,15]",
+     "ok L8_NONSELECTED_DUPLICATE"
+    ]
+   },
+   {
+    "id": "M10",
+    "description": "L8 T1 lift + non-neutral extras: trim still used, extras ignored",
+    "pass": true,
+    "checks": [
+     "ok trim 0.4",
+     "ok events=[6,9]",
+     "ok: L8_EXTRAS_IGNORED flags=0xf",
+     "ok: length=10 defaults are neutral",
+     "ok: mid -> flag 0x1",
+     "ok: clip -> flag 0x2",
+     "ok: satvec -> flag 0x4",
+     "ok: huevec -> flag 0x8"
+    ]
+   },
+   {
+    "id": "M11",
+    "description": "No L2, no L8: neutral + NEUTRAL_NO_TRIM",
+    "pass": true,
+    "checks": [
+     "ok neutral",
+     "ok events=[7]",
+     "ok l2_block_count",
+     "ok l8_block_count"
+    ]
+   },
+   {
+    "id": "M12",
+    "description": "Only L2 unknown target + L8: neutral, unknown-target warning, L8 disabled",
+    "pass": true,
+    "checks": [
+     "ok neutral",
+     "ok events=[10,12]",
+     "ok L2_UNKNOWN_TARGET",
+     "ok l8 not used (l8_block_count)"
+    ]
+   },
+   {
+    "id": "M13",
+    "description": "Only L8 unknown TID (20): trim still used + informational warning",
+    "pass": true,
+    "checks": [
+     "ok unknown TID trim used",
+     "ok events=[3,6,11]",
+     "ok L8_UNKNOWN_TID",
+     "ok L8_TID_FALLBACK"
+    ]
+   },
+   {
+    "id": "M14",
+    "description": "L2 T1 duplicate (0.4, neutral): last wins, L2_DUPLICATE",
+    "pass": true,
+    "checks": [
+     "ok last neutral",
+     "ok events=[4]",
+     "ok L2_DUPLICATE"
+    ]
+   },
+   {
+    "id": "M15",
+    "description": "L2 T28 duplicate, no T1: last wins, DUPLICATE + TID_FALLBACK",
+    "pass": true,
+    "checks": [
+     "ok last T28 0.2",
+     "ok events=[2,4]",
+     "ok L2_DUPLICATE",
+     "ok L2_TID_FALLBACK"
+    ]
+   },
+   {
+    "id": "M16",
+    "description": "Per-frame independence: f0 L2, f1 L8, f2 none",
+    "pass": true,
+    "checks": [
+     "ok f0 L2 T1",
+     "ok f1 L8 T28",
+     "ok f2 neutral",
+     "ok aggregate events=[3,6,7]",
+     "ok L8_TID_FALLBACK f1",
+     "ok L8_FALLBACK f1",
+     "ok NEUTRAL f2",
+     "ok f1 warning_mask",
+     "ok f2 warning_mask"
+    ]
+   },
+   {
+    "id": "M17",
+    "description": "Short RPU: 2 RPU frames, 4 video frames",
+    "pass": true,
+    "checks": [
+     "ok frames size",
+     "ok rpu_frames",
+     "ok has_short_rpu",
+     "ok padded",
+     "ok f3 copies f1 neutral",
+     "ok f2 inherits L5",
+     "ok f3 inherits L5",
+     "ok f2 frame_index",
+     "ok f2 mask SHORT_RPU",
+     "ok f3 mask SHORT_RPU",
+     "ok aggregate events=[7,1]",
+     "ok NEUTRAL count 1",
+     "ok SHORT_RPU",
+     "ok: SHORT_RPU value1=2 (rpu), value2=2 (padded)"
+    ]
+   },
+   {
+    "id": "M18",
+    "description": "Long RPU: 4 RPU frames, 2 video frames; tail ignored",
+    "pass": true,
+    "checks": [
+     "ok frames size",
+     "ok rpu_nals",
+     "ok rpu_frames",
+     "ok has_short_rpu",
+     "ok no warning for ignored tail=[3,6]"
+    ]
+   },
+   {
+    "id": "M19",
+    "description": "no-DM frames inherit previous effective metadata (verbose)",
+    "pass": true,
+    "checks": [
+     "ok f1 inherits T1 0.4",
+     "ok f1 inherits L5 top",
+     "ok f1 inherits L5 right",
+     "ok f1 mask NO_DM_INHERIT",
+     "ok f3 inherits T28 0.2",
+     "ok f3 has_l5 false",
+     "ok f3 mask NO_DM_INHERIT",
+     "ok verbose events=[13,2]",
+     "ok NO_DM_INHERIT",
+     "ok T28 fallback f2",
+     "ok non-verbose omits NO_DM_INHERIT=[2]"
+    ]
+   },
+   {
+    "id": "M20",
+    "description": "Compressed DM: base inherits, L1/L2/L5 local",
+    "pass": true,
+    "checks": [
+     "ok f1 source_min inherited",
+     "ok f1 source_diagonal inherited",
+     "ok f1 ycc coef inherited",
+     "ok f1 rgb_to_lms inherited",
+     "ok f1 L2 T28 local",
+     "ok f1 L5 local",
+     "ok events=[2]",
+     "ok compressed missing L1 error",
+     "ok compressed first frame error"
+    ]
+   },
+   {
+    "id": "M21",
+    "description": "Independent DM without L2 but with L8: L8 fallback (1.2.0 change)",
+    "pass": true,
+    "checks": [
+     "ok L8 T28",
+     "ok events=[3,6]"
+    ]
+   },
+   {
+    "id": "M22",
+    "description": "L2 T1 neutral + L8: L2 wins, L8 ignored (verbose)",
+    "pass": true,
+    "checks": [
+     "ok T1 neutral",
+     "ok selection events=[12]",
+     "ok default timeline omits verbose 12=[]",
+     "ok verbose timeline includes 12=[12]"
+    ]
+   },
+   {
+    "id": "M23",
+    "description": "L2 offset>2048 without L5: trim passed through, no clamp",
+    "pass": true,
+    "checks": [
+     "ok offset 2867 preserved",
+     "ok has_l5",
+     "ok: trim_offset is not clamped to 2048"
+    ]
+   },
+   {
+    "id": "M24",
+    "description": "Unknown + known L2 targets: known wins, L2_UNKNOWN_TARGET fires",
+    "pass": true,
+    "checks": [
+     "ok T42 + T28 -> T28",
+     "ok events=[2,10]",
+     "ok unknown target value0=2112, tid=28",
+     "ok T42 + T1 -> T1",
+     "ok T1 events=[10]",
+     "ok unknown target value0=2112, tid=1",
+     "ok T42 + T28 + T49 -> T28",
+     "ok three-way events=[2,10]",
+     "ok T42 + T49 -> T49",
+     "ok T49 events=[2,10]",
+     "ok unknown target tid=49"
+    ]
+   },
+   {
+    "id": "W1",
+    "description": "Aggregate mode: grouping, frame ranges, counts",
+    "pass": true,
+    "checks": [
+     "ok aggregate codes=[6,7,3,6]",
+     "ok L8_FALLBACK T1 f1",
+     "ok NEUTRAL f2..f3",
+     "ok L8_TID_FALLBACK T28 f4..f5",
+     "ok L8_FALLBACK T28 f4..f5"
+    ]
+   },
+   {
+    "id": "W2",
+    "description": "Per-frame mode: count=1, frame_index==frame_end",
+    "pass": true,
+    "checks": [
+     "ok per-frame codes=[6,7,7,3,6,3,6]",
+     "ok: every per-frame event has count=1 and frame_index==frame_end",
+     "ok first event f1"
+    ]
+   },
+   {
+    "id": "W3",
+    "description": "Verbose mode: codes 9/12/13/14/15 only with verbose",
+    "pass": true,
+    "checks": [
+     "ok default aggregate=[6,4,5,8]",
+     "ok L8_FALLBACK aggregates f1 and f4",
+     "ok verbose aggregate=[12,6,9,13,4,14,5,8,15]",
+     "ok L8_IGNORED_BY_L2 f0",
+     "ok L8_EXTRAS flags f1",
+     "ok NO_DM_INHERIT f2",
+     "ok L2_NONSELECTED_DUPLICATE f3",
+     "ok L8_NONSELECTED_DUPLICATE f4"
+    ]
+   },
+   {
+    "id": "W4",
+    "description": "none mode: no events at all; frames/masks still computed",
+    "pass": true,
+    "checks": [
+     "ok warnings empty",
+     "ok frames size",
+     "ok f0 mask includes 12",
+     "ok f2 mask includes 13",
+     "ok: f0 trim still selected (L2)"
+    ]
+   },
+   {
+    "id": "W5",
+    "description": "Unknown-target aggregation: neutral vs known-selected groups",
+    "pass": true,
+    "checks": [
+     "ok aggregate codes=[10,2,10,2,10]",
+     "ok unknown neutral f0..f1",
+     "ok T28 f2",
+     "ok unknown known-selected tid28 f2",
+     "ok T49 f3",
+     "ok unknown known-selected tid49 f3"
+    ]
+   },
+   {
+    "id": "W6",
+    "description": "Per-frame event cap + TRUNCATED (code 16)",
+    "pass": true,
+    "checks": [
+     "ok suppressed",
+     "ok codes (5 emitted + truncated)=[3,6,3,6,3,16]",
+     "ok: TRUNCATED range 2..9, count=15, value0=5",
+     "ok truncated message",
+     "ok no truncation under cap",
+     "ok 20 events",
+     "ok aggregate ignores cap=[3,6]",
+     "ok aggregate TID fallback count 10"
+    ]
+   },
+   {
+    "id": "W7",
+    "description": "SHORT_RPU: one clip-level event in every mode except none",
+    "pass": true,
+    "checks": [
+     "ok aggregate=[1]",
+     "ok SHORT_RPU aggregate",
+     "ok message",
+     "ok per-frame=[1]",
+     "ok SHORT_RPU per-frame still count=2",
+     "ok verbose=[1]",
+     "ok none suppresses SHORT_RPU",
+     "ok none still reports short info",
+     "ok padded frame mask still SHORT_RPU"
+    ]
+   },
+   {
+    "id": "W8",
+    "description": "Message templates (English) for codes 1-16",
+    "pass": true,
+    "checks": [
+     "ok msg 2",
+     "ok msg 3",
+     "ok msg 6",
+     "ok msg 4",
+     "ok msg 5",
+     "ok msg 7",
+     "ok msg 8",
+     "ok msg 9",
+     "ok msg 10 neutral",
+     "ok msg 10 known",
+     "ok msg 11",
+     "ok msg 12",
+     "ok msg 13",
+     "ok msg 14",
+     "ok msg 15",
+     "ok msg 1"
+    ]
+   },
+   {
+    "id": "W9",
+    "description": "Aggregate counts non-contiguous frames (0 and 2)",
+    "pass": true,
+    "checks": [
+     "ok codes=[2]",
+     "ok T28 fallback count 2 frames 0..2"
+    ]
+   },
+   {
+    "id": "W10",
+    "description": "WarningCollector + dispatch_offline_warnings ABI flow",
+    "pass": true,
+    "checks": [
+     "ok collected event count",
+     "ok: all event fields and copied messages match",
+     "ok throwing callback still receives every event (exceptions swallowed)",
+     "ok: null callback is skipped"
+    ]
+   },
+   {
+    "id": "W11",
+    "description": "dvt_create_opts validation and mode mapping",
+    "pass": true,
+    "checks": [
+     "ok: NULL opts is valid",
+     "ok: aggregate opts valid",
+     "ok: per-frame+verbose opts valid",
+     "ok: per-frame + none rejected",
+     "ok: unknown warning_mode bit rejected",
+     "ok: non-zero reserved rejected",
+     "ok: small struct_size rejected",
+     "ok: unknown engine rejected",
+     "ok: NULL opts maps to aggregate non-verbose",
+     "ok: mode bits map to per-frame + verbose",
+     "ok default cap",
+     "ok prototype null path status",
+     "ok prototype null path message",
+     "ok prototype video_frames=0 status",
+     "ok prototype bad engine status",
+     "ok prototype DEE not implemented status",
+     "ok prototype missing file status",
+     "ok: prototype missing file error prefix/text"
+    ]
+   },
+   {
+    "id": "T1",
+    "description": "Timeline argument errors",
+    "pass": true,
+    "checks": [
+     "ok no RPU frames",
+     "ok video_frames=0"
+    ]
+   },
+   {
+    "id": "T2",
+    "description": "First frame without DM is an error",
+    "pass": true,
+    "checks": [
+     "ok first no-DM"
+    ]
+   },
+   {
+    "id": "T3",
+    "description": "Independent DM without L1 is an error",
+    "pass": true,
+    "checks": [
+     "ok missing L1",
+     "ok missing L1 neutral frame"
+    ]
+   },
+   {
+    "id": "T4",
+    "description": "Compressed DM as first frame is an error",
+    "pass": true,
+    "checks": [
+     "ok compressed first"
+    ]
+   },
+   {
+    "id": "T5",
+    "description": "Compressed DM without L1 is an error (frame index preserved)",
+    "pass": true,
+    "checks": [
+     "ok compressed missing L1"
+    ]
+   },
+   {
+    "id": "T6",
+    "description": "Empty NAL and parse errors keep the 1.1.0 frame-prefixed text",
+    "pass": true,
+    "checks": [
+     "ok empty NAL",
+     "ok parse error"
+    ]
+   },
+   {
+    "id": "T7",
+    "description": "No-DM inheritance chain: f0 DM, f1 no-DM, f2 compressed",
+    "pass": true,
+    "checks": [
+     "ok f2 base inherits f0 via f1",
+     "ok f2 ycc inherits",
+     "ok f2 L2 T28 local",
+     "ok f2 L5 not inherited (compressed extension local)",
+     "ok f1 inherits T1"
+    ]
+   },
+   {
+    "id": "T8",
+    "description": "Compressed DM does not inherit previous L2/L8",
+    "pass": true,
+    "checks": [
+     "ok f1 neutral",
+     "ok f1 l2_block_count",
+     "ok f1 l8_block_count",
+     "ok events=[7]",
+     "ok f1 base inherited"
+    ]
+   },
+   {
+    "id": "T9",
+    "description": "raw_from_bridge overflow/count guards",
+    "pass": true,
+    "checks": [
+     "ok l2_overflow parse_error",
+     "ok frame_index kept",
+     "ok l8_overflow parse_error",
+     "ok invalid l2_count",
+     "ok invalid l8_count",
+     "ok timeline overflow error"
+    ]
+   },
+   {
+    "id": "T10",
+    "description": "1.1.0 duplicate-2081 / no-2081 errors do not apply offline",
+    "pass": true,
+    "checks": [
+     "ok duplicate 2081: last wins",
+     "ok duplicate 2081 events=[4]",
+     "ok no 2081 stream: T28 fallback",
+     "ok no 2081 events=[2]"
+    ]
+   },
+   {
+    "id": "T11",
+    "description": "Warning mask bits (code-1) for selection and timeline codes",
+    "pass": true,
+    "checks": [
+     "ok codes 3+6 mask",
+     "ok code 4 mask",
+     "ok codes 2+10 mask",
+     "ok: bit positions"
+    ]
+   },
+   {
+    "id": "T12",
+    "description": "try_build_offline_timeline is non-throwing",
+    "pass": true,
+    "checks": [
+     "ok: error captured",
+     "ok: success captured"
+    ]
+   },
+   {
+    "id": "T13",
+    "description": "parse_rpu_nals_v2 empty input and bare start-code NAL",
+    "pass": true,
+    "checks": [
+     "ok null/zero input",
+     "ok one empty NAL",
+     "ok empty NAL parse_error",
+     "ok timeline error"
+    ]
+   },
+   {
+    "id": "T14",
+    "description": "L5 does not participate in selection",
+    "pass": true,
+    "checks": [
+     "ok: L5 presence does not change trim/selection",
+     "ok L5 copied",
+     "ok L5 flag copied"
+    ]
+   },
+   {
+    "id": "T15",
+    "description": "Maximum block counts: 8 L2 blocks and 5 L8 blocks",
+    "pass": true,
+    "checks": [
+     "ok T1 wins among 8 L2 blocks",
+     "ok events=[10,14,14]",
+     "ok unknown first=2112 count=2",
+     "ok non-selected T28 dup (3)",
+     "ok non-selected T49 dup (2)",
+     "ok l2_block_count",
+     "ok L8 first TID 49, last of 3",
+     "ok L8 events=[3,5,6,8]",
+     "ok L8_MULTIPLE total 5",
+     "ok L8_DUPLICATE T49 3",
+     "ok l8_block_count"
+    ]
+   },
+   {
+    "id": "T16",
+    "description": "Extras are detected by value (defaults are neutral; defensive)",
+    "pass": true,
+    "checks": [
+     "ok length=10 non-neutral mid still warns=[6,9]",
+     "ok flags",
+     "ok length=10 neutral defaults=[6]"
+    ]
+   }
+  ]
+ },
+ "corpus": {
+  "total_rpus": 59,
+  "total_frames": 63,
+  "total_blocks_compared": 101,
+  "total_issues": 0,
+  "pass": true,
+  "results": [
+   {
+    "name": "rv_l2_allfields",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_allfields.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1393,
+      "trim_offset": 2908
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_dup_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_dup_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_dup_t28_shot_frame",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_dup_t28_shot_frame.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_lift04_l5",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_lift04_l5.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_lift04_nol5",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_lift04_nol5.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_ms_minus1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_ms_minus1.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_ms_neg0p5",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_ms_neg0p5.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_nine",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_nine.rpu",
+    "frames": 1,
+    "blocks_compared": 5,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_only_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_only_t28.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_order_t49_t28_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_order_t49_t28_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 3,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 819,
+      "trim_offset": 3277
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t16_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t16_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t16_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t16_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t16_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t16_t28.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t16_t42",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t16_t42.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t16_zero",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t16_zero.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t1_t16",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t1_t16.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t28_l8_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t28_l8_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t28_t42",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t28_t42.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t37_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t37_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t37_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t37_t28.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_l8_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_l8_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_l8_t1_swapped",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_l8_t1_swapped.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_t16",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_t16.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_t28.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_t49",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_t49.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 49,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t42_zero",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_zero.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "trim_slope": 2048,
+      "trim_offset": 2048
+     }
+    ]
+   },
+   {
+    "name": "rv_l2_t49_t42",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t49_t42.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 49,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_allfields",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_allfields.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1393,
+      "trim_offset": 2908
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_dup_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_dup_t28.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_extras",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_extras.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_len12",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_len12.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_len13",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_len13.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_len19",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_len19.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_len25",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_len25.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_ms1p0",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_ms1p0.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_ms_neg0p5",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_ms_neg0p5.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_order_t1_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_order_t1_t28.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_order_t28_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_order_t28_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_order_t42_t28_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_order_t42_t28_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 3,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 819,
+      "trim_offset": 3277
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_order_t49_t28_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_order_t49_t28_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 3,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 819,
+      "trim_offset": 3277
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_shot_t28_frame_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_shot_t28_frame_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t16_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t16_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 16,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t16_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t16_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t1_then_t42",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t1_then_t42.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t27_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t27_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 27,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t37_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t37_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 37,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t42_then_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t42_then_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_t48_only",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_t48_only.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 48,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_l8_tid42",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_tid42.rpu",
+    "frames": 1,
+    "blocks_compared": 1,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 42,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_shot2_l2_t28_frame1_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_shot2_l2_t28_frame1_t1.rpu",
+    "frames": 2,
+    "blocks_compared": 3,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     },
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_shot2_l8_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_shot2_l8_t28.rpu",
+    "frames": 2,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     },
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   },
+   {
+    "name": "rv_shot2_l8_t28_frame1_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_shot2_l8_t28_frame1_t1.rpu",
+    "frames": 2,
+    "blocks_compared": 3,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     },
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_shot2_l8_t28_frame1_t28",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_shot2_l8_t28_frame1_t28.rpu",
+    "frames": 2,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     },
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1638,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_dup_l2_2081",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/crafted/rv_dup_l2_2081.rpu",
+    "frames": 1,
+    "blocks_compared": 4,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "trim_slope": 820,
+      "trim_offset": 3277
+     }
+    ]
+   },
+   {
+    "name": "rv_dup_l8_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/crafted/rv_dup_l8_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 3,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "trim_slope": 1639,
+      "trim_offset": 2458
+     }
+    ]
+   },
+   {
+    "name": "rv_unsorted_l8_t28_then_t1",
+    "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/crafted/rv_unsorted_l8_t28_then_t1.rpu",
+    "frames": 1,
+    "blocks_compared": 2,
+    "issues": [],
+    "pass": true,
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 28,
+      "trim_slope": 1229,
+      "trim_offset": 2867
+     }
+    ]
+   }
+  ]
+ },
+ "cmlogs": {
+  "total": 31,
+  "verdict_counts": {
+   "match": 15,
+   "xml_order_deviation": 4,
+   "intentional_deviation_unknown_target": 8,
+   "official_nonstandard_combination": 4
+  },
+  "pass": true,
+  "cases": [
+   {
+    "case": "eightonefirst",
+    "rpu": "rv_l8_order_t1_t28",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": 1,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     6,
+     8
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "eighttwentyeightfirst",
+    "rpu": "rv_l8_order_t28_t1",
+    "verdict": "xml_order_deviation",
+    "reason": "official cm_offline uses the first XML L8 TID; DVTrim uses the first RPU-bitstream L8 TID (dovi_tool sorts L8 by TID); reference XML must be rebuilt in RPU order (P1_design_review §2.1/§2.5)",
+    "official_target_id": 28,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     6,
+     8
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "eightshottwentyeightframeone",
+    "rpu": "rv_l8_shot_t28_frame_t1",
+    "verdict": "xml_order_deviation",
+    "reason": "official cm_offline uses the first XML L8 TID; DVTrim uses the first RPU-bitstream L8 TID (dovi_tool sorts L8 by TID); reference XML must be rebuilt in RPU order (P1_design_review §2.1/§2.5)",
+    "official_target_id": 28,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     6,
+     8
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "eightfortytwoonly",
+    "rpu": "rv_l8_tid42",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 42,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     3,
+     6,
+     11
+    ],
+    "first_rpu_l8_tid": 42
+   },
+   {
+    "case": "eightfortytwothenone",
+    "rpu": "rv_l8_t42_then_t1",
+    "verdict": "xml_order_deviation",
+    "reason": "official cm_offline uses the first XML L8 TID; DVTrim uses the first RPU-bitstream L8 TID (dovi_tool sorts L8 by TID); reference XML must be rebuilt in RPU order (P1_design_review §2.1/§2.5)",
+    "official_target_id": 42,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     6,
+     8
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "eightonethenfortytwo",
+    "rpu": "rv_l8_t1_then_t42",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": 1,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     6,
+     8
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "eightsixteenonly",
+    "rpu": "rv_l8_t16_only",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 16,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     3,
+     6,
+     11
+    ],
+    "first_rpu_l8_tid": 16
+   },
+   {
+    "case": "eightsixteenthenone",
+    "rpu": "rv_l8_t16_t1",
+    "verdict": "xml_order_deviation",
+    "reason": "official cm_offline uses the first XML L8 TID; DVTrim uses the first RPU-bitstream L8 TID (dovi_tool sorts L8 by TID); reference XML must be rebuilt in RPU order (P1_design_review §2.1/§2.5)",
+    "official_target_id": 16,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     6,
+     8
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "eighttwentysevenonly",
+    "rpu": "rv_l8_t27_only",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 27,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     3,
+     6,
+     11
+    ],
+    "first_rpu_l8_tid": 27
+   },
+   {
+    "case": "eightfortyeightonly",
+    "rpu": "rv_l8_t48_only",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 48,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     3,
+     6,
+     11
+    ],
+    "first_rpu_l8_tid": 48
+   },
+   {
+    "case": "eightthirtysevenonly",
+    "rpu": "rv_l8_t37_only",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L8",
+    "our_selected_tid": 37,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     3,
+     6,
+     11
+    ],
+    "first_rpu_l8_tid": 37
+   },
+   {
+    "case": "twofortytwoonly",
+    "rpu": "rv_l2_t42_only",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortytwothentwentyeight",
+    "rpu": "rv_l2_t42_t28",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 28,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     2,
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twotwentyeightthenfortytwo",
+    "rpu": "rv_l2_t28_t42",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 28,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     2,
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortytwothenfortynine",
+    "rpu": "rv_l2_t42_t49",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 49,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     2,
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortyninethenfortytwo",
+    "rpu": "rv_l2_t49_t42",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 49,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     2,
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twosixteenonly",
+    "rpu": "rv_l2_t16_only",
+    "verdict": "official_nonstandard_combination",
+    "reason": "official output is not one of the neutral/lift-0.2/lift-0.4 references (T16 combination, mechanism unconfirmed); DVTrim selects known T28 or neutral + L2_UNKNOWN_TARGET",
+    "official_target_id": null,
+    "official_output_sha256": "61acc58ef4b18de166901bf5bf41ef7e1ef6b6e6228ea519418caf4b73340a64",
+    "official_trim": "nonstandard",
+    "official_trim_values": null,
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twosixteenthenone",
+    "rpu": "rv_l2_t16_t1",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twoonethensixteen",
+    "rpu": "rv_l2_t1_t16",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twosixteenzero",
+    "rpu": "rv_l2_t16_zero",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "official_trim": "neutral",
+    "official_trim_values": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortytwozero",
+    "rpu": "rv_l2_t42_zero",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+    "official_trim": "neutral",
+    "official_trim_values": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twosixteenthenfortytwo",
+    "rpu": "rv_l2_t16_t42",
+    "verdict": "official_nonstandard_combination",
+    "reason": "official output is not one of the neutral/lift-0.2/lift-0.4 references (T16 combination, mechanism unconfirmed); DVTrim selects known T28 or neutral + L2_UNKNOWN_TARGET",
+    "official_target_id": null,
+    "official_output_sha256": "72439c83fdb2530f2389746ffad96c74b4004f0362ad4540d3cfc39fc5eec53a",
+    "official_trim": "nonstandard",
+    "official_trim_values": null,
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortytwothensixteen",
+    "rpu": "rv_l2_t42_t16",
+    "verdict": "official_nonstandard_combination",
+    "reason": "official output is not one of the neutral/lift-0.2/lift-0.4 references (T16 combination, mechanism unconfirmed); DVTrim selects known T28 or neutral + L2_UNKNOWN_TARGET",
+    "official_target_id": null,
+    "official_output_sha256": "72439c83fdb2530f2389746ffad96c74b4004f0362ad4540d3cfc39fc5eec53a",
+    "official_trim": "nonstandard",
+    "official_trim_values": null,
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twosixteenthtwentyeight",
+    "rpu": "rv_l2_t16_t28",
+    "verdict": "official_nonstandard_combination",
+    "reason": "official output is not one of the neutral/lift-0.2/lift-0.4 references (T16 combination, mechanism unconfirmed); DVTrim selects known T28 or neutral + L2_UNKNOWN_TARGET",
+    "official_target_id": null,
+    "official_output_sha256": "175609d54fac8069ac198152e122f3e2d86f80858159eaa1dd0007356ced6fcf",
+    "official_trim": "nonstandard",
+    "official_trim_values": null,
+    "our_source": "L2",
+    "our_selected_tid": 28,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     2,
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortytwothenone",
+    "rpu": "rv_l2_t42_t1",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twothirtysevenonly",
+    "rpu": "rv_l2_t37_only",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twothirtyseventhtwentyeight",
+    "rpu": "rv_l2_t37_t28",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "b89b5b45fdd63531c891d6669455d4e91f1791e7a2e3ec4763572bc950e7d91a",
+    "official_trim": "lift 0.2",
+    "official_trim_values": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 28,
+    "our_trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     2,
+     10
+    ],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twofortytwowitheightone",
+    "rpu": "rv_l2_t42_l8_t1",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10,
+     12
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "twofortytwowitheightoneswapped",
+    "rpu": "rv_l2_t42_l8_t1_swapped",
+    "verdict": "intentional_deviation_unknown_target",
+    "reason": "official cm_offline applies non-{1,28,49} L2 targets; DVTrim only recognises {2081,2851,3079} and emits L2_UNKNOWN_TARGET (user final decision; documented deviation)",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "Neutral",
+    "our_selected_tid": 0,
+    "our_trim": {
+     "slope": 2048,
+     "offset": 2048,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [
+     10,
+     12
+    ],
+    "first_rpu_l8_tid": 1
+   },
+   {
+    "case": "twoliftfourwithoutlfive",
+    "rpu": "rv_l2_lift04_nol5",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [],
+    "first_rpu_l8_tid": null
+   },
+   {
+    "case": "twoliftfourwithlfive",
+    "rpu": "rv_l2_lift04_l5",
+    "verdict": "match",
+    "reason": "selected trim equals the official cm_offline output trim",
+    "official_target_id": null,
+    "official_output_sha256": "23ddfecbc9e1742c66aa7359cf6a2eae9022a97e648d8526b4259b39ed478125",
+    "official_trim": "lift 0.4",
+    "official_trim_values": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_source": "L2",
+    "our_selected_tid": 1,
+    "our_trim": {
+     "slope": 1229,
+     "offset": 2867,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "our_warning_codes": [],
+    "first_rpu_l8_tid": null
+   }
+  ]
+ },
+ "timeline_cases": {
+  "total": 17,
+  "pass": true,
+  "failed": 0,
+  "cases": [
+   {
+    "name": "no_dm_first",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_first.rpu",
+    "video_frames": 1,
+    "ok": false,
+    "error": "RPU frame 0: no DM metadata and no previous frame to inherit",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "compressed_first",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/compressed_first.rpu",
+    "video_frames": 1,
+    "ok": false,
+    "error": "RPU frame 0: compressed DM has no previous base metadata to inherit",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "corrupt_tail_error",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/corrupt_tail.rpu",
+    "video_frames": 2,
+    "ok": false,
+    "error": "RPU frame 1: parse error: Invalid RPU length: 8",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "empty_nal_first",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/empty_nal_first.rpu",
+    "video_frames": 2,
+    "ok": false,
+    "error": "RPU frame 0: empty NAL",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "no_v40",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_v40.rpu",
+    "video_frames": 1,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "no_dm_tail_long",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_tail.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "no_dm_tail_inherit",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_tail.rpu",
+    "video_frames": 3,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "no_dm_tail_short",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_tail.rpu",
+    "video_frames": 4,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "concat_l2_plus_compressed",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/concat_l2_plus_compressed.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "concat_l8_plus_compressed",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/concat_l8_plus_compressed.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "concat_l8_plus_no_dm",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/concat_l8_plus_no_dm.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "concat_l2_plus_no_dm",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/concat_l2_plus_no_dm.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "corrupt_tail_ignored",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/corrupt_tail.rpu",
+    "video_frames": 1,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "create_ex_per_frame_verbose",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/concat_l2_plus_compressed.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "create_ex_aggregate",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/concat_l2_plus_compressed.rpu",
+    "video_frames": 2,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "create_ex_error",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_first.rpu",
+    "video_frames": 1,
+    "ok": false,
+    "error": "RPU frame 0: no DM metadata and no previous frame to inherit",
+    "pass": true,
+    "issues": []
+   },
+   {
+    "name": "create_ex_none",
+    "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_tail.rpu",
+    "video_frames": 4,
+    "ok": true,
+    "error": "",
+    "pass": true,
+    "issues": []
+   }
+  ]
+ },
+ "v110_error_parity": {
+  "v110_version": "1.1.0",
+  "library": "/mnt/data/DV/DVTrim/build/v110-runtime/libdvtrim.so",
+  "parity_cases": [
+   {
+    "name": "no_dm_first",
+    "video_frames": 1,
+    "expect": "error",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU frame 0: no DM metadata and no previous frame to inherit",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 2,
+     "error": "dvt_create_ex: RPU frame 0: no DM metadata and no previous frame to inherit",
+     "short": [],
+     "selected": []
+    },
+    "pass": true
+   },
+   {
+    "name": "compressed_first",
+    "video_frames": 1,
+    "expect": "error",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU frame 0: compressed DM has no previous base metadata to inherit",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 2,
+     "error": "dvt_create_ex: RPU frame 0: compressed DM has no previous base metadata to inherit",
+     "short": [],
+     "selected": []
+    },
+    "pass": true
+   },
+   {
+    "name": "corrupt_tail",
+    "video_frames": 2,
+    "expect": "error",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU frame 1: parse error: Invalid RPU length: 8",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 2,
+     "error": "dvt_create_ex: RPU frame 1: parse error: Invalid RPU length: 8",
+     "short": [],
+     "selected": []
+    },
+    "pass": true
+   },
+   {
+    "name": "empty_nal_first",
+    "video_frames": 2,
+    "expect": "error",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU frame 0: empty NAL",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 2,
+     "error": "dvt_create_ex: RPU frame 0: empty NAL",
+     "short": [],
+     "selected": []
+    },
+    "pass": true
+   },
+   {
+    "name": "no_v40",
+    "video_frames": 1,
+    "expect": "ok",
+    "v110": {
+     "rc": 0,
+     "error": "",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "short": [],
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 1393,
+       "offset": 2908
+      }
+     ]
+    },
+    "pass": true
+   },
+   {
+    "name": "rv_l2_allfields",
+    "video_frames": 1,
+    "expect": "ok",
+    "v110": {
+     "rc": 0,
+     "error": "",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "short": [],
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 1393,
+       "offset": 2908
+      }
+     ]
+    },
+    "pass": true
+   },
+   {
+    "name": "rv_l2_order_t49_t28_t1",
+    "video_frames": 1,
+    "expect": "ok",
+    "v110": {
+     "rc": 0,
+     "error": "",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "short": [],
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 819,
+       "offset": 3277
+      }
+     ]
+    },
+    "pass": true
+   },
+   {
+    "name": "rv_l2_dup_t1",
+    "video_frames": 1,
+    "expect": "ok",
+    "v110": {
+     "rc": 0,
+     "error": "",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "short": [],
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 1638,
+       "offset": 2458
+      }
+     ]
+    },
+    "pass": true
+   },
+   {
+    "name": "twoliftfourwithoutlfive",
+    "video_frames": 1,
+    "expect": "ok",
+    "v110": {
+     "rc": 0,
+     "error": "",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "short": [],
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 1229,
+       "offset": 2867
+      }
+     ]
+    },
+    "pass": true
+   },
+   {
+    "name": "rv_l2_ms_minus1",
+    "video_frames": 1,
+    "expect": "ok",
+    "v110": {
+     "rc": 0,
+     "error": "",
+     "warnings": []
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "short": [],
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 1229,
+       "offset": 2867
+      }
+     ]
+    },
+    "pass": true
+   }
+  ],
+  "short_rpu_parity": {
+   "rpu": "rv_shot2_l2_t28_frame1_t1.rpu",
+   "video_frames": 4,
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": [
+     {
+      "video_frames": 4,
+      "rpu_frames": 2,
+      "padded_frames": 2,
+      "message": "RPU shorter than video: video frames=4, RPU frames=2, padded frames=2"
+     }
+    ]
+   },
+   "p1_b2b_short": {
+    "code": 1,
+    "flags": 0,
+    "frame_index": 2,
+    "frame_end": 3,
+    "tid": 0,
+    "block_count": 0,
+    "count": 2,
+    "value0": 4,
+    "value1": 2,
+    "value2": 2,
+    "message": "RPU shorter than video: video frames=4, RPU frames=2, padded frames=2"
+   },
+   "pass": true
+  },
+  "policy_differences": [
+   {
+    "name": "rv_l8_only",
+    "video_frames": 1,
+    "note": "L8-only: 1.1.0 rejects (no 2081); 1.2.0 uses L8 fallback",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "selected": [
+      {
+       "source": "L8",
+       "tid": 1,
+       "slope": 1229,
+       "offset": 2867
+      }
+     ]
+    },
+    "differs_as_intended": true
+   },
+   {
+    "name": "rv_l2_only_t28",
+    "video_frames": 1,
+    "note": "T28 only: 1.1.0 rejects (no 2081); 1.2.0 uses T28 fallback",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 28,
+       "slope": 1229,
+       "offset": 2867
+      }
+     ]
+    },
+    "differs_as_intended": true
+   },
+   {
+    "name": "rv_l2_t42_only",
+    "video_frames": 1,
+    "note": "T42 only: 1.1.0 rejects (no 2081); 1.2.0 neutral + L2_UNKNOWN_TARGET",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "selected": [
+      {
+       "source": "Neutral",
+       "tid": 0,
+       "slope": 2048,
+       "offset": 2048
+      }
+     ]
+    },
+    "differs_as_intended": true
+   },
+   {
+    "name": "rv_dup_l2_2081",
+    "video_frames": 1,
+    "note": "duplicate 2081: 1.1.0 errors; 1.2.0 last wins + L2_DUPLICATE",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU frame 0: duplicate L2 blocks with target_max_pq 2081 (2 occurrences)"
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "selected": [
+      {
+       "source": "L2",
+       "tid": 1,
+       "slope": 820,
+       "offset": 3277
+      }
+     ]
+    },
+    "differs_as_intended": true
+   },
+   {
+    "name": "no_dm_tail",
+    "video_frames": 3,
+    "note": "no-DM tail inherits L8: 1.1.0 errors (no 2081); 1.2.0 uses L8 fallback",
+    "v110": {
+     "rc": 2,
+     "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+    },
+    "p1_b2b": {
+     "status": 0,
+     "error": "",
+     "selected": [
+      {
+       "source": "L8",
+       "tid": 28,
+       "slope": 1229,
+       "offset": 2867
+      },
+      {
+       "source": "L8",
+       "tid": 28,
+       "slope": 1229,
+       "offset": 2867
+      },
+      {
+       "source": "L8",
+       "tid": 28,
+       "slope": 1229,
+       "offset": 2867
+      }
+     ]
+    },
+    "differs_as_intended": true
+   }
+  ],
+  "pass": true
+ },
+ "summary": {
+  "unit": {
+   "total": 51,
+   "failed": 0
+  },
+  "corpus": {
+   "rpus": 59,
+   "frames": 63,
+   "blocks": 101,
+   "issues": 0,
+   "pass": true
+  },
+  "cmlogs": {
+   "total": 31,
+   "verdicts": {
+    "match": 15,
+    "xml_order_deviation": 4,
+    "intentional_deviation_unknown_target": 8,
+    "official_nonstandard_combination": 4
+   },
+   "pass": true
+  },
+  "timeline": {
+   "total": 17,
+   "failed": 0,
+   "pass": true
+  },
+  "v110_parity": {
+   "pass": true
+  }
+ }
+}

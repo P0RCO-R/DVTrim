@@ -1,0 +1,373 @@
+{
+ "v110_version": "1.1.0",
+ "library": "/mnt/data/DV/DVTrim/build/v110-runtime/libdvtrim.so",
+ "parity_cases": [
+  {
+   "name": "no_dm_first",
+   "video_frames": 1,
+   "expect": "error",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU frame 0: no DM metadata and no previous frame to inherit",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 2,
+    "error": "dvt_create_ex: RPU frame 0: no DM metadata and no previous frame to inherit",
+    "short": [],
+    "selected": []
+   },
+   "pass": true
+  },
+  {
+   "name": "compressed_first",
+   "video_frames": 1,
+   "expect": "error",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU frame 0: compressed DM has no previous base metadata to inherit",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 2,
+    "error": "dvt_create_ex: RPU frame 0: compressed DM has no previous base metadata to inherit",
+    "short": [],
+    "selected": []
+   },
+   "pass": true
+  },
+  {
+   "name": "corrupt_tail",
+   "video_frames": 2,
+   "expect": "error",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU frame 1: parse error: Invalid RPU length: 8",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 2,
+    "error": "dvt_create_ex: RPU frame 1: parse error: Invalid RPU length: 8",
+    "short": [],
+    "selected": []
+   },
+   "pass": true
+  },
+  {
+   "name": "empty_nal_first",
+   "video_frames": 2,
+   "expect": "error",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU frame 0: empty NAL",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 2,
+    "error": "dvt_create_ex: RPU frame 0: empty NAL",
+    "short": [],
+    "selected": []
+   },
+   "pass": true
+  },
+  {
+   "name": "no_v40",
+   "video_frames": 1,
+   "expect": "ok",
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "short": [],
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 1393,
+      "offset": 2908
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "rv_l2_allfields",
+   "video_frames": 1,
+   "expect": "ok",
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "short": [],
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 1393,
+      "offset": 2908
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "rv_l2_order_t49_t28_t1",
+   "video_frames": 1,
+   "expect": "ok",
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "short": [],
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 819,
+      "offset": 3277
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "rv_l2_dup_t1",
+   "video_frames": 1,
+   "expect": "ok",
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "short": [],
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 1638,
+      "offset": 2458
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "twoliftfourwithoutlfive",
+   "video_frames": 1,
+   "expect": "ok",
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "short": [],
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 1229,
+      "offset": 2867
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "rv_l2_ms_minus1",
+   "video_frames": 1,
+   "expect": "ok",
+   "v110": {
+    "rc": 0,
+    "error": "",
+    "warnings": []
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "short": [],
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 1229,
+      "offset": 2867
+     }
+    ]
+   },
+   "pass": true
+  }
+ ],
+ "short_rpu_parity": {
+  "rpu": "rv_shot2_l2_t28_frame1_t1.rpu",
+  "video_frames": 4,
+  "v110": {
+   "rc": 0,
+   "error": "",
+   "warnings": [
+    {
+     "video_frames": 4,
+     "rpu_frames": 2,
+     "padded_frames": 2,
+     "message": "RPU shorter than video: video frames=4, RPU frames=2, padded frames=2"
+    }
+   ]
+  },
+  "p1_b2b_short": {
+   "code": 1,
+   "flags": 0,
+   "frame_index": 2,
+   "frame_end": 3,
+   "tid": 0,
+   "block_count": 0,
+   "count": 2,
+   "value0": 4,
+   "value1": 2,
+   "value2": 2,
+   "message": "RPU shorter than video: video frames=4, RPU frames=2, padded frames=2"
+  },
+  "pass": true
+ },
+ "policy_differences": [
+  {
+   "name": "rv_l8_only",
+   "video_frames": 1,
+   "note": "L8-only: 1.1.0 rejects (no 2081); 1.2.0 uses L8 fallback",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 1,
+      "slope": 1229,
+      "offset": 2867
+     }
+    ]
+   },
+   "differs_as_intended": true
+  },
+  {
+   "name": "rv_l2_only_t28",
+   "video_frames": 1,
+   "note": "T28 only: 1.1.0 rejects (no 2081); 1.2.0 uses T28 fallback",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 28,
+      "slope": 1229,
+      "offset": 2867
+     }
+    ]
+   },
+   "differs_as_intended": true
+  },
+  {
+   "name": "rv_l2_t42_only",
+   "video_frames": 1,
+   "note": "T42 only: 1.1.0 rejects (no 2081); 1.2.0 neutral + L2_UNKNOWN_TARGET",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "selected": [
+     {
+      "source": "Neutral",
+      "tid": 0,
+      "slope": 2048,
+      "offset": 2048
+     }
+    ]
+   },
+   "differs_as_intended": true
+  },
+  {
+   "name": "rv_dup_l2_2081",
+   "video_frames": 1,
+   "note": "duplicate 2081: 1.1.0 errors; 1.2.0 last wins + L2_DUPLICATE",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU frame 0: duplicate L2 blocks with target_max_pq 2081 (2 occurrences)"
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "selected": [
+     {
+      "source": "L2",
+      "tid": 1,
+      "slope": 820,
+      "offset": 3277
+     }
+    ]
+   },
+   "differs_as_intended": true
+  },
+  {
+   "name": "no_dm_tail",
+   "video_frames": 3,
+   "note": "no-DM tail inherits L8: 1.1.0 errors (no 2081); 1.2.0 uses L8 fallback",
+   "v110": {
+    "rc": 2,
+    "error": "dvt_create: RPU has no effective L2 block with target_max_pq 2081"
+   },
+   "p1_b2b": {
+    "status": 0,
+    "error": "",
+    "selected": [
+     {
+      "source": "L8",
+      "tid": 28,
+      "slope": 1229,
+      "offset": 2867
+     },
+     {
+      "source": "L8",
+      "tid": 28,
+      "slope": 1229,
+      "offset": 2867
+     },
+     {
+      "source": "L8",
+      "tid": 28,
+      "slope": 1229,
+      "offset": 2867
+     }
+    ]
+   },
+   "differs_as_intended": true
+  }
+ ],
+ "pass": true
+}

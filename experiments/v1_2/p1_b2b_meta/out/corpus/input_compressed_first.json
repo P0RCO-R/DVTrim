@@ -1,0 +1,128 @@
+{
+ "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/compressed_first.rpu",
+ "video_frames": 1,
+ "rpu_nals": 1,
+ "parse_error": "",
+ "raw": [
+  {
+   "frame_index": 0,
+   "has_dm": true,
+   "dm_compressed": true,
+   "has_v29": true,
+   "has_v40": true,
+   "has_l1": true,
+   "l1_min_pq": 0,
+   "l1_avg_pq": 1229,
+   "l1_max_pq": 3079,
+   "has_l5": true,
+   "l5_top": 0,
+   "l5_bottom": 0,
+   "l5_left": 0,
+   "l5_right": 0,
+   "source_min_pq": 0,
+   "source_max_pq": 0,
+   "source_diagonal": 0,
+   "ycc_to_rgb_coef": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ycc_to_rgb_offset": [
+    0,
+    0,
+    0
+   ],
+   "rgb_to_lms_coef": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "l2": [
+    {
+     "target_max_pq": 2851,
+     "trim_slope": 1229,
+     "trim_offset": 2867,
+     "trim_power": 2048,
+     "trim_chroma_weight": 2048,
+     "trim_saturation_gain": 2048,
+     "ms_weight": 2048
+    }
+   ],
+   "l8": [
+    {
+     "target_display_index": 1,
+     "length": 10,
+     "trim_slope": 1638,
+     "trim_offset": 2458,
+     "trim_power": 2048,
+     "trim_chroma_weight": 2048,
+     "trim_saturation_gain": 2048,
+     "ms_weight": 2048,
+     "target_mid_contrast": 2048,
+     "clip_trim": 2048,
+     "saturation_vector_field": [
+      128,
+      128,
+      128,
+      128,
+      128,
+      128
+     ],
+     "hue_vector_field": [
+      128,
+      128,
+      128,
+      128,
+      128,
+      128
+     ]
+    }
+   ],
+   "affected_dm_metadata_id": 0,
+   "current_dm_metadata_id": 0,
+   "scene_refresh_flag": 1,
+   "parse_error": ""
+  }
+ ],
+ "ok": false,
+ "error": "RPU frame 0: compressed DM has no previous base metadata to inherit",
+ "aggregate": {
+  "ok": false,
+  "error": "RPU frame 0: compressed DM has no previous base metadata to inherit"
+ },
+ "aggregate_verbose": {
+  "ok": false,
+  "error": "RPU frame 0: compressed DM has no previous base metadata to inherit"
+ },
+ "per_frame": {
+  "ok": false,
+  "error": "RPU frame 0: compressed DM has no previous base metadata to inherit"
+ },
+ "per_frame_verbose": {
+  "ok": false,
+  "error": "RPU frame 0: compressed DM has no previous base metadata to inherit"
+ },
+ "none": {
+  "ok": false,
+  "error": "RPU frame 0: compressed DM has no previous base metadata to inherit"
+ },
+ "create_ex": {
+  "mode": "per-frame-verbose",
+  "status": 2,
+  "error": "dvt_create_ex: RPU frame 0: compressed DM has no previous base metadata to inherit",
+  "events": [],
+  "frames": 0
+ }
+}

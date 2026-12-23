@@ -1,0 +1,492 @@
+{
+ "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l2_t42_t1.rpu",
+ "video_frames": 1,
+ "rpu_nals": 1,
+ "parse_error": "",
+ "raw": [
+  {
+   "frame_index": 0,
+   "has_dm": true,
+   "dm_compressed": false,
+   "has_v29": true,
+   "has_v40": true,
+   "has_l1": true,
+   "l1_min_pq": 0,
+   "l1_avg_pq": 1229,
+   "l1_max_pq": 3079,
+   "has_l5": true,
+   "l5_top": 0,
+   "l5_bottom": 0,
+   "l5_left": 0,
+   "l5_right": 0,
+   "source_min_pq": 7,
+   "source_max_pq": 3079,
+   "source_diagonal": 42,
+   "ycc_to_rgb_coef": [
+    9574,
+    0,
+    13802,
+    9574,
+    -1540,
+    -5348,
+    9574,
+    17610,
+    0
+   ],
+   "ycc_to_rgb_offset": [
+    16777216,
+    134217728,
+    134217728
+   ],
+   "rgb_to_lms_coef": [
+    7222,
+    8771,
+    390,
+    2654,
+    12430,
+    1300,
+    0,
+    422,
+    15962
+   ],
+   "l2": [
+    {
+     "target_max_pq": 2081,
+     "trim_slope": 1638,
+     "trim_offset": 2458,
+     "trim_power": 2048,
+     "trim_chroma_weight": 2048,
+     "trim_saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    {
+     "target_max_pq": 2112,
+     "trim_slope": 1229,
+     "trim_offset": 2867,
+     "trim_power": 2048,
+     "trim_chroma_weight": 2048,
+     "trim_saturation_gain": 2048,
+     "ms_weight": 2048
+    }
+   ],
+   "l8": [],
+   "affected_dm_metadata_id": 0,
+   "current_dm_metadata_id": 0,
+   "scene_refresh_flag": 1,
+   "parse_error": ""
+  }
+ ],
+ "ok": true,
+ "error": "",
+ "aggregate": {
+  "ok": true,
+  "error": "",
+  "mode": "aggregate",
+  "rpu_frames": 1,
+  "rpu_nals": 1,
+  "video_frames": 1,
+  "has_short_rpu": false,
+  "short_rpu_padded_frames": 0,
+  "per_frame_events_suppressed": 0,
+  "warnings": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112 ignored; using known L2 TID1 trim in 1 frame(s) (frames 0..0)"
+   }
+  ],
+  "frames": [
+   {
+    "frame_index": 0,
+    "has_l1": true,
+    "l1_min_pq": 0,
+    "l1_avg_pq": 1229,
+    "l1_max_pq": 3079,
+    "has_l5": true,
+    "l5_top": 0,
+    "l5_bottom": 0,
+    "l5_left": 0,
+    "l5_right": 0,
+    "source_min_pq": 7,
+    "source_max_pq": 3079,
+    "source_diagonal": 42,
+    "ycc_to_rgb_coef": [
+     9574,
+     0,
+     13802,
+     9574,
+     -1540,
+     -5348,
+     9574,
+     17610,
+     0
+    ],
+    "ycc_to_rgb_offset": [
+     16777216,
+     134217728,
+     134217728
+    ],
+    "rgb_to_lms_coef": [
+     7222,
+     8771,
+     390,
+     2654,
+     12430,
+     1300,
+     0,
+     422,
+     15962
+    ],
+    "trim_source": "L2",
+    "trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "selected_tid": 1,
+    "selected_block_index": 0,
+    "selected_block_count": 1,
+    "l2_block_count": 2,
+    "l8_block_count": 0,
+    "warning_mask": 512
+   }
+  ]
+ },
+ "aggregate_verbose": {
+  "ok": true,
+  "error": "",
+  "mode": "aggregate+verbose",
+  "rpu_frames": 1,
+  "rpu_nals": 1,
+  "video_frames": 1,
+  "has_short_rpu": false,
+  "short_rpu_padded_frames": 0,
+  "per_frame_events_suppressed": 0,
+  "warnings": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112 ignored; using known L2 TID1 trim in 1 frame(s) (frames 0..0)"
+   }
+  ],
+  "frames": [
+   {
+    "frame_index": 0,
+    "has_l1": true,
+    "l1_min_pq": 0,
+    "l1_avg_pq": 1229,
+    "l1_max_pq": 3079,
+    "has_l5": true,
+    "l5_top": 0,
+    "l5_bottom": 0,
+    "l5_left": 0,
+    "l5_right": 0,
+    "source_min_pq": 7,
+    "source_max_pq": 3079,
+    "source_diagonal": 42,
+    "ycc_to_rgb_coef": [
+     9574,
+     0,
+     13802,
+     9574,
+     -1540,
+     -5348,
+     9574,
+     17610,
+     0
+    ],
+    "ycc_to_rgb_offset": [
+     16777216,
+     134217728,
+     134217728
+    ],
+    "rgb_to_lms_coef": [
+     7222,
+     8771,
+     390,
+     2654,
+     12430,
+     1300,
+     0,
+     422,
+     15962
+    ],
+    "trim_source": "L2",
+    "trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "selected_tid": 1,
+    "selected_block_index": 0,
+    "selected_block_count": 1,
+    "l2_block_count": 2,
+    "l8_block_count": 0,
+    "warning_mask": 512
+   }
+  ]
+ },
+ "per_frame": {
+  "ok": true,
+  "error": "",
+  "mode": "per-frame",
+  "rpu_frames": 1,
+  "rpu_nals": 1,
+  "video_frames": 1,
+  "has_short_rpu": false,
+  "short_rpu_padded_frames": 0,
+  "per_frame_events_suppressed": 0,
+  "warnings": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112 ignored; using known L2 TID1 trim in 1 frame(s) (frames 0..0)"
+   }
+  ],
+  "frames": [
+   {
+    "frame_index": 0,
+    "has_l1": true,
+    "l1_min_pq": 0,
+    "l1_avg_pq": 1229,
+    "l1_max_pq": 3079,
+    "has_l5": true,
+    "l5_top": 0,
+    "l5_bottom": 0,
+    "l5_left": 0,
+    "l5_right": 0,
+    "source_min_pq": 7,
+    "source_max_pq": 3079,
+    "source_diagonal": 42,
+    "ycc_to_rgb_coef": [
+     9574,
+     0,
+     13802,
+     9574,
+     -1540,
+     -5348,
+     9574,
+     17610,
+     0
+    ],
+    "ycc_to_rgb_offset": [
+     16777216,
+     134217728,
+     134217728
+    ],
+    "rgb_to_lms_coef": [
+     7222,
+     8771,
+     390,
+     2654,
+     12430,
+     1300,
+     0,
+     422,
+     15962
+    ],
+    "trim_source": "L2",
+    "trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "selected_tid": 1,
+    "selected_block_index": 0,
+    "selected_block_count": 1,
+    "l2_block_count": 2,
+    "l8_block_count": 0,
+    "warning_mask": 512
+   }
+  ]
+ },
+ "per_frame_verbose": {
+  "ok": true,
+  "error": "",
+  "mode": "per-frame+verbose",
+  "rpu_frames": 1,
+  "rpu_nals": 1,
+  "video_frames": 1,
+  "has_short_rpu": false,
+  "short_rpu_padded_frames": 0,
+  "per_frame_events_suppressed": 0,
+  "warnings": [
+   {
+    "code": 10,
+    "flags": 0,
+    "frame_index": 0,
+    "frame_end": 0,
+    "tid": 1,
+    "block_count": 1,
+    "count": 1,
+    "value0": 2112,
+    "value1": 0,
+    "value2": 0,
+    "message": "target 1: L2 block(s) with unknown target_max_pq=2112 ignored; using known L2 TID1 trim in 1 frame(s) (frames 0..0)"
+   }
+  ],
+  "frames": [
+   {
+    "frame_index": 0,
+    "has_l1": true,
+    "l1_min_pq": 0,
+    "l1_avg_pq": 1229,
+    "l1_max_pq": 3079,
+    "has_l5": true,
+    "l5_top": 0,
+    "l5_bottom": 0,
+    "l5_left": 0,
+    "l5_right": 0,
+    "source_min_pq": 7,
+    "source_max_pq": 3079,
+    "source_diagonal": 42,
+    "ycc_to_rgb_coef": [
+     9574,
+     0,
+     13802,
+     9574,
+     -1540,
+     -5348,
+     9574,
+     17610,
+     0
+    ],
+    "ycc_to_rgb_offset": [
+     16777216,
+     134217728,
+     134217728
+    ],
+    "rgb_to_lms_coef": [
+     7222,
+     8771,
+     390,
+     2654,
+     12430,
+     1300,
+     0,
+     422,
+     15962
+    ],
+    "trim_source": "L2",
+    "trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "selected_tid": 1,
+    "selected_block_index": 0,
+    "selected_block_count": 1,
+    "l2_block_count": 2,
+    "l8_block_count": 0,
+    "warning_mask": 512
+   }
+  ]
+ },
+ "none": {
+  "ok": true,
+  "error": "",
+  "mode": "none",
+  "rpu_frames": 1,
+  "rpu_nals": 1,
+  "video_frames": 1,
+  "has_short_rpu": false,
+  "short_rpu_padded_frames": 0,
+  "per_frame_events_suppressed": 0,
+  "warnings": [],
+  "frames": [
+   {
+    "frame_index": 0,
+    "has_l1": true,
+    "l1_min_pq": 0,
+    "l1_avg_pq": 1229,
+    "l1_max_pq": 3079,
+    "has_l5": true,
+    "l5_top": 0,
+    "l5_bottom": 0,
+    "l5_left": 0,
+    "l5_right": 0,
+    "source_min_pq": 7,
+    "source_max_pq": 3079,
+    "source_diagonal": 42,
+    "ycc_to_rgb_coef": [
+     9574,
+     0,
+     13802,
+     9574,
+     -1540,
+     -5348,
+     9574,
+     17610,
+     0
+    ],
+    "ycc_to_rgb_offset": [
+     16777216,
+     134217728,
+     134217728
+    ],
+    "rgb_to_lms_coef": [
+     7222,
+     8771,
+     390,
+     2654,
+     12430,
+     1300,
+     0,
+     422,
+     15962
+    ],
+    "trim_source": "L2",
+    "trim": {
+     "slope": 1638,
+     "offset": 2458,
+     "power": 2048,
+     "chroma_weight": 2048,
+     "saturation_gain": 2048,
+     "ms_weight": 2048
+    },
+    "selected_tid": 1,
+    "selected_block_index": 0,
+    "selected_block_count": 1,
+    "l2_block_count": 2,
+    "l8_block_count": 0,
+    "warning_mask": 512
+   }
+  ]
+ }
+}

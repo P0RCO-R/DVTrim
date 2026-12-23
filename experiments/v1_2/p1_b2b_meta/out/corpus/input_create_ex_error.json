@@ -1,0 +1,89 @@
+{
+ "file": "/mnt/data/DV/work/v1_2/p1_b2b_meta/out/inputs/no_dm_first.rpu",
+ "video_frames": 1,
+ "rpu_nals": 1,
+ "parse_error": "",
+ "raw": [
+  {
+   "frame_index": 0,
+   "has_dm": false,
+   "dm_compressed": false,
+   "has_v29": false,
+   "has_v40": false,
+   "has_l1": false,
+   "l1_min_pq": 0,
+   "l1_avg_pq": 0,
+   "l1_max_pq": 0,
+   "has_l5": false,
+   "l5_top": 0,
+   "l5_bottom": 0,
+   "l5_left": 0,
+   "l5_right": 0,
+   "source_min_pq": 0,
+   "source_max_pq": 0,
+   "source_diagonal": 0,
+   "ycc_to_rgb_coef": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ycc_to_rgb_offset": [
+    0,
+    0,
+    0
+   ],
+   "rgb_to_lms_coef": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "l2": [],
+   "l8": [],
+   "affected_dm_metadata_id": 0,
+   "current_dm_metadata_id": 0,
+   "scene_refresh_flag": 0,
+   "parse_error": ""
+  }
+ ],
+ "ok": false,
+ "error": "RPU frame 0: no DM metadata and no previous frame to inherit",
+ "aggregate": {
+  "ok": false,
+  "error": "RPU frame 0: no DM metadata and no previous frame to inherit"
+ },
+ "aggregate_verbose": {
+  "ok": false,
+  "error": "RPU frame 0: no DM metadata and no previous frame to inherit"
+ },
+ "per_frame": {
+  "ok": false,
+  "error": "RPU frame 0: no DM metadata and no previous frame to inherit"
+ },
+ "per_frame_verbose": {
+  "ok": false,
+  "error": "RPU frame 0: no DM metadata and no previous frame to inherit"
+ },
+ "none": {
+  "ok": false,
+  "error": "RPU frame 0: no DM metadata and no previous frame to inherit"
+ },
+ "create_ex": {
+  "mode": "aggregate",
+  "status": 2,
+  "error": "dvt_create_ex: RPU frame 0: no DM metadata and no previous frame to inherit",
+  "events": [],
+  "frames": 0
+ }
+}

@@ -332,3 +332,22 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - 验证：与 dovi_tool export JSON 88 RPU/92 帧 **0 差异**；与 `block_order_summary.json` 59 RPU/63 帧 **0 差异**；旧函数 vs v2 派生字段 142+6 帧 **0 差异**；L8 length 10/12/13/19/25 缺省 2048/128 正确；错误/参数 7 类 rc/文本 0 差异（仅 `_v2` 前缀）；未排序/重复/compressed/no-DM 等专项 0 差异；性能 1.3–1.6 µs/NAL。
 - 语义注记（写入 §3.4 实现注记）：`l2_count/l8_count` = 已存条目数（≤上限；C++ 先检查 overflow）；DM ids/scene 为 u32（>u32::MAX 钳制）；L8 `length` u8（>255 钳到 255）；隐式填充 4 B，不要 memcmp 整结构；`has_v29` 在 DM 帧恒为 1。
 - 集成：把 `rpu_bridge/src/lib.rs` 的 v2 追加部分合入 `DVTrim/rpu_bridge/src/lib.rs`，`cm_offline_rpu.hpp` 作为 C++ 镜像；`cm29_rpu.cpp` 未来切换（本点未做）。
+
+
+## 15. P1-B2b 离线时间线 + 选择层 + warning（2026-12-23，已完成）
+
+报告：[P1_b2b_meta.md](P1_b2b_meta.md)；材料 `experiments/v1_2/p1_b2b_meta/`；未改正式源码。
+
+- **时间线**：短 RPU 补齐（复制最后有效帧完整元数据 + 一次 `SHORT_RPU`）、长 RPU 尾部忽略、no-DM 继承、compressed DM（base 继承，扩展本帧）、缺 L1/首帧无 DM 报错；1.1.0 的重复 2081/无 2081 报错按决策 C 取消。
+- **选择**：任何 L2 禁用 L8；L2 只认 {2081,2851,3079}，TID1>TID28>TID49、同 TID 取最后；**任何非白名单 L2 target 都发 `L2_UNKNOWN_TARGET`**；无已知 L2 → neutral；无 L2 → L8 首块 TID 锁定（任意 TID 一律使用）、同 TID 取最后；无 L2/L8 → neutral。
+- **Warning**：16 个 code；aggregate/per-frame/verbose/none；`dvt_warning_event` 72 B、`dvt_create_opts` 32 B；`WarningCollector`；`dvt_create_ex` 流程草案。
+- **测试**：51 单测/274 断言 0 失败；语料 59 RPU/63 帧/101 块与 bridge/block_order 及独立 Python 重算 0 差异；cm_offline 31 用例 match 15、xml_order_deviation 4、intentional_deviation_unknown_target 8、official_nonstandard_combination 4、unexpected 0；1.1.0 错误文本/短 RPU 字段对齐；时间线 17 用例全过。
+
+**lead 决策（对报告 §3.2 的确认，2026-12-23）**：
+1. `L2_UNKNOWN_TARGET`：`tid` = 选中的已知 TID（无已知=0）；`value0` = 首个未知 target；`block_count` = 未知 target 块总数；消息按原型两套变体。**接受**。
+2. `L8_UNKNOWN_TID`：消息改为“using its L8 trim”（决策 A）；仍为默认信息性 warning。**接受**。
+3. `L8_TID_FALLBACK`：选中 TID != 1（含 28/49 及其他）都发；`L8_UNKNOWN_TID` 表示 TID ∉ {1,28,49}（信息性；TID27/48 是标准 600/1000-nit，仅告警措辞）。**接受**。
+4. `SHORT_RPU` 在 per-frame 模式仍为 clip 级事件（count=padded、frame_index=rpu_frames、frame_end=video-1）。**接受**。
+5. per-frame cap 默认 65536（不进 ABI）；`TRUNCATED` 语义按原型；`warning_mask` 为全部条件位（含 verbose，与 mode 无关）；no-DM 帧复制完整 meta（含计数）。**接受**。
+6. `dvt_create_ex(engine=DEE)` 生产只发 `SHORT_RPU`（不发元数据 warning）；原型拒绝 DEE 仅为原型限制。
+7. 生产实现时：长 RPU 只解析 active 前缀（`min(nals, video_frames)`），尾部错误忽略；`OfflineRawFrame::parse_error` 改为解析层错误处理。
