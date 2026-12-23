@@ -124,7 +124,8 @@
 - 精确模型：`tone_exact.py`（已集成到 `cm_offline_reverse/python/cm_offline_tone_exact.py`，`cm29_tone.py` 调用）。与 GDB 捕获的 `I_adj/fast_ln/x/rational/ln/cbrt/z/y/If` 全部 0 ULP；540 个偶数行直接 `If` 0 ULP。
 - 端到端：neutral ramp 1080 行、patches×4、satcolors、lift/gain/gamma/lift+gamma 1080 行、P0-3b 两组 4096 像素（neutral/L2）均 **0 LSB**（`cm_offline_reverse/tests/test_e2e.py` 当前 0/1080）。
 - 修正：P0-3b 的 0 LSB 只覆盖 64-case 集合；旧 tone pipeline 在 1080 行 ramp 上仍有 3 行 1 LSB（旧 `cm29_tone` 7 行）；已由 P0-3c 精确模型修复。
-- 未确认：540 个奇数行的 JIT `If` 未直接捕获（B 实例只处理偶数行，奇数行推测另一模块/通道；端到端 0 LSB 已覆盖全部 1080 行）；`ramp_Ipost.npy` 是 LUT 反解而非直接 JIT If，max 9.01e-6；其他 target/L1、lift+gain/gain+gamma/非 0.4 L2 组合未测。
+- 独立复核补充：全部 1080 行（含 540 奇数行）直接 `If` 0 ULP（奇数行由第二条 tone 链 `0x7ffff778a982` 处理）；新 L2 lift+gamma=0.25、gain=0.25 均 0 LSB；**tone base curve 在 `fast_ln` 前 `clamp(I_adj,0,1)`**（主参考已修复；高饱和 field_6 0 LSB）。
+- 未确认：第三条 tone 链 `0x7ffff779d7c0` 用途；其他 target/L1、lift+gain/gain+gamma 组合；`ramp_Ipost.npy` 是 LUT 反解而非直接 JIT If。
 - 下一步：P0-3c 独立复核；确认后进入 C++/AVX2 实现。
 
 ## 4. 65³ LUT 与内存
@@ -167,7 +168,8 @@
 - [待做] 实现官方语义 + warning 的元数据选择层：按帧生效元数据、L2 TID1>TID28>TID49、L8 多块规则、重复后者、无 L2/L8 中性。
 - [待做] 设计 warning 传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
 - [已完成] 把 `input_exact_v2.py` 接入主 Python 参考；patches/satcolors 0 LSB，1080 行 ramp 7 行 1 LSB。
-- [已完成，待独立复核] P0-3c：tone curve 精确 fast cbrt/pow + 无条件 fast_pow；tone 中间量 0 ULP；端到端 0 LSB（neutral ramp 1080、patches、satcolors、lift/gain/gamma/lift+gamma、P0-3b 两组 4096 像素）。
+- [已完成，已独立复核] P0-3c：tone curve 精确 fast cbrt/pow + 无条件 fast_pow；tone 中间量 0 ULP；端到端 0 LSB（neutral ramp 1080、patches、satcolors、lift/gain/gamma/lift+gamma、P0-3b 两组 4096 像素）。
+- [已完成，已修复] P0-3c review 新增：tone base curve 在 `fast_ln` 前 `clamp(I_adj,0,1)`；主参考已加 clamp（chroma gain 用未 clamp 的 I_adj）；`test_e2e` 新增 satcolors+field_6 回归，0 LSB；全部 1080 行 If 0 ULP（奇数行由第二 tone 链处理）。
 - [待做] C++/AVX2 按同一顺序实现。
 - [待做] 验证 1.1.0 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
 - [待做] 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
@@ -198,7 +200,8 @@
 - P0-3b（输入 stage 边界闭合）：[P0_3b_input_boundary.md](v1_2/experiments/P0_3b_input_boundary.md)；材料 `experiments/v1_2/p0_3b/`；已完成。
 - P0-3b 独立复核（64 个新 case）：[P0_3b_review.md](v1_2/experiments/P0_3b_review.md)；材料 `experiments/v1_2/p0_3b_review/`；**数值结论 confirmed**；修正 kernel-B t^8 符号叙述（旧模型 + 号是 P0-3a 推导错误）。
 - P0-3b 跨会话交叉复核（64×64 探针 + 65536 中性码×3 通道）：[P0_3b_cross_review.md](v1_2/experiments/P0_3b_cross_review.md)；材料 `experiments/v1_2/p0_3b_cross_review/`；**v2 0 反例**；f32 阈值/闭区间确认。
-- P0-3c（tone curve 精确闭合）：[P0_3c_tone.md](v1_2/experiments/P0_3c_tone.md)；材料 `experiments/v1_2/p0_3c/`；**已完成，待独立复核**；tone 中间量 0 ULP；端到端 0 LSB；P0-3b 的 0 LSB 只覆盖 64-case 集合。
+- P0-3c（tone curve 精确闭合）：[P0_3c_tone.md](v1_2/experiments/P0_3c_tone.md)；材料 `experiments/v1_2/p0_3c/`；已完成。
+- P0-3c 独立复核（新 ramp/全部 1080 行 If/新 L2）：[P0_3c_review.md](v1_2/experiments/P0_3c_review.md)；材料 `experiments/v1_2/p0_3c_review/`；**6 条 confirmed（声明范围）**；新增 `clamp(I_adj,0,1)` 发现并已修复；高饱和 field_6 0 LSB。
 
 
 ## 10. 产品规则决策（2026-12-23，选项 C：官方语义 + warning）

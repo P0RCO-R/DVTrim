@@ -1,0 +1,41 @@
+{
+ "entries": {
+  "A": 259200,
+  "B": 259200
+ },
+ "stride_note": "all hits captured (ignore_count ineffective); every 8-pixel chunk of every row, two passes",
+ "A": {
+  "instances": 129600,
+  "rows": 540,
+  "offmap_entries_second_pass": 129600,
+  "second_pass_values": 129600,
+  "second_pass_values_in_first_pass_set": 129600,
+  "instances_per_row_min": 240,
+  "instances_per_row_max": 240,
+  "inconsistent_rows": [],
+  "missing_expected_rows": [],
+  "extra_rows": [],
+  "rows_compared": 540,
+  "nonzero_ulp": 0,
+  "max_ulp": 0,
+  "bad": []
+ },
+ "B": {
+  "instances": 129600,
+  "rows": 540,
+  "offmap_entries_second_pass": 129600,
+  "second_pass_values": 129600,
+  "second_pass_values_in_first_pass_set": 129600,
+  "instances_per_row_min": 240,
+  "instances_per_row_max": 240,
+  "inconsistent_rows": [],
+  "missing_expected_rows": [],
+  "extra_rows": [],
+  "rows_compared": 540,
+  "nonzero_ulp": 0,
+  "max_ulp": 0,
+  "bad": []
+ },
+ "all_1080_rows_covered": true,
+ "union_rows": 1080
+}

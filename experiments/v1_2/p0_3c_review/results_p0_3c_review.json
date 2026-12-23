@@ -1,0 +1,919 @@
+{
+ "meta": {
+  "task": "P0-3c independent review: kernel-B tone curve closure (CM 2.9, target 1)",
+  "date": "2026-12-23",
+  "project": "/mnt/data/DV/DVTrim branch v1.2.0",
+  "cm_offline": "/mnt/data/DV/extracted/cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da)",
+  "cm_offline_sha256": "9d77554a521e457858ee239e45d698505c89293b02829e1462b527da8485a437",
+  "gdb": "GNU gdb (Fedora Linux) 18.1-1.fc44",
+  "python": "3.14.10",
+  "numpy": "2.5.5",
+  "gpu": "GPU: none (CUDA_VISIBLE_DEVICES=\"\", --disable-gpu)",
+  "gdb_args": "--source-format \"rgb bt2020 pq u16 full 1920x1080 24fps\" --output-format \"rgb bt709 gamma_bt1886 u16 full 1920x1080 24fps\" --targ 1 --disable-gpu --threads 1",
+  "jit": "module 0x7ffff7787000-0x7ffff77a7000; entry 0x7ffff7788270; even-row tone chain 0x7ffff7788a65; odd-row tone chain 0x7ffff778a982; a third tone chain at 0x7ffff779d7c0 is not hit for the tested inputs; ASLR disabled by gdb",
+  "write_scope": "only work/v1_2/p0_3c_review/; no repo source modified; no git commit",
+  "input_generation": "row-constant images: inputs/rampnew.tif code(r)=(r*173+7919)&0xffff with 7 anchors and boundary overrides; inputs/colorsnew.tif 16 new colours at rows 0..15; constant images for gdb (pure-letter names)",
+  "inputs_sha256": {
+   "caa.tif": "178831a01ed6ae0d6a9ec0bb2ade2ea330180d7081e47761526a3fc08b3de2ed",
+   "cbb.tif": "87a4ca4fba48de3145d45cad7a440b010168e710eabfe43487f47e7984d7c215",
+   "ccc.tif": "f1c4e5b78ec353571edc551c9786f32274a762580dddac31220a64590eb6ecf8",
+   "cdd.tif": "4f772fcacf25e70ec9487d92c727831652c7d57d75bb39ac35a6d2dc9876bcba",
+   "cee.tif": "4565a9ec1ef6846643446557891ce6149e63a0b57ef7db77bb2e24a94f9635e3",
+   "cff.tif": "0d90765d83ba7c1effb7af8dbcd4e740be38c829ebf3cc87b069a7a3892888ad",
+   "cgg.tif": "523b669c0e712e9e31593e7b89210568750cceca910be05f1346bbed74a27c16",
+   "chh.tif": "c68398aa03607f98607f179b550fa52a85b089b0a54a9364d8cfc43206f7d1e6",
+   "cii.tif": "e909b279cad092fca3e4caf3fa31b4127f103d5f736281d817bd370fbd966f4d",
+   "cjj.tif": "c9d7ed69505e6a4e93c57106375bfbcf52a53db7f50a8d19c404d482de6db5c6",
+   "ckk.tif": "cf7f75c939c1f7ba93008c6a234cc122a50d6a9faa915dc119e7e48bd44e1f72",
+   "cll.tif": "bdce4744009838466669013928270590f22bd11fb6aef757ed3bcb11a3cffe01",
+   "cmm.tif": "d08e794f2091f10c99c4120f55e9c79c579e5ab9025944c8549f52e4c5ddf4ba",
+   "cnn.tif": "6f1a8daee9e6e41e14106cc16169cd43913a22a5aa77f5fcf39f540f28505820",
+   "colorsnew.tif": "0f752681afa44bfba02ab4033209660ab9538594bc8a71017e3355c537365311",
+   "colorsnew_map.json": "dc8a726eb0a71a27e9b1e3425083b9377b7b59bf7c08b3f8c5196618af18b628",
+   "coo.tif": "38cbd2bcd781024e058f33ffb43d7dc69b3b03b6d8cd58a02cfe9931f5aa9367",
+   "newgain025.xml": "eba0d9cca494818ac720a1b2ef626bf681d745ee3edf6a7af0f1c20648fb1217",
+   "newgamma025.xml": "d1c7d68ad26bf9153387d659aaf345c050f592ac7e5dc8c85cf99a57a13f59fe",
+   "newliftgamma025.xml": "e08c03d3e1b4d6b330329c23ce52e45fe698161ec0ddda8f2e4f3d9f709bc7f6",
+   "parity.tif": "833925491ba61b2fddbacd25f29285a3af822c283a8e97a128d7b700583cb68d",
+   "rampnew.tif": "c237c4d5456c10573cb8f2dc493181b6744b025e9860bdd3a72de38faea16f2e",
+   "rampnew_map.json": "7e231ffcb01c2703e26ec76ae5e98d91226e8dff7872fcaa2e4e1ed369e83061"
+  },
+  "reference_sha256": {
+   "vramp.tif": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+   "vramp_rgb.tif": "4258ef338fbb2517cd0cffbae9331c7e04eed847c96d215e77c4e0312db99ed2",
+   "neutral_cm29_v205.xml": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+   "field_6.xml": "bdc16a291ad4d48552a202b566d1520cac52e8580547f1478c2e2b353f13f871"
+  },
+  "outputs_sha256": {
+   "colfieldx.tif": "61f10d5ca5ab23d95b7b8fb035d4d5ead4e61390a49496623a2eae679cbd4629",
+   "colneutral.tif": "76dbd1925422b9a9ba8dd212520841d9956fbc548cedcb8130b74a4b398facfe",
+   "rngain.tif": "82b5516eeac0e9812a88fc479e26d4d234d0b747449bf5a2d722e9c02a38fdea",
+   "rnliftgamma.tif": "a4a55e4c0076921d32e15e4dbc8d8a71f93492a33b3a6e8e2411f08583ce60d3",
+   "rnneutral.tif": "ebe7079edd87003462d17efac8a6e28fa48c13763735ec15234106d926fd515f",
+   "satfield.tif": "3a2da4043de6fc1b9402e5df658ad1c0d3c6add6140fb5627bdfa63bd9d0d0df"
+  }
+ },
+ "params_captured": {
+  "sor": {
+   "captured": 3.2865004539489746,
+   "bits": "0x40525606",
+   "model": 3.2865004539489746
+  },
+  "c1": {
+   "captured": 3.426832563491189e-06,
+   "bits": "0x3665f889",
+   "model": 3.426832563491189e-06
+  },
+  "c2": {
+   "captured": 1.0119290351867676,
+   "bits": "0x3f8186e4",
+   "model": 1.0119290351867676
+  },
+  "c3": {
+   "captured": 5.1626763343811035,
+   "bits": "0x40a534a5",
+   "model": 5.1626763343811035
+  },
+  "power": {
+   "captured": 1.0,
+   "bits": "0x3f800000",
+   "model": 1.0
+  }
+ },
+ "full_if_capture": {
+  "entries": {
+   "A": 259200,
+   "B": 259200
+  },
+  "stride_note": "all hits captured (ignore_count ineffective); every 8-pixel chunk of every row, two passes",
+  "A": {
+   "instances": 129600,
+   "rows": 540,
+   "offmap_entries_second_pass": 129600,
+   "second_pass_values": 129600,
+   "second_pass_values_in_first_pass_set": 129600,
+   "instances_per_row_min": 240,
+   "instances_per_row_max": 240,
+   "inconsistent_rows": [],
+   "missing_expected_rows": [],
+   "extra_rows": [],
+   "rows_compared": 540,
+   "nonzero_ulp": 0,
+   "max_ulp": 0,
+   "bad": []
+  },
+  "B": {
+   "instances": 129600,
+   "rows": 540,
+   "offmap_entries_second_pass": 129600,
+   "second_pass_values": 129600,
+   "second_pass_values_in_first_pass_set": 129600,
+   "instances_per_row_min": 240,
+   "instances_per_row_max": 240,
+   "inconsistent_rows": [],
+   "missing_expected_rows": [],
+   "extra_rows": [],
+   "rows_compared": 540,
+   "nonzero_ulp": 0,
+   "max_ulp": 0,
+   "bad": []
+  },
+  "all_1080_rows_covered": true,
+  "union_rows": 1080
+ },
+ "cap_compare": {
+  "summary": {
+   "cases": 12,
+   "total_points": 336,
+   "total_nonzero_points": 46,
+   "total_nonzero_params": 0,
+   "total_nonzero_points_clamped": 0
+  },
+  "cases": {
+   "caa": {
+    "desc": {
+     "code": 2700
+    },
+    "I_adj": 0.04119936004281044,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "cdd": {
+    "desc": {
+     "code": 35040
+    },
+    "I_adj": 0.5346761345863342,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "cee": {
+    "desc": {
+     "code": 39780
+    },
+    "I_adj": 0.6070038676261902,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "cgg": {
+    "desc": {
+     "code": 48120
+    },
+    "I_adj": 0.7342641353607178,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "cii": {
+    "desc": {
+     "code": 12345
+    },
+    "I_adj": 0.1883726269006729,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "cnn_f6": {
+    "desc": {
+     "color": [
+      65535,
+      65535,
+      0
+     ]
+    },
+    "I_adj": 1.0107306241989136,
+    "I_adj_gt_1": true,
+    "n_points": 28,
+    "nonzero_points": [
+     "A_fast_ln",
+     "B_fast_ln",
+     "A_x",
+     "B_x",
+     "A_rational",
+     "B_rational",
+     "A_ln_rat",
+     "B_ln_rat",
+     "A_cbrt",
+     "B_cbrt",
+     "A_z",
+     "B_z",
+     "A_y_raw",
+     "B_y_raw",
+     "A_y_clamped",
+     "B_y_clamped",
+     "A_ln_y",
+     "B_ln_y",
+     "A_If",
+     "B_If",
+     "A_P_gain",
+     "A_T_gain",
+     "A_P_scaled"
+    ],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "coo_f6": {
+    "desc": {
+     "color": [
+      0,
+      65535,
+      65535
+     ]
+    },
+    "I_adj": 1.006435751914978,
+    "I_adj_gt_1": true,
+    "n_points": 28,
+    "nonzero_points": [
+     "A_fast_ln",
+     "B_fast_ln",
+     "A_x",
+     "B_x",
+     "A_rational",
+     "B_rational",
+     "A_ln_rat",
+     "B_ln_rat",
+     "A_cbrt",
+     "B_cbrt",
+     "A_z",
+     "B_z",
+     "A_y_raw",
+     "B_y_raw",
+     "A_y_clamped",
+     "B_y_clamped",
+     "A_ln_y",
+     "B_ln_y",
+     "A_If",
+     "B_If",
+     "A_P_gain",
+     "A_T_gain",
+     "A_P_scaled"
+    ],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "ckk": {
+    "desc": {
+     "color": [
+      40000,
+      10000,
+      10000
+     ]
+    },
+    "I_adj": 0.4125441014766693,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "ckk_f6": {
+    "desc": {
+     "color": [
+      40000,
+      10000,
+      10000
+     ]
+    },
+    "I_adj": 0.5150271058082581,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "caa_lg": {
+    "desc": {
+     "code": 2700
+    },
+    "I_adj": 0.04119936004281044,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "caa_gain": {
+    "desc": {
+     "code": 2700
+    },
+    "I_adj": 0.04119936004281044,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   },
+   "caa_gamma": {
+    "desc": {
+     "code": 2700
+    },
+    "I_adj": 0.04119936004281044,
+    "I_adj_gt_1": false,
+    "n_points": 28,
+    "nonzero_points": [],
+    "nonzero_points_clamped": [],
+    "nonzero_params": []
+   }
+  }
+ },
+ "e2e": {
+  "ramp_neutral": {
+   "label": "ramp_neutral",
+   "n": 1080,
+   "main_bad": 0,
+   "main_maxdiff": 0,
+   "tone_exact_bad": 0,
+   "tone_exact_maxdiff": 0,
+   "main_vs_te_equal": true
+  },
+  "ramp_liftgamma_025": {
+   "label": "ramp_liftgamma_025",
+   "n": 1080,
+   "main_bad": 0,
+   "main_maxdiff": 0,
+   "tone_exact_bad": 0,
+   "tone_exact_maxdiff": 0,
+   "main_vs_te_equal": true
+  },
+  "ramp_gain_025": {
+   "label": "ramp_gain_025",
+   "n": 1080,
+   "main_bad": 0,
+   "main_maxdiff": 0,
+   "tone_exact_bad": 0,
+   "tone_exact_maxdiff": 0,
+   "main_vs_te_equal": true
+  },
+  "colors_neutral": {
+   "n": 16,
+   "main_bad": 0,
+   "main_maxdiff": 0,
+   "tone_exact_bad": 0,
+   "tone_exact_maxdiff": 0,
+   "clamped_bad": 0,
+   "clamped_maxdiff": 0,
+   "main_vs_te_equal": true,
+   "bad_detail": []
+  },
+  "colors_field6": {
+   "n": 16,
+   "main_bad": 2,
+   "main_maxdiff": 155,
+   "tone_exact_bad": 2,
+   "tone_exact_maxdiff": 155,
+   "clamped_bad": 0,
+   "clamped_maxdiff": 0,
+   "main_vs_te_equal": true,
+   "bad_detail": [
+    {
+     "row": 3,
+     "actual": [
+      65535,
+      65535,
+      15925
+     ],
+     "model": [
+      65535,
+      65535,
+      15770
+     ],
+     "model_clamped": [
+      65535,
+      65535,
+      15925
+     ]
+    },
+    {
+     "row": 4,
+     "actual": [
+      30400,
+      65535,
+      65535
+     ],
+     "model": [
+      30339,
+      65535,
+      65535
+     ],
+     "model_clamped": [
+      30400,
+      65535,
+      65535
+     ]
+    }
+   ]
+  },
+  "neg_old_main": {
+   "bad_rows": [
+    45,
+    164,
+    174,
+    500,
+    506,
+    543,
+    584,
+    663,
+    685,
+    772,
+    802,
+    944
+   ],
+   "maxdiff": 1
+  },
+  "neg_old_tone": {
+   "bad_rows": [
+    45,
+    500,
+    584,
+    663
+   ],
+   "maxdiff": 1
+  },
+  "neg_no_finalpow": {
+   "bad_rows": [
+    500,
+    584,
+    663,
+    802
+   ],
+   "maxdiff": 1
+  },
+  "neg_double_x": {
+   "bad_rows": [
+    45,
+    174,
+    772,
+    944
+   ],
+   "maxdiff": 1
+  },
+  "neg_double_cbrt": {
+   "bad_rows": [
+    164,
+    174,
+    500,
+    506,
+    772,
+    944
+   ],
+   "maxdiff": 1
+  },
+  "neg_double_rat": {
+   "bad_rows": [
+    506,
+    613
+   ],
+   "maxdiff": 1
+  },
+  "neg_double_final": {
+   "bad_rows": [
+    500,
+    584,
+    663,
+    802
+   ],
+   "maxdiff": 1
+  }
+ },
+ "rootcause_evidence": {
+  "caa": {
+   "code": 2700,
+   "power": 1.0,
+   "x": {
+    "jit": 2.8043778002029285e-05,
+    "model": 2.8043778002029285e-05,
+    "ulp_model": 0,
+    "alt": 2.8043803467880934e-05,
+    "alt_name": "double_pow",
+    "ulp_alt": 14
+   },
+   "rational": {
+    "jit": 3.180054045515135e-05,
+    "model": 3.180054045515135e-05,
+    "ulp_model": 0,
+    "alt": 3.180054045515135e-05,
+    "alt_name": "nonFMA_mul_add",
+    "ulp_alt": 0
+   },
+   "cbrt": {
+    "jit": 0.03168192133307457,
+    "model": 0.03168192133307457,
+    "ulp_model": 0,
+    "alt": 0.03168192505836487,
+    "alt_name": "two_rounding_r",
+    "ulp_alt": 1
+   },
+   "If": {
+    "jit": 0.03168191760778427,
+    "model": 0.03168191760778427,
+    "ulp_model": 0,
+    "alt": 0.03168192133307457,
+    "alt_name": "skip_fast_pow",
+    "ulp_alt": 1
+   },
+   "y_clamped_vs_If": {
+    "y": 0.03168192133307457,
+    "If": 0.03168191760778427,
+    "ulp": 1
+   },
+   "ln_y_vs_If": {
+    "ln_y": -3.4520092010498047,
+    "If": 0.03168191760778427
+   }
+  },
+  "cdd": {
+   "code": 35040,
+   "power": 1.0,
+   "x": {
+    "jit": 0.12775275111198425,
+    "model": 0.12775275111198425,
+    "ulp_model": 0,
+    "alt": 0.12775276601314545,
+    "alt_name": "double_pow",
+    "ulp_alt": 1
+   },
+   "rational": {
+    "jit": 0.07790090888738632,
+    "model": 0.07790090888738632,
+    "ulp_model": 0,
+    "alt": 0.07790090888738632,
+    "alt_name": "nonFMA_mul_add",
+    "ulp_alt": 0
+   },
+   "cbrt": {
+    "jit": 0.42708486318588257,
+    "model": 0.42708486318588257,
+    "ulp_model": 0,
+    "alt": 0.42708486318588257,
+    "alt_name": "two_rounding_r",
+    "ulp_alt": 0
+   },
+   "If": {
+    "jit": 0.42708489298820496,
+    "model": 0.42708489298820496,
+    "ulp_model": 0,
+    "alt": 0.42708486318588257,
+    "alt_name": "skip_fast_pow",
+    "ulp_alt": 1
+   },
+   "y_clamped_vs_If": {
+    "y": 0.42708486318588257,
+    "If": 0.42708489298820496,
+    "ulp": 1
+   },
+   "ln_y_vs_If": {
+    "ln_y": -0.850772500038147,
+    "If": 0.42708489298820496
+   }
+  },
+  "cee": {
+   "code": 39780,
+   "power": 1.0,
+   "x": {
+    "jit": 0.19384677708148956,
+    "model": 0.19384677708148956,
+    "ulp_model": 0,
+    "alt": 0.19384679198265076,
+    "alt_name": "double_pow",
+    "ulp_alt": 1
+   },
+   "rational": {
+    "jit": 0.09804365038871765,
+    "model": 0.09804365038871765,
+    "ulp_model": 0,
+    "alt": 0.09804365038871765,
+    "alt_name": "nonFMA_mul_add",
+    "ulp_alt": 0
+   },
+   "cbrt": {
+    "jit": 0.4611120820045471,
+    "model": 0.4611120820045471,
+    "ulp_model": 0,
+    "alt": 0.4611120820045471,
+    "alt_name": "two_rounding_r",
+    "ulp_alt": 0
+   },
+   "If": {
+    "jit": 0.46111205220222473,
+    "model": 0.46111205220222473,
+    "ulp_model": 0,
+    "alt": 0.4611120820045471,
+    "alt_name": "skip_fast_pow",
+    "ulp_alt": 1
+   },
+   "y_clamped_vs_If": {
+    "y": 0.4611120820045471,
+    "If": 0.46111205220222473,
+    "ulp": 1
+   },
+   "ln_y_vs_If": {
+    "ln_y": -0.774114191532135,
+    "If": 0.46111205220222473
+   }
+  },
+  "cgg": {
+   "code": 48120,
+   "power": 1.0,
+   "x": {
+    "jit": 0.3623460829257965,
+    "model": 0.3623460829257965,
+    "ulp_model": 0,
+    "alt": 0.3623460829257965,
+    "alt_name": "double_pow",
+    "ulp_alt": 0
+   },
+   "rational": {
+    "jit": 0.12773019075393677,
+    "model": 0.12773019075393677,
+    "ulp_model": 0,
+    "alt": 0.12773019075393677,
+    "alt_name": "nonFMA_mul_add",
+    "ulp_alt": 0
+   },
+   "cbrt": {
+    "jit": 0.503614068031311,
+    "model": 0.503614068031311,
+    "ulp_model": 0,
+    "alt": 0.5036141276359558,
+    "alt_name": "two_rounding_r",
+    "ulp_alt": 1
+   },
+   "If": {
+    "jit": 0.5036141276359558,
+    "model": 0.5036141276359558,
+    "ulp_model": 0,
+    "alt": 0.503614068031311,
+    "alt_name": "skip_fast_pow",
+    "ulp_alt": 1
+   },
+   "y_clamped_vs_If": {
+    "y": 0.503614068031311,
+    "If": 0.5036141276359558,
+    "ulp": 1
+   },
+   "ln_y_vs_If": {
+    "ln_y": -0.6859450340270996,
+    "If": 0.5036141276359558
+   }
+  },
+  "cii": {
+   "code": 12345,
+   "power": 1.0,
+   "x": {
+    "jit": 0.00414329394698143,
+    "model": 0.00414329394698143,
+    "ulp_model": 0,
+    "alt": 0.0041432930156588554,
+    "alt_name": "double_pow",
+    "ulp_alt": 2
+   },
+   "rational": {
+    "jit": 0.004108268767595291,
+    "model": 0.004108268767595291,
+    "ulp_model": 0,
+    "alt": 0.004108268301934004,
+    "alt_name": "nonFMA_mul_add",
+    "ulp_alt": 1
+   },
+   "cbrt": {
+    "jit": 0.16015958786010742,
+    "model": 0.16015958786010742,
+    "ulp_model": 0,
+    "alt": 0.16015960276126862,
+    "alt_name": "two_rounding_r",
+    "ulp_alt": 1
+   },
+   "If": {
+    "jit": 0.16015958786010742,
+    "model": 0.16015958786010742,
+    "ulp_model": 0,
+    "alt": 0.16015958786010742,
+    "alt_name": "skip_fast_pow",
+    "ulp_alt": 0
+   },
+   "y_clamped_vs_If": {
+    "y": 0.16015958786010742,
+    "If": 0.16015958786010742,
+    "ulp": 0
+   },
+   "ln_y_vs_If": {
+    "ln_y": -1.8315845727920532,
+    "If": 0.16015958786010742
+   }
+  }
+ },
+ "old_pipeline_p03b": {
+  "vramp_p03b": {
+   "bad_rows": [
+    45,
+    584,
+    663
+   ],
+   "maxdiff": 1
+  },
+  "rampnew_p03b": {
+   "bad_rows": [
+    45,
+    500,
+    584,
+    663
+   ],
+   "maxdiff": 1
+  },
+  "colors_neutral": {
+   "bad_rows": [],
+   "maxdiff": 0
+  },
+  "colors_field6": {
+   "bad_rows": [
+    3,
+    4
+   ],
+   "maxdiff": 155
+  }
+ },
+ "old_model_on_vramp": {
+  "exact": {
+   "bad_rows": [],
+   "maxdiff": 0
+  },
+  "old_main": {
+   "bad_rows": [
+    45,
+    506,
+    543,
+    584,
+    663,
+    685,
+    802
+   ],
+   "maxdiff": 1
+  },
+  "old_tone": {
+   "bad_rows": [
+    45,
+    584,
+    663
+   ],
+   "maxdiff": 1
+  },
+  "no_finalpow": {
+   "bad_rows": [
+    584,
+    663,
+    802
+   ],
+   "maxdiff": 1
+  },
+  "double_x": {
+   "bad_rows": [
+    45
+   ],
+   "maxdiff": 1
+  },
+  "double_cbrt": {
+   "bad_rows": [
+    231,
+    506
+   ],
+   "maxdiff": 1
+  },
+  "double_rat": {
+   "bad_rows": [
+    506
+   ],
+   "maxdiff": 1
+  },
+  "double_final": {
+   "bad_rows": [
+    584,
+    663,
+    802
+   ],
+   "maxdiff": 1
+  }
+ },
+ "clamp_finding": {
+  "description": "kernel-B tone base-curve input is clamp(I_adj, 0, 1); the chroma gain still uses the unclamped I_adj. JIT constants captured: upper=1.0, lower=0.0 in both even (0x7788aad/0x7788ab1) and odd (0x778a9a6/0x778a9b0) chains.",
+  "clamp_constants": {
+   "A_I_adj": {
+    "reg": "ymm0",
+    "v": [
+     1.0107306241989136,
+     1.0107306241989136,
+     1.0107306241989136,
+     1.0107306241989136,
+     1.0107306241989136,
+     1.0107306241989136,
+     1.0107306241989136,
+     1.0107306241989136
+    ]
+   },
+   "A_upper": {
+    "reg": "ymm3",
+    "v": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "A_lower": {
+    "reg": "ymm10",
+    "v": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "B_upper": {
+    "reg": "ymm21",
+    "v": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "B_lower": {
+    "reg": "ymm0",
+    "v": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "published_model_failure": "new colours (65535,65535,0) and (0,65535,65535) under field_6 have I_adj=1.010730624 and 1.006435752; 23/28 captured intermediates differ from the published tone_exact model; 2/16 colours fail end-to-end (maxdiff 155).",
+  "clamped_model_result": "with clamp(I_adj,0,1) before fast_ln/fast_pow (chroma gain unchanged) all 28 intermediates 0 ULP and 0/16 colours bad; also 0/16 on the existing satcolors.tif under field_6 (rows 6,10), which P0-3c only tested with neutral XML.",
+  "scope_note": "neutral ramp max I=0.9999995 (<1) and P0-3c field_6 colour tests (patcolors, I_adj max 0.763) never hit the clamp; this is why P0-3c did not see it."
+ },
+ "verdicts": {
+  "1_root_cause": "confirmed",
+  "2_tone_exact_0ulp": "confirmed for stated test set; new counterexample I_adj>1 (model gap, clamp)",
+  "3_e2e_0lsb": "confirmed for stated cases; not universal for field_6 high-chroma colours (2/16 fail without clamp)",
+  "4_p03b_64case_only": "confirmed",
+  "5_old_tone_two_diffs": "confirmed",
+  "6_open_items": "partially resolved: odd rows now directly captured 0 ULP; ramp_Ipost note confirmed; non-0.4 L2 (lift+gamma 0.25, gain 0.25) 0 LSB; lift+gain, gain+gamma, other target/L1 remain unconfirmed"
+ },
+ "unconfirmed": [
+  "lift+gain and gain+gamma L2 combinations (not run)",
+  "other L1/target combinations (not run)",
+  "the exact point at which I_adj is clamped for chromaWeight>0 beyond the two tested colours (only 1.0107/1.0064 and 1.0 boundary tested)",
+  "whether the 0x779d7c0 third tone chain is used for other configurations (0 hits in all tested neutral/field_6/L2 cases)"
+ ],
+ "key_files": [
+  "work/v1_2/p0_3c_review/REPORT_p0_3c_review.md",
+  "work/v1_2/p0_3c_review/results_p0_3c_review.json",
+  "work/v1_2/p0_3c_review/scripts/gen_inputs.py",
+  "work/v1_2/p0_3c_review/scripts/model.py",
+  "work/v1_2/p0_3c_review/scripts/run_e2e.py",
+  "work/v1_2/p0_3c_review/scripts/compare_caps.py",
+  "work/v1_2/p0_3c_review/scripts/compare_fullif.py",
+  "work/v1_2/p0_3c_review/scripts/rootcause_evidence.py",
+  "work/v1_2/p0_3c_review/scripts/old_p03b_pipeline.py",
+  "work/v1_2/p0_3c_review/scripts/build_results_review.py",
+  "work/v1_2/p0_3c_review/gdb/capture_both.gdb",
+  "work/v1_2/p0_3c_review/gdb/capture_full_if.gdb",
+  "work/v1_2/p0_3c_review/gdb/probe_clamp.gdb",
+  "work/v1_2/p0_3c_review/data/fullif_rampnew.json",
+  "work/v1_2/p0_3c_review/data/fullif_compare.json",
+  "work/v1_2/p0_3c_review/data/cap_compare_review.json",
+  "work/v1_2/p0_3c_review/data/e2e_results.json",
+  "work/v1_2/p0_3c_review/data/rootcause_evidence.json",
+  "work/v1_2/p0_3c_review/data/old_p03b_pipeline.json",
+  "work/v1_2/p0_3c_review/data/jit_region.dis",
+  "work/v1_2/p0_3c_review/inputs/rampnew_map.json",
+  "work/v1_2/p0_3c_review/inputs/manifest.json"
+ ]
+}

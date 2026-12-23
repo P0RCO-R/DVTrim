@@ -1,0 +1,30 @@
+{
+ "vramp_p03b": {
+  "bad_rows": [
+   45,
+   584,
+   663
+  ],
+  "maxdiff": 1
+ },
+ "rampnew_p03b": {
+  "bad_rows": [
+   45,
+   500,
+   584,
+   663
+  ],
+  "maxdiff": 1
+ },
+ "colors_neutral": {
+  "bad_rows": [],
+  "maxdiff": 0
+ },
+ "colors_field6": {
+  "bad_rows": [
+   3,
+   4
+  ],
+  "maxdiff": 155
+ }
+}

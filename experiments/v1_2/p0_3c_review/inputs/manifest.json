@@ -1,0 +1,92 @@
+{
+ "inputs": {
+  "caa.tif": {
+   "sha256": "178831a01ed6ae0d6a9ec0bb2ade2ea330180d7081e47761526a3fc08b3de2ed",
+   "size": 12441728
+  },
+  "cbb.tif": {
+   "sha256": "87a4ca4fba48de3145d45cad7a440b010168e710eabfe43487f47e7984d7c215",
+   "size": 12441728
+  },
+  "ccc.tif": {
+   "sha256": "f1c4e5b78ec353571edc551c9786f32274a762580dddac31220a64590eb6ecf8",
+   "size": 12441728
+  },
+  "cdd.tif": {
+   "sha256": "4f772fcacf25e70ec9487d92c727831652c7d57d75bb39ac35a6d2dc9876bcba",
+   "size": 12441728
+  },
+  "cee.tif": {
+   "sha256": "4565a9ec1ef6846643446557891ce6149e63a0b57ef7db77bb2e24a94f9635e3",
+   "size": 12441728
+  },
+  "cff.tif": {
+   "sha256": "0d90765d83ba7c1effb7af8dbcd4e740be38c829ebf3cc87b069a7a3892888ad",
+   "size": 12441728
+  },
+  "cgg.tif": {
+   "sha256": "523b669c0e712e9e31593e7b89210568750cceca910be05f1346bbed74a27c16",
+   "size": 12441728
+  },
+  "chh.tif": {
+   "sha256": "c68398aa03607f98607f179b550fa52a85b089b0a54a9364d8cfc43206f7d1e6",
+   "size": 12441728
+  },
+  "cii.tif": {
+   "sha256": "e909b279cad092fca3e4caf3fa31b4127f103d5f736281d817bd370fbd966f4d",
+   "size": 12441728
+  },
+  "cjj.tif": {
+   "sha256": "c9d7ed69505e6a4e93c57106375bfbcf52a53db7f50a8d19c404d482de6db5c6",
+   "size": 12441728
+  },
+  "ckk.tif": {
+   "sha256": "cf7f75c939c1f7ba93008c6a234cc122a50d6a9faa915dc119e7e48bd44e1f72",
+   "size": 12441728
+  },
+  "cll.tif": {
+   "sha256": "bdce4744009838466669013928270590f22bd11fb6aef757ed3bcb11a3cffe01",
+   "size": 12441728
+  },
+  "cmm.tif": {
+   "sha256": "d08e794f2091f10c99c4120f55e9c79c579e5ab9025944c8549f52e4c5ddf4ba",
+   "size": 12441728
+  },
+  "cnn.tif": {
+   "sha256": "6f1a8daee9e6e41e14106cc16169cd43913a22a5aa77f5fcf39f540f28505820",
+   "size": 12441728
+  },
+  "colorsnew.tif": {
+   "sha256": "0f752681afa44bfba02ab4033209660ab9538594bc8a71017e3355c537365311",
+   "size": 12441728
+  },
+  "colorsnew_map.json": {
+   "sha256": "dc8a726eb0a71a27e9b1e3425083b9377b7b59bf7c08b3f8c5196618af18b628",
+   "size": 631
+  },
+  "coo.tif": {
+   "sha256": "38cbd2bcd781024e058f33ffb43d7dc69b3b03b6d8cd58a02cfe9931f5aa9367",
+   "size": 12441728
+  },
+  "newgain025.xml": {
+   "sha256": "eba0d9cca494818ac720a1b2ef626bf681d745ee3edf6a7af0f1c20648fb1217",
+   "size": 6375
+  },
+  "newgamma025.xml": {
+   "sha256": "d1c7d68ad26bf9153387d659aaf345c050f592ac7e5dc8c85cf99a57a13f59fe",
+   "size": 6375
+  },
+  "newliftgamma025.xml": {
+   "sha256": "e08c03d3e1b4d6b330329c23ce52e45fe698161ec0ddda8f2e4f3d9f709bc7f6",
+   "size": 6378
+  },
+  "rampnew.tif": {
+   "sha256": "c237c4d5456c10573cb8f2dc493181b6744b025e9860bdd3a72de38faea16f2e",
+   "size": 12441728
+  },
+  "rampnew_map.json": {
+   "sha256": "7e231ffcb01c2703e26ec76ae5e98d91226e8dff7872fcaa2e4e1ed369e83061",
+   "size": 10041
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "ramp_neutral": {
+  "label": "ramp_neutral",
+  "n": 1080,
+  "main_bad": 0,
+  "main_maxdiff": 0,
+  "tone_exact_bad": 0,
+  "tone_exact_maxdiff": 0,
+  "main_vs_te_equal": true
+ },
+ "ramp_liftgamma_025": {
+  "label": "ramp_liftgamma_025",
+  "n": 1080,
+  "main_bad": 0,
+  "main_maxdiff": 0,
+  "tone_exact_bad": 0,
+  "tone_exact_maxdiff": 0,
+  "main_vs_te_equal": true
+ },
+ "ramp_gain_025": {
+  "label": "ramp_gain_025",
+  "n": 1080,
+  "main_bad": 0,
+  "main_maxdiff": 0,
+  "tone_exact_bad": 0,
+  "tone_exact_maxdiff": 0,
+  "main_vs_te_equal": true
+ },
+ "colors_neutral": {
+  "n": 16,
+  "main_bad": 0,
+  "main_maxdiff": 0,
+  "tone_exact_bad": 0,
+  "tone_exact_maxdiff": 0,
+  "clamped_bad": 0,
+  "clamped_maxdiff": 0,
+  "main_vs_te_equal": true,
+  "bad_detail": []
+ },
+ "colors_field6": {
+  "n": 16,
+  "main_bad": 2,
+  "main_maxdiff": 155,
+  "tone_exact_bad": 2,
+  "tone_exact_maxdiff": 155,
+  "clamped_bad": 0,
+  "clamped_maxdiff": 0,
+  "main_vs_te_equal": true,
+  "bad_detail": [
+   {
+    "row": 3,
+    "actual": [
+     65535,
+     65535,
+     15925
+    ],
+    "model": [
+     65535,
+     65535,
+     15770
+    ],
+    "model_clamped": [
+     65535,
+     65535,
+     15925
+    ]
+   },
+   {
+    "row": 4,
+    "actual": [
+     30400,
+     65535,
+     65535
+    ],
+    "model": [
+     30339,
+     65535,
+     65535
+    ],
+    "model_clamped": [
+     30400,
+     65535,
+     65535
+    ]
+   }
+  ]
+ },
+ "neg_old_main": {
+  "bad_rows": [
+   45,
+   164,
+   174,
+   500,
+   506,
+   543,
+   584,
+   663,
+   685,
+   772,
+   802,
+   944
+  ],
+  "maxdiff": 1
+ },
+ "neg_old_tone": {
+  "bad_rows": [
+   45,
+   500,
+   584,
+   663
+  ],
+  "maxdiff": 1
+ },
+ "neg_no_finalpow": {
+  "bad_rows": [
+   500,
+   584,
+   663,
+   802
+  ],
+  "maxdiff": 1
+ },
+ "neg_double_x": {
+  "bad_rows": [
+   45,
+   174,
+   772,
+   944
+  ],
+  "maxdiff": 1
+ },
+ "neg_double_cbrt": {
+  "bad_rows": [
+   164,
+   174,
+   500,
+   506,
+   772,
+   944
+  ],
+  "maxdiff": 1
+ },
+ "neg_double_rat": {
+  "bad_rows": [
+   506,
+   613
+  ],
+  "maxdiff": 1
+ },
+ "neg_double_final": {
+  "bad_rows": [
+   500,
+   584,
+   663,
+   802
+  ],
+  "maxdiff": 1
+ }
+}

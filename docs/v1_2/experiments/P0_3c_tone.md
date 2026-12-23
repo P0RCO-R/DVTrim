@@ -1,4 +1,4 @@
-> **待独立复核（2026-12-23）**：本报告声称已闭合 tone curve：`tone_exact.py` 与 GDB 捕获的 tone 中间量 0 ULP；端到端 neutral ramp 1080 行、patches、satcolors、lift/gain/gamma/lift+gamma 及 P0-3b 两组 4096 像素均 0 LSB；并修正 P0-3b 的 0 LSB 只覆盖 64-case 集合（旧 pipeline 在 1080 ramp 上仍有 3 行 1 LSB）。该结果正在由新的独立子智能体复核。
+> **独立复核结果（2026-12-23）**：6 条结论在声明范围内 **confirmed**；全部 1080 行直接 `If` 0 ULP（奇数行由第二条 tone 链 `0x7ffff778a982` 处理，已捕获）；新 ramp 0/1080、新 L2（lift+gamma=0.25、gain=0.25）0 LSB。**新增发现**：tone base curve 在 `fast_ln` 前对 `I_adj` 做 `clamp(I_adj,0,1)`；本报告的 `tone_exact.py` 缺该 clamp，高饱和 `field_6` 颜色 `(65535,65535,0)/(0,65535,65535)` 会 2/16 坏、maxdiff=155；主参考 `cm_offline_tone_exact.py` 已加 clamp（chroma gain 仍用未 clamp 的 I_adj），`test_e2e.py` 新增 satcolors+field_6 回归，当前 0 LSB。详见 [P0_3c_review.md](P0_3c_review.md)。
 >
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p0_3c_tone/REPORT_p0_3c.md`。`tone_exact.py`、结果、脚本、GDB、日志、非 TIFF 数据已提交在 `experiments/v1_2/p0_3c/`；大 TIFF（常量图/输出）留在工作目录，未提交（sha256 见 `SHA256SUMS`）。
 >

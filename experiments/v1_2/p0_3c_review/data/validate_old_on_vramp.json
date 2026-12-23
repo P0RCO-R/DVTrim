@@ -1,0 +1,61 @@
+{
+ "exact": {
+  "bad_rows": [],
+  "maxdiff": 0
+ },
+ "old_main": {
+  "bad_rows": [
+   45,
+   506,
+   543,
+   584,
+   663,
+   685,
+   802
+  ],
+  "maxdiff": 1
+ },
+ "old_tone": {
+  "bad_rows": [
+   45,
+   584,
+   663
+  ],
+  "maxdiff": 1
+ },
+ "no_finalpow": {
+  "bad_rows": [
+   584,
+   663,
+   802
+  ],
+  "maxdiff": 1
+ },
+ "double_x": {
+  "bad_rows": [
+   45
+  ],
+  "maxdiff": 1
+ },
+ "double_cbrt": {
+  "bad_rows": [
+   231,
+   506
+  ],
+  "maxdiff": 1
+ },
+ "double_rat": {
+  "bad_rows": [
+   506
+  ],
+  "maxdiff": 1
+ },
+ "double_final": {
+  "bad_rows": [
+   584,
+   663,
+   802
+  ],
+  "maxdiff": 1
+ }
+}
