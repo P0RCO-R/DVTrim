@@ -1,0 +1,87 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Breakpoint 1 at 0x6b7b510 (2 locations)
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11
+2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 08:08:13.859 INFO app/cm_offline: Metadata ingested from work/v1_2/p0_2_mapping/xml/orig/neutral.xml
+[New Thread 0x7ffff15ff6c0 (LWP 82) (id 2)]
+[Detaching after vfork from child process 83]
+[Detaching after fork from child process 84]
+[Detaching after fork from child process 85]
+[Detaching after vfork from child process 86]
+[Detaching after vfork from child process 87]
+[Detaching after vfork from child process 88]
+[Detaching after vfork from child process 89]
+2026-12-23 08:08:14.780 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.
+2026-12-23 08:08:14.781 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)
+2026-12-23 08:08:14.781 INFO cm_offline/OutputFormatResolver: Target display colour: RGB BT.709 BT.1886
+2026-12-23 08:08:14.781 INFO cm_offline/OutputFormatResolver: Output colour: RGB BT.709 BT.1886 (from --output-format over the target display)
+2026-12-23 08:08:14.781 INFO cm_offline/OutputFormatResolver: Output bit depth: 16 (from --output-format)
+2026-12-23 08:08:14.781 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.
+TIFFFetchNormalTag: Warning, ASCII value for tag "Software" does not end in null byte.
+2026-12-23 08:08:14.782 INFO cm_offline/SourceFormatResolver: Source colour space not cross-checked against the metadata: the source file does not report a colour space.
+2026-12-23 08:08:14.782 INFO cm_offline/SourceFormatResolver: Source colour space: RGB BT.2020 PQ (from --source-format)
+2026-12-23 08:08:14.782 INFO cm_offline/SourceFormatResolver: Source bit depth: 16 (from --source-format)
+2026-12-23 08:08:14.783 INFO cm_offline/SourceFormatResolver: Source frame rate: [24, 1] (from --source-format)
+2026-12-23 08:08:14.783 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2
+2026-12-23 08:08:14.783 INFO cm_offline/ImageProcessing: input=work/v1_2/p0_2_mapping/input_small.tif
+2026-12-23 08:08:14.783 INFO cm_offline/ImageProcessing: output=work/v1_2/p0_2_mapping/out/gdb/neutralorig.tif
+2026-12-23 08:08:14.783 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9
+[New Thread 0x7ffff0dfe6c0 (LWP 106) (id 3)]
+[New Thread 0x7fffebfff6c0 (LWP 107) (id 4)]
+2026-12-23 08:08:14.783 INFO cm_offline/FrameProducer: FrameProducer: Reading 1 frames from work/v1_2/p0_2_mapping/input_small.tif using 1 reader thread(s)
+[New Thread 0x7fffeb7fe6c0 (LWP 108) (id 5)]
+[New Thread 0x7fffeaffd6c0 (LWP 109) (id 6)]
+2026-12-23 08:08:14.784 INFO cm_offline/FrameWriter: FrameWriter: Ready to write frames to work/v1_2/p0_2_mapping/out/gdb/neutralorig.tif
+TIFFFetchNormalTag: Warning, ASCII value for tag "Software" does not end in null byte.
+[Thread 0x7fffeaffd6c0 (LWP 109) (id 6) exited]
+2026-12-23 08:08:14.785 INFO cm_offline/FrameProducer: Finished reading all 1 frames; end-of-stream sentinel enqueued
+[Thread 0x7ffff0dfe6c0 (LWP 106) (id 3) exited]
+2026-12-23 08:08:14.786 INFO cm_offline/GamutMap/Active: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 08:08:14.787 INFO cm_offline/GamutMap/LB: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+[Switching to thread 4 (Thread 0x7fffebfff6c0 (LWP 107))]
+
+Thread 4 "cm_offline" hit Breakpoint 1.1, 0x00007ffff79d9fa0 in write () from /lib64/libc.so.6
+Hardware read watchpoint 2: *(long long*)140737124885172
+Hardware read watchpoint 3: *(long long*)140737223455412
+2026-12-23 08:08:14.787 INFO cm_offline/FrameProcessor: CM2.9 gamut mapping LUT: built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms (ipt2rgb: it emits the target display's RGB, so the working -> target colour conversion stage is not needed)
+2026-12-23 08:08:14.909 INFO cm_offline/FrameProcessor: The gamut map output is converted from the target display (RGB BT.709 BT.1886) to the output colour space (RGB BT.709 BT.1886).
+2026-12-23 08:08:14.910 INFO cm_offline/CM29/Active: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 08:08:14.910 INFO cm_offline/CM29/LB: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 08:08:14.949 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.
+2026-12-23 08:08:14.950 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.
+2026-12-23 08:08:14.950 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.
+2026-12-23 08:08:14.950 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.
+2026-12-23 08:08:14.954 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it.
+2026-12-23 08:08:14.955 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.
+2026-12-23 08:08:14.955 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.
+2026-12-23 08:08:14.955 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.
+[New Thread 0x7ffff0dfe6c0 (LWP 125) (id 7)]
+[New Thread 0x7fffeaffd6c0 (LWP 126) (id 8)]
+[New Thread 0x7fffea4d76c0 (LWP 127) (id 9)]
+[New Thread 0x7fffe9cd66c0 (LWP 128) (id 10)]
+[New Thread 0x7fffe94d56c0 (LWP 129) (id 11)]
+[New Thread 0x7fffe8cd46c0 (LWP 130) (id 12)]
+[New Thread 0x7fffdbfff6c0 (LWP 131) (id 13)]
+
+Thread 4 "cm_offline" hit Hardware read watchpoint 3: *(long long*)140737223455412
+
+Value = 4542162288647596420
+0x00007ffff77896a4 in ?? ()
+Breakpoint 4 at 0x7ffff7787000
+[Switching to thread 8 (Thread 0x7fffeaffd6c0 (LWP 126))]
+
+Thread 8 "cm_offline" hit Breakpoint 4, 0x00007ffff7787000 in ?? ()
+PARAMS [0.015076398849487305, 0.26030033826828003, 0.508078396320343, 0.015076398849487305, 0.508078396320343, 0.0, 0.3001219928264618, 0.7518929839134216, 0.0, 0.3001219928264618, 0.7518929839134216, 0.0, 0.0, 0.0, 3.2865004539489746, 3.426832563491189e-06, 1.0119290351867676, 5.1626763343811035, 1.0, 0.0, 1.0, 0.0, 1.0, 4.0, 0.0, 0.5, 1.401298464324817e-45, 0.0, 0.0, 0.0, 0.0, 0.0]
+PARAMS [0.21334466338157654, 0.37409156560897827, 0.508078396320343, 0.015076398849487305, 0.508078396320343, 0.35701242089271545, 0.5177593231201172, 1.0, 0.0, 0.3001219928264618, 0.7518929839134216, 0.0, 0.0, 0.0, 3.4524924755096436, -0.0180449690669775, 1.0378881692886353, 6.775730133056641, 1.0, 0.0, 1.0, 0.0, 1.0, 4.0, -1.0, 0.5, 1.401298464324817e-45, 0.0, 0.0, 0.0, 0.0, 0.0]
+FOUND 2

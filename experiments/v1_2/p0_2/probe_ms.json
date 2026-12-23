@@ -1,0 +1,9 @@
+{
+  "tool": "dovi_tool 2.3.4",
+  "xml_ms": -0.2,
+  "rpu_ms_weight": 1638,
+  "direct_cm_ms": -0.2001953125,
+  "orig_cm_ms": -0.20000000298023224,
+  "clamp_probes": {"ms=-1.0": 0, "ms=1.5": 4095},
+  "note": "ms_weight effective range observed [0,4095]; no negative codes"
+}

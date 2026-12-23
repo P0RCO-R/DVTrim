@@ -147,3 +147,4 @@
 - P0-1a（L2/L8 核心 fallback，alpha–kilo）：[P0_1a_L2L8_core.md](v1_2/experiments/P0_1a_L2L8_core.md)；材料 `experiments/v1_2/p0_1a/`。
 - P0-1b（L2/L8 边界、TID 回退、全局/按帧作用域、重复 L2、多帧、v2.0.5，lima–tango + supp*）：[P0_1b_L2L8_boundary.md](v1_2/experiments/P0_1b_L2L8_boundary.md)；材料 `experiments/v1_2/p0_1b/`；已完成。
 - P0-1b 独立复核（49 个新用例）：[P0_1b_review.md](v1_2/experiments/P0_1b_review.md)；材料 `experiments/v1_2/p0_1b_review/`；**6/6 confirmed**；新增 L8 多块选择规则、L8Trim 非零时 mid/clip/vectors 仍忽略。
+- P0-2（RPU→参考 XML / RPU→CM29Params 映射）：[P0_2_mapping.md](v1_2/experiments/P0_2_mapping.md)；材料 `experiments/v1_2/p0_2/`；**已完成，待独立复核**；修正 CM29Params 布局理解；非中性 L1 的 sourceMid 调整公式 `[尚未确认]`。
