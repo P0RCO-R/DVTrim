@@ -124,6 +124,7 @@
 - 输出阶段：RGB → BT.709 limited YUV420P10（10-bit 量化）→ 4:2:0 下采样 → 每样本 `<<6` 装入 YUV420P16；保留 1.1.0 的输出 props。
 - RGB→YUV 转换允许与 cm_offline 的 YUV 输出有出入；验收以内部 RGB 为 bit-exact 基准，YUV 端记录最大/平均差异和视觉检查。
 - 1.1.0 的 4:2:0 下采样滤波器、边缘延拓和输出量化顺序可复用；需确认它们与 cm_offline 的 RGB→YUV 路径不同是允许的（按当前决策是允许的）。
+- **YUV420 参考限制**：见用户提交的 [YUV420_reference_review.md](v1_2/experiments/YUV420_reference_review.md)。cm_offline 的 YUV420 TIFF 输出存在半幅/采样不明确问题，外部 YUV420 参考不可作为全幅 420 验收基准；1.2.0 的 RGB bit-exact 基准仍用 RGB16，YUV 输出阶段按 DVTrim 自身约定检查。
 
 ## 6. 验收与测试计划
 
