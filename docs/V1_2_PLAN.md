@@ -25,7 +25,7 @@
 2026-12-23 已确认：
 1. **“CM4.0 RGB 输出” = cm_offline 的 RGB 输出**，不是切换到 Dolby CM 4.0 算法；1.2.0 只实现 CM 2.9 target 1 的数学，不实现 CM 4.0 的 L8 插值/multiscale。
 2. **参考 XML** 由同一 RPU 反推生成：L1 = `float32(code/4095)`（全精度），L2 由 RPU 码反解，mastering nits = inverse-PQ(`source_min_pq/source_max_pq`)；详见 P0-2/P0-2 review。
-3. **RGB bit-exact** 目标为 0 LSB；YUV 转换允许偏差；验收比较 DVTrim vs cm_offline(RPU 重建参考 XML)。
+3. **RGB bit-exact** 目标为 0 LSB；YUV 转换允许偏差；验收比较 DVTrim vs cm_offline(RPU 重建参考 XML)。**2026-12-23 18:15 用户直接确认最终验收 A：RGB16 0 LSB + YUV 允许偏差；不以 cm_offline YUV420 输出为 bit-exact 基准。**
 4. **四张固定 LUT** 保留给 legacy DEE 代码；cm_offline 路径新增 PQ 表 + 65³ LUT。
 5. **L5** 保留 1.1.0 规则；cm_offline 的 L5 行为不纳入 1.2.0。
 6. **L2/L8** 采用 2026-12-23 决策 C（官方语义 + warning），详见 §10。
