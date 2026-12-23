@@ -344,6 +344,17 @@ std::vector<std::uint8_t> annexb(const std::vector<std::vector<std::uint8_t>> &n
     return out;
 }
 
+// Change the first Annex B start code's 0x01 byte to 0x02.  The following
+// records then become the first start code seen by the splitter.
+void corrupt_first_start_code(std::vector<std::uint8_t> &bytes) {
+    for (std::size_t i = 0; i + 2 < bytes.size(); ++i) {
+        if (bytes[i] == 0 && bytes[i + 1] == 0 && bytes[i + 2] == 1) {
+            bytes[i + 2] = 2;
+            return;
+        }
+    }
+}
+
 bool file_exists(const std::filesystem::path &p) {
     std::error_code ec;
     return std::filesystem::exists(p, ec) && std::filesystem::is_regular_file(p, ec);
@@ -402,6 +413,47 @@ void test_split_start_codes() {
     check(nals3.size() == 3 && nals3[0] == std::vector<std::uint8_t>({0xAA}) && nals3[1].empty() &&
               nals3[2] == std::vector<std::uint8_t>({0xCC}),
           "split: empty NAL between start codes preserved (no shift)");
+}
+
+void test_annexb_leading_data() {
+    SynthFrame a = base_frame();
+    a.l1 = SynthL1{true, 0, 3079, 1229};
+    a.l2[0] = SynthL2{2081, 3000, 2500, 2000, 2500, 2500, 2048};
+    SynthFrame b = base_frame();
+    b.l1 = SynthL1{true, 0, 2500, 1000};
+    const std::vector<std::vector<std::uint8_t>> nals = {make_nal(a), make_nal(b)};
+
+    // Legal zero padding before the first start code, with both forms.
+    for (bool three : {false, true}) {
+        std::vector<std::uint8_t> bytes = annexb(nals, three);
+        bytes.insert(bytes.begin(), 3, 0);
+        const RpuTimeline tl = parse_rpu_bytes(bytes, 2);
+        check(tl.frames.size() == 2 && tl.frames[0].l1_max_pq == 3079 &&
+                  tl.frames[1].l1_max_pq == 2500,
+              three ? "leading zeros + 3-byte start codes keep frame order"
+                    : "leading zeros + 4-byte start codes keep frame order");
+    }
+
+    // A single bare NAL (no start code at all) keeps the legacy path.
+    const RpuTimeline bare = parse_rpu_bytes(make_nal(a), 1);
+    check(bare.frames.size() == 1 && bare.frames[0].l1_max_pq == 3079,
+          "single bare NAL without start code parses as frame 0");
+
+    // Corrupt only the first start code.  Both records are DEE-acceptable
+    // (L1 + L2 2081), so the old reader would silently use B as frame 0.
+    std::vector<std::uint8_t> bad = annexb(nals);
+    corrupt_first_start_code(bad);
+    check_throws([&] { (void)parse_rpu_bytes(bad, 2); },
+                 "non-zero data before first start code is a frame-0 error",
+                 "RPU frame 0: non-zero data before the first Annex B start code");
+    check_throws([&] { (void)parse_rpu_bytes(bad, 1); },
+                 "damaged first start code is not padded as a short RPU",
+                 "RPU frame 0: non-zero data before the first Annex B start code");
+
+    // Genuine short RPU still pads after a valid prefix.
+    const RpuTimeline short_tl = parse_rpu_bytes(annexb({make_nal(a)}), 3);
+    check(short_tl.frames.size() == 3 && short_tl.warning.has_value(),
+          "genuine short RPU still pads and warns");
 }
 
 void test_synthetic_basic_and_policies() {
@@ -989,6 +1041,7 @@ void test_file_io_and_assets() {
 
 int main() {
     test_split_start_codes();
+    test_annexb_leading_data();
     test_synthetic_basic_and_policies();
     test_neutral_tail_and_dynamic_l5();
     test_local_missing_l2_and_whole_stream_rules();

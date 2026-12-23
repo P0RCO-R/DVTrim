@@ -44,6 +44,27 @@ std::vector<std::uint8_t> read_file(const std::string &path) {
     return data;
 }
 
+void write_file(const std::string &path, const std::vector<std::uint8_t> &data) {
+    std::ofstream out(path, std::ios::binary);
+    if (!out) throw std::runtime_error("cannot write " + path);
+    if (!data.empty()) {
+        out.write(reinterpret_cast<const char *>(data.data()),
+                  static_cast<std::streamsize>(data.size()));
+    }
+    if (!out) throw std::runtime_error("cannot write " + path);
+}
+
+// Change the first Annex B start code's 0x01 byte to 0x02.  The following
+// records then become the first start code seen by the splitter.
+void corrupt_first_start_code(std::vector<std::uint8_t> &bytes) {
+    for (std::size_t i = 0; i + 2 < bytes.size(); ++i) {
+        if (bytes[i] == 0 && bytes[i + 1] == 0 && bytes[i + 2] == 1) {
+            bytes[i + 2] = 2;
+            return;
+        }
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -156,6 +177,93 @@ int main() {
                    std::string("tail: error names frame 1: ") + e.what());
         }
         expect(threw, "tail: corrupt active tail frame is an error");
+        std::remove(tmp.c_str());
+    }
+
+    // ---- leading data, start-code forms, bare NAL and short RPU ------------
+    {
+        const std::vector<std::uint8_t> a = read_file(dir + "/rpu/rv_l2_allfields.rpu");
+        const std::vector<std::uint8_t> b = read_file(dir + "/rpu/rv_l8_order_t49_t28_t1.rpu");
+        const auto &ga = testdata::kRpuGolden[0].frames[0];
+        auto expect_a = [&](const std::vector<OfflineRawFrame> &active, const std::string &what) {
+            expect(active.size() == 1, what + ": active frames");
+            if (active.empty()) return;
+            OfflineTimeline tl = build_offline_timeline(active, 1);
+            expect(tl.frames.size() == 1, what + ": timeline frames");
+            if (tl.frames.empty()) return;
+            const OfflineFrameMeta &f = tl.frames[0];
+            expect(f.l1_max_pq == ga.l1_max_pq && f.l1_avg_pq == ga.l1_avg_pq &&
+                       f.selected_tid == ga.selected_tid && f.trim.slope == ga.trim_slope &&
+                       f.trim.offset == ga.trim_offset && f.trim.power == ga.trim_power,
+                   what + ": metadata matches the A golden");
+        };
+
+        const std::string tmp = "dvt_offline_leading_test.rpu";
+        write_file(tmp, a);
+        expect_a(parse_rpu_file_v2(tmp, 1).active, "4-byte start code");
+
+        // 3-byte start code: replace the 4-byte prefix with 00 00 01.
+        std::vector<std::uint8_t> a3;
+        if (a.size() >= 4 && a[0] == 0 && a[1] == 0 && a[2] == 0 && a[3] == 1) {
+            a3 = {0, 0, 1};
+            a3.insert(a3.end(), a.begin() + 4, a.end());
+        }
+        write_file(tmp, a3);
+        expect_a(parse_rpu_file_v2(tmp, 1).active, "3-byte start code");
+
+        // Legal zero padding before the first start code.
+        std::vector<std::uint8_t> az(3, 0);
+        az.insert(az.end(), a.begin(), a.end());
+        write_file(tmp, az);
+        expect_a(parse_rpu_file_v2(tmp, 1).active, "leading zeros");
+
+        // A single bare NAL (no start code at all) keeps the legacy path.
+        std::vector<std::uint8_t> bare(a.begin() + 4, a.end());
+        expect_a(parse_rpu_bytes_v2(bare, 1), "single bare NAL");
+
+        // Corrupt only the first start code of A+B.  The old reader promoted B
+        // to frame 0 and then padded it as a short RPU; both are wrong.
+        std::vector<std::uint8_t> bad = a;
+        bad.insert(bad.end(), b.begin(), b.end());
+        corrupt_first_start_code(bad);
+        write_file(tmp, bad);
+        ParsedRpu pb = parse_rpu_file_v2(tmp, 3);
+        expect(pb.total_nals == 1, "damaged first start code: only B is counted");
+        expect(pb.active.size() == 1, "damaged first start code: one active record");
+        bool threw = false;
+        try {
+            (void)build_offline_timeline(pb.active, 3);
+        } catch (const std::runtime_error &e) {
+            threw = true;
+            expect(std::string(e.what()).rfind(
+                       "RPU frame 0: non-zero data before the first Annex B start code", 0) == 0,
+                   std::string("damaged first start code: ") + e.what());
+        }
+        expect(threw, "damaged first start code is a frame-0 error, not a short-RPU pad");
+
+        // Empty NAL in the active prefix still reports its frame index.
+        const std::vector<std::uint8_t> only_start = {0, 0, 0, 1};
+        const std::vector<OfflineRawFrame> pe = parse_rpu_bytes_v2(only_start, 1);
+        bool empty_threw = false;
+        try {
+            (void)build_offline_timeline(pe, 1);
+        } catch (const std::runtime_error &e) {
+            empty_threw = true;
+            expect(std::string(e.what()).rfind("RPU frame 0: empty NAL", 0) == 0,
+                   std::string("empty NAL: ") + e.what());
+        }
+        expect(empty_threw, "empty NAL is still a frame-0 error");
+
+        // A genuine short RPU still pads and warns.
+        const std::vector<OfflineRawFrame> short_frames = parse_rpu_bytes_v2(a, 3);
+        const OfflineTimeline short_tl = build_offline_timeline(short_frames, 3);
+        expect(short_tl.frames.size() == 3 && short_tl.has_short_rpu,
+               "genuine short RPU pads to the video length");
+        bool short_warn = false;
+        for (const OfflineWarningEvent &w : short_tl.warnings) {
+            if (w.code == DVT_WARN_SHORT_RPU) short_warn = true;
+        }
+        expect(short_warn, "genuine short RPU emits the short-RPU warning");
         std::remove(tmp.c_str());
     }
 

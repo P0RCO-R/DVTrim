@@ -6,7 +6,9 @@
 // (rpu_bridge/src/lib.rs), one NAL per call to dvt_rpu_parse_nal, then applies
 // the DVTrim metadata policy (docs/V1_1_SPECIFICATION.md and
 // docs/V1_1_DECISIONS.md):
-//   * 3-byte (00 00 01) and 4-byte (00 00 00 01) Annex B start codes.
+//   * 3-byte (00 00 01) and 4-byte (00 00 00 01) Annex B start codes; bytes
+//     before the first start code must be zero padding (non-zero data is an
+//     RPU frame 0 parse error, never a silent frame shift).
 //   * Per-frame parse/CRC errors throw std::runtime_error naming the
 //     zero-based RPU frame index.
 //   * FEL / profile 7 is accepted (no profile rejection here).

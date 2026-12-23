@@ -1,5 +1,7 @@
 #include "cm29_rpu.hpp"
 
+#include "cm_annexb.hpp"
+
 #include <cstring>
 #include <fstream>
 #include <stdexcept>
@@ -23,37 +25,12 @@ std::string frame_prefix(std::size_t frame_index) {
     return "RPU frame " + std::to_string(frame_index) + ": ";
 }
 
-// Split Annex B payloads.  A 4-byte start code (00 00 00 01) is preferred
-// over the overlapping 3-byte form (00 00 01 at offset +1).  Bytes before the
-// first start code are ignored.  An empty payload between consecutive start
-// codes is preserved as an empty NAL so later frame indices never shift.
+// Split Annex B payloads through the shared splitter.  A 4-byte start code is
+// preferred over the overlapping 3-byte form; an empty payload between
+// consecutive start codes is preserved as an empty NAL so later frame indices
+// never shift.
 std::vector<std::vector<std::uint8_t>> split_impl(const std::uint8_t *data, std::size_t size) {
-    std::vector<std::vector<std::uint8_t>> out;
-    if (data == nullptr || size == 0) return out;
-    struct Start {
-        std::size_t pos;
-        std::size_t len;
-    };
-    std::vector<Start> starts;
-    for (std::size_t i = 0; i + 2 < size;) {
-        if (data[i] == 0 && data[i + 1] == 0 && data[i + 2] == 1) {
-            if (i > 0 && data[i - 1] == 0) {
-                starts.push_back(Start{i - 1, 4});
-                i += 3;
-            } else {
-                starts.push_back(Start{i, 3});
-                i += 3;
-            }
-        } else {
-            ++i;
-        }
-    }
-    for (std::size_t k = 0; k < starts.size(); ++k) {
-        const std::size_t begin = starts[k].pos + starts[k].len;
-        const std::size_t end = (k + 1 < starts.size()) ? starts[k + 1].pos : size;
-        out.emplace_back(data + begin, data + end);
-    }
-    return out;
+    return dvtrim::annexb::split(data, size).nals;
 }
 
 void copy_base(const BridgeRpuInfo &src, FrameMetadata &dst) {
@@ -243,7 +220,12 @@ RpuTimeline parse_rpu_bytes(const std::uint8_t *data, std::size_t size, std::siz
     if (data == nullptr || size == 0) {
         throw std::runtime_error("RPU file is empty");
     }
-    std::vector<std::vector<std::uint8_t>> nals = split_impl(data, size);
+    dvtrim::annexb::SplitResult split = dvtrim::annexb::split(data, size);
+    if (split.nonzero_prefix) {
+        // A damaged first start code must not make the second record frame 0.
+        throw std::runtime_error(frame_prefix(0) + dvtrim::annexb::leading_data_error());
+    }
+    std::vector<std::vector<std::uint8_t>> nals = std::move(split.nals);
     if (nals.empty()) {
         // No Annex B start code: pass the whole buffer as one bare NAL so
         // the bridge can accept it (0x19 0x08 0x09...) or report a precise

@@ -193,9 +193,9 @@ struct ParsedRpu {
 // is rejected by the timeline (defensive).
 OfflineRawFrame raw_from_bridge(const BridgeRpuInfoV2 &info, std::uint32_t frame_index = 0);
 
-// Annex B splitter identical to 1.1.0 `split_impl` (cm29_rpu.cpp): a 4-byte
-// start code is preferred over the overlapping 3-byte form, bytes before the
-// first start code are ignored, empty payloads are preserved.
+// Annex B splitter shared with the DEE reader (cm_annexb.hpp): a 4-byte start
+// code is preferred over the overlapping 3-byte form, empty payloads are
+// preserved, and bytes before the first start code must be zero padding.
 std::vector<std::vector<std::uint8_t>> split_annexb_nals_v2(const std::uint8_t *data,
                                                             std::size_t size);
 
@@ -203,6 +203,8 @@ std::vector<std::vector<std::uint8_t>> split_annexb_nals_v2(const std::uint8_t *
 // stored in parse_error, not thrown (the timeline reports them with the 1.1.0
 // "RPU frame <k>: ..." text).  Throws "RPU file is empty" for null/zero-size
 // input.  With no start code the whole buffer is passed as one bare NAL.
+// Non-zero bytes before the first start code produce a frame-0 parse error
+// (the next record is never promoted to frame 0); zero padding is accepted.
 // `video_frames == 0` means "parse every NAL" (used by tests only).
 std::vector<OfflineRawFrame> parse_rpu_nals_v2(const std::uint8_t *data, std::size_t size,
                                                std::uint64_t video_frames);

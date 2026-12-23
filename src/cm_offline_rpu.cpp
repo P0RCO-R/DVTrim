@@ -9,6 +9,8 @@
 
 #include "cm_offline_rpu.hpp"
 
+#include "cm_annexb.hpp"
+
 #include <cstring>
 #include <fstream>
 #include <stdexcept>
@@ -32,34 +34,56 @@ std::string bridge_error_text(int rc, const char *err) {
 
 std::vector<std::vector<std::uint8_t>> split_annexb_nals_v2(const std::uint8_t *data,
                                                             std::size_t size) {
-    // Identical to 1.1.0 cm29_rpu.cpp split_impl.
-    std::vector<std::vector<std::uint8_t>> out;
-    if (data == nullptr || size == 0) return out;
-    struct Start {
-        std::size_t pos;
-        std::size_t len;
-    };
-    std::vector<Start> starts;
-    for (std::size_t i = 0; i + 2 < size;) {
-        if (data[i] == 0 && data[i + 1] == 0 && data[i + 2] == 1) {
-            if (i > 0 && data[i - 1] == 0) {
-                starts.push_back(Start{i - 1, 4});
-                i += 3;
-            } else {
-                starts.push_back(Start{i, 3});
-                i += 3;
-            }
-        } else {
-            ++i;
-        }
+    return dvtrim::annexb::split(data, size).nals;
+}
+
+namespace {
+
+// Parse the active prefix of already-split NALs.  A non-zero prefix before the
+// first start code is reported as a frame-0 parse error instead of silently
+// shifting the remaining records down by one frame.
+std::vector<OfflineRawFrame> parse_active_nals_v2(
+    const std::vector<std::vector<std::uint8_t>> &nals, bool nonzero_prefix,
+    std::uint64_t video_frames) {
+    // Active prefix only: min(nals, video_frames).  video_frames == 0 means
+    // "all NALs" (test helper).
+    std::size_t active = nals.size();
+    if (video_frames != 0 && video_frames < active) {
+        active = static_cast<std::size_t>(video_frames);
     }
-    for (std::size_t k = 0; k < starts.size(); ++k) {
-        const std::size_t begin = starts[k].pos + starts[k].len;
-        const std::size_t end = (k + 1 < starts.size()) ? starts[k + 1].pos : size;
-        out.emplace_back(data + begin, data + end);
+
+    std::vector<OfflineRawFrame> out;
+    out.reserve(active);
+    for (std::size_t k = 0; k < active; ++k) {
+        OfflineRawFrame raw;
+        raw.frame_index = static_cast<std::uint32_t>(k);
+        if (nonzero_prefix && k == 0) {
+            raw.parse_error = dvtrim::annexb::leading_data_error();
+            out.push_back(std::move(raw));
+            continue;
+        }
+        const std::vector<std::uint8_t> &nal = nals[k];
+        if (nal.empty()) {
+            // Same text as 1.1.0 build_timeline's empty-NAL error.
+            raw.parse_error = "empty NAL";
+            out.push_back(std::move(raw));
+            continue;
+        }
+        BridgeRpuInfoV2 info{};
+        char err[kErrCap];
+        err[0] = '\0';
+        const int rc = dvt_rpu_parse_nal_v2(nal.data(), nal.size(), &info, err, sizeof err);
+        if (rc != kBridgeOk) {
+            raw.parse_error = bridge_error_text(rc, err);
+            out.push_back(std::move(raw));
+            continue;
+        }
+        out.push_back(raw_from_bridge(info, static_cast<std::uint32_t>(k)));
     }
     return out;
 }
+
+}  // namespace
 
 OfflineRawFrame raw_from_bridge(const BridgeRpuInfoV2 &info, std::uint32_t frame_index) {
     OfflineRawFrame raw;
@@ -139,44 +163,14 @@ OfflineRawFrame raw_from_bridge(const BridgeRpuInfoV2 &info, std::uint32_t frame
 std::vector<OfflineRawFrame> parse_rpu_nals_v2(const std::uint8_t *data, std::size_t size,
                                                std::uint64_t video_frames) {
     if (data == nullptr || size == 0) throw std::runtime_error("RPU file is empty");
-    std::vector<std::vector<std::uint8_t>> nals = split_annexb_nals_v2(data, size);
+    dvtrim::annexb::SplitResult split = dvtrim::annexb::split(data, size);
+    std::vector<std::vector<std::uint8_t>> nals = std::move(split.nals);
     if (nals.empty()) {
         // No Annex B start code: pass the whole buffer as one bare NAL so the
         // bridge can accept it or report a precise frame-0 parse error.
         nals.emplace_back(data, data + size);
     }
-
-    // Active prefix only: min(nals, video_frames).  video_frames == 0 means
-    // "all NALs" (test helper).
-    std::size_t active = nals.size();
-    if (video_frames != 0 && video_frames < active) {
-        active = static_cast<std::size_t>(video_frames);
-    }
-
-    std::vector<OfflineRawFrame> out;
-    out.reserve(active);
-    for (std::size_t k = 0; k < active; ++k) {
-        const std::vector<std::uint8_t> &nal = nals[k];
-        OfflineRawFrame raw;
-        raw.frame_index = static_cast<std::uint32_t>(k);
-        if (nal.empty()) {
-            // Same text as 1.1.0 build_timeline's empty-NAL error.
-            raw.parse_error = "empty NAL";
-            out.push_back(std::move(raw));
-            continue;
-        }
-        BridgeRpuInfoV2 info{};
-        char err[kErrCap];
-        err[0] = '\0';
-        const int rc = dvt_rpu_parse_nal_v2(nal.data(), nal.size(), &info, err, sizeof err);
-        if (rc != kBridgeOk) {
-            raw.parse_error = bridge_error_text(rc, err);
-            out.push_back(std::move(raw));
-            continue;
-        }
-        out.push_back(raw_from_bridge(info, static_cast<std::uint32_t>(k)));
-    }
-    return out;
+    return parse_active_nals_v2(nals, split.nonzero_prefix, video_frames);
 }
 
 std::vector<OfflineRawFrame> parse_rpu_bytes_v2(const std::vector<std::uint8_t> &data,
@@ -198,35 +192,11 @@ ParsedRpu parse_rpu_file_v2(const std::filesystem::path &rpu_path, std::uint64_t
     if (data.empty()) throw std::runtime_error("RPU file is empty");
 
     ParsedRpu result;
-    std::vector<std::vector<std::uint8_t>> nals = split_annexb_nals_v2(data.data(), data.size());
+    dvtrim::annexb::SplitResult split = dvtrim::annexb::split(data.data(), data.size());
+    std::vector<std::vector<std::uint8_t>> nals = std::move(split.nals);
     if (nals.empty()) nals.emplace_back(data.begin(), data.end());
     result.total_nals = nals.size();
-
-    std::size_t active = nals.size();
-    if (video_frames != 0 && video_frames < active) {
-        active = static_cast<std::size_t>(video_frames);
-    }
-    result.active.reserve(active);
-    for (std::size_t k = 0; k < active; ++k) {
-        const std::vector<std::uint8_t> &nal = nals[k];
-        OfflineRawFrame raw;
-        raw.frame_index = static_cast<std::uint32_t>(k);
-        if (nal.empty()) {
-            raw.parse_error = "empty NAL";
-            result.active.push_back(std::move(raw));
-            continue;
-        }
-        BridgeRpuInfoV2 info{};
-        char err[kErrCap];
-        err[0] = '\0';
-        const int rc = dvt_rpu_parse_nal_v2(nal.data(), nal.size(), &info, err, sizeof err);
-        if (rc != kBridgeOk) {
-            raw.parse_error = bridge_error_text(rc, err);
-            result.active.push_back(std::move(raw));
-            continue;
-        }
-        result.active.push_back(raw_from_bridge(info, static_cast<std::uint32_t>(k)));
-    }
+    result.active = parse_active_nals_v2(nals, split.nonzero_prefix, video_frames);
     return result;
 }
 
