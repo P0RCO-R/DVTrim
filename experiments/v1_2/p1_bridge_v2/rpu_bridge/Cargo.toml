@@ -1,0 +1,22 @@
+[package]
+name = "dvt_rpu_bridge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Thin flat C ABI over the upstream dolby_vision (libdovi) 3.3.2 Rust crate for DVTrim"
+license = "MIT"
+
+[lib]
+name = "dvt_rpu_bridge"
+path = "src/lib.rs"
+crate-type = ["staticlib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "unwind"
+debug = false
+
+[dependencies]
+dolby_vision = { version = "=3.3.2", default-features = false }
+anyhow = "1"

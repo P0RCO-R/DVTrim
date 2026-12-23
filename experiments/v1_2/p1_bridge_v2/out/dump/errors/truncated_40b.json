@@ -1,0 +1,19 @@
+{
+ "bytes": 40,
+ "file": "/mnt/data/DV/work/v1_2/p1_bridge_v2/out/errors/truncated_40b.bin",
+ "frames": [
+  {
+   "index": 0,
+   "nal_len": 36,
+   "old": {
+    "err": "Invalid RPU last byte: 2",
+    "rc": -2
+   },
+   "v2": {
+    "err": "Invalid RPU last byte: 2",
+    "rc": -2
+   }
+  }
+ ],
+ "nal_count": 1
+}

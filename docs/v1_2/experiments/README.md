@@ -18,5 +18,6 @@
 | P1-A 复核 | 独立复核 P1-A 事实性声明（L8 顺序/TID/L8Trim/v40/1.1.0 冲突/LUT 等） | [P1_design_review.md](../P1_design_review.md) | `experiments/v1_2/p1_design_review/` | 已完成：10 条 confirmed；LUT 偏移/shot-frame 扁平化/未知 target 偏差等修正 |
 | P0-5 | 1.1.0 输出阶段（RGB→YUV420P16）与 L5 集成 spec-only 审计 | [P0_5_output_L5.md](../P0_5_output_L5.md) | `experiments/v1_2/p0_5/` | 已完成（另一会话）；输出阶段/L5 边界与风险 |
 | P1-B1 | C++ 标量核心原型（CM29Params + exact kernel A/B + 65³ LUT + RGB16→RGB16） | [P1_core_prototype.md](../P1_core_prototype.md) | `experiments/v1_2/p1_core/` | 已完成：测试集 0 ULP/0 LSB（15/15 e2e） |
+| P1-B2a | Bridge v2 原型（libdovi v29+v40 全量 L2/L8，旧 ABI 保留） | [P1_bridge_v2.md](../P1_bridge_v2.md) | `experiments/v1_2/p1_bridge_v2/` | 已完成：与 JSON/block_order/旧函数 0 差异；待集成 |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

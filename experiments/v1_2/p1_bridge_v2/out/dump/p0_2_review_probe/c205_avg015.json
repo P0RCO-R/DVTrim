@@ -1,0 +1,135 @@
+{
+ "bytes": 162,
+ "file": "/mnt/data/DV/work/v1_2/p0_2_review/probe/c205_avg015.rpu",
+ "frames": [
+  {
+   "index": 0,
+   "nal_len": 158,
+   "old": {
+    "err": "",
+    "info": {
+     "dm_compressed": 0,
+     "has_dm": 1,
+     "has_l1": 1,
+     "has_l5": 1,
+     "l1_avg_pq": 819,
+     "l1_max_pq": 2867,
+     "l1_min_pq": 12,
+     "l2_2081_count": 1,
+     "l5_bottom": 0,
+     "l5_left": 0,
+     "l5_right": 0,
+     "l5_top": 0,
+     "ms_weight": 2048,
+     "rgb_to_lms_coef": [
+      7222,
+      8771,
+      390,
+      2654,
+      12430,
+      1300,
+      0,
+      422,
+      15962
+     ],
+     "source_diagonal": 42,
+     "source_max_pq": 3079,
+     "source_min_pq": 7,
+     "trim_chroma_weight": 2048,
+     "trim_offset": 2048,
+     "trim_power": 2048,
+     "trim_saturation_gain": 2048,
+     "trim_slope": 2048,
+     "ycc_to_rgb_coef": [
+      9574,
+      0,
+      13802,
+      9574,
+      -1540,
+      -5348,
+      9574,
+      17610,
+      0
+     ],
+     "ycc_to_rgb_offset": [
+      16777216,
+      134217728,
+      134217728
+     ]
+    },
+    "rc": 0
+   },
+   "v2": {
+    "err": "",
+    "info": {
+     "affected_dm_metadata_id": 0,
+     "current_dm_metadata_id": 0,
+     "dm_compressed": 0,
+     "has_dm": 1,
+     "has_l1": 1,
+     "has_l5": 1,
+     "has_v29": 1,
+     "has_v40": 0,
+     "l1_avg_pq": 819,
+     "l1_count": 1,
+     "l1_max_pq": 2867,
+     "l1_min_pq": 12,
+     "l2": [
+      {
+       "ms_weight": 2048,
+       "target_max_pq": 2081,
+       "trim_chroma_weight": 2048,
+       "trim_offset": 2048,
+       "trim_power": 2048,
+       "trim_saturation_gain": 2048,
+       "trim_slope": 2048
+      }
+     ],
+     "l2_count": 1,
+     "l2_overflow": 0,
+     "l5_bottom": 0,
+     "l5_count": 1,
+     "l5_left": 0,
+     "l5_right": 0,
+     "l5_top": 0,
+     "l8": [],
+     "l8_count": 0,
+     "l8_overflow": 0,
+     "rgb_to_lms_coef": [
+      7222,
+      8771,
+      390,
+      2654,
+      12430,
+      1300,
+      0,
+      422,
+      15962
+     ],
+     "scene_refresh_flag": 1,
+     "source_diagonal": 42,
+     "source_max_pq": 3079,
+     "source_min_pq": 7,
+     "ycc_to_rgb_coef": [
+      9574,
+      0,
+      13802,
+      9574,
+      -1540,
+      -5348,
+      9574,
+      17610,
+      0
+     ],
+     "ycc_to_rgb_offset": [
+      16777216,
+      134217728,
+      134217728
+     ]
+    },
+    "rc": 0
+   }
+  }
+ ],
+ "nal_count": 1
+}

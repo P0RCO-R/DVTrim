@@ -1,0 +1,154 @@
+{
+ "bytes": 183,
+ "file": "/mnt/data/DV/work/v1_2/p1_design_review/probe/rpu/rv_l8_len13.rpu",
+ "frames": [
+  {
+   "index": 0,
+   "nal_len": 179,
+   "old": {
+    "err": "",
+    "info": {
+     "dm_compressed": 0,
+     "has_dm": 1,
+     "has_l1": 1,
+     "has_l5": 1,
+     "l1_avg_pq": 1229,
+     "l1_max_pq": 3079,
+     "l1_min_pq": 0,
+     "l2_2081_count": 0,
+     "l5_bottom": 0,
+     "l5_left": 0,
+     "l5_right": 0,
+     "l5_top": 0,
+     "ms_weight": 0,
+     "rgb_to_lms_coef": [
+      7222,
+      8771,
+      390,
+      2654,
+      12430,
+      1300,
+      0,
+      422,
+      15962
+     ],
+     "source_diagonal": 42,
+     "source_max_pq": 3079,
+     "source_min_pq": 7,
+     "trim_chroma_weight": 0,
+     "trim_offset": 0,
+     "trim_power": 0,
+     "trim_saturation_gain": 0,
+     "trim_slope": 0,
+     "ycc_to_rgb_coef": [
+      9574,
+      0,
+      13802,
+      9574,
+      -1540,
+      -5348,
+      9574,
+      17610,
+      0
+     ],
+     "ycc_to_rgb_offset": [
+      16777216,
+      134217728,
+      134217728
+     ]
+    },
+    "rc": 0
+   },
+   "v2": {
+    "err": "",
+    "info": {
+     "affected_dm_metadata_id": 0,
+     "current_dm_metadata_id": 0,
+     "dm_compressed": 0,
+     "has_dm": 1,
+     "has_l1": 1,
+     "has_l5": 1,
+     "has_v29": 1,
+     "has_v40": 1,
+     "l1_avg_pq": 1229,
+     "l1_count": 1,
+     "l1_max_pq": 3079,
+     "l1_min_pq": 0,
+     "l2": [],
+     "l2_count": 0,
+     "l2_overflow": 0,
+     "l5_bottom": 0,
+     "l5_count": 1,
+     "l5_left": 0,
+     "l5_right": 0,
+     "l5_top": 0,
+     "l8": [
+      {
+       "clip_trim": 2253,
+       "hue_vector_field": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+       ],
+       "length": 13,
+       "ms_weight": 2048,
+       "saturation_vector_field": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+       ],
+       "target_display_index": 1,
+       "target_mid_contrast": 2048,
+       "trim_chroma_weight": 2048,
+       "trim_offset": 2867,
+       "trim_power": 2048,
+       "trim_saturation_gain": 2048,
+       "trim_slope": 1229
+      }
+     ],
+     "l8_count": 1,
+     "l8_overflow": 0,
+     "rgb_to_lms_coef": [
+      7222,
+      8771,
+      390,
+      2654,
+      12430,
+      1300,
+      0,
+      422,
+      15962
+     ],
+     "scene_refresh_flag": 1,
+     "source_diagonal": 42,
+     "source_max_pq": 3079,
+     "source_min_pq": 7,
+     "ycc_to_rgb_coef": [
+      9574,
+      0,
+      13802,
+      9574,
+      -1540,
+      -5348,
+      9574,
+      17610,
+      0
+     ],
+     "ycc_to_rgb_offset": [
+      16777216,
+      134217728,
+      134217728
+     ]
+    },
+    "rc": 0
+   }
+  }
+ ],
+ "nal_count": 1
+}

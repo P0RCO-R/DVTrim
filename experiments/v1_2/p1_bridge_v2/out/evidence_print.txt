@@ -1,0 +1,449 @@
+{
+ "l8_length_defaults": [
+  {
+   "case": "rv_l8_allfields",
+   "length": 10,
+   "target_mid_contrast": 2048,
+   "clip_trim": 2048,
+   "saturation_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "hue_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "json_keys": []
+  },
+  {
+   "case": "rv_l8_len12",
+   "length": 12,
+   "target_mid_contrast": 2253,
+   "clip_trim": 2048,
+   "saturation_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "hue_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "json_keys": [
+    "target_mid_contrast"
+   ]
+  },
+  {
+   "case": "rv_l8_len13",
+   "length": 13,
+   "target_mid_contrast": 2048,
+   "clip_trim": 2253,
+   "saturation_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "hue_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "json_keys": [
+    "clip_trim",
+    "target_mid_contrast"
+   ]
+  },
+  {
+   "case": "rv_l8_len19",
+   "length": 19,
+   "target_mid_contrast": 2048,
+   "clip_trim": 2048,
+   "saturation_vector_field": [
+    141,
+    141,
+    141,
+    141,
+    141,
+    141
+   ],
+   "hue_vector_field": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "json_keys": [
+    "clip_trim",
+    "saturation_vector_field0",
+    "saturation_vector_field1",
+    "saturation_vector_field2",
+    "saturation_vector_field3",
+    "saturation_vector_field4",
+    "saturation_vector_field5",
+    "target_mid_contrast"
+   ]
+  },
+  {
+   "case": "rv_l8_len25",
+   "length": 25,
+   "target_mid_contrast": 2458,
+   "clip_trim": 2253,
+   "saturation_vector_field": [
+    141,
+    141,
+    141,
+    141,
+    141,
+    141
+   ],
+   "hue_vector_field": [
+    154,
+    154,
+    154,
+    154,
+    154,
+    154
+   ],
+   "json_keys": [
+    "clip_trim",
+    "hue_vector_field0",
+    "hue_vector_field1",
+    "hue_vector_field2",
+    "hue_vector_field3",
+    "hue_vector_field4",
+    "hue_vector_field5",
+    "saturation_vector_field0",
+    "saturation_vector_field1",
+    "saturation_vector_field2",
+    "saturation_vector_field3",
+    "saturation_vector_field4",
+    "saturation_vector_field5",
+    "target_mid_contrast"
+   ]
+  },
+  {
+   "case": "rv_l8_extras",
+   "length": 25,
+   "target_mid_contrast": 2458,
+   "clip_trim": 2253,
+   "saturation_vector_field": [
+    141,
+    141,
+    141,
+    141,
+    141,
+    141
+   ],
+   "hue_vector_field": [
+    154,
+    154,
+    154,
+    154,
+    154,
+    154
+   ],
+   "json_keys": [
+    "clip_trim",
+    "hue_vector_field0",
+    "hue_vector_field1",
+    "hue_vector_field2",
+    "hue_vector_field3",
+    "hue_vector_field4",
+    "hue_vector_field5",
+    "saturation_vector_field0",
+    "saturation_vector_field1",
+    "saturation_vector_field2",
+    "saturation_vector_field3",
+    "saturation_vector_field4",
+    "saturation_vector_field5",
+    "target_mid_contrast"
+   ]
+  }
+ ],
+ "ms_values": [
+  {
+   "case": "rv_l2_ms_minus1",
+   "l2_ms": [
+    -1
+   ],
+   "l8_ms": []
+  },
+  {
+   "case": "rv_l2_ms_neg0p5",
+   "l2_ms": [
+    1024
+   ],
+   "l8_ms": []
+  },
+  {
+   "case": "rv_l8_ms1p0",
+   "l2_ms": [],
+   "l8_ms": [
+    4095
+   ]
+  },
+  {
+   "case": "rv_l8_ms_neg0p5",
+   "l2_ms": [],
+   "l8_ms": [
+    1024
+   ]
+  },
+  {
+   "case": "rv_l2_allfields",
+   "l2_ms": [
+    3072
+   ],
+   "l8_ms": []
+  },
+  {
+   "case": "rv_l8_allfields",
+   "l2_ms": [],
+   "l8_ms": [
+    3072
+   ]
+  },
+  {
+   "case": "rv_l2_t16_zero",
+   "l2_ms": [
+    2048
+   ],
+   "l8_ms": []
+  },
+  {
+   "case": "rv_l2_t42_zero",
+   "l2_ms": [
+    2048
+   ],
+   "l8_ms": []
+  }
+ ],
+ "l8_order": [
+  {
+   "case": "rv_l8_order_t49_t28_t1",
+   "tids_in_bitstream_order": [
+    1,
+    28,
+    49
+   ],
+   "trim_slope": [
+    819,
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_order_t42_t28_t1",
+   "tids_in_bitstream_order": [
+    1,
+    28,
+    42
+   ],
+   "trim_slope": [
+    819,
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_order_t28_t1",
+   "tids_in_bitstream_order": [
+    1,
+    28
+   ],
+   "trim_slope": [
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_order_t1_t28",
+   "tids_in_bitstream_order": [
+    1,
+    28
+   ],
+   "trim_slope": [
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_shot_t28_frame_t1",
+   "tids_in_bitstream_order": [
+    1,
+    28
+   ],
+   "trim_slope": [
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_t16_t1",
+   "tids_in_bitstream_order": [
+    1,
+    16
+   ],
+   "trim_slope": [
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_t1_then_t42",
+   "tids_in_bitstream_order": [
+    1,
+    42
+   ],
+   "trim_slope": [
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_l8_t42_then_t1",
+   "tids_in_bitstream_order": [
+    1,
+    42
+   ],
+   "trim_slope": [
+    1638,
+    1229
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_unsorted_l8_t28_then_t1",
+   "tids_in_bitstream_order": [
+    28,
+    1
+   ],
+   "trim_slope": [
+    1229,
+    1638
+   ],
+   "length": [
+    10,
+    10
+   ]
+  },
+  {
+   "case": "rv_dup_l8_t1",
+   "tids_in_bitstream_order": [
+    1,
+    28,
+    1
+   ],
+   "trim_slope": [
+    1638,
+    1229,
+    1639
+   ],
+   "length": [
+    10,
+    10,
+    10
+   ]
+  }
+ ],
+ "l2_order": [
+  {
+   "case": "rv_l2_order_t49_t28_t1",
+   "targets_in_bitstream_order": [
+    2081,
+    2851,
+    3079
+   ],
+   "trim_slope": [
+    819,
+    1638,
+    1229
+   ]
+  },
+  {
+   "case": "rv_l2_nine",
+   "targets_in_bitstream_order": [
+    1787,
+    2081,
+    2112,
+    2851,
+    3079
+   ],
+   "trim_slope": [
+    1229,
+    1229,
+    1229,
+    1229,
+    1229
+   ]
+  },
+  {
+   "case": "rv_l2_t16_t1",
+   "targets_in_bitstream_order": [
+    1787,
+    2081
+   ],
+   "trim_slope": [
+    1229,
+    1638
+   ]
+  },
+  {
+   "case": "rv_l2_t42_t1",
+   "targets_in_b

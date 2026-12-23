@@ -1,0 +1,10 @@
+[package]
+name = "rpu_craft"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "P1-B2a probe helper: write RPUs that dovi_tool cannot generate (no-DM frame) using libdovi 3.3.2"
+
+[dependencies]
+dolby_vision = { version = "=3.3.2", default-features = false }
+anyhow = "1"

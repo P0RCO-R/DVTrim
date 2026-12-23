@@ -1,0 +1,125 @@
+{
+ "bytes": 48,
+ "file": "/mnt/data/DV/work/v1_2/p1_bridge_v2/out/crafted/no_dm.rpu",
+ "frames": [
+  {
+   "index": 0,
+   "nal_len": 44,
+   "old": {
+    "err": "",
+    "info": {
+     "dm_compressed": 0,
+     "has_dm": 0,
+     "has_l1": 0,
+     "has_l5": 0,
+     "l1_avg_pq": 0,
+     "l1_max_pq": 0,
+     "l1_min_pq": 0,
+     "l2_2081_count": 0,
+     "l5_bottom": 0,
+     "l5_left": 0,
+     "l5_right": 0,
+     "l5_top": 0,
+     "ms_weight": 0,
+     "rgb_to_lms_coef": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_diagonal": 0,
+     "source_max_pq": 0,
+     "source_min_pq": 0,
+     "trim_chroma_weight": 0,
+     "trim_offset": 0,
+     "trim_power": 0,
+     "trim_saturation_gain": 0,
+     "trim_slope": 0,
+     "ycc_to_rgb_coef": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ycc_to_rgb_offset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "rc": 0
+   },
+   "v2": {
+    "err": "",
+    "info": {
+     "affected_dm_metadata_id": 0,
+     "current_dm_metadata_id": 0,
+     "dm_compressed": 0,
+     "has_dm": 0,
+     "has_l1": 0,
+     "has_l5": 0,
+     "has_v29": 0,
+     "has_v40": 0,
+     "l1_avg_pq": 0,
+     "l1_count": 0,
+     "l1_max_pq": 0,
+     "l1_min_pq": 0,
+     "l2": [],
+     "l2_count": 0,
+     "l2_overflow": 0,
+     "l5_bottom": 0,
+     "l5_count": 0,
+     "l5_left": 0,
+     "l5_right": 0,
+     "l5_top": 0,
+     "l8": [],
+     "l8_count": 0,
+     "l8_overflow": 0,
+     "rgb_to_lms_coef": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "scene_refresh_flag": 0,
+     "source_diagonal": 0,
+     "source_max_pq": 0,
+     "source_min_pq": 0,
+     "ycc_to_rgb_coef": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ycc_to_rgb_offset": [
+      0,
+      0,
+      0
+     ]
+    },
+    "rc": 0
+   }
+  }
+ ],
+ "nal_count": 1
+}

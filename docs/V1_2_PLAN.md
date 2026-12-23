@@ -321,3 +321,14 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - `idx==1024`/z clamp 等防御分支在有效 RGB16 域不可达。
 
 生产建议：标量/AVX2 统一单舍入硬件 FMA；`-ffp-contract=off`；M 非融合；`fast_pow(y,1)` 不短路；`clamp(I_adj,0,1)` 与未 clamp I_adj 分开；LUT 采样真 `fmaf`；常量用十六进制浮点字面量。
+
+
+## 14. P1-B2a Bridge v2 原型（2026-12-23，已完成，待集成）
+
+报告：[P1_bridge_v2.md](P1_bridge_v2.md)；材料 `experiments/v1_2/p1_bridge_v2/`；未改正式源码。
+
+- `DvtRpuInfoV2` 444 B；`DvtL2BlockV2` 20 B×8；`DvtL8BlockV2` 36 B×5；上限 **L2=8/L8=5**（与 libdovi validate 一致）；旧 `DvtRpuInfo` 96 B / `dvt_rpu_parse_nal` 未改（前 184 行逐字节一致）。
+- v29 全量 L2、v40 全量 L8，**保持位流顺序不排序**；`has_v29/v40`、`l1_count/l5_count`、DM ids/scene、counts/overflow；`has_dm==0` → default。
+- 验证：与 dovi_tool export JSON 88 RPU/92 帧 **0 差异**；与 `block_order_summary.json` 59 RPU/63 帧 **0 差异**；旧函数 vs v2 派生字段 142+6 帧 **0 差异**；L8 length 10/12/13/19/25 缺省 2048/128 正确；错误/参数 7 类 rc/文本 0 差异（仅 `_v2` 前缀）；未排序/重复/compressed/no-DM 等专项 0 差异；性能 1.3–1.6 µs/NAL。
+- 语义注记（写入 §3.4 实现注记）：`l2_count/l8_count` = 已存条目数（≤上限；C++ 先检查 overflow）；DM ids/scene 为 u32（>u32::MAX 钳制）；L8 `length` u8（>255 钳到 255）；隐式填充 4 B，不要 memcmp 整结构；`has_v29` 在 DM 帧恒为 1。
+- 集成：把 `rpu_bridge/src/lib.rs` 的 v2 追加部分合入 `DVTrim/rpu_bridge/src/lib.rs`，`cm_offline_rpu.hpp` 作为 C++ 镜像；`cm29_rpu.cpp` 未来切换（本点未做）。
