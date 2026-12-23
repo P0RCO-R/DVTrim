@@ -1,4 +1,4 @@
-# DVTrim 1.2.0: the Makefile only delegates to CMake.
+# DVTrim 1.2.1: the Makefile only delegates to CMake.
 # Example:
 #   make BUILD_DIR=/tmp/dvt-build-XXXXXX/build \
 #        DVTRIM_OUTPUT_DIR=/tmp/dvt-build-XXXXXX/out \

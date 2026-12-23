@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent ctypes acceptance test for the DVTrim 1.2.0 native C ABI.
+"""Independent ctypes acceptance test for the DVTrim 1.2.1 native C ABI.
 
 Usage::
 
@@ -14,7 +14,7 @@ and ``colorpatches.yuv`` (default: sibling ``../dee_renderer_cm29/assets``).
 Nothing is written into the repository or the asset tree: every generated
 file goes into a fresh ``tempfile.mkdtemp(prefix="dvt-apiqa-", dir="/tmp")``.
 
-Covered (1.2.0): version/exports and ABI struct sizes, `dvt_create` default
+Covered (1.2.1): version/exports and ABI struct sizes, `dvt_create` default
 cm_offline + old short-RPU callback, `dvt_create_ex` engine selection
 (cm_offline/DEE), warning modes (aggregate/per-frame/verbose/none) and event
 fields, short-RPU events, the DEE legacy metadata policy, the official DEE
@@ -54,7 +54,7 @@ SIBLING_ASSETS = ROOT.parent / "dee_renderer_cm29" / "assets"
 REPO_RPU_DIR = HERE / "data" / "rpu"
 
 DVT_OK, DVT_E_ARG, DVT_E_RPU, DVT_E_FRAME_INDEX, DVT_E_RENDER, DVT_E_NOMEM, DVT_E_INTERNAL = range(7)
-EXPECTED_VERSION = b"1.2.0"
+EXPECTED_VERSION = b"1.2.1"
 
 # Official dee_dv_renderer output for colorpatches.yuv + rpu_l2_neutral.bin
 # (10-bit YUV420P, 1920x1080), from dee_renderer_cm29/out/parity_results.json.
@@ -1230,7 +1230,7 @@ ASSET_TESTS = {
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DVTrim 1.2.0 ctypes C ABI acceptance test")
+    ap = argparse.ArgumentParser(description="DVTrim 1.2.1 ctypes C ABI acceptance test")
     ap.add_argument("--lib", default=os.environ.get("DVTRIM_LIB") or str(ROOT / "libdvtrim.so"),
                     help="path to libdvtrim.so built from this repo")
     ap.add_argument("--assets", default=os.environ.get("DVTRIM_ASSETS") or str(SIBLING_ASSETS),

@@ -1,10 +1,17 @@
-# DVTrim 1.2.0 已知限制、非声明与未确认项
+# DVTrim 1.2.1 已知限制、非声明与未确认项
 
-本文列出 1.2.0（默认 cm_offline 引擎 + DEE legacy）在交付时仍未覆盖或明确不作声明的范围。1.1.0 DEE 的历史限制见 [V1_1_ISSUES.md](V1_1_ISSUES.md)；验收口径与证据见 [V1_2_PLAN.md](V1_2_PLAN.md) §16–§20 和 [docs/v1_2/](v1_2/)；P1-B3 独立审计与 P1-B3d 修复见 [P1_b3_review.md](v1_2/P1_b3_review.md) 与 [P1_b3d_audit_fixes.md](v1_2/P1_b3d_audit_fixes.md)。
+本文列出 1.2.1（默认 cm_offline 引擎 + DEE legacy，沿用 1.2.0 的引擎与元数据策略）在交付时仍未覆盖或明确不作声明的范围。1.2.1 修复见 [CHANGELOG](../CHANGELOG.md)；1.1.0 DEE 的历史限制见 [V1_1_ISSUES.md](V1_1_ISSUES.md)；验收口径与证据见 [V1_2_PLAN.md](V1_2_PLAN.md) §16–§20 和 [docs/v1_2/](v1_2/)；P1-B3 独立审计与 P1-B3d 修复见 [P1_b3_review.md](v1_2/P1_b3_review.md) 与 [P1_b3d_audit_fixes.md](v1_2/P1_b3d_audit_fixes.md)。
+
+## 0. 1.2.1 修复
+
+- 首个 Annex B 起始码之前的非零内容现在在创建阶段报 `RPU frame 0`，不会把下一条记录当作第 0 帧，也不会进入短 RPU 补帧；合法前导零、单条裸 NAL、真正短 RPU 和有效范围外的损坏尾条保持原行为。
+- SDR 输出同时清除带与不带一个前导下划线的 HDR/DV 属性（`MasteringDisplay*`、`ContentLightLevel*`、`MaxCLL`、`MaxFALL`、`HDR10*`、`DolbyVision*`）；旧 `_ColorRange` 单独处理，未扩大到其他下划线属性或包含 HDR 的业务键。
+- Python 集成测试的内置用例只使用仓库 RPU 与合成素材；外部素材缺失只跳过依赖用例并单独统计。长 RPU 只解析活动前缀，NAL 改为指向文件缓冲区的零复制视图；警告聚合按模式收集，消息在投递时格式化。详见 [V1_2_1_P2_02.md](v1_2/V1_2_1_P2_02.md) 与 [V1_2_1_P2_03.md](v1_2/V1_2_1_P2_03.md)。
+- 其余 1.2.0 限制、偏差与非声明继续适用。
 
 ## 1. 有意偏差（不在 0-LSB 验收内）
 
-- **非标准 L2 target**（T16/T42/T37/38 等，target_max_pq 1787/2112/3388 等）：cm_offline 官方可能使用或插值这些 L2；DVTrim 1.2.0 按决策 C 只认 `{2081, 2851, 3079}`，其它 target 不用于 trim，并在**任何**非白名单 L2 出现时发 `DVT_WARN_L2_UNKNOWN_TARGET`（即使同帧有已知 target 胜出）。若该帧没有已知 L2，则使用中性 trim，且任何 L2 仍禁用该帧 L8。P0-6 的 26 个 `unknown_target` 用例按此排除，不参与 0-LSB 验收。
+- **非标准 L2 target**（T16/T42/T37/38 等，target_max_pq 1787/2112/3388 等）：cm_offline 官方可能使用或插值这些 L2；DVTrim 1.2.1 沿用 1.2.0 的决策 C，只认 `{2081, 2851, 3079}`，其它 target 不用于 trim，并在**任何**非白名单 L2 出现时发 `DVT_WARN_L2_UNKNOWN_TARGET`（即使同帧有已知 target 胜出）。若该帧没有已知 L2，则使用中性 trim，且任何 L2 仍禁用该帧 L8。P0-6 的 26 个 `unknown_target` 用例按此排除，不参与 0-LSB 验收。
 - **未知 L8 TID**（TID 16/27/37/42/48 等）：按最终决策 A，**L8 首块 TID 一律使用**（任意 TID 的 6 个 trim 均 1:1 生效），并额外发信息性 `DVT_WARN_L8_UNKNOWN_TID`；这与“未知即不可用”不同，是有意选择。TID 27/48 本身是标准 600/1000-nit 目标，仅告警措辞。
 - **L8 多块顺序**：以 RPU 位流顺序（bridge v2 保持，不排序）为准；参考 XML 重建也必须保留该顺序。原始 XML 的 shot/frame 文档顺序不能用于判定。
 - 上述差异只影响元数据选择与 warning，不影响解析/CRC/输入格式等关键错误的报错行为。
@@ -18,7 +25,7 @@
 - 非中性 L1 的 `sourceMid` 缺口是 **P0-2 继承项**（`sourceMid` 夹取公式已由 P0-2 review 闭合）；P0-6 的 `p02_other_*` 等非中性 L1 case 已 0 LSB 覆盖，但不构成对任意 L1/source 组合的泛化证明。
 - 不声称与外部 cm_offline 二进制在任何输入上普遍逐位一致；`test_offline_*` 的黄金与 P0-6 验收集是当前声明的范围。
 
-## 3. 引擎行为差异（1.2.0 vs 1.1.0）
+## 3. 引擎行为差异（1.2.1 vs 1.1.0，沿用 1.2.0 的引擎差异）
 
 - 默认 `dvt_create()` / `DVTrim()` 已切换到 cm_offline，输出可能与 1.1.0 DEE 不同。要复现 1.1.0 数学与元数据策略，请显式使用 `engine="dee"` / `DVT_ENGINE_DEE`。
 - 1.1.0 的“重复 2081 报错”“整片无 2081 报错”“只认 2081、忽略 L8”在 cm_offline 引擎中按决策 C 取消/反转；DEE 引擎保留旧行为。
@@ -44,12 +51,12 @@
 
 ## 6. 测试与文档状态
 
-- 1.1.0 的 `tests/native/test_api.py` 与 `tests/test_vs.py` 已更新为 1.2.0 用法：默认 cm_offline；DEE 官方 `colorpatches` MD5 通过 `engine="dee"` 保留；offline 路径使用确定性/结构检查并记录 DVTrim 自身的 offline MD5 回归值（`7b1d3e2b4b708c70c562c3716d582313`，**不是官方参考**）。
+- 1.1.0 的 `tests/native/test_api.py` 与 `tests/test_vs.py` 已更新为 1.2.1 用法：默认 cm_offline；DEE 官方 `colorpatches` MD5 通过 `engine="dee"` 保留；offline 路径使用确定性/结构检查并记录 DVTrim 自身的 offline MD5 回归值（`7b1d3e2b4b708c70c562c3716d582313`，**不是官方参考**）。
 - `tests/native/test_fixed.py`、`tests/native/test_color.py` 与 `tests/reference/*` 仍是 DEE/1.1.0 参考脚本（legacy），保留不动；它们不随默认引擎切换而改变期望。`tests/reference/dee_renderer_cm29.py` 通过 `DVTRIM_KOBJ` 或同级 `dee_renderer_cm29/assets`（含 `DVTrim/dee_renderer_cm29/assets`）布局定位外部研究资产；没有资产时测试会明确跳过/失败，不报告通过。
 - `tests/native/data/` 的 golden 与 4 个 RPU 由 P1-B3a 生成（`offline_frame_*` 由 P1-B3d 重新生成：`r07_10x6` 改为非中性 trim 以覆盖无 L5 的 R07），`SHA256SUMS` 由 CI 校验（CTest 直接读取这些文件）；这些文件不是影片级回归集。
 - CTest：完整构建 12 项（`test_tables`、`test_cache`、`test_rpu`、`test_offline_params`、`test_offline_core`、`test_offline_meta`、`test_offline_rpu`、`test_offline_frame`、`test_offline_avx2`、`test_avx2`、`test_frame`、`test_offline_api`）；`DVTRIM_CORE_TESTS_ONLY=ON` 9 项（不含 `test_avx2`/`test_frame`/`test_offline_api`，不生成 DEE 四表、不构建生产库，但 offline 数据与离线测试仍构建）。
 - Python 集成测试（`test_api.py`、`test_vs.py`）的内置冒烟用例只使用仓库 RPU 与合成素材，无需外部研究资产；依赖外部资产的完整验收用例在缺少目录时逐个 SKIP，并分别报告 passed/skipped/failed，只选中跳过用例时以 77 退出，不报告通过。CI 运行内置用例，外部资产用例跳过。
-- **R04/R05 外部参考缺失**：本环境没有 R04/R05 参考目录，`test_rpu` 中相关用例 SKIP（124 checks，而 `V1_1_VALIDATION.md` 记录为 141）；这不是 1.2.0 回归，属 legacy 覆盖缺口。
+- **R04/R05 外部参考缺失**：本环境没有 R04/R05 参考目录，`test_rpu` 中相关用例 SKIP（124 checks，而 `V1_1_VALIDATION.md` 记录为 141）；这不是 1.2.1 回归，属 legacy 覆盖缺口。
 - GitHub Actions 的 Windows 作业与 `DVTRIM_CORE_TESTS_ONLY` 步骤已写入工作流，但本机无法实际触发/验证 Windows 运行；本机已复现 Linux 完整 12/12、core-only 9/9、官方构建脚本与源码包校验。P1-B3d 修复后的复跑结果（12/12、9/9、43 case × 2 内核 0 LSB、Python/DEE 测试、源码包 `--inspect`）记录在 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`（不进入源码包）。
 
 ## 7. 未确认风险

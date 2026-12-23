@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real VapourSynth acceptance test for the DVTrim 1.2.0 Python wrapper.
+"""Real VapourSynth acceptance test for the DVTrim 1.2.1 Python wrapper.
 
 Usage::
 
@@ -977,7 +977,7 @@ class Ctx:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DVTrim 1.2.0 real VapourSynth wrapper test")
+    ap = argparse.ArgumentParser(description="DVTrim 1.2.1 real VapourSynth wrapper test")
     ap.add_argument("--lib", default=os.environ.get("DVTRIM_LIB"),
                     help="path to the libdvtrim.so built from this repo (required)")
     ap.add_argument("--assets", default=os.environ.get("DVTRIM_ASSETS") or str(SIBLING_ASSETS),

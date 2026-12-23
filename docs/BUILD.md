@@ -1,4 +1,4 @@
-# Building DVTrim 1.2.0
+# Building DVTrim 1.2.1
 
 Run commands from the source root. The runtime consists of `DVTrim.py` and the
 matching `libdvtrim.so` or `dvtrim.dll`. Keep them together. The old 1.0 Python
@@ -144,7 +144,7 @@ python3 -B tests/reference/test_native12.py
 python3 -B tests/reference/test_reference_cm29.py
 ```
 
-- `test_api.py` is the ctypes C ABI acceptance test (version 1.2.0, `dvt_create`
+- `test_api.py` is the ctypes C ABI acceptance test (version 1.2.1, `dvt_create`
   default offline, `dvt_create_ex` engines/warning modes, DEE official MD5,
   offline determinism/regression, concurrency, padding, low-6-bit zero, and
   built-in repository-RPU smoke cases for the two-line setup, frame-0 leading
@@ -173,7 +173,7 @@ is not an accuracy pass. See [known issues](V1_2_ISSUES.md) and
 ```sh
 python3 scripts/package.py --platform source --out dist/source
 python3 scripts/package.py --out dist/source --checksums
-python3 scripts/package.py --inspect dist/source/DVTrim-1.2.0-source.zip
+python3 scripts/package.py --inspect dist/source/DVTrim-1.2.1-source.zip
 ```
 
 The source ZIP uses an explicit file list. It includes the four DEE tables, the
@@ -209,7 +209,7 @@ included. The packaged README links are rewritten for the `docs/` layout.
 
 ## CI
 
-`.github/workflows/ci.yml` (DVTrim v1.2.0) runs:
+`.github/workflows/ci.yml` (DVTrim v1.2.1) runs:
 
 1. **native-tests** on Linux GCC and Windows MSVC: configure with
    `-DDVTRIM_BUILD_TESTS=ON`, build all `cm29_*` and `cm_offline_*` production

@@ -189,7 +189,7 @@ typedef struct dvt_render_opts {
   uint32_t reserved[3]; /* must be zero */
 } dvt_render_opts;
 
-/* Returns the library version string ("1.2.0"). */
+/* Returns the library version string ("1.2.1"). */
 DVT_API const char *dvt_version(void);
 
 /* Create a clip: parse the RPU at rpu_path_utf8 once for video_frames frames.

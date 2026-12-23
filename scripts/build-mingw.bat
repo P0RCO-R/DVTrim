@@ -1,5 +1,5 @@
 @echo off
-rem DVTrim 1.2.0 MinGW-w64 build helper (thin wrapper around CMake).
+rem DVTrim 1.2.1 MinGW-w64 build helper (thin wrapper around CMake).
 rem Usage: scripts\build-mingw.bat [build-dir] [output-dir]
 rem   build-dir   CMake binary directory (default: build\mingw)
 rem   output-dir  directory for dvtrim.dll and DVTrim.py (default: build\runtime)

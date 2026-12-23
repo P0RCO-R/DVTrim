@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(DVTrim VERSION 1.2.0 LANGUAGES CXX)
+project(DVTrim VERSION 1.2.1 LANGUAGES CXX)
 
-# DVTrim 1.2.0 production build for GCC, MinGW-w64 and MSVC.
+# DVTrim 1.2.1 production build for GCC, MinGW-w64 and MSVC.
 # Native core: the offline CM 2.9 renderer (src/cm_offline_*.cpp) with the
 # bundled 65^3 LUT/PQ data, the legacy DEE renderer (src/cm29_*.cpp) with the
 # four fixed tables, both generated into the build tree, and the libdovi RPU

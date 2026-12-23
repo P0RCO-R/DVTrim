@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""DVTrim 1.2.0 packaging tool (Python standard library only).
+"""DVTrim 1.2.1 packaging tool (Python standard library only).
 
 Default action: create the distributable source archive
-``DVTrim-<version>-source.zip`` from an exact whitelist of the 1.2.0 sources
+``DVTrim-<version>-source.zip`` from an exact whitelist of the 1.2.1 sources
 (cm_offline and DEE), the bundled fixed/offline data, the Rust lockfile,
 tests, the DEE Python reference module and documentation.  The only binary
 files allowed are the bundled data under ``cm29_data/`` and the small test
@@ -70,7 +70,7 @@ PLATFORM_DOC_FILES = (
     ('docs/BUILD.md', 'docs/BUILD.md'),
     ('docs/V1_2_ISSUES.md', 'docs/V1_2_ISSUES.md'),
 )
-# Exact source whitelist: 1.2.0 CMake code for both engines (cm29_* and
+# Exact source whitelist: 1.2.1 CMake code for both engines (cm29_* and
 # cm_offline_*), build/package scripts, the table/offline-data generators, the
 # locked Rust bridge, the tests and the DEE Python reference module
 # tests/reference/dee_renderer_cm29.py.  Everything else in the working tree
@@ -562,7 +562,7 @@ def write_checksums(out_dir):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='DVTrim 1.2.0 source/platform packaging (local only)')
+    parser = argparse.ArgumentParser(description='DVTrim 1.2.1 source/platform packaging (local only)')
     parser.add_argument('--platform', choices=('source', 'linux', 'windows'), default=None,
                         help='package kind (default: source)')
     parser.add_argument('--version', default=None,

@@ -1,4 +1,4 @@
-// DVTrim 1.2.0 native C ABI implementation.  See cm29_api.h.
+// DVTrim 1.2.1 native C ABI implementation.  See cm29_api.h.
 //
 // Engine dispatch:
 //   * dvt_create()        -> cm_offline (CM 2.9 target 1), old dvt_warning
@@ -37,7 +37,7 @@
 
 namespace {
 
-constexpr const char *kVersion = "1.2.0";
+constexpr const char *kVersion = "1.2.1";
 
 // Error formatting never allocates: these helpers are also called from catch
 // blocks, including std::bad_alloc handlers, so they only write into the

@@ -1,6 +1,6 @@
-# CM 2.9 display mapping in DVTrim 1.2.0
+# CM 2.9 display mapping in DVTrim 1.2.1
 
-This is a description of DVTrim, not a Dolby specification. DVTrim 1.2.0 has two
+This is a description of DVTrim, not a Dolby specification. DVTrim 1.2.1 has two
 engines:
 
 - **cm_offline** (default): the cm_offline 6.0.0-alpha1 CM 2.9 target-1 path
@@ -24,7 +24,10 @@ The RPU is parsed once when the clip is created; rendering is read-only and may
 run concurrently. Video frame zero maps to RPU frame zero. The RPU is read
 through the libdovi bridge v2 (all L2 and L8 blocks in bitstream order, plus the
 per-frame matrices, L1, L5 and source PQ). Only the active prefix
-`min(NALs, video_frames)` is parsed; errors in a longer tail are ignored.
+`min(NALs, video_frames)` is parsed; errors in a longer tail are ignored. NALs
+are referenced from the file buffer without copying each payload. Bytes before
+the first Annex B start code must be zero padding; non-zero data is an
+`RPU frame 0` error and never promotes the next record.
 
 - A shorter valid RPU extends the last fully resolved metadata (including L5)
   over the remaining frames and emits one clip-level `SHORT_RPU` warning. It

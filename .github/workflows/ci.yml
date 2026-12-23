@@ -1,6 +1,6 @@
-name: DVTrim v1.2.0
+name: DVTrim v1.2.1
 
-# Continuous integration for DVTrim 1.2.0.
+# Continuous integration for DVTrim 1.2.1.
 #
 # 1. Native tests on Linux (GCC) and Windows (MSVC) using the bundled data in
 #    cm29_data/: the production shared library and all cm29 and cm_offline
@@ -363,6 +363,7 @@ jobs:
                                'scripts/gen_cm29_fixed.py', 'scripts/gen_cm_offline_data.py',
                                'src/cm_offline_frame.cpp', 'src/cm_offline_avx2.cpp',
                                'src/cm_offline_meta.cpp', 'src/cm29_api.cpp',
+                               'src/cm_annexb.hpp', 'src/cm_rpu_file.hpp',
                                'rpu_bridge/Cargo.toml', 'rpu_bridge/Cargo.lock',
                                'rpu_bridge/src/lib.rs',
                                'tests/native/test_tables.cpp', 'tests/native/test_cache.cpp',
@@ -372,7 +373,11 @@ jobs:
                                'tests/native/data/rpu/rv_l2_allfields.rpu',
                                'docs/ALGORITHM.md', 'docs/BUILD.md',
                                'docs/V1_2_ISSUES.md', 'docs/V1_2_PLAN.md',
-                               'docs/v1_2/P1_design.md', 'NOTICE.md', 'LICENSE'):
+                               'docs/v1_2/P1_design.md',
+                               'docs/v1_2/V1_2_1_PLAN.md',
+                               'docs/v1_2/V1_2_1_P2_02.md',
+                               'docs/v1_2/V1_2_1_P2_03.md',
+                               'NOTICE.md', 'LICENSE'):
                   assert required in rels, required
           print('Source package validated: %d files, bundled data, offline golden, docs/V1_2_*' % len(names))
           PY

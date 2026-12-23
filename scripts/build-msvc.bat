@@ -1,5 +1,5 @@
 @echo off
-rem DVTrim 1.2.0 MSVC build helper (thin wrapper around CMake).
+rem DVTrim 1.2.1 MSVC build helper (thin wrapper around CMake).
 rem Usage: scripts\build-msvc.bat [build-dir] [output-dir]
 rem   build-dir   CMake binary directory (default: build\msvc)
 rem   output-dir  directory for dvtrim.dll and DVTrim.py (default: build\runtime)

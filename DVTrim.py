@@ -1,4 +1,4 @@
-"""DVTrim 1.2.0: Dolby Vision CM 2.9 SDR conversion as a thin VapourSynth wrapper.
+"""DVTrim 1.2.1: Dolby Vision CM 2.9 SDR conversion as a thin VapourSynth wrapper.
 
 The only public entry point is ``DVTrim(clip, rpu="RPU.bin", engine="cm_offline")``;
 it is not compatible with the 1.0 interface.  Importing this module neither reads the
@@ -8,7 +8,7 @@ file; this module only passes VapourSynth plane pointers and per-plane strides
 through and maps native status codes to Python exceptions.  It has no NumPy
 dependency and uses only the standard library plus VapourSynth.
 
-Engines: ``"cm_offline"`` (default, DVTrim 1.2.0) is the cm_offline CM 2.9
+Engines: ``"cm_offline"`` (default, DVTrim 1.2.1) is the cm_offline CM 2.9
 target-1 path with full L2/L8 metadata selection; ``"dee"`` keeps the legacy
 1.1.0 DEE math and metadata policy.  Metadata warnings are collected through
 ``dvt_create_ex`` and emitted with ``warnings.warn`` after the native create
@@ -31,8 +31,8 @@ import vapoursynth as vs
 
 __all__ = ["DVTrim"]
 
-__version__ = "1.2.0"
-EXPECTED_VERSION = "1.2.0"
+__version__ = "1.2.1"
+EXPECTED_VERSION = "1.2.1"
 
 DVT_OK = 0
 DVT_E_ARG = 1
@@ -373,7 +373,7 @@ def DVTrim(clip, rpu="RPU.bin", engine="cm_offline"):
     limited range, chroma left, with HDR/Dolby Vision/HDR10+ properties removed
     and timing (fps, duration), SAR and other unrelated properties preserved.
     ``engine`` selects the native engine: ``"cm_offline"`` (default, DVTrim
-    1.2.0 CM 2.9 target-1 path with full L2/L8 metadata selection) or ``"dee"``
+    1.2.1 CM 2.9 target-1 path with full L2/L8 metadata selection) or ``"dee"``
     (legacy 1.1.0 DEE math and metadata policy).
 
     The graph is not evaluated here.  The RPU is parsed once when the clip is

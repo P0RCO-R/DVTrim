@@ -1,4 +1,4 @@
-// DVTrim 1.2.0 offline tests: C ABI (dvt_create / dvt_create_ex / dvt_render),
+// DVTrim 1.2.1 offline tests: C ABI (dvt_create / dvt_create_ex / dvt_render),
 // engine dispatch, warning modes and short-RPU behaviour.
 //
 // Links the production shared library (full build only).  RPU files are the
@@ -117,7 +117,7 @@ bool low6_zero(const YuvFrame &f) {
 }  // namespace
 
 int main() {
-    expect(std::string(dvt_version()) == "1.2.0", "dvt_version() is 1.2.0");
+    expect(std::string(dvt_version()) == "1.2.1", "dvt_version() is 1.2.1");
 
     const std::string rpu_l2 = data_file("rpu/rv_l2_allfields.rpu");
     const std::string rpu_l8 = data_file("rpu/rv_l8_order_t49_t28_t1.rpu");

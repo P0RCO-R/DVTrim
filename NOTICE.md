@@ -1,4 +1,4 @@
-# DVTrim 1.2.0 notices
+# DVTrim 1.2.1 notices
 
 DVTrim is an independent, AI-assisted project. It is not a Dolby product and makes no claim of certification, endorsement or universal bit-exactness. Product names identify formats and comparison tools.
 
@@ -17,7 +17,7 @@ cm29_data/t_bt1886.bin   65,536 bytes
 
 They are included in the source package and embedded (with the fixed matrices and scalar constants) in the native library. The project owner confirms that these four tables have the same distribution permission as the two LUT data files in DVTrim 1.0, and they are distributed on that basis. The MIT License does not apply to the four table files or to their copies embedded in the native library. Nothing in this repository, the `LICENSE` file, the packages or the build scripts grants any additional right, licence or permission to the table data or to any other LUT data. Whether you may use, copy, forward or redistribute the table files or a library containing them depends on their own source and on the authorization of the rights holder; confirm that authorization yourself before doing so.
 
-DVTrim 1.2.0 also bundles the offline CM 2.9 (cm_offline) data in `cm29_data/`:
+DVTrim 1.2.1 also bundles the offline CM 2.9 (cm_offline) data in `cm29_data/`:
 
 ```text
 cm29_data/offline_lut4.u16   1,647,750 bytes  65^3 gamut LUT (3 x 65^3 uint16 LE)
