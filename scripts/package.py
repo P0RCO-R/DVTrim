@@ -304,8 +304,8 @@ def _platform_doc_bytes(source_rel):
     if source_rel in ('README.md', 'README.zh-CN.md'):
         text = data.decode('utf-8').replace('](docs/', '](')
         data = text.encode('utf-8')
-    elif source_rel in ('docs/BUILD.md', 'docs/V1_2_ISSUES.md'):
-        text = data.decode('utf-8').replace('](../NOTICE.md)', '](NOTICE.md)')
+    elif source_rel.startswith('docs/'):
+        text = data.decode('utf-8').replace('](../', '](')
         data = text.encode('utf-8')
     return data
 
