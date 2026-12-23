@@ -230,7 +230,18 @@ struct OfflineSelection {
     // sorted by (code, tid, flags, block_count, value0).  count == 1,
     // frame_index == frame_end == raw.frame_index.  SHORT_RPU / NO_DM_INHERIT
     // are timeline-level and never appear here.
+    // message is filled by select_offline_frame() when format_messages is set;
+    // the timeline disables that and formats only the events it delivers.
     std::vector<OfflineWarningEvent> events;
+};
+
+// Selection options.  Defaults preserve the public helper's full behaviour;
+// the timeline disables event collection in NONE mode, filters verbose codes
+// when the mode does not request them, and defers message formatting.
+struct OfflineSelectOptions {
+    bool collect_events = true;
+    bool include_verbose = true;
+    bool format_messages = true;
 };
 
 // L8 extras mask of one block: bit0 mid, bit1 clip, bit2 satvec, bit3 huevec.
@@ -239,7 +250,8 @@ struct OfflineSelection {
 // length is still recorded on the block.
 std::uint32_t l8_extras_flags(const OfflineL8Block &block);
 
-OfflineSelection select_offline_frame(const OfflineRawFrame &raw);
+OfflineSelection select_offline_frame(const OfflineRawFrame &raw,
+                                      const OfflineSelectOptions &options = {});
 
 // ---------------------------------------------------------------------------
 // Timeline

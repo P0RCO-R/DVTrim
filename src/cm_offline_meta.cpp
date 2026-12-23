@@ -111,7 +111,8 @@ std::uint32_t l8_extras_flags(const OfflineL8Block &block) {
     return flags;
 }
 
-OfflineSelection select_offline_frame(const OfflineRawFrame &raw) {
+OfflineSelection select_offline_frame(const OfflineRawFrame &raw,
+                                      const OfflineSelectOptions &options) {
     OfflineSelection out;
     OfflineFrameMeta &f = out.frame;
 
@@ -144,9 +145,11 @@ OfflineSelection select_offline_frame(const OfflineRawFrame &raw) {
     auto add = [&](std::uint32_t code, std::uint32_t tid = 0, std::uint32_t block_count = 0,
                    std::uint64_t value0 = 0, std::uint64_t value1 = 0,
                    std::uint64_t value2 = 0, std::uint32_t flags = 0) {
+        f.warning_mask |= warning_bit(code);
+        if (!options.collect_events) return;
+        if (!options.include_verbose && is_verbose_warning_code(code)) return;
         out.events.push_back(
             make_frame_event(code, raw.frame_index, tid, block_count, value0, value1, value2, flags));
-        f.warning_mask |= warning_bit(code);
     };
 
     if (!raw.l2.empty()) {
@@ -276,7 +279,9 @@ OfflineSelection select_offline_frame(const OfflineRawFrame &raw) {
 
     // Deterministic per-frame order; warning_mask was already accumulated.
     std::stable_sort(out.events.begin(), out.events.end(), event_less);
-    for (OfflineWarningEvent &ev : out.events) ev.message = format_warning_message(ev);
+    if (options.format_messages) {
+        for (OfflineWarningEvent &ev : out.events) ev.message = format_warning_message(ev);
+    }
     return out;
 }
 
@@ -430,40 +435,6 @@ OfflineRawFrame resolve_compressed(const OfflineRawFrame &raw, const OfflineFram
     return r;
 }
 
-std::vector<OfflineWarningEvent> aggregate_events(
-    const std::vector<OfflineWarningEvent> &per_frame, const std::vector<OfflineWarningEvent> &extra) {
-    std::map<GroupKey, Group> groups;
-    for (const OfflineWarningEvent &ev : per_frame) {
-        const GroupKey key{ev.code, ev.tid, ev.flags, ev.block_count, ev.value0};
-        auto it = groups.find(key);
-        if (it == groups.end()) {
-            Group g;
-            g.first = ev.frame_index;
-            g.last = ev.frame_end;
-            g.count = 1;
-            g.tmpl = ev;
-            groups.emplace(key, g);
-        } else {
-            it->second.last = ev.frame_end;
-            ++it->second.count;
-        }
-    }
-
-    std::vector<OfflineWarningEvent> out;
-    out.reserve(groups.size() + extra.size());
-    for (const auto &entry : groups) {
-        OfflineWarningEvent ev = entry.second.tmpl;
-        ev.frame_index = entry.second.first;
-        ev.frame_end = entry.second.last;
-        ev.count = entry.second.count;
-        ev.message = format_warning_message(ev);
-        out.push_back(std::move(ev));
-    }
-    for (const OfflineWarningEvent &ev : extra) out.push_back(ev);
-    std::stable_sort(out.begin(), out.end(), output_less);
-    return out;
-}
-
 }  // namespace
 
 OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_frames,
@@ -484,9 +455,52 @@ OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_f
     const std::uint64_t active = tl.rpu_frames;
     tl.frames.reserve(static_cast<std::size_t>(video_frames));
 
-    // Per-frame metadata events (actual RPU frames only; no SHORT_RPU).
-    std::vector<std::vector<OfflineWarningEvent>> frame_events;
-    frame_events.reserve(static_cast<std::size_t>(active));
+    const bool collect = !options.warning_mode.none;
+    const bool per_frame = options.warning_mode.per_frame;
+    const bool verbose = options.warning_mode.verbose;
+    OfflineSelectOptions select_options;
+    select_options.collect_events = collect;
+    select_options.include_verbose = verbose;
+    select_options.format_messages = false;
+
+    // Aggregate mode updates one group per event as frames are resolved; the
+    // per-frame mode writes events directly and only counts suppressed ones
+    // once the cap is reached.  No mode keeps all per-frame events or formats
+    // messages for events it will not deliver.
+    std::map<GroupKey, Group> groups;
+    std::uint64_t emitted = 0;
+    std::uint64_t suppressed = 0;
+    std::uint64_t first_suppressed = 0;
+    std::uint64_t last_suppressed = 0;
+    auto handle_event = [&](OfflineWarningEvent ev) {
+        if (per_frame) {
+            const std::uint64_t cap = options.per_frame_event_cap;
+            if (cap != 0 && emitted >= cap) {
+                if (suppressed == 0) first_suppressed = ev.frame_index;
+                last_suppressed = ev.frame_end;
+                ++suppressed;
+                return;
+            }
+            ev.count = 1;
+            ev.message = format_warning_message(ev);
+            tl.warnings.push_back(std::move(ev));
+            ++emitted;
+            return;
+        }
+        const GroupKey key{ev.code, ev.tid, ev.flags, ev.block_count, ev.value0};
+        auto it = groups.find(key);
+        if (it == groups.end()) {
+            Group g;
+            g.first = ev.frame_index;
+            g.last = ev.frame_end;
+            g.count = 1;
+            g.tmpl = std::move(ev);
+            groups.emplace(key, std::move(g));
+        } else {
+            it->second.last = ev.frame_end;
+            ++it->second.count;
+        }
+    };
 
     bool have_prev = false;
     for (std::uint64_t k = 0; k < active; ++k) {
@@ -509,12 +523,9 @@ OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_f
             meta.warning_mask = warning_bit(DVT_WARN_NO_DM_INHERIT);
             tl.frames.push_back(meta);
 
-            std::vector<OfflineWarningEvent> evs;
-            OfflineWarningEvent ev =
-                make_frame_event(DVT_WARN_NO_DM_INHERIT, k, 0, 0);
-            ev.message = format_warning_message(ev);
-            evs.push_back(std::move(ev));
-            frame_events.push_back(std::move(evs));
+            if (collect && verbose) {
+                handle_event(make_frame_event(DVT_WARN_NO_DM_INHERIT, k, 0, 0));
+            }
         } else if (!raw.dm_compressed) {
             // Independent DM: base and extension blocks are local.
             if (!raw.has_l1) {
@@ -523,9 +534,9 @@ OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_f
             }
             OfflineRawFrame resolved = raw;
             resolved.frame_index = static_cast<std::uint32_t>(k);
-            OfflineSelection sel = select_offline_frame(resolved);
+            OfflineSelection sel = select_offline_frame(resolved, select_options);
             tl.frames.push_back(sel.frame);
-            frame_events.push_back(std::move(sel.events));
+            for (OfflineWarningEvent &ev : sel.events) handle_event(std::move(ev));
         } else {
             // Compressed DM: base inherits, extension blocks are local.
             if (!have_prev) {
@@ -539,16 +550,17 @@ OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_f
             }
             OfflineRawFrame resolved =
                 resolve_compressed(raw, tl.frames.back(), static_cast<std::uint32_t>(k));
-            OfflineSelection sel = select_offline_frame(resolved);
+            OfflineSelection sel = select_offline_frame(resolved, select_options);
             tl.frames.push_back(sel.frame);
-            frame_events.push_back(std::move(sel.events));
+            for (OfflineWarningEvent &ev : sel.events) handle_event(std::move(ev));
         }
         have_prev = true;
     }
 
     // Short RPU: copy the last resolved frame to the tail; no re-selection, no
     // extra metadata warnings.  Padded frames carry only the SHORT_RPU mask bit.
-    std::vector<OfflineWarningEvent> short_events;
+    bool have_short = false;
+    OfflineWarningEvent short_event;
     if (video_frames > active) {
         const OfflineFrameMeta &last = tl.frames.back();
         for (std::uint64_t k = active; k < video_frames; ++k) {
@@ -560,54 +572,25 @@ OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_f
         tl.has_short_rpu = true;
         tl.short_rpu_padded_frames = video_frames - active;
 
-        OfflineWarningEvent ev;
-        ev.code = DVT_WARN_SHORT_RPU;
-        ev.frame_index = active;
-        ev.frame_end = video_frames - 1;
-        ev.tid = 0;
-        ev.block_count = 0;
-        ev.count = video_frames - active;
-        ev.value0 = video_frames;
-        ev.value1 = active;
-        ev.value2 = video_frames - active;
-        ev.message = format_warning_message(ev);
-        short_events.push_back(std::move(ev));
-    }
-
-    // Collect metadata events for the selected warning mode.
-    std::vector<OfflineWarningEvent> selected_events;
-    for (const auto &evs : frame_events) {
-        for (const OfflineWarningEvent &ev : evs) {
-            if (!options.warning_mode.verbose && is_verbose_warning_code(ev.code)) continue;
-            selected_events.push_back(ev);
-        }
+        have_short = true;
+        short_event.code = DVT_WARN_SHORT_RPU;
+        short_event.frame_index = active;
+        short_event.frame_end = video_frames - 1;
+        short_event.tid = 0;
+        short_event.block_count = 0;
+        short_event.count = video_frames - active;
+        short_event.value0 = video_frames;
+        short_event.value1 = active;
+        short_event.value2 = video_frames - active;
     }
 
     if (options.warning_mode.none) {
         // No events at all, including SHORT_RPU.  Frames/masks are unaffected.
-        tl.warnings.clear();
         return tl;
     }
 
-    if (options.warning_mode.per_frame) {
+    if (per_frame) {
         const std::uint64_t cap = options.per_frame_event_cap;
-        std::uint64_t emitted = 0;
-        std::uint64_t suppressed = 0;
-        std::uint64_t first_suppressed = 0;
-        std::uint64_t last_suppressed = 0;
-        for (const OfflineWarningEvent &ev : selected_events) {
-            if (cap != 0 && emitted >= cap) {
-                if (suppressed == 0) first_suppressed = ev.frame_index;
-                last_suppressed = ev.frame_end;
-                ++suppressed;
-                continue;
-            }
-            OfflineWarningEvent out = ev;
-            out.count = 1;
-            out.message = format_warning_message(out);
-            tl.warnings.push_back(std::move(out));
-            ++emitted;
-        }
         tl.per_frame_events_suppressed = suppressed;
         if (suppressed > 0) {
             OfflineWarningEvent trunc;
@@ -619,12 +602,30 @@ OfflineTimeline build_offline_timeline(const std::vector<OfflineRawFrame> &rpu_f
             trunc.message = format_warning_message(trunc);
             tl.warnings.push_back(std::move(trunc));
         }
-        for (const OfflineWarningEvent &ev : short_events) tl.warnings.push_back(ev);
+        if (have_short) {
+            short_event.message = format_warning_message(short_event);
+            tl.warnings.push_back(std::move(short_event));
+        }
         return tl;
     }
 
-    // Aggregate mode.
-    tl.warnings = aggregate_events(selected_events, short_events);
+    // Aggregate mode: materialise groups and the short-RPU event only now.
+    std::vector<OfflineWarningEvent> out;
+    out.reserve(groups.size() + (have_short ? 1u : 0u));
+    for (const auto &entry : groups) {
+        OfflineWarningEvent ev = entry.second.tmpl;
+        ev.frame_index = entry.second.first;
+        ev.frame_end = entry.second.last;
+        ev.count = entry.second.count;
+        ev.message = format_warning_message(ev);
+        out.push_back(std::move(ev));
+    }
+    if (have_short) {
+        short_event.message = format_warning_message(short_event);
+        out.push_back(std::move(short_event));
+    }
+    std::stable_sort(out.begin(), out.end(), output_less);
+    tl.warnings = std::move(out);
     return tl;
 }
 
