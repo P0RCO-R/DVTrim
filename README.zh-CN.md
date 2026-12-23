@@ -1,48 +1,79 @@
 # DVTrim 1.2.1
 
-[English](README.md) · [构建](docs/BUILD.md) · [算法](docs/ALGORITHM.md) · [1.2.1 已知限制](docs/V1_2_ISSUES.md) · [1.2.1 计划](docs/v1_2/V1_2_1_PLAN.md) · [1.1.0 验证记录](docs/V1_1_VALIDATION.md)
+[English](README.md) · [更新记录](CHANGELOG.md) · [构建说明](docs/BUILD.md) · [算法说明](docs/ALGORITHM.md) · [已知限制](docs/V1_2_ISSUES.md)
 
-DVTrim 是 VapourSynth 的 SDR 显示映射滤镜。它读取外部 Dolby Vision RPU，将已重建的 PQ 视频映射到 BT.709 SDR。**1.2.1 不兼容 1.0 的 JSON 接口。**
+DVTrim 是用于 HDR 转 SDR 的 VapourSynth 滤镜。它读取外部 Dolby Vision 动态元数据（RPU），将已完成重建的 PQ 视频映射到 BT.709 SDR。目标显示亮度为 0.005–100 nit。
 
-本项目由 AI 辅助开发，非 Dolby 官方产品，未获认证。建议先检查短片，尤其是场景切换、动态画幅和高光颜色。
+## 基本用法
 
-## 使用
-
-在 x86-64 AVX2 机器上，将同一版本的 `DVTrim.py` 和 `libdvtrim.so`（Linux）或 `dvtrim.dll`（Windows）放在同一目录，确保该目录在 VapourSynth 使用的 Python 搜索路径中。不要把 1.2 的封装配上旧库。运行时不需要 NumPy、Rust 或 `dovi_tool`。
+以下示例假定 `clip` 是已准备好的 `YUV420P12` 视频节点，`RPU.bin` 位于当前工作目录：
 
 ```python
 import DVTrim
-
 sdr = DVTrim.DVTrim(clip, "./RPU.bin")
 ```
 
-`clip` 为已准备好的 YUV420P12 HDR 节点。`./RPU.bin` 相对于启动进程的工作目录，不是模块或脚本目录。只有需要让该节点成为输出时才调用 `sdr.set_output()`；滤镜不会自行输出。同一调用也接受 `rpu=`（str、bytes 或 PathLike）和 `engine="dee"`；完整签名为 `DVTrim.DVTrim(clip, rpu="RPU.bin", engine="cm_offline")`。`engine="cm_offline"`（默认）使用 1.2.1 的 CM 2.9 target 1 路径与 cm_offline 65³ LUT；`engine="dee"` 保留 1.1.0 的 DEE 数学与元数据策略。导入错误时先检查 `DVTrim.__file__`，避免旧文件遮挡新版。
+返回的 `sdr` 节点可继续用于后续处理。如需将其设为脚本输出，调用 `sdr.set_output()`。
 
-### 输入与对齐
+## 安装
 
-- 仅接受固定分辨率、宽高均为偶数、有帧数的 YUV420P12。预期为与 RPU 矩阵和偏置匹配的 PQ、左定位色度素材。滤镜不会根据帧属性自动转换输入颜色或位深。
-- FEL 合成、重塑和残差重建由上游完成。可使用没有内嵌 DV 的 HDR 版本，但外部 RPU 必须匹配调色、颜色表示、剪辑和裁剪。相同片名或分辨率并不能保证匹配。
-- 第 0 帧对第 0 条 RPU，不自动寻找偏移。建议先调用 DVTrim 再截取。RPU 较长时忽略尾部；较短时警告一次，缺少的帧复用末帧完整有效元数据，包括 L5，不重复画面。空文件和有效范围内的损坏不按缺帧处理。首个 Annex B 起始码之前出现非零字节时报 `RPU frame 0`；合法前导零与单条裸 NAL 仍可解析。
-- 按帧使用 L5，不自动识别黑边。若在滤镜前裁去了黑边，请预先将 L5 调整到裁剪后的坐标。默认 cm_offline 引擎下，L5 几何、空有效区报错与 R07 右缘沿用 1.1.0；无 L5 的帧忽略 L5 字段但仍应用 R07（R = 0），全零 L5 与无 L5 等价（cm_offline 没有 DEE 那种“无 L5 时对正 Offset 夹取”的规则）。DEE legacy 引擎不同：在那里**零边距与删除 L5 并不总是等价**，删除 L5 还可能改变正 Offset 的效果。
+运行环境为 Windows 或 Linux，要求 x86-64 处理器支持 AVX2 和 FMA，并已安装 Python 3.10 或更高版本及 VapourSynth。
 
-### 元数据选择（cm_offline 引擎）
+将同一版本的两个文件放在 VapourSynth 所用 Python 的模块搜索路径下，例如该环境的 `site-packages` 目录。升级时同时替换两个文件。
 
-- 一帧中只要有 L2，该帧的 L8 就被禁用。
-- L2 只识别 target_max_pq 2081、2851、3079（TID 1 > 28 > 49，同一 TID 取最后一个）；即使已知目标胜出，非白名单 L2 目标仍会发出 warning。
-- 没有 L2 块时，按 RPU 顺序第一个 L8 块的 TID 锁定选择：同 TID 取最后一个，其 6 个 trim 字段对任意 TID 都 1:1 使用。无 L2 且无 L8 时使用中性 trim。
-- 缺失、重复、回退和未知目标都只是 warning，不会报错；warning 在创建 clip 时（默认聚合模式）发出，不影响渲染。1.1.0 的重复 2081 / 无 2081 报错已取消。
-- `DVTrim`（Python，聚合模式，内部调用 `dvt_create_ex`）在创建 clip 后通过 `warnings.warn` 发出元数据 warning；C 的 `dvt_create()` 旧回调只接收短 RPU warning，元数据 warning 只能通过 `dvt_create_ex` 获取。
+| 系统 | Python 模块 | 原生库 |
+| --- | --- | --- |
+| Windows | `DVTrim.py` | `dvtrim.dll` |
+| Linux | `DVTrim.py` | `libdvtrim.so` |
 
-### 映射与输出
+模块自动加载同目录下的原生库。使用预编译包无需安装 NumPy、Rust 或 `dovi_tool`。从源码编译请参阅[构建说明](docs/BUILD.md)。
 
-- 固定目标 0.005–100 nit、BT.709/BT.1886。L5 边距只旁路 L2 trim（改用中性 trim），仍执行 base curve 与 LUT；L5 几何、空有效区报错和 R07 右缘沿用 1.1.0。
-- cm_offline 引擎内部先算 RGB16：YUV420P12 → RGB16（DVTrim 约定）、kernel A/B 与 65³ LUT，再用 1.1.0 的 RGB→YUV 矩阵/偏置、色度下采样与 `<< 6` 输出 YUV420P16。低 6 位为零，无抖动或范围拉伸。
-- cm_offline 引擎的 YUV→RGB 使用 RPU `ycc_to_rgb`，但 RGB→XYZ→Dolby LMS 使用 cm_offline 固定的 BT.2020/Dolby 矩阵；RPU 的 `rgb_to_lms` 只被 DEE 使用。因此仅 primaries 不同（如 P3）而 L1/L2 相同的 RPU，在默认引擎下输出与 BT.2020 相同；需要按 RPU LMS 矩阵处理时请用 `engine="dee"`。
-- 输出标记为 BT.709、Limited、Chroma Left。清除过时的 HDR、HDR10+ 和 Dolby Vision 属性（带与不带一个前导下划线的两种拼写均处理），保留时序、SAR 等。由 VS 调度帧级并发。
-- offline 引擎提供 AVX2 行内核（kernel A/B、65³ LUT 采样、YUV↔RGB16 行；每次 8 像素 + 标量尾部），并作为默认路径（`opts == NULL`）；`opts->kernel == 0`（`DVT_KERNEL_SCALAR`）选择标量参考内核。两条路径逐位一致（RGB16 与 YUV 输出均 0 LSB）。L5 行分段与 1.1.0 整数色度上/下采样仍为标量。
+## 输入与帧对齐
 
-## 构建与限制
+输入必须为固定分辨率的 `YUV420P12`，宽高均为偶数，帧数已知。滤镜按 PQ、左定位色度处理输入，要求信号与 RPU 的矩阵和偏置匹配。位深转换、FEL 合成、重塑和残差重建均由上游完成。
 
-源码包已包含 `cm29_data/` 下的四张固定 CM 2.9 表以及 offline 65³ LUT/PQ/矩阵数据，正式构建不需要额外数据文件。仍可用 `DVTRIM_KOBJ` 覆盖四张 DEE 固定表；它与影片的 `RPU.bin` 是两种文件。详见[构建说明](docs/BUILD.md)和[数据声明](NOTICE.md)。
+**视频第 0 帧对应 RPU 第 0 条记录。** DVTrim 不会自动查找时间偏移或检测黑边。RPU 必须与视频的剪辑、调色和裁剪范围一致。
 
-本地验证环境为 Linux x86-64、VapourSynth R82。Windows 配置尚未实机验证。RGB16 验收对比的是 cm_offline 对 RPU 重建参考 XML 的输出（P0-6 验收集 0 LSB）；YUV 路径是 DVTrim 自身约定，不声称与 cm_offline 的 YUV420 输出一致。不声称与外部 cm_offline 输出逐位一致；AVX2 与标量内核之间逐位一致（0 LSB）。1.2.1 的已知限制与非声明见 [docs/V1_2_ISSUES.md](docs/V1_2_ISSUES.md)；1.1.0 DEE 的历史限制见 [docs/V1_1_ISSUES.md](docs/V1_1_ISSUES.md)。1.1.0 的 `test_api.py`/`test_vs.py` 已更新为 1.2.1 用法（默认 cm_offline，DEE legacy 用 `engine="dee"`）；内置用例使用仓库 RPU 与合成素材，外部素材用例可选并单独报告。`test_fixed.py`、`test_color.py` 与 `tests/reference/*` 仍是 DEE 参考脚本。见[1.1.0 决策](docs/V1_1_DECISIONS.md)和 [1.2.1 计划](docs/v1_2/V1_2_1_PLAN.md)。
+- **截取片段：** 使用完整 RPU 时，先转换再截取。例如 `sdr[1000:1100]` 使用原片第 1000 至 1099 帧对应的元数据。
+- **裁剪黑边：** 建议在转换后裁剪。若已裁剪输入视频，需将 RPU 中的 L5 有效画面坐标调整到裁剪后的尺寸。
+- **帧数不同：** 超出视频长度的记录会被忽略。RPU 较短时，滤镜发出一次警告，其余帧沿用最后一条有效元数据（包括 L5），不重复画面。空文件或有效范围内的记录损坏会导致解析失败。
+
+## 参数
+
+```python
+DVTrim.DVTrim(clip, rpu="RPU.bin", engine="cm_offline")
+```
+
+`rpu` 接受字符串、`bytes` 或 `PathLike` 路径。相对路径以**进程工作目录**为基准，不一定与脚本目录相同。若 RPU 与 `.vpy` 脚本位于同一目录，且运行环境提供 `__file__`，可使用：
+
+```python
+from pathlib import Path
+import DVTrim
+
+sdr = DVTrim.DVTrim(clip, Path(__file__).resolve().with_name("RPU.bin"))
+```
+
+`engine` 指定映射引擎：
+
+| 取值 | 适用场景 |
+| --- | --- |
+| `"cm_offline"`（默认） | 按 CM 2.9 的 100 nit 目标处理，优先使用 L2；没有 L2 时使用 L8。 |
+| `"dee"` | 复现 1.1.0 的处理方式，或使用 RPU 提供的 `rgb_to_lms` 矩阵。该引擎忽略 L8，对 L2 的要求更严格。 |
+
+两种引擎的输出可能不同，详见[引擎差异与已知限制](docs/V1_2_ISSUES.md)。1.0 版的 JSON 接口已不再支持。
+
+## 输出格式
+
+输出为 `YUV420P16`，标记为 BT.709、有限范围、色度左定位。每个样本由 10 位结果左移 6 位写入，低 6 位为零，不添加抖动，也不拉伸范围。滤镜保留时序和像素宽高比，移除原有的 HDR、HDR10+ 和 Dolby Vision 属性。
+
+## 常见错误与警告
+
+| 提示 | 说明 |
+| --- | --- |
+| 模块导入失败或版本不匹配 | 检查 VapourSynth 所用的 Python 环境。导入成功后，可通过 `DVTrim.__file__` 确认模块位置及相邻原生库的版本。 |
+| `cannot open RPU file` | 检查文件名和读取权限。可用 `os.getcwd()` 确认工作目录，或改用绝对路径。 |
+| `RPU frame 0` | 第一条记录解析失败。若提示首个起始码前存在非零数据，请检查文件开头或重新提取 RPU。 |
+| `RPU shorter than video` | RPU 记录数少于视频帧数。请核对剪辑版本和起始帧。 |
+| L2、L8 或 `neutral trim` 警告 | 默认引擎会报告调整参数的选择情况。无可用参数时仍执行基础映射。 |
+
+DVTrim 是由 AI 辅助开发的独立项目，未经 Dolby 认证。本地测试环境为 Linux x86-64、VapourSynth R82。随附数据的使用与分发条件见[数据声明](NOTICE.md)。

@@ -1,22 +1,22 @@
 # CM 2.9 display mapping in DVTrim 1.2.1
 
-This is a description of DVTrim, not a Dolby specification. DVTrim 1.2.1 has two
-engines:
+DVTrim reads the RPU once and builds a timeline of display metadata. When
+VapourSynth requests a frame, DVTrim looks up that frame's parameters, maps
+the picture to SDR and returns a YUV420P16 frame. Frames can arrive in any
+order. This guide describes DVTrim's implementation, not a Dolby specification.
+
+## Choosing an engine
 
 - **cm_offline** (default): the cm_offline 6.0.0-alpha1 CM 2.9 target-1 path
   (100-nit BT.709 / BT.1886, 65³ LUT). It is selected by `dvt_create()`,
   `dvt_create_ex(engine = DVT_ENGINE_CM_OFFLINE)` and
   `DVTrim(clip, rpu, engine="cm_offline")`.
-- **DEE** (legacy): the 1.1.0 DEE math and metadata policy. It is selected only
-  through `dvt_create_ex(engine = DVT_ENGINE_DEE)` or `DVTrim(..., engine="dee")`;
-  see [the DEE section](#dee-legacy-engine-110) below and the
-  [1.1.0 specification](V1_1_SPECIFICATION.md),
-  [decisions](V1_1_DECISIONS.md) and [validation](V1_1_VALIDATION.md).
+- **DEE** (legacy): use `DVTrim(..., engine="dee")` or select `DVT_ENGINE_DEE`
+  in `dvt_create_ex` to reproduce the 1.1.0 behaviour. See [the DEE
+  section](#dee-legacy-engine-110) for the differences.
 
-The acceptance target for the cm_offline engine is RGB16 output against
-cm_offline run on RPU-reconstructed reference XML (P0-6). YUV420 output is
-DVTrim's own output convention and is not claimed to match cm_offline's YUV420
-output. See [known issues and non-claims](V1_2_ISSUES.md) for the full list.
+The comparison with external cm_offline output stops at RGB16. DVTrim handles
+the final conversion to YUV420 itself. See [validation scope](#validation-scope).
 
 ## One timeline per clip
 
@@ -41,7 +41,7 @@ the first Annex B start code must be zero padding; non-zero data is an
 - L5 is taken as supplied per frame. The geometry, empty-active-area error and
   the R07 right-edge tail follow 1.1.0, including R07 without an L5 block.
 
-## Metadata selection (cm_offline, decision C)
+## How cm_offline selects a trim
 
 For each resolved frame:
 
@@ -221,14 +221,17 @@ units still contain AVX2 instructions, so that is not a non-AVX2 portable path.
 - `dvt_create_ex(engine = DEE)` emits only the short-RPU warning; the old
   `dvt_create()` callback has the same short-RPU-only contract.
 
-## Known limitations and non-claims
+## Validation scope
 
-The authoritative list is [docs/V1_2_ISSUES.md](V1_2_ISSUES.md). In short:
-non-standard L2 targets and unknown L8 TIDs follow decision C and are intentional
-deviations; YUV420 output is not claimed to match cm_offline; there is no CPUID
-fallback; Windows builds are configured but not verified locally; the 65³
-LUT/PQ data distribution follows the project owner's confirmation recorded in
-NOTICE.md (redistributors must confirm their own rights); non-neutral L1
-`sourceMid` handling is inherited from P0-2 (covered by P0-6 `p02_other_*`);
-original XML references differ from the RPU path by 1–6 LSB, so acceptance uses
-the P0-6 RPU-reconstructed references.
+The P0-6 comparison used XML reconstructed from the RPU, so DVTrim and the
+reference renderer saw the same quantized parameters. Using the original XML
+instead can change the result: writing decimal values into a 12-bit RPU loses
+precision. The scalar and AVX2 paths matched the reference RGB16 samples in
+all 43 accepted cases. The comparison excluded 26 cases with unsupported L2
+targets and does not cover every possible combination of L1 and source levels.
+
+For the final YUV output, the tests compare DVTrim's two kernels and check
+frame layout, chroma sampling and active-area handling. Agreement between the
+kernels does not establish equivalence with an external YUV renderer. See the
+[build guide](BUILD.md) to run the tests or [known limitations](V1_2_ISSUES.md)
+for more detail in Chinese.

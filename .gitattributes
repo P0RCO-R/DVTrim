@@ -1,0 +1,7 @@
+# CI checks these fixtures byte for byte against tests/native/data/SHA256SUMS.
+tests/native/data/*.h text eol=lf
+tests/native/data/SHA256SUMS text eol=lf
+tests/native/data/*.bin binary
+tests/native/data/rpu/*.rpu binary
+cm29_data/*.bin binary
+cm29_data/*.u16 binary

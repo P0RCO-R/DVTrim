@@ -87,10 +87,8 @@ jobs:
         if: matrix.platform == 'windows'
         shell: pwsh
         run: |
-          $linker = Get-ChildItem "$env:ProgramFiles\Microsoft Visual Studio\2022" -Filter link.exe -Recurse -ErrorAction Stop |
-            Where-Object { $_.FullName -match '\\VC\\Tools\\MSVC\\[^\\]+\\bin\\Hostx64\\x64\\link\.exe$' } |
-            Select-Object -First 1 -ExpandProperty FullName
-          if (-not $linker) { throw 'MSVC x64 linker was not found' }
+          $linker = Join-Path $env:VCToolsInstallDir 'bin\Hostx64\x64\link.exe'
+          if (-not (Test-Path -LiteralPath $linker -PathType Leaf)) { throw "Missing MSVC linker: $linker" }
           "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$linker" >> $env:GITHUB_ENV
           "DVTRIM_MSVC_LINKER=$linker" >> $env:GITHUB_ENV
 
@@ -218,7 +216,7 @@ jobs:
           set -euo pipefail
           unset DVTRIM_RPU_ASSETS_DIR DVTRIM_R04_RPU_DIR DVTRIM_R05_RPU_DIR || true
           ctest --test-dir build/ci -N
-          count="$(ctest --test-dir build/ci -N | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu|offline_params|offline_core|offline_meta|offline_rpu|offline_frame|offline_avx2|avx2|frame|offline_api)$' || true)"
+          count="$(ctest --test-dir build/ci -N | tr -d '\r' | grep -cE 'Test +#[0-9]+: test_(tables|cache|rpu|offline_params|offline_core|offline_meta|offline_rpu|offline_frame|offline_avx2|avx2|frame|offline_api)$' || true)"
           test "$count" -eq 12
           ctest --test-dir build/ci --output-on-failure -C Release -V
 

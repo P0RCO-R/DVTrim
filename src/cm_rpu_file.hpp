@@ -15,6 +15,11 @@
 namespace dvtrim {
 
 inline std::vector<std::uint8_t> read_rpu_file(const std::filesystem::path &rpu_path) {
+    std::error_code status_error;
+    const bool regular_file = std::filesystem::is_regular_file(rpu_path, status_error);
+    if (status_error || !regular_file) {
+        throw std::runtime_error("cannot open RPU file: " + rpu_path.string());
+    }
     std::ifstream in(rpu_path, std::ios::binary);
     if (!in) {
         throw std::runtime_error("cannot open RPU file: " + rpu_path.string());
