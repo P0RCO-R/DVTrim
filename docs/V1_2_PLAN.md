@@ -362,3 +362,17 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - **关键差异**：原 XML 与重建 XML 对 L8 多块/shot+frame 混合 TID 不一致（原 XML 按文档顺序、重建按 RPU 顺序）；`rv_l8_order_t1_t28` 原 XML 因 12-bit 量化仍差 66 LSB → 验收必须用重建 XML。
 - **注意**：`rv_l2_ms_minus1` 的 cm_offline 日志有 `FAIL ... expected -1 <= MultiScale <= 1` 但 rc=0、输出 0 LSB（ms 惰性）。
 - 验收夹具位置：`experiments/v1_2/p0_6/{xml,results}`；`results/acceptance_matrix.tsv` 列出每 case 分类。
+
+
+## 17. P1-B3a 生产集成（2026-12-23，已完成并合入）
+
+报告：[P1_b3a_integration.md](P1_b3a_integration.md)；材料 `experiments/v1_2/p1_b3a/`。
+
+- **生产代码**：`rpu_bridge/src/lib.rs` 追加 v2；`src/cm_offline_{constants,data,params,lut,kernels,meta,rpu,frame,clip,warning}`；`src/cm29_api.{h,cpp}`（`dvt_create` 默认 cm_offline、`dvt_create_ex` engine/warning、`dvt_render` 分发、`dvt_version` 1.2.0）；`cm29_exports.map`；`DVTrim.py` 1.2.0（`engine="cm_offline"|"dee"`、事件 warning）；`CMakeLists.txt` 1.2.0；`NOTICE.md`/`CHANGELOG.md`/`README*`；`cm29_data/offline_lut4.u16`（1,647,750 B）、`offline_pq.bin`（11,604 B）、`offline_mats.bin`（108 B）；`scripts/gen_cm_offline_data.py`。
+- **YUV 输入**：1.1.0 整数上采样 + RPU ycc 矩阵 + `(R-0)*f32(1/65535)` + clamp [0,1.5] + `trunc(R*65535+0.5)` → RGB16（DVTrim 输入约定）。
+- **YUV 输出**：`f32(rgb16)*f32(1023/65535)` + 1.1.0 RGB→YUV 矩阵/偏移/量化 + 1.1.0 色度下采样 + `<<6`；offline 自带输出常量（与 1.1.0 fixed tables 位模式一致）。
+- **L5**：1.1.0 几何/R07；区外 neutral-trim CM29Params（仍做 base curve + LUT）；空区报错；全帧下采样。
+- **测试**：`test_offline_{params,core,meta,rpu,frame}`（两模式）+ `test_offline_api`（完整构建）+ `render_rgb16_cli`；`tests/native/data/` golden（sha256 校验）；旧 5 个 DEE 测试不变。
+- **lead 复核**：全新构建 CTest 11/11；core-only 8/8；RGB16 验收（P0-6 参考）43 case/192,512 px bad=0 maxdiff=0；YUV 结构检查通过。
+- **未完成/风险**：offline AVX2（B3b）；1.1.0 遗留 `tests/native/test_api.py` 未更新；非中性 L1 的 sourceMid 为 P0-2 继承项（P0-6 `p02_other_*` 已 0 LSB）；数据分发需项目所有者确认授权。
+- **验收口径说明**：P1-B1/P0-3c 的原始 XML 参考不是 RPU 路径可达参考（P0-2 规则 7）；0-LSB 验收用 P0-6 的 RPU 重建参考 XML。原始 XML 参考与 RPU 路径可差 1–6 LSB（neutral vramp 1、patcolors 6、satcolors 1、newcases 5、review 5），由 `test_offline_core` 的 code-derived metadata 覆盖。

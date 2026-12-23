@@ -1,12 +1,18 @@
-"""DVTrim 1.1.0: Dolby Vision CM 2.9 SDR conversion as a thin VapourSynth wrapper.
+"""DVTrim 1.2.0: Dolby Vision CM 2.9 SDR conversion as a thin VapourSynth wrapper.
 
-The only public entry point is ``DVTrim(clip, rpu="RPU.bin")``; it is not
-compatible with the 1.0 interface.  Importing this module neither reads the
+The only public entry point is ``DVTrim(clip, rpu="RPU.bin", engine="cm_offline")``;
+it is not compatible with the 1.0 interface.  Importing this module neither reads the
 RPU, renders a frame, nor calls ``set_output``.  All pixel work and metadata
-handling happens in the C++ CM 2.9 library (``src/cm29_api.h``) loaded next to
-this file; this module only passes VapourSynth plane pointers and per-plane
-strides through and maps native status codes to Python exceptions.  It has no
-NumPy dependency and uses only the standard library plus VapourSynth.
+handling happens in the C++ library (``src/cm29_api.h``) loaded next to this
+file; this module only passes VapourSynth plane pointers and per-plane strides
+through and maps native status codes to Python exceptions.  It has no NumPy
+dependency and uses only the standard library plus VapourSynth.
+
+Engines: ``"cm_offline"`` (default, DVTrim 1.2.0) is the cm_offline CM 2.9
+target-1 path with full L2/L8 metadata selection; ``"dee"`` keeps the legacy
+1.1.0 DEE math and metadata policy.  Metadata warnings are collected through
+``dvt_create_ex`` and emitted with ``warnings.warn`` after the native create
+call returns.
 
 Threading: the returned node is an ordinary VapourSynth filter, so VapourSynth
 schedules and calls it from as many frame-request threads as it wants.  The
@@ -25,8 +31,8 @@ import vapoursynth as vs
 
 __all__ = ["DVTrim"]
 
-__version__ = "1.1.0"
-EXPECTED_VERSION = "1.1.0"
+__version__ = "1.2.0"
+EXPECTED_VERSION = "1.2.0"
 
 DVT_OK = 0
 DVT_E_ARG = 1
@@ -62,11 +68,44 @@ class _DvtFrame(ct.Structure):
     ]
 
 
+class _DvtWarningEvent(ct.Structure):
+    # dvt_warning_event (72 bytes); message is valid only during the callback.
+    _fields_ = [
+        ("code", ct.c_uint32),
+        ("flags", ct.c_uint32),
+        ("frame_index", ct.c_uint64),
+        ("frame_end", ct.c_uint64),
+        ("tid", ct.c_uint32),
+        ("block_count", ct.c_uint32),
+        ("count", ct.c_uint64),
+        ("value0", ct.c_uint64),
+        ("value1", ct.c_uint64),
+        ("value2", ct.c_uint64),
+        ("message", ct.c_char_p),
+    ]
+
+
+class _DvtCreateOpts(ct.Structure):
+    # dvt_create_opts (32 bytes).
+    _fields_ = [
+        ("struct_size", ct.c_uint32),
+        ("engine", ct.c_uint32),
+        ("warning_mode", ct.c_uint32),
+        ("reserved", ct.c_uint32 * 5),
+    ]
+
+
+DVT_ENGINE_CM_OFFLINE = 0
+DVT_ENGINE_DEE = 1
+DVT_WARN_MODE_AGGREGATE = 0
+DVT_WARN_SHORT_RPU = 1
+
 # Called by the library synchronously inside dvt_create, at most once.  It only
 # records the reported figures; the Python warning is emitted after the call
 # returns, so a warning filter turned into an exception can never unwind
 # through the C ABI.
 _WARN_FN = ct.CFUNCTYPE(None, ct.c_void_p, ct.POINTER(_DvtWarning))
+_WARN2_FN = ct.CFUNCTYPE(None, ct.c_void_p, ct.POINTER(_DvtWarningEvent))
 
 _lib = None
 _load_lock = threading.Lock()
@@ -105,6 +144,17 @@ def _load_library():
                 ct.POINTER(ct.c_void_p), ct.c_char_p, ct.c_size_t,
             ]
             lib.dvt_create.restype = ct.c_int
+            if not hasattr(lib, "dvt_create_ex"):
+                raise RuntimeError(
+                    "DVTrim native library %s does not export the 1.2.0 C ABI "
+                    "(dvt_create_ex); a 1.1.0 library cannot be used with this wrapper"
+                    % path)
+            lib.dvt_create_ex.argtypes = [
+                ct.c_char_p, ct.c_uint64, ct.POINTER(_DvtCreateOpts),
+                _WARN2_FN, ct.c_void_p, ct.POINTER(ct.c_void_p), ct.c_char_p,
+                ct.c_size_t,
+            ]
+            lib.dvt_create_ex.restype = ct.c_int
             lib.dvt_destroy.argtypes = [ct.c_void_p]
             lib.dvt_destroy.restype = None
             lib.dvt_render.argtypes = [
@@ -115,7 +165,7 @@ def _load_library():
             lib.dvt_render.restype = ct.c_int
         except AttributeError as exc:
             raise RuntimeError(
-                "DVTrim native library %s does not export the 1.1.0 C ABI" % path) from exc
+                "DVTrim native library %s does not export the 1.2.0 C ABI" % path) from exc
         version = lib.dvt_version()
         version = version.decode("ascii", "replace") if version is not None else ""
         if version != EXPECTED_VERSION:
@@ -155,7 +205,7 @@ class _NativeClip:
     native render runs.
     """
 
-    def __init__(self, lib, rpu_path, video_frames):
+    def __init__(self, lib, rpu_path, video_frames, engine="cm_offline"):
         self._render = lib.dvt_render
         self._destroy = lib.dvt_destroy
         self._lock = threading.Lock()
@@ -164,15 +214,23 @@ class _NativeClip:
         self._released = False
         collected = []
 
-        @_WARN_FN
-        def on_warning(_user, warning):
-            w = warning.contents
+        @_WARN2_FN
+        def on_warning(_user, event):
+            e = event.contents
             # Copy only; the C message is valid only during the callback.
             message = None
-            if w.message:
-                message = ct.string_at(w.message).decode("utf-8", "replace")
-            collected.append((int(w.video_frames), int(w.rpu_frames),
-                              int(w.padded_frames), message))
+            if e.message:
+                message = ct.string_at(e.message).decode("utf-8", "replace")
+            collected.append((int(e.code), int(e.frame_index), int(e.frame_end),
+                              int(e.tid), int(e.count), message))
+
+        if engine == "cm_offline":
+            engine_id = DVT_ENGINE_CM_OFFLINE
+        elif engine == "dee":
+            engine_id = DVT_ENGINE_DEE
+        else:
+            raise ValueError(
+                "DVTrim: engine must be 'cm_offline' or 'dee' (got %r)" % (engine,))
 
         path = os.fspath(rpu_path)
         if isinstance(path, str):
@@ -181,24 +239,28 @@ class _NativeClip:
             path = path.encode("utf-8")
         elif b"\0" in path:
             raise ValueError("DVTrim: RPU path must not contain NUL bytes")
+        opts = _DvtCreateOpts()
+        opts.struct_size = ct.sizeof(_DvtCreateOpts)
+        opts.engine = engine_id
+        opts.warning_mode = DVT_WARN_MODE_AGGREGATE
         err = ct.create_string_buffer(_ERR_CAP)
         out = ct.c_void_p()
-        rc = lib.dvt_create(path, video_frames, on_warning, None,
-                            ct.byref(out), err, _ERR_CAP)
+        rc = lib.dvt_create_ex(path, video_frames, ct.byref(opts), on_warning, None,
+                               ct.byref(out), err, _ERR_CAP)
         if rc != DVT_OK:
             _raise_status(rc, err.value.decode("utf-8", "replace"))
         if not out.value:
             raise RuntimeError("DVTrim native create returned no clip")
         self._clip = out.value
         if collected:
-            video, rpu, padded, message = collected[-1]
-            text = message or (
-                "RPU shorter than video: video frames=%d, RPU frames=%d, "
-                "padded frames=%d" % (video, rpu, padded))
             try:
-                warnings.warn(
-                    "DVTrim: %s; frames after the last RPU frame repeat its metadata"
-                    % text, stacklevel=3)
+                for code, _fi, _fe, _tid, _count, message in collected:
+                    text = message or ("warning code %d" % code)
+                    if code == DVT_WARN_SHORT_RPU:
+                        # Keep the 1.1.0 Python short-RPU wording.
+                        text = text + (
+                            "; frames after the last RPU frame repeat its metadata")
+                    warnings.warn("DVTrim: %s" % text, stacklevel=3)
             except Exception:
                 self.release()
                 raise
@@ -290,7 +352,7 @@ def _output_props(src_props):
     return props
 
 
-def DVTrim(clip, rpu="RPU.bin"):
+def DVTrim(clip, rpu="RPU.bin", engine="cm_offline"):
     """Convert a VapourSynth YUV420P12 clip to SDR YUV420P16 with Dolby Vision CM 2.9.
 
     Only this signature is supported (the 1.0 ``DVTrim(clip, l1_path, ...)``
@@ -302,13 +364,22 @@ def DVTrim(clip, rpu="RPU.bin"):
     Returns a new VideoNode: YUV420P16, BT.709 matrix/transfer/primaries,
     limited range, chroma left, with HDR/Dolby Vision/HDR10+ properties removed
     and timing (fps, duration), SAR and other unrelated properties preserved.
+    ``engine`` selects the native engine: ``"cm_offline"`` (default, DVTrim
+    1.2.0 CM 2.9 target-1 path with full L2/L8 metadata selection) or ``"dee"``
+    (legacy 1.1.0 DEE math and metadata policy).
+
     The graph is not evaluated here.  The RPU is parsed once when the clip is
-    created; a short RPU emits a single ``warnings.warn`` after creation.
+    created; metadata warnings (aggregate mode) are emitted with
+    ``warnings.warn`` after creation.  The short-RPU wording is unchanged from
+    1.1.0.
     """
     if not isinstance(clip, vs.VideoNode):
         raise TypeError("DVTrim: clip must be a VapourSynth VideoNode")
     if not isinstance(rpu, (str, bytes, os.PathLike)):
         raise TypeError("DVTrim: rpu must be a str, bytes or path-like object")
+    if engine not in ("cm_offline", "dee"):
+        raise ValueError(
+            "DVTrim: engine must be 'cm_offline' or 'dee' (got %r)" % (engine,))
 
     fmt = clip.format
     if fmt is None or fmt.id != vs.YUV420P12:
@@ -327,7 +398,7 @@ def DVTrim(clip, rpu="RPU.bin"):
     # Parse the RPU now (once, for this clip) so RPU errors surface at graph
     # construction and each DVTrim call owns an independent native clip and
     # tone-table cache.
-    state = _NativeClip(lib, rpu, num_frames)
+    state = _NativeClip(lib, rpu, num_frames, engine=engine)
 
     core = vs.core
 

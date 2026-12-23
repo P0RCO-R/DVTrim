@@ -1,8 +1,8 @@
-# DVTrim 1.1.0
+# DVTrim 1.2.0
 
-[简体中文](README.zh-CN.md) · [Build](docs/BUILD.md) · [Algorithm](docs/ALGORITHM.md) · [Validation](docs/V1_1_VALIDATION.md)
+[简体中文](README.zh-CN.md) · [Build](docs/BUILD.md) · [Algorithm](docs/ALGORITHM.md) · [Validation](docs/V1_1_VALIDATION.md) · [1.2.0 plan](docs/V1_2_PLAN.md)
 
-DVTrim is a VapourSynth display mapper for reconstructed PQ video. It uses an external Dolby Vision RPU, CM 2.9 L1 and the 100-nit L2 trims to produce BT.709 SDR. **The 1.0 JSON interface is not compatible with 1.1.0.**
+DVTrim is a VapourSynth display mapper for reconstructed PQ video. It reads an external Dolby Vision RPU and produces BT.709 SDR. **The 1.0 JSON interface is not compatible with 1.2.0.**
 
 Independent, AI-assisted project; not an official or certified Dolby product. Check a short sequence before encoding a title, including cuts, changing aspect ratios and saturated highlights.
 
@@ -19,7 +19,7 @@ sdr = DVTrim.DVTrim(clip, rpu=Path(__file__).with_name("RPU.bin"))
 sdr.set_output()
 ```
 
-The only public call is `DVTrim.DVTrim(clip, rpu="RPU.bin")`. Relative paths resolve against the process working directory. The module does not set an output itself. Check `DVTrim.__file__` if you suspect an older module shadows the new one.
+The public call is `DVTrim.DVTrim(clip, rpu="RPU.bin", engine="cm_offline")`. `engine="cm_offline"` (default) selects the 1.2.0 CM 2.9 target-1 path with the cm_offline 65³ LUT; `engine="dee"` keeps the legacy 1.1.0 DEE math and metadata policy. Relative paths resolve against the process working directory. The module does not set an output itself. Check `DVTrim.__file__` if you suspect an older module shadows the new one.
 
 ### Input and alignment
 
@@ -28,14 +28,23 @@ The only public call is `DVTrim.DVTrim(clip, rpu="RPU.bin")`. Relative paths res
 - Video frame zero maps to RPU frame zero. Trim the clip **after** DVTrim or align the metadata yourself. Surplus records are ignored. A short stream emits one warning and extends the last resolved metadata, including L5, not the picture. Empty or corrupt records in the used interval are errors.
 - L5 is taken as supplied per frame. If cropping upstream, correct the RPU coordinates first. Explicit zero margins are not always equivalent to removing L5: the latter can change positive Offset behaviour.
 
+### Metadata selection (cm_offline engine)
+
+- Any L2 block in a frame disables L8 for that frame.
+- L2 recognises target_max_pq 2081, 2851 and 3079 only (TID 1 > 28 > 49; the last block of the selected TID wins). A non-whitelisted L2 target emits a warning even when a known target wins.
+- Without a usable L2, the first L8 block in RPU order locks the selection: the last block with that TID wins and its six trim fields are used 1:1 for any TID. Without L2 and L8 the trim is neutral.
+- Missing, duplicate, fallback and unknown-target conditions are warnings, never errors. Warnings are delivered during clip creation (aggregate by default) and do not change rendering. Duplicate L2/L8 blocks no longer raise the 1.1.0 errors.
+- `dvt_create` / `DVTrim` (aggregate) emit metadata warnings through Python `warnings.warn`; the old C `dvt_warning` callback still receives the short-RPU warning only.
+
 ### Output
 
-- The target is fixed at 0.005–100 nits, BT.1886. Only `target_max_pq=2081` is selected. Other targets and L8 are ignored. After resolving inheritance, a frame missing that target uses neutral trims with its L1. No matching block anywhere in the used interval, duplicate 2081 blocks in one frame, or missing required L1 cause errors.
-- All 12 input bits participate. The renderer quantizes and subsamples at 10 bits, then shifts each plane left by six into YUV420P16. Low bits are zero. There is no range expansion or dithering, and the container does not imply 16 bits of precision.
+- The target is fixed at 0.005–100 nits, BT.709/BT.1886. L5 margin pixels bypass only the L2 trim (neutral trim) while keeping the base curve and the LUT; L5 geometry, empty-area errors and the R07 right-edge tail follow 1.1.0.
+- The cm_offline engine computes RGB16 internally: YUV420P12 → RGB16 (DVTrim convention), kernel A/B and the 65³ LUT, then RGB16 → 10-bit YUV 4:4:4 with the 1.1.0 RGB→YUV matrix/offsets, the 1.1.0 chroma downsampler and `<< 6` into YUV420P16. Low six bits are zero; there is no range expansion or dithering.
 - Output properties are BT.709, limited range and left chroma siting. Stale HDR, HDR10+ and Dolby Vision metadata are removed; timing and SAR are retained. VapourSynth schedules concurrent frames.
+- The offline AVX2 kernel is not implemented in this build: the default and scalar kernel selections both run the scalar offline kernels.
 
 ## Building and limitations
 
-The source archive includes the four fixed CM 2.9 tables under `cm29_data/`, so a production build works without an extra data file. A local kernel-object dump can still override them with `DVTRIM_KOBJ`. These tables are **not** the per-title `RPU.bin`. See the [build guide](docs/BUILD.md) and [data notice](NOTICE.md).
+The source archive includes the four fixed CM 2.9 tables and the offline 65³ LUT/PQ/matrix data under `cm29_data/`, so a production build needs no extra data file. A local kernel-object dump can still override the four DEE tables with `DVTRIM_KOBJ`. These tables are **not** the per-title `RPU.bin`. See the [build guide](docs/BUILD.md) and [data notice](NOTICE.md).
 
-Locally tested on Linux x86-64 with VapourSynth R82. Windows builds are configured but not verified locally. The comparison renderer only accepts 10-bit input; native 12-bit processing is an extension. A few deliberately near-degenerate extreme-offset probes still differ by 1–2 10-bit codes; all 1,074 independent parameter combinations found in the tested title match. No blanket bit-exactness claim is made. See [known issues](docs/V1_1_ISSUES.md) and [decisions](docs/V1_1_DECISIONS.md).
+Locally tested on Linux x86-64 with VapourSynth R82. Windows builds are configured but not verified locally. RGB16 acceptance is against cm_offline output from RPU-reconstructed reference XML (0 LSB on the P0-6 acceptance set); the YUV path is DVTrim's own convention and is not claimed to match cm_offline's YUV420 output. No blanket bit-exactness claim is made. See [known issues](docs/V1_1_ISSUES.md), [1.1.0 decisions](docs/V1_1_DECISIONS.md) and the [1.2.0 plan](docs/V1_2_PLAN.md).

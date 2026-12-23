@@ -21,5 +21,6 @@
 | P1-B2a | Bridge v2 原型（libdovi v29+v40 全量 L2/L8，旧 ABI 保留） | [P1_bridge_v2.md](../P1_bridge_v2.md) | `experiments/v1_2/p1_bridge_v2/` | 已完成：与 JSON/block_order/旧函数 0 差异；待集成 |
 | P1-B2b | 离线时间线 + 元数据选择（最终决策）+ warning 聚合/ABI 原型 | [P1_b2b_meta.md](../P1_b2b_meta.md) | `experiments/v1_2/p1_b2b_meta/` | 已完成：51 单测/语料 0 差异/31 cmlog 无 unexpected；待集成 |
 | P0-6 | RPU→cm_offline 参考 XML 重建（验收夹具） | [P0_6_refxml.md](../P0_6_refxml.md) | `experiments/v1_2/p0_6/` | 已完成（另一会话）：69/69；29 个 0-LSB 夹具候选；26 个 unknown_target 排除 |
+| P1-B3a | 生产集成：Bridge v2 + cm_offline 模块 + C ABI + YUV 输入/输出 + L5 + 构建/测试 | [P1_b3a_integration.md](../P1_b3a_integration.md) | `experiments/v1_2/p1_b3a/` | 已完成并合入：CTest 11/11、core-only 8/8、RGB16 43 case 0 LSB；AVX2 待 B3b |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

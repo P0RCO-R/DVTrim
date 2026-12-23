@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 — local build, not published
+
+- **Default engine is now cm_offline** (CM 2.9 target 1, kernel A/B, 65³ LUT). `dvt_create()` and `DVTrim(..., engine="cm_offline")` use it; the 1.1.0 DEE math and metadata policy remain available through `dvt_create_ex(engine = DVT_ENGINE_DEE)` and `DVTrim(..., engine="dee")`.
+- **Metadata selection (decision C):** any L2 block in a frame disables L8 for that frame; L2 recognises only target_max_pq {2081, 2851, 3079} (TID 1 > 28 > 49, last same-TID block wins); any non-whitelisted L2 target emits `DVT_WARN_L2_UNKNOWN_TARGET` even when a known target wins; without a usable L2 the first L8 block in RPU order locks the TID (any TID, last same-TID block, its six trim fields are used 1:1); without L2 and L8 the trim is neutral. Missing, duplicate, fallback and unknown-target conditions are warnings, never errors. The 1.1.0 "no effective 2081" and "duplicate 2081" errors are removed.
+- **New C ABI:** `dvt_create_ex`, `dvt_warning_event` (72 B), `dvt_warning_fn2`, `dvt_engine`, `dvt_warning_code` (1–16), `DVT_WARN_MODE_*`, `dvt_create_opts` (32 B). Warning modes: aggregate (default), per-frame, verbose, none. `dvt_create()` keeps the old `dvt_warning` callback (short RPU only, 1.1.0 text); metadata warnings are delivered only through `dvt_create_ex`. `dvt_version()` returns `"1.2.0"`. `dvt_create_ex` is exported in `cm29_exports.map`.
+- **L5:** active-area geometry, empty-area errors and the R07 right-edge tail are unchanged from 1.1.0. Margin rows/columns use a neutral-trim CM29Params (slope=1, offset=0, power=1, chroma=0, edge=1) but still run the base curve and the 65³ LUT.
+- **YUV path:** YUV420P12 → RGB16 follows DVTrim's own input convention (1.1.0 integer upsampler, RPU `ycc_to_rgb`, `(R - 0) * f32(1/65535)`, clamp, `trunc(R*65535+0.5)`); RGB16 → YUV420P16 uses `f32(rgb16) * f32(1023/65535)`, the 1.1.0 RGB→YUV matrix and offsets, the 1.1.0 chroma downsampler and `<< 6`.
+- **Offline AVX2 is not implemented in this build:** `opts == NULL` and `opts->kernel == 0` both run the scalar offline kernels; `opts` semantics and validation are unchanged.
+- **Bundled offline data** under `cm29_data/`: `offline_lut4.u16` (1,647,750 B), `offline_pq.bin` (11,604 B), `offline_mats.bin` (108 B). `scripts/gen_cm_offline_data.py` validates length/SHA-256 and generates `cm_offline_data.cpp` into the build tree. Distribution is covered by `NOTICE.md`; the MIT License does not apply to this data.
+- **Tests:** new native tests `test_offline_params`, `test_offline_core`, `test_offline_meta`, `test_offline_rpu`, `test_offline_frame` and (full builds) `test_offline_api`; the 1.1.0 `test_tables`/`test_cache`/`test_rpu`/`test_avx2`/`test_frame` remain unchanged and passing. `DVTRIM_CORE_TESTS_ONLY` still builds the DEE core tests and now also builds the offline object library and offline tests from the bundled data.
+- **Behavior change vs 1.1.0:** the default `dvt_create` / `DVTrim` output uses cm_offline and may differ from the 1.1.0 DEE output. Use `engine="dee"` (or `DVT_ENGINE_DEE`) to reproduce the 1.1.0 math and metadata policy.
+
 ## 1.1.0 — local build, not published
 
 - **Breaking:** replace JSON paths and display knobs with `DVTrim.DVTrim(clip, rpu="RPU.bin")`. Input is YUV420P12 only. Rebuild the native library; the 1.0 ABI is incompatible.

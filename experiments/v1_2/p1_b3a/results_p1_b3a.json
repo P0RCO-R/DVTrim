@@ -1,0 +1,166 @@
+{
+ "task": "P1-B3a: integrate the validated offline core / metadata / bridge v2 into DVTrim production code (scalar full engine with YUV I/O and L5)",
+ "date": "2026-12-23",
+ "git": {
+  "branch": "v1.2.0",
+  "head": "718fa81",
+  "note": "P0-6 commit 718fa81 landed during this task; P1-B3a changes are uncommitted (no commit/push by this task)",
+  "changed_tracked": 11,
+  "untracked": 30,
+  "diff_stat": " .gitignore            |   9 +-\n CHANGELOG.md          |  12 ++\n CMakeLists.txt        | 198 ++++++++++++++++++++++++++++---\n DVTrim.py             | 131 ++++++++++++++++-----\n NOTICE.md             |  12 +-\n README.md             |  25 ++--\n README.zh-CN.md       |  27 +++--\n rpu_bridge/src/lib.rs | 316 ++++++++++++++++++++++++++++++++++++++++++++++++++\n src/cm29_api.cpp      | 291 ++++++++++++++++++++++++++++++++++++++--------\n src/cm29_api.h        | 131 +++++++++++++++++++--\n src/cm29_exports.map  |   1 +\n 11 files changed, 1032 insertions(+), 121 deletions(-)\n"
+ },
+ "build": {
+  "full": {
+   "command": "cmake -S . -B work/v1_2/p1_b3a/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDVTRIM_BUILD_TESTS=ON && cmake --build ... -j 8",
+   "ctest": {
+    "summary": "100% tests passed, 0 tests failed out of 11",
+    "passed": 100,
+    "failed": 0,
+    "total": 11
+   }
+  },
+  "core_only": {
+   "command": "cmake -S . -B work/v1_2/p1_b3a/build_core -G Ninja -DCMAKE_BUILD_TYPE=Release -DDVTRIM_CORE_TESTS_ONLY=ON",
+   "ctest": {
+    "summary": "100% tests passed, 0 tests failed out of 8",
+    "passed": 100,
+    "failed": 0,
+    "total": 8
+   }
+  },
+  "default": {
+   "command": "cmake -S . -B work/v1_2/p1_b3a/build_default -G Ninja -DCMAKE_BUILD_TYPE=Release",
+   "result": "libdvtrim.so + DVTrim.py built; dvt_create_ex exported (nm -D)"
+  }
+ },
+ "tests": {
+  "test_offline_params": {
+   "golden_cases": 17,
+   "result": "PASS (all 26 fields x 17 cases bit-exact; 8 negative validation cases)"
+  },
+  "test_offline_core": {
+   "cases": 5,
+   "pixels": 11432,
+   "result": "PASS (bad=0, maxdiff=0 for all)"
+  },
+  "test_offline_meta": {
+   "suite": "p1_b2b_meta_unit",
+   "total": 51,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "test_offline_rpu": {
+   "cases": 4,
+   "result": "PASS (bridge v2/timeline golden, long-RPU tail ignore, splitter, missing-file text)"
+  },
+  "test_offline_frame": {
+   "oracle_cases": 4,
+   "result": "PASS (YUV oracle 0 diff, <<6, padding untouched, L5/R07, empty-area errors, bypass params)"
+  },
+  "test_offline_api": {
+   "result": "PASS (dvt_create/dvt_create_ex engines, warning modes, short RPU, errors, concurrency, DEE only SHORT_RPU)"
+  },
+  "legacy_dee": {
+   "test_tables": "PASS",
+   "test_cache": "PASS",
+   "test_rpu": "PASS",
+   "test_avx2": "PASS",
+   "test_frame": "PASS"
+  }
+ },
+ "e2e_rgb16": {
+  "reference": "cm_offline output from P0-6 RPU-reconstructed XML",
+  "accept_classes": [
+   "dedup_note",
+   "extras",
+   "flatten_accept",
+   "id_accept",
+   "rpu_order_accept"
+  ],
+  "cases": 43,
+  "pixels": 192512,
+  "bad": 0,
+  "maxdiff": 0,
+  "skipped_unknown_target": 26,
+  "passed": true,
+  "yuv_structure": {
+   "cm_offline": {
+    "create_rc": 0,
+    "error": "",
+    "render_rc": 0,
+    "low6_zero": true,
+    "padding_untouched": true,
+    "oob_rc": 3,
+    "oob_error": "frame 7: index out of range (video_frames=1)"
+   },
+   "dee": {
+    "create_rc": 0,
+    "error": "",
+    "render_rc": 0,
+    "low6_zero": true,
+    "padding_untouched": true,
+    "oob_rc": 3,
+    "oob_error": "frame 7: index out of range (video_frames=1)"
+   },
+   "version": "1.2.0",
+   "ok": true
+  },
+  "breakdown": {
+   "p02_cases": 12,
+   "p0_6_known_tid_cases": 31,
+   "unknown_target_excluded": 26
+  }
+ },
+ "p1b1_xml_direct": {
+  "note": "P1-B1 raw-XML references are not the 0-LSB acceptance target (P0-2 rule 7: RPU 12-bit quantization; raw XML vs RPU-reconstructed XML can differ by up to 107 LSB)",
+  "cases": [
+   {
+    "name": "ramp_neutral",
+    "pixels": 2073600,
+    "bad": 833280,
+    "maxdiff": 1
+   },
+   {
+    "name": "pat_neutral",
+    "pixels": 2073600,
+    "bad": 1036800,
+    "maxdiff": 6
+   },
+   {
+    "name": "sat_neutral",
+    "pixels": 2073600,
+    "bad": 387840,
+    "maxdiff": 1
+   },
+   {
+    "name": "newcases_neutral",
+    "pixels": 4096,
+    "bad": 896,
+    "maxdiff": 5
+   },
+   {
+    "name": "review_neutral",
+    "pixels": 4096,
+    "bad": 1792,
+    "maxdiff": 5
+   }
+  ]
+ },
+ "python_wrapper": {
+  "version": "1.2.0",
+  "vapoursynth": "R82",
+  "checks": [
+   "DVTrim(engine=\"cm_offline\") renders YUV420P16 16x8",
+   "DVTrim(engine=\"dee\") renders",
+   "L8 aggregate warnings emitted via warnings.warn",
+   "short RPU wording preserved (1.1.0 text + suffix)"
+  ]
+ },
+ "gaps": [
+  "offline AVX2 kernel not implemented in B3a; both kernel selections run scalar",
+  "non-neutral L1 end-to-end remains unverified vs cm_offline (inherits P1-B1/P0-2 residual); P0-6 p02_other passes 0 LSB against the RPU-reconstructed reference, so the code path is covered there",
+  "legacy tests/native/test_api.py (1.1.0 DEE ctypes acceptance) still expects version 1.1.0 and external dee_renderer_cm29 assets; not part of CTest and not updated in this task",
+  "P1-B1 raw XML reference sets differ from the RPU path by up to 6 LSB (neutral) as expected; P0-6 is the acceptance reference",
+  "warning per-frame cap 65536 is an implementation constant (not in the ABI)"
+ ]
+}

@@ -1,26 +1,33 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(DVTrim VERSION 1.1.0 LANGUAGES CXX)
+project(DVTrim VERSION 1.2.0 LANGUAGES CXX)
 
-# DVTrim 1.1.0 production build for GCC, MinGW-w64 and MSVC.
-# Native core: CM 2.9 renderer (src/cm29_*.cpp), fixed tables generated into
-# the build tree and the libdovi RPU bridge (Rust static library built by
-# cargo --locked --release into an external target directory).
+# DVTrim 1.2.0 production build for GCC, MinGW-w64 and MSVC.
+# Native core: the offline CM 2.9 renderer (src/cm_offline_*.cpp) with the
+# bundled 65^3 LUT/PQ data, the legacy DEE renderer (src/cm29_*.cpp) with the
+# four fixed tables, both generated into the build tree, and the libdovi RPU
+# bridge v2 (Rust static library built by cargo --locked --release into an
+# external target directory).
 # The shared library keeps the 1.0.0 output name (dvtrim / dvtrim.dll) and
 # the DVTRIM_OUTPUT_DIR destination semantics.
 #
 # Build modes:
 #   default: production shared library using the bundled cm29_data/ fixed
-#       tables (DVTRIM_KOBJ is optional and overrides them with a local dump).
+#       tables (DVTRIM_KOBJ is optional and overrides them with a local dump)
+#       and the bundled offline LUT/PQ data.
 #   -DDVTRIM_BUILD_TESTS=ON: production library plus the full native CTest
-#       suite (test_tables, test_cache, test_rpu, test_avx2, test_frame).
-#   -DDVTRIM_CORE_TESTS_ONLY=ON: data-free core mode.  No production library
-#       is generated, DVTRIM_KOBJ is not needed and no fixed tables are
-#       generated (no placeholder data is substituted for the real tables).
-#       All cm29 production translation units (including the AVX2 kernel) are
-#       compiled into an object library, the Rust bridge is built and linked
-#       into test_rpu, and CTest registers only test_tables, test_cache and
-#       test_rpu.  This option takes precedence over DVTRIM_BUILD_TESTS.
+#       suite (test_tables, test_cache, test_rpu, test_avx2, test_frame and
+#       the offline test_offline_* tests).
+#   -DDVTRIM_CORE_TESTS_ONLY=ON: data-free core mode for the DEE tables.  No
+#       production library is generated, DVTRIM_KOBJ is not needed and the
+#       four DEE fixed tables are not generated (no placeholder data is
+#       substituted for the real tables).  All cm29 production translation
+#       units (including the AVX2 kernel) are compiled into an object
+#       library, the Rust bridge is built, and CTest registers test_tables,
+#       test_cache and test_rpu.  The offline data comes from the repository
+#       cm29_data/ files (no kernel-object dump is needed), so the offline
+#       object library and test_offline_* tests are built in this mode too.
+#       This option takes precedence over DVTRIM_BUILD_TESTS.
 
 option(DVTRIM_CORE_TESTS_ONLY
   "Build only the data-free native core tests without the production library or fixed tables" OFF)
@@ -56,6 +63,8 @@ set(DVTRIM_GEN_SOURCE "${DVTRIM_GEN_DIR}/cm29_fixed_data.cpp")
 # stored in the repo.  scripts/gen_cm29_fixed.py validates the inputs and writes
 # cm29_fixed_data.cpp into the build tree.  DVTRIM_CORE_TESTS_ONLY never
 # generates or fakes this data.
+set(DVTRIM_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cm29_data" CACHE PATH
+    "Directory with the bundled fixed-table and offline data files")
 if(NOT DVTRIM_CORE_TESTS_ONLY)
   set(DVTRIM_KOBJ "" CACHE FILEPATH
       "Optional local kernel-object dump overriding the bundled fixed tables")
@@ -64,8 +73,6 @@ if(NOT DVTRIM_CORE_TESTS_ONLY)
     set(DVTRIM_KOBJ "$ENV{DVTRIM_KOBJ}" CACHE FILEPATH
         "Optional local kernel-object dump overriding the bundled fixed tables" FORCE)
   endif()
-  set(DVTRIM_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cm29_data" CACHE PATH
-      "Directory with the four bundled fixed table files")
   if(DVTRIM_KOBJ)
     get_filename_component(DVTRIM_KOBJ "${DVTRIM_KOBJ}" ABSOLUTE)
     if(NOT EXISTS "${DVTRIM_KOBJ}" OR IS_DIRECTORY "${DVTRIM_KOBJ}")
@@ -102,6 +109,37 @@ if(NOT DVTRIM_CORE_TESTS_ONLY)
     COMMENT "Generating fixed CM 2.9 tables (cm29_fixed_data.cpp)"
     VERBATIM)
 endif()
+
+# --- Offline CM 2.9 data (65^3 LUT, PQ tables, matrices, output constants) ----
+# Bundled in cm29_data/ and generated into the build tree by
+# scripts/gen_cm_offline_data.py (length and SHA-256 validated).  This data
+# never comes from a kernel-object dump, so it is generated in every mode,
+# including DVTRIM_CORE_TESTS_ONLY.  The offline engine does not depend on the
+# four DEE fixed tables at run time.
+set(DVTRIM_OFFLINE_GEN_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/scripts/gen_cm_offline_data.py")
+set(DVTRIM_OFFLINE_DATA_SOURCE "${DVTRIM_GEN_DIR}/cm_offline_data.cpp")
+set(DVTRIM_OFFLINE_DATA_FILES
+  "${DVTRIM_DATA_DIR}/offline_lut4.u16"
+  "${DVTRIM_DATA_DIR}/offline_pq.bin"
+  "${DVTRIM_DATA_DIR}/offline_mats.bin")
+get_filename_component(DVTRIM_DATA_DIR "${DVTRIM_DATA_DIR}" ABSOLUTE)
+foreach(_offline_file IN LISTS DVTRIM_OFFLINE_DATA_FILES)
+  if(NOT EXISTS "${_offline_file}" OR IS_DIRECTORY "${_offline_file}")
+    message(FATAL_ERROR
+      "Bundled offline data is missing: ${_offline_file}. Pass -DDVTRIM_DATA_DIR "
+      "or restore the cm29_data/ files.")
+  endif()
+endforeach()
+add_custom_command(
+  OUTPUT "${DVTRIM_OFFLINE_DATA_SOURCE}"
+  COMMAND "${CMAKE_COMMAND}" -E make_directory "${DVTRIM_GEN_DIR}"
+  COMMAND "${CMAKE_COMMAND}" -E env "PYTHONDONTWRITEBYTECODE=1"
+          "${Python3_EXECUTABLE}" "${DVTRIM_OFFLINE_GEN_SCRIPT}"
+          --data-dir "${DVTRIM_DATA_DIR}"
+          --output "${DVTRIM_OFFLINE_DATA_SOURCE}"
+  DEPENDS "${DVTRIM_OFFLINE_GEN_SCRIPT}" ${DVTRIM_OFFLINE_DATA_FILES}
+  COMMENT "Generating offline CM 2.9 data (cm_offline_data.cpp)"
+  VERBATIM)
 
 # --- Rust RPU bridge (libdovi) -----------------------------------------------
 # cargo always writes to the build-tree target directory (never into
@@ -179,12 +217,62 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
     "-mavx2;-mfma;-mf16c;-mno-avx512f;-fno-fast-math;-ffp-contract=off")
 endif()
 
+# --- Offline (CM 2.9 / cm_offline) production translation units ---------------
+set(DVTRIM_OFFLINE_SOURCES
+  src/cm_offline_clip.cpp
+  src/cm_offline_frame.cpp
+  src/cm_offline_kernels.cpp
+  src/cm_offline_lut.cpp
+  src/cm_offline_meta.cpp
+  src/cm_offline_params.cpp
+  src/cm_offline_rpu.cpp)
+
+add_library(dvtrim_offline_objects OBJECT ${DVTRIM_OFFLINE_SOURCES})
+target_include_directories(dvtrim_offline_objects PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/src"
+  "${DVTRIM_GEN_DIR}")
+target_compile_definitions(dvtrim_offline_objects PRIVATE DVTRIM_BUILDING_LIBRARY)
+
+# Generated offline data (uint16 LUT + float32 PQ tables/matrices/output
+# constants).  Compiled as its own object library because it is large.
+add_library(dvtrim_offline_data OBJECT "${DVTRIM_OFFLINE_DATA_SOURCE}")
+target_include_directories(dvtrim_offline_data PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/src"
+  "${DVTRIM_GEN_DIR}")
+
+# The offline kernels use hardware FMA (std::fma) and must keep every
+# separate multiply/add (kernel A M channel, LUT output quantization).  The
+# same strict flags as the DEE translation units apply; no AVX2 code is
+# generated in B3a (the offline AVX2 kernel is not implemented yet).
+if(MSVC)
+  target_compile_options(dvtrim_offline_objects PRIVATE
+    /std:c++20 /O2 /EHsc /arch:AVX2 /fp:precise /permissive- /W4 /utf-8 /bigobj)
+  target_compile_options(dvtrim_offline_objects PRIVATE /fp:precise)
+  target_compile_options(dvtrim_offline_data PRIVATE
+    /std:c++20 /O2 /EHsc /fp:precise /permissive- /W4 /utf-8 /bigobj)
+  target_compile_options(dvtrim_offline_data PRIVATE /fp:precise)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+  target_compile_options(dvtrim_offline_objects PRIVATE
+    -O3 -mavx2 -mno-avx512f -fno-fast-math -ffp-contract=off -Wall -Wextra)
+  target_compile_options(dvtrim_offline_objects PRIVATE
+    -fno-fast-math -ffp-contract=off)
+  target_compile_options(dvtrim_offline_data PRIVATE
+    -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra)
+  if(NOT WIN32)
+    target_compile_options(dvtrim_offline_objects PRIVATE -fvisibility=hidden)
+  endif()
+else()
+  message(FATAL_ERROR "Unsupported C++ compiler: ${CMAKE_CXX_COMPILER_ID}")
+endif()
+
 # --- Production shared library -----------------------------------------------
 if(NOT DVTRIM_CORE_TESTS_ONLY)
   add_library(dvtrim_fixed OBJECT "${DVTRIM_GEN_SOURCE}")
   target_include_directories(dvtrim_fixed PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
   add_library(dvtrim SHARED
     $<TARGET_OBJECTS:dvtrim_cm29_objects>
+    $<TARGET_OBJECTS:dvtrim_offline_objects>
+    $<TARGET_OBJECTS:dvtrim_offline_data>
     $<TARGET_OBJECTS:dvtrim_fixed>)
   add_library(DVTrim::dvtrim ALIAS dvtrim)
   add_dependencies(dvtrim dvtrim_rpu_bridge)
@@ -282,6 +370,44 @@ if(DVTRIM_CORE_TESTS_ONLY OR DVTRIM_BUILD_TESTS)
   add_test(NAME test_tables COMMAND test_tables)
   add_test(NAME test_cache COMMAND test_cache)
   add_test(NAME test_rpu COMMAND test_rpu)
+
+  # --- Offline CM 2.9 tests (available in both modes: the offline data comes
+  # from the repository cm29_data/ files, never from a kernel-object dump) ---
+  set(DVTRIM_TEST_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests/native/data")
+  dvtrim_add_native_test(test_offline_params tests/native/test_offline_params.cpp
+    src/cm_offline_params.cpp)
+  target_include_directories(test_offline_params PRIVATE "${DVTRIM_TEST_DATA_DIR}")
+  add_test(NAME test_offline_params COMMAND test_offline_params)
+
+  dvtrim_add_native_test(test_offline_core tests/native/test_offline_core.cpp
+    src/cm_offline_frame.cpp src/cm_offline_kernels.cpp src/cm_offline_lut.cpp
+    src/cm_offline_params.cpp $<TARGET_OBJECTS:dvtrim_offline_data>)
+  target_include_directories(test_offline_core PRIVATE "${DVTRIM_TEST_DATA_DIR}")
+  target_compile_definitions(test_offline_core PRIVATE
+    "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\"")
+  add_test(NAME test_offline_core COMMAND test_offline_core)
+
+  dvtrim_add_native_test(test_offline_meta tests/native/test_offline_meta.cpp
+    src/cm_offline_meta.cpp src/cm_offline_rpu.cpp)
+  dvtrim_link_rpu_bridge(test_offline_meta)
+  add_test(NAME test_offline_meta COMMAND test_offline_meta)
+
+  dvtrim_add_native_test(test_offline_rpu tests/native/test_offline_rpu.cpp
+    src/cm_offline_meta.cpp src/cm_offline_rpu.cpp)
+  target_include_directories(test_offline_rpu PRIVATE "${DVTRIM_TEST_DATA_DIR}")
+  target_compile_definitions(test_offline_rpu PRIVATE
+    "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\"")
+  dvtrim_link_rpu_bridge(test_offline_rpu)
+  add_test(NAME test_offline_rpu COMMAND test_offline_rpu)
+
+  dvtrim_add_native_test(test_offline_frame tests/native/test_offline_frame.cpp
+    src/cm_offline_frame.cpp src/cm_offline_kernels.cpp src/cm_offline_lut.cpp
+    src/cm_offline_params.cpp $<TARGET_OBJECTS:dvtrim_offline_data>)
+  target_include_directories(test_offline_frame PRIVATE "${DVTRIM_TEST_DATA_DIR}")
+  target_compile_definitions(test_offline_frame PRIVATE
+    "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\"")
+  add_test(NAME test_offline_frame COMMAND test_offline_frame)
+
   if(NOT DVTRIM_CORE_TESTS_ONLY)
     dvtrim_add_native_test(test_avx2 tests/native/test_avx2.cpp src/cm29_avx2.cpp
       src/cm29_color.cpp src/cm29_tables.cpp $<TARGET_OBJECTS:dvtrim_fixed>)
@@ -289,5 +415,45 @@ if(DVTRIM_CORE_TESTS_ONLY OR DVTRIM_BUILD_TESTS)
       src/cm29_color.cpp src/cm29_cache.cpp src/cm29_tables.cpp $<TARGET_OBJECTS:dvtrim_fixed>)
     add_test(NAME test_avx2 COMMAND test_avx2)
     add_test(NAME test_frame COMMAND test_frame)
+
+    # E2E helper: render one RGB16 frame through the offline clip's test-only
+    # RGB16 -> RGB16 path (used by work/v1_2/p1_b3a/scripts/e2e_rgb16.py).
+    add_executable(dvtrim_render_rgb16 tests/native/render_rgb16_cli.cpp)
+    target_include_directories(dvtrim_render_rgb16 PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${DVTRIM_GEN_DIR}")
+    target_link_libraries(dvtrim_render_rgb16 PRIVATE
+      $<TARGET_OBJECTS:dvtrim_offline_objects>
+      $<TARGET_OBJECTS:dvtrim_offline_data>
+      Threads::Threads)
+    dvtrim_link_rpu_bridge(dvtrim_render_rgb16)
+    if(MSVC)
+      target_compile_options(dvtrim_render_rgb16 PRIVATE
+        /std:c++20 /O2 /EHsc /fp:precise /permissive- /W4 /utf-8)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+      target_compile_options(dvtrim_render_rgb16 PRIVATE
+        -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra)
+    endif()
+    if(UNIX AND NOT APPLE)
+      target_link_libraries(dvtrim_render_rgb16 PRIVATE ${CMAKE_DL_LIBS} m)
+    endif()
+
+    # C ABI test: links the production shared library (needs the DEE fixed
+    # tables and the Rust bridge).
+    add_executable(test_offline_api tests/native/test_offline_api.cpp)
+    target_include_directories(test_offline_api PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${DVTRIM_TEST_DATA_DIR}")
+    target_compile_definitions(test_offline_api PRIVATE
+      "DVTRIM_TEST_DATA_DIR=\"${DVTRIM_TEST_DATA_DIR}\"")
+    target_link_libraries(test_offline_api PRIVATE dvtrim Threads::Threads)
+    if(MSVC)
+      target_compile_options(test_offline_api PRIVATE
+        /std:c++20 /O2 /EHsc /fp:precise /permissive- /W4 /utf-8)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+      target_compile_options(test_offline_api PRIVATE
+        -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra)
+    endif()
+    add_test(NAME test_offline_api COMMAND test_offline_api)
   endif()
 endif()

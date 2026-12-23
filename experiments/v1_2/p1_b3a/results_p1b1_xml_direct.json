@@ -1,0 +1,35 @@
+{
+ "note": "P1-B1 XML-direct references vs the neutral RPU (expected small, not acceptance)",
+ "cases": [
+  {
+   "name": "ramp_neutral",
+   "pixels": 2073600,
+   "bad": 833280,
+   "maxdiff": 1
+  },
+  {
+   "name": "pat_neutral",
+   "pixels": 2073600,
+   "bad": 1036800,
+   "maxdiff": 6
+  },
+  {
+   "name": "sat_neutral",
+   "pixels": 2073600,
+   "bad": 387840,
+   "maxdiff": 1
+  },
+  {
+   "name": "newcases_neutral",
+   "pixels": 4096,
+   "bad": 896,
+   "maxdiff": 5
+  },
+  {
+   "name": "review_neutral",
+   "pixels": 4096,
+   "bad": 1792,
+   "maxdiff": 5
+  }
+ ]
+}
