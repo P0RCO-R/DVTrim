@@ -152,31 +152,29 @@
 4. **元数据回归**：RPU 帧数多/少/空、CRC、重复 100-nit L2、局部 L2 缺失、**无 L2 时的 L8 fallback（L8Trim→L2 pos3-8、mid/clip/vectors 忽略）**、L5 动态、逐帧 L5、非 8 倍数宽度、边缘像素。
 5. **构建/平台**：Windows/Linux x86-64 AVX2；标量开发验证；不引入 AVX-512；FMA/舍入模式一致性检查。
 
-## 7. 阶段 0 任务清单（2026-12-23 更新）
+## 7. 阶段 0 任务清单（2026-12-23 更新，P0 数学已闭合，进入 P1）
 
 **P0**
 - [已完成] 参考 XML 生成规则（P0-2 / P0-2 review）。
 - [已完成] RPU→CM29Params 直接映射、CM29Params 布局与 sourceMid clamp（P0-2 / P0-2 review）。
 - [已完成] L2/L8 官方语义与 TID/按帧/重复/L8 多块规则（P0-1a/P0-1b/P0-1b review）。
-- [已完成，已独立复核] 输入 stage 常规域（P0-3a/P0-3a review：LUT0/LUT1/LUT2、快速数学、FMA 顺序；kernel A 64/64 case 0.0 残差，端到端 64/64 case 0 LSB；LUT2 为最终 z 来源）。
-- [已完成，已独立复核] 输入 stage 边界闭合（P0-3b/P0-3b review：v2 fast_ln/frac(u) 回退；pre-tone 5 组 320 case + 新 64 边界 case 0.0；端到端 neutral/L2 0 LSB；复核修正：kernel-B 有效 t^8 也是 -0.117939234，旧模型 + 号是 P0-3a 自身错误）。
+- [已完成，已独立复核] P0-3a 输入 stage 常规域（kernel A 64/64 0.0；LUT2 为最终 z 来源）。
+- [已完成，已独立复核 + 跨会话 65536 码交叉复核] P0-3b 输入 stage 边界（v2 fast_ln/frac(u)；0.0；f32 阈值/闭区间）。
+- [已完成，已独立复核] P0-3c tone curve（fast cbrt/pow、无条件 fast_pow；全部 1080 行 If 0 ULP；端到端 0 LSB）。
+- [已完成，已修复] P0-3c review 补充 `clamp(I_adj,0,1)`；主参考已修复；satcolors+field_6 0 LSB。
 - [已决策] 四张固定 LUT 保留为 legacy；cm_offline 新增 PQ 表 + 65³ LUT。
 - [已决策] L5 保留 1.1.0 规则。
-- [待做] 定义 RGB→YUV 验收指标（允许偏差范围）。
+- [进行中/由另一会话] P0-5 输出阶段（RGB→YUV420P16）与 L5 集成审计（只做审计/spec，不写生产 C++）。
 
 **P1**
 - [待做] 实现官方语义 + warning 的元数据选择层：按帧生效元数据、L2 TID1>TID28>TID49、L8 多块规则、重复后者、无 L2/L8 中性。
 - [待做] 设计 warning 传输机制（扩展现有 `dvt_warning_fn`、每帧 warning 回调或 VS log）。
-- [已完成] 把 `input_exact_v2.py` 接入主 Python 参考；patches/satcolors 0 LSB，1080 行 ramp 7 行 1 LSB。
-- [已完成，已独立复核] P0-3c：tone curve 精确 fast cbrt/pow + 无条件 fast_pow；tone 中间量 0 ULP；端到端 0 LSB（neutral ramp 1080、patches、satcolors、lift/gain/gamma/lift+gamma、P0-3b 两组 4096 像素）。
-- [已完成，已修复] P0-3c review 新增：tone base curve 在 `fast_ln` 前 `clamp(I_adj,0,1)`；主参考已加 clamp（chroma gain 用未 clamp 的 I_adj）；`test_e2e` 新增 satcolors+field_6 回归，0 LSB；全部 1080 行 If 0 ULP（奇数行由第二 tone 链处理）。
-- [待做] C++/AVX2 按同一顺序实现。
-- [待做] 验证 1.1.0 YUV→RGB 输入路径与 cm_offline 固定矩阵的衔接（RGB 色域/范围/偏置）。
-- [待做] 设计 C++ 数据结构：`CM29Params`、65³ LUT 加载器、逐帧缓存、AVX2 kernel 接口。
+- [待做] C++/AVX2 核心移植：CM29Params、精确 input/tone（按 JIT fast math/FMA 顺序）、65³ LUT 加载/采样、逐帧缓存、输出阶段。
 - [待做] 保留 1.1.0 的 RPU 帧数/CRC/L5/输出 props 回归。
+- [待做] 扩展测试：TID28/TID49 回退、按帧 L2/L8、重复 L2、无 L2/L8、L8 多块、L8Trim 非零、shot/frame 覆盖、非 8 倍数宽度、边缘像素。
 
 **P2**
-- [待做] AVX2 实现与标量对照；性能/内存预算；Windows/Linux 构建与打包。
+- [待做] AVX2 性能/内存预算；Windows/Linux 构建与打包。
 
 ## 8. 已确认问题（2026-12-23）
 
