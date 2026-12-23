@@ -1,0 +1,45 @@
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11 2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 07:23:26.903 INFO app/cm_offline: Metadata ingested from work/v1_2/p0_1_l2l8/xml/seqD.xml
+2026-12-23 07:23:27.967 INFO cm_offline/Realize: GPU: none, cmd_line: disable-gpu=true, use CPU for Content Mapping pipeline.
+2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)
+2026-12-23 07:23:27.967 INFO cm_offline/OutputFormatResolver: Target display colour: RGB BT.709 BT.1886
+2026-12-23 07:23:27.967 INFO cm_offline/OutputFormatResolver: Output colour: RGB BT.709 BT.1886 (from --output-format over the target display)
+2026-12-23 07:23:27.967 INFO cm_offline/OutputFormatResolver: Output bit depth: 16 (from --output-format)
+2026-12-23 07:23:27.967 WARN cm_offline/ImageProcessing: Metadata Validation has been disabled. Verify the output is correct.
+TIFFFetchNormalTag: Warning, ASCII value for tag "Software" does not end in null byte.
+2026-12-23 07:23:27.967 INFO cm_offline/SourceFormatResolver: Source colour space not cross-checked against the metadata: the source file does not report a colour space.
+2026-12-23 07:23:27.967 INFO cm_offline/SourceFormatResolver: Source colour space: RGB BT.2020 PQ (from --source-format)
+2026-12-23 07:23:27.967 INFO cm_offline/SourceFormatResolver: Source bit depth: 16 (from --source-format)
+2026-12-23 07:23:27.967 INFO cm_offline/SourceFormatResolver: Source frame rate: [24, 1] (from --source-format)
+2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: DynamicDolbyVision: Apply Content Mapping 2.2
+2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: input=work/v1_2/p0_1_l2l8/input/seq/frame_###.tif
+2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: output=work/v1_2/p0_1_l2l8/out/seqD_###.tif
+2026-12-23 07:23:27.967 INFO cm_offline/ImageProcessing: Content Mapping Algorithm: CM 2.9
+2026-12-23 07:23:27.968 INFO cm_offline/FrameWriter: FrameWriter: Ready to write frames to work/v1_2/p0_1_l2l8/out/seqD_###.tif
+2026-12-23 07:23:27.968 INFO cm_offline/FrameProducer: FrameProducer: Reading 3 frames from work/v1_2/p0_1_l2l8/input/seq/frame_###.tif using 3 reader thread(s)
+TIFFFetchNormalTag: Warning, ASCII value for tag "Software" does not end in null byte.
+TIFFFetchNormalTag: Warning, ASCII value for tag "Software" does not end in null byte.
+TIFFFetchNormalTag: Warning, ASCII value for tag "Software" does not end in null byte.
+2026-12-23 07:23:27.970 INFO cm_offline/GamutMap/Active: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 07:23:27.971 INFO cm_offline/GamutMap/LB: Loaded 65^3 reference gamut mapping LUT (ipt2rgb v0066) from built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms
+2026-12-23 07:23:27.971 INFO cm_offline/FrameProcessor: CM2.9 gamut mapping LUT: built-in GMLUT_100_r709_1886_computer_V66_RGB.bcms (ipt2rgb: it emits the target display's RGB, so the working -> target colour conversion stage is not needed)
+2026-12-23 07:23:27.971 INFO cm_offline/FrameProcessor: The gamut map output is converted from the target display (RGB BT.709 BT.1886) to the output colour space (RGB BT.709 BT.1886).
+2026-12-23 07:23:27.971 INFO cm_offline/CM29/Active: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 07:23:27.971 INFO cm_offline/CM29/LB: CM 2.9 SDR target: skipping the multiscale stage.
+2026-12-23 07:23:27.983 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/multiscale_mapped to schedule it.
+2026-12-23 07:23:27.983 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXdDiff to schedule it.
+2026-12-23 07:23:27.983 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/convolveXfDiff to schedule it.
+2026-12-23 07:23:27.983 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/Active/color_volume_mapped to schedule it.
+2026-12-23 07:23:27.990 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/multiscale_mapped to schedule it.
+2026-12-23 07:23:27.990 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXdDiff to schedule it.
+2026-12-23 07:23:27.990 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/convolveXfDiff to schedule it.
+2026-12-23 07:23:27.990 WARN cm_offline/SchedulerCM40: scheduleCPU: Couldn't find CM40/LB/color_volume_mapped to schedule it.
+2026-12-23 07:23:44.057 INFO cm_offline/FrameProducer: Finished reading all 3 frames; end-of-stream sentinel enqueued
+2026-12-23 07:23:44.057 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 0
+2026-12-23 07:23:44.057 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 1
+2026-12-23 07:23:44.058 INFO cm_offline/FrameWriter: FrameWriter: Wrote frame 2
+2026-12-23 07:23:44.058 INFO cm_offline/FrameWriter: FrameWriter: Finished writing frames to work/v1_2/p0_1_l2l8/out/seqD_###.tif
+Time: 17.1627 s
+# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/seqD.xml work/v1_2/p0_1_l2l8/input/seq/frame_###.tif work/v1_2/p0_1_l2l8/out/seqD_###.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation

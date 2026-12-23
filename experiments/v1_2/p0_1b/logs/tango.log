@@ -1,0 +1,21 @@
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11 2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 07:23:24.297 FAIL metadata/xml: unknown level 8 in DolbyEDR at line 150
+2026-12-23 07:23:24.297 FAIL xml/parser: unable to parse XML tag 'DolbyEDR' in 'PluginNode' at line 150
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '/' for end tag at line 151
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got 'TID' NAME
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got 'TID' NAME
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got '>' END_TAG
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got '>' END_TAG
+2026-12-23 07:23:24.297 WARN xml/parser: unexpected extra content at line 151 skipped '1'
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got '/' SLASH
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got 'TID' NAME
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got 'TID' NAME
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 151, got '>' END_TAG
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 151, got '>' END_TAG
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 152, got '/' SLASH
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin end tag at line 152, got '/' SLASH
+2026-12-23 07:23:24.297 FAIL xml/parser: expected '<' to begin start tag at line 152, got 'L8Trim' NAME
+cm_offline: aborted: unable to parse metadata file: work/v1_2/p0_1_l2l8/xml/v205_l8_ref.xml
+# cmd (cwd=/mnt/data/DV): /mnt/data/DV/extracted/cm_offline -m work/v1_2/p0_1_l2l8/xml/v205_l8_ref.xml work/v1_2/p0_1_l2l8/input/small.tif work/v1_2/p0_1_l2l8/out/tango.tif --source-format rgb bt2020 pq u16 full 64x64 24fps --output-format rgb bt709 gamma_bt1886 u16 full 64x64 24fps --targ 1 --disable-gpu --disable-validation
