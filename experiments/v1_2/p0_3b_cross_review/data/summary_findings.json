@@ -1,0 +1,137 @@
+{
+ "probe_rule_agreement": 192,
+ "probe_total_channels": 192,
+ "scan": {
+  "L": {
+   "n": 65536,
+   "fb": 15,
+   "agree": 0,
+   "flip_true": 2,
+   "flip_model": 7,
+   "max_abs_u_err": 0.0004152681170808137,
+   "max_abs_u_err_model": 0.076904296875,
+   "mean_abs_u_err": 1.874981639233471e-05,
+   "mean_u_err": 1.2061854970327914e-06,
+   "q99_abs_u_err": 7.825992653920367e-05
+  },
+  "S": {
+   "n": 65536,
+   "fb": 15,
+   "agree": 0,
+   "flip_true": 1,
+   "flip_model": 7,
+   "max_abs_u_err": 0.0004234202865518455,
+   "max_abs_u_err_model": 0.076904296875,
+   "mean_abs_u_err": 1.878131378970028e-05,
+   "mean_u_err": 1.1894880499035656e-06,
+   "q99_abs_u_err": 7.869966948419466e-05
+  },
+  "M": {
+   "n": 65536,
+   "fb": 15,
+   "agree": 0,
+   "flip_true": 1,
+   "flip_model": 7,
+   "max_abs_u_err": 0.0004152681170808137,
+   "max_abs_u_err_model": 0.076904296875,
+   "mean_abs_u_err": 1.8735169416057825e-05,
+   "mean_u_err": 1.1534582935245123e-06,
+   "q99_abs_u_err": 7.850289086377429e-05
+  }
+ },
+ "scan_flips_true_vs_jit": [
+  {
+   "code": 19214,
+   "jit_frac": 0.999908447265625,
+   "true_frac": 0.9998870737207994
+  },
+  {
+   "code": 31412,
+   "jit_frac": 0.0001220703125,
+   "true_frac": 7.984182286691066e-05
+  },
+  {
+   "code": 57626,
+   "jit_frac": 6.103515625e-05,
+   "true_frac": 0.00013126193482548842
+  }
+ ],
+ "scan_nearest": {
+  "L": {
+   "low_closest_fallback": {
+    "code": 15290,
+    "frac": 9.1552734375e-05
+   },
+   "low_closest_nonfallback": {
+    "code": 31412,
+    "frac": 0.0001220703125
+   },
+   "high_closest_fallback": {
+    "code": 19214,
+    "frac": 0.999908447265625
+   },
+   "high_closest_nonfallback": {
+    "code": 42785,
+    "frac": 0.9998779296875
+   },
+   "min_abs_dist_low": 8.447263098787516e-06,
+   "min_abs_dist_high": 8.463859558105469e-06,
+   "n_eq_low": 0,
+   "n_eq_high": 0
+  },
+  "S": {
+   "low_closest_fallback": {
+    "code": 15290,
+    "frac": 9.1552734375e-05
+   },
+   "low_closest_nonfallback": {
+    "code": 31412,
+    "frac": 0.0001220703125
+   },
+   "high_closest_fallback": {
+    "code": 19214,
+    "frac": 0.999908447265625
+   },
+   "high_closest_nonfallback": {
+    "code": 42785,
+    "frac": 0.9998779296875
+   },
+   "min_abs_dist_low": 8.447263098787516e-06,
+   "min_abs_dist_high": 8.463859558105469e-06,
+   "n_eq_low": 0,
+   "n_eq_high": 0
+  },
+  "M": {
+   "low_closest_fallback": {
+    "code": 15290,
+    "frac": 9.1552734375e-05
+   },
+   "low_closest_nonfallback": {
+    "code": 31412,
+    "frac": 0.0001220703125
+   },
+   "high_closest_fallback": {
+    "code": 19214,
+    "frac": 0.999908447265625
+   },
+   "high_closest_nonfallback": {
+    "code": 42785,
+    "frac": 0.9998779296875
+   },
+   "min_abs_dist_low": 8.447263098787516e-06,
+   "min_abs_dist_high": 8.463859558105469e-06,
+   "n_eq_low": 0,
+   "n_eq_high": 0
+  }
+ },
+ "thresholds_f32": {
+  "1e-4": 9.999999747378752e-05,
+  "0.9999": 0.9998999834060669,
+  "1e-4_hex": "0x38d1b717",
+  "0.9999_hex": "0x3f7ff972"
+ },
+ "fallback_change_impact": {
+  "probe_max_z_reverse_minus_z0": 0.008083343505859375,
+  "implied_max_dI_via_s04": 3.4733117379559533e-06
+ }
+}

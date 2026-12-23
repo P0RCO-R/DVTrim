@@ -1,0 +1,8 @@
+{
+ "probe_v2_rgb16_to_ipt_max_abs_diff": 0.0,
+ "probe_v2_nonzero_cases": 0,
+ "probe_v2_fallback_flag_mismatches": 0,
+ "probe_v2_fallback_flag_total": 192,
+ "scan_v2_z_mismatches": 0,
+ "scan_v2_z_total": 196608
+}

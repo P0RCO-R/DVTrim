@@ -114,6 +114,7 @@
 - 验证：`input_exact_v2.py` 在 P0-3a 64、P0-3a review 3×64、P0-3b 新 64、P0-3b review 新 64 上 pre-tone IPT **0.0**；端到端 neutral 与 L2（lift=0.4+gamma=0.4）均 **0 LSB**。
 - 旧模型（`input_exact.py`）在近整数 u 边界上 11/64 或 21/64 非零（max 8.68e-6），已由 v2 修正。
 - 未确认：kernel-B 完整 range reduction/FMA（仅确认有效多项式）；`idx==1024`/`den==0` 非回退分支（未触发）；其他 target/L1/L2；A 每帧执行两遍的原因。
+- 跨会话交叉复核（P0-3b cross-review）：65536 中性码×3 通道 + 64×64 混色探针，v2 0 反例；回退阈值是 f32(1e-4)/f32(0.9999) 且两端闭区间（不是无限精度 1e-4/0.9999）。
 - 已接入主 Python 参考（`cm_offline_reverse/python/cm_offline_input_exact.py`，由 `cm29_tone.py` 调用）：neutral patches、field_6/7/3、satcolors 均 0 LSB；1080 行 neutral ramp 仍有 7/1080 行差 1 LSB，需 P0-3c 继续闭合 tone curve（base curve/L2 trim 的 JIT fast cbrt/pow 与 c1/c2/c3 求解精度）。
 - 下一步：P0-3c 闭合 tone curve 后，C++/AVX2 按同一顺序实现。
 
@@ -196,6 +197,7 @@
 - P0-3a 独立复核（3 组新输入）：[P0_3a_review.md](v1_2/experiments/P0_3a_review.md)；材料 `experiments/v1_2/p0_3a_review/`；**常规域 6/6 confirmed**；新增 `frac(u)` 回退条件与 `fast_ln` caveat；全局位精确需 P0-3b。
 - P0-3b（输入 stage 边界闭合）：[P0_3b_input_boundary.md](v1_2/experiments/P0_3b_input_boundary.md)；材料 `experiments/v1_2/p0_3b/`；已完成。
 - P0-3b 独立复核（64 个新 case）：[P0_3b_review.md](v1_2/experiments/P0_3b_review.md)；材料 `experiments/v1_2/p0_3b_review/`；**数值结论 confirmed**；修正 kernel-B t^8 符号叙述（旧模型 + 号是 P0-3a 推导错误）。
+- P0-3b 跨会话交叉复核（64×64 探针 + 65536 中性码×3 通道）：[P0_3b_cross_review.md](v1_2/experiments/P0_3b_cross_review.md)；材料 `experiments/v1_2/p0_3b_cross_review/`；**v2 0 反例**；f32 阈值/闭区间确认。
 - P0-3c（tone curve 精确闭合）：[P0_3c_tone.md](v1_2/experiments/P0_3c_tone.md)；材料 `experiments/v1_2/p0_3c/`；**已完成，待独立复核**；tone 中间量 0 ULP；端到端 0 LSB；P0-3b 的 0 LSB 只覆盖 64-case 集合。
 
 

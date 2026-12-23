@@ -1,0 +1,6 @@
+cm_offline 6.0.0-alpha1 (3f9c4cea89ff043b8f4385ea7031c6bf645bc8da) built Dec 11 2026 06:22:09
+Copyright (C) 2013-2026 by Dolby Laboratories. All rights reserved.
+
+2026-12-23 10:25:45.923 INFO app/cm_offline: Metadata ingested from /mnt/data/DV/work/cmtest/neutral_cm29_v205.xml
+--output-format: output size [65536, 1] is too large: the width and height may be at most 16384.
+cm_offline: aborted: --output-format: output size [65536, 1] is too large: the width and height may be at most 16384.

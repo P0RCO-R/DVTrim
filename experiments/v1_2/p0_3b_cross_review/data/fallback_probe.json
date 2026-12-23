@@ -1,0 +1,555 @@
+{
+ "tiff": "/mnt/data/DV/work/cm_lut_inverse_fallback/data/fallback_probe.tif",
+ "sha256": "d996fe53d7724c60da91f2070537af7e1ac25f2027baceb8d76a49dfcb8258fa",
+ "shape": [
+  64,
+  64,
+  3
+ ],
+ "cases": [
+  {
+   "kind": "neutral_boundary",
+   "code": 53701,
+   "rgb16": [
+    53701,
+    53701,
+    53701
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 53702,
+   "rgb16": [
+    53702,
+    53702,
+    53702
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 53703,
+   "rgb16": [
+    53703,
+    53703,
+    53703
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 15289,
+   "rgb16": [
+    15289,
+    15289,
+    15289
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 15290,
+   "rgb16": [
+    15290,
+    15290,
+    15290
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 15291,
+   "rgb16": [
+    15291,
+    15291,
+    15291
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 59320,
+   "rgb16": [
+    59320,
+    59320,
+    59320
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 59321,
+   "rgb16": [
+    59321,
+    59321,
+    59321
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 59322,
+   "rgb16": [
+    59322,
+    59322,
+    59322
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 37138,
+   "rgb16": [
+    37138,
+    37138,
+    37138
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 37139,
+   "rgb16": [
+    37139,
+    37139,
+    37139
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 37140,
+   "rgb16": [
+    37140,
+    37140,
+    37140
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 57625,
+   "rgb16": [
+    57625,
+    57625,
+    57625
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 57626,
+   "rgb16": [
+    57626,
+    57626,
+    57626
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 57627,
+   "rgb16": [
+    57627,
+    57627,
+    57627
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 19213,
+   "rgb16": [
+    19213,
+    19213,
+    19213
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 19214,
+   "rgb16": [
+    19214,
+    19214,
+    19214
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 19215,
+   "rgb16": [
+    19215,
+    19215,
+    19215
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 1097,
+   "rgb16": [
+    1097,
+    1097,
+    1097
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 1098,
+   "rgb16": [
+    1098,
+    1098,
+    1098
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 1099,
+   "rgb16": [
+    1099,
+    1099,
+    1099
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 20090,
+   "rgb16": [
+    20090,
+    20090,
+    20090
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 20091,
+   "rgb16": [
+    20091,
+    20091,
+    20091
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 20092,
+   "rgb16": [
+    20092,
+    20092,
+    20092
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 57540,
+   "rgb16": [
+    57540,
+    57540,
+    57540
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 57541,
+   "rgb16": [
+    57541,
+    57541,
+    57541
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 57542,
+   "rgb16": [
+    57542,
+    57542,
+    57542
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 19275,
+   "rgb16": [
+    19275,
+    19275,
+    19275
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 19276,
+   "rgb16": [
+    19276,
+    19276,
+    19276
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 19277,
+   "rgb16": [
+    19277,
+    19277,
+    19277
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 0,
+   "rgb16": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "neutral_boundary",
+   "code": 1,
+   "rgb16": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    19214,
+    30000,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    1098,
+    30000,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    53702,
+    30000,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    19214,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    1098,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    53702,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    30000,
+    19214
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    30000,
+    1098
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    30000,
+    53702
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    15290,
+    15290,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    15290,
+    30000,
+    15290
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    15290,
+    15290
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    19214,
+    19214,
+    30000
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    19214,
+    30000,
+    19214
+   ]
+  },
+  {
+   "kind": "mix_boundary",
+   "rgb16": [
+    30000,
+    19214,
+    19214
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    30000,
+    30000,
+    30000
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    6000,
+    6000,
+    6000
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    300,
+    300,
+    300
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    15291,
+    15291,
+    15291
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    19215,
+    19215,
+    19215
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    53703,
+    53703,
+    53703
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    1097,
+    1097,
+    1097
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    19213,
+    19213,
+    19213
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  },
+  {
+   "kind": "control",
+   "rgb16": [
+    4096,
+    4096,
+    4096
+   ]
+  }
+ ]
+}

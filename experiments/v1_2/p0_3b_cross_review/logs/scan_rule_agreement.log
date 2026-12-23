@@ -1,0 +1,21 @@
+{
+ "L": {
+  "unamb": 65274,
+  "agree": 65274,
+  "coincide": 262,
+  "mismatch": 0
+ },
+ "S": {
+  "unamb": 65281,
+  "agree": 65281,
+  "coincide": 255,
+  "mismatch": 0
+ },
+ "M": {
+  "unamb": 65284,
+  "agree": 65284,
+  "coincide": 252,
+  "mismatch": 0
+ }
+}
+mismatches []
