@@ -26,12 +26,30 @@ struct SplitResult {
     bool nonzero_prefix = false;
 };
 
+// Zero-copy NAL view into the caller's buffer.  The buffer must outlive the
+// view; the production readers parse the active prefix before the buffer is
+// released and never return a view to their callers.
+struct AnnexBNal {
+    const std::uint8_t *ptr = nullptr;
+    std::size_t len = 0;
+
+    const std::uint8_t *data() const { return ptr; }
+    std::size_t size() const { return len; }
+    bool empty() const { return len == 0; }
+};
+
+struct SplitView {
+    std::vector<AnnexBNal> nals;
+    bool has_start_code = false;
+    bool nonzero_prefix = false;
+};
+
 inline const char *leading_data_error() {
     return "non-zero data before the first Annex B start code";
 }
 
-inline SplitResult split(const std::uint8_t *data, std::size_t size) {
-    SplitResult result;
+inline SplitView split_view(const std::uint8_t *data, std::size_t size) {
+    SplitView result;
     if (data == nullptr || size == 0) return result;
     struct Start {
         std::size_t pos;
@@ -63,7 +81,20 @@ inline SplitResult split(const std::uint8_t *data, std::size_t size) {
     for (std::size_t k = 0; k < starts.size(); ++k) {
         const std::size_t begin = starts[k].pos + starts[k].len;
         const std::size_t end = (k + 1 < starts.size()) ? starts[k + 1].pos : size;
-        result.nals.emplace_back(data + begin, data + end);
+        result.nals.push_back(AnnexBNal{data + begin, end - begin});
+    }
+    return result;
+}
+
+// Materialising form used by the public test helpers and legacy callers.
+inline SplitResult split(const std::uint8_t *data, std::size_t size) {
+    const SplitView view = split_view(data, size);
+    SplitResult result;
+    result.has_start_code = view.has_start_code;
+    result.nonzero_prefix = view.nonzero_prefix;
+    result.nals.reserve(view.nals.size());
+    for (const AnnexBNal &nal : view.nals) {
+        result.nals.emplace_back(nal.ptr, nal.ptr + nal.len);
     }
     return result;
 }

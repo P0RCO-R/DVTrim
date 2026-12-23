@@ -10,9 +10,9 @@
 #include "cm_offline_rpu.hpp"
 
 #include "cm_annexb.hpp"
+#include "cm_rpu_file.hpp"
 
 #include <cstring>
-#include <fstream>
 #include <stdexcept>
 #include <utility>
 
@@ -43,7 +43,7 @@ namespace {
 // first start code is reported as a frame-0 parse error instead of silently
 // shifting the remaining records down by one frame.
 std::vector<OfflineRawFrame> parse_active_nals_v2(
-    const std::vector<std::vector<std::uint8_t>> &nals, bool nonzero_prefix,
+    const std::vector<dvtrim::annexb::AnnexBNal> &nals, bool nonzero_prefix,
     std::uint64_t video_frames) {
     // Active prefix only: min(nals, video_frames).  video_frames == 0 means
     // "all NALs" (test helper).
@@ -62,7 +62,7 @@ std::vector<OfflineRawFrame> parse_active_nals_v2(
             out.push_back(std::move(raw));
             continue;
         }
-        const std::vector<std::uint8_t> &nal = nals[k];
+        const dvtrim::annexb::AnnexBNal &nal = nals[k];
         if (nal.empty()) {
             // Same text as 1.1.0 build_timeline's empty-NAL error.
             raw.parse_error = "empty NAL";
@@ -163,12 +163,12 @@ OfflineRawFrame raw_from_bridge(const BridgeRpuInfoV2 &info, std::uint32_t frame
 std::vector<OfflineRawFrame> parse_rpu_nals_v2(const std::uint8_t *data, std::size_t size,
                                                std::uint64_t video_frames) {
     if (data == nullptr || size == 0) throw std::runtime_error("RPU file is empty");
-    dvtrim::annexb::SplitResult split = dvtrim::annexb::split(data, size);
-    std::vector<std::vector<std::uint8_t>> nals = std::move(split.nals);
+    dvtrim::annexb::SplitView split = dvtrim::annexb::split_view(data, size);
+    std::vector<dvtrim::annexb::AnnexBNal> nals = std::move(split.nals);
     if (nals.empty()) {
         // No Annex B start code: pass the whole buffer as one bare NAL so the
         // bridge can accept it or report a precise frame-0 parse error.
-        nals.emplace_back(data, data + size);
+        nals.push_back(dvtrim::annexb::AnnexBNal{data, size});
     }
     return parse_active_nals_v2(nals, split.nonzero_prefix, video_frames);
 }
@@ -179,22 +179,12 @@ std::vector<OfflineRawFrame> parse_rpu_bytes_v2(const std::vector<std::uint8_t> 
 }
 
 ParsedRpu parse_rpu_file_v2(const std::filesystem::path &rpu_path, std::uint64_t video_frames) {
-    std::ifstream in(rpu_path, std::ios::binary);
-    if (!in) throw std::runtime_error("cannot open RPU file: " + rpu_path.string());
-    in.seekg(0, std::ios::end);
-    const std::streamoff end = in.tellg();
-    if (end < 0) throw std::runtime_error("cannot determine RPU file size: " + rpu_path.string());
-    in.seekg(0, std::ios::beg);
-    std::vector<std::uint8_t> data(static_cast<std::size_t>(end));
-    if (end > 0 && !in.read(reinterpret_cast<char *>(data.data()), end)) {
-        throw std::runtime_error("cannot read RPU file: " + rpu_path.string());
-    }
-    if (data.empty()) throw std::runtime_error("RPU file is empty");
+    const std::vector<std::uint8_t> data = dvtrim::read_rpu_file(rpu_path);
 
     ParsedRpu result;
-    dvtrim::annexb::SplitResult split = dvtrim::annexb::split(data.data(), data.size());
-    std::vector<std::vector<std::uint8_t>> nals = std::move(split.nals);
-    if (nals.empty()) nals.emplace_back(data.begin(), data.end());
+    dvtrim::annexb::SplitView split = dvtrim::annexb::split_view(data.data(), data.size());
+    std::vector<dvtrim::annexb::AnnexBNal> nals = std::move(split.nals);
+    if (nals.empty()) nals.push_back(dvtrim::annexb::AnnexBNal{data.data(), data.size()});
     result.total_nals = nals.size();
     result.active = parse_active_nals_v2(nals, split.nonzero_prefix, video_frames);
     return result;

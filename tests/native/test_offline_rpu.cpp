@@ -267,6 +267,63 @@ int main() {
         std::remove(tmp.c_str());
     }
 
+    // ---- long RPU with a short video vs full parse -------------------------
+    {
+        const std::vector<std::uint8_t> a = read_file(dir + "/rpu/rv_l2_allfields.rpu");
+        const std::size_t count = 500;
+        std::vector<std::uint8_t> many;
+        many.reserve(a.size() * count);
+        for (std::size_t i = 0; i < count; ++i) many.insert(many.end(), a.begin(), a.end());
+
+        const std::string tmp = "dvt_offline_long_test.rpu";
+        write_file(tmp, many);
+
+        // A short video parses only the active prefix but still counts every
+        // NAL in the file.
+        ParsedRpu short_p = parse_rpu_file_v2(tmp, 1);
+        expect(short_p.total_nals == count, "long RPU: short-video total_nals");
+        expect(short_p.active.size() == 1, "long RPU: short-video active prefix");
+        OfflineTimeline short_tl = build_offline_timeline(short_p.active, 1);
+        expect(short_tl.frames.size() == 1 && short_tl.rpu_frames == 1,
+               "long RPU: short-video timeline");
+
+        // A long video parses the whole prefix; frame 0 metadata is unchanged.
+        ParsedRpu full_p = parse_rpu_file_v2(tmp, count);
+        expect(full_p.total_nals == count, "long RPU: full-parse total_nals");
+        expect(full_p.active.size() == count, "long RPU: full-parse active prefix");
+        OfflineTimeline full_tl = build_offline_timeline(full_p.active, count);
+        expect(full_tl.frames.size() == count && full_tl.rpu_frames == count,
+               "long RPU: full-parse timeline");
+        const auto &ga = testdata::kRpuGolden[0].frames[0];
+        expect(full_tl.frames[0].l1_max_pq == ga.l1_max_pq &&
+                   full_tl.frames[0].selected_tid == ga.selected_tid &&
+                   full_tl.frames[0].trim.slope == ga.trim_slope,
+               "long RPU: frame 0 metadata unchanged");
+
+        // A damaged tail beyond the active prefix is ignored; when it becomes
+        // active it reports its own zero-based frame index.
+        many.insert(many.end(), {0x00, 0x00, 0x00, 0x01, 0xDE, 0xAD, 0xBE, 0xEF});
+        write_file(tmp, many);
+        ParsedRpu tail_short = parse_rpu_file_v2(tmp, count);
+        expect(tail_short.total_nals == count + 1, "long RPU: damaged tail counted");
+        expect(tail_short.active.size() == count, "long RPU: damaged tail not active");
+        OfflineTimeline tail_tl = build_offline_timeline(tail_short.active, count);
+        expect(tail_tl.frames.size() == count, "long RPU: damaged tail does not affect frames");
+        ParsedRpu tail_full = parse_rpu_file_v2(tmp, count + 1);
+        expect(tail_full.active.size() == count + 1, "long RPU: tail becomes active");
+        bool tail_threw = false;
+        try {
+            (void)build_offline_timeline(tail_full.active, count + 1);
+        } catch (const std::runtime_error &e) {
+            tail_threw = true;
+            const std::string prefix = "RPU frame " + std::to_string(count) + ": ";
+            expect(std::string(e.what()).rfind(prefix, 0) == 0,
+                   std::string("long RPU: damaged tail frame index: ") + e.what());
+        }
+        expect(tail_threw, "long RPU: damaged active tail is an error");
+        std::remove(tmp.c_str());
+    }
+
     // ---- missing file text -------------------------------------------------
     {
         bool threw = false;

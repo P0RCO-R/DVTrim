@@ -1,6 +1,7 @@
 #include "cm29_rpu.hpp"
 
 #include "cm_annexb.hpp"
+#include "cm_rpu_file.hpp"
 
 #include <cstring>
 #include <fstream>
@@ -91,7 +92,10 @@ BridgeRpuInfo parse_one_nal(const std::uint8_t *nal, std::size_t len) {
     throw std::runtime_error(msg);
 }
 
-RpuTimeline build_timeline(const std::vector<std::vector<std::uint8_t>> &nals, std::size_t video_frames) {
+namespace {
+
+template <typename NalRange>
+RpuTimeline build_timeline_impl(const NalRange &nals, std::size_t video_frames) {
     if (video_frames == 0) {
         throw std::runtime_error("RPU timeline: video_frames must be greater than zero");
     }
@@ -216,23 +220,30 @@ RpuTimeline build_timeline(const std::vector<std::vector<std::uint8_t>> &nals, s
     return tl;
 }
 
+}  // namespace
+
+RpuTimeline build_timeline(const std::vector<std::vector<std::uint8_t>> &nals,
+                           std::size_t video_frames) {
+    return build_timeline_impl(nals, video_frames);
+}
+
 RpuTimeline parse_rpu_bytes(const std::uint8_t *data, std::size_t size, std::size_t video_frames) {
     if (data == nullptr || size == 0) {
         throw std::runtime_error("RPU file is empty");
     }
-    dvtrim::annexb::SplitResult split = dvtrim::annexb::split(data, size);
+    dvtrim::annexb::SplitView split = dvtrim::annexb::split_view(data, size);
     if (split.nonzero_prefix) {
         // A damaged first start code must not make the second record frame 0.
         throw std::runtime_error(frame_prefix(0) + dvtrim::annexb::leading_data_error());
     }
-    std::vector<std::vector<std::uint8_t>> nals = std::move(split.nals);
+    std::vector<dvtrim::annexb::AnnexBNal> nals = std::move(split.nals);
     if (nals.empty()) {
         // No Annex B start code: pass the whole buffer as one bare NAL so
         // the bridge can accept it (0x19 0x08 0x09...) or report a precise
         // frame-0 parse error.
-        nals.emplace_back(data, data + size);
+        nals.push_back(dvtrim::annexb::AnnexBNal{data, size});
     }
-    return build_timeline(nals, video_frames);
+    return build_timeline_impl(nals, video_frames);
 }
 
 RpuTimeline parse_rpu_bytes(const std::vector<std::uint8_t> &data, std::size_t video_frames) {
@@ -240,20 +251,7 @@ RpuTimeline parse_rpu_bytes(const std::vector<std::uint8_t> &data, std::size_t v
 }
 
 RpuTimeline parse_rpu_file(const std::filesystem::path &rpu_path, std::size_t video_frames) {
-    std::ifstream in(rpu_path, std::ios::binary);
-    if (!in) {
-        throw std::runtime_error("cannot open RPU file: " + rpu_path.string());
-    }
-    in.seekg(0, std::ios::end);
-    const std::streamoff end = in.tellg();
-    if (end < 0) {
-        throw std::runtime_error("cannot determine RPU file size: " + rpu_path.string());
-    }
-    in.seekg(0, std::ios::beg);
-    std::vector<std::uint8_t> data(static_cast<std::size_t>(end));
-    if (end > 0 && !in.read(reinterpret_cast<char *>(data.data()), end)) {
-        throw std::runtime_error("cannot read RPU file: " + rpu_path.string());
-    }
+    const std::vector<std::uint8_t> data = dvtrim::read_rpu_file(rpu_path);
     return parse_rpu_bytes(data, video_frames);
 }
 

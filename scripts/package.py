@@ -90,6 +90,7 @@ SOURCE_FILES = (
     'src/cm29_tables.hpp',
     'src/cm29_types.hpp',
     'src/cm_annexb.hpp',
+    'src/cm_rpu_file.hpp',
     'src/cm_offline_avx2.cpp',
     'src/cm_offline_avx2.hpp',
     'src/cm_offline_clip.cpp',

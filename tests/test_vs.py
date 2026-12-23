@@ -817,6 +817,13 @@ def test_builtin_two_line_smoke(ctx):
         check(tuple(_tight_bytes(chinese, pl) for pl in range(3)) == base,
               "Chinese RPU path differs from the ASCII path")
 
+        # A long RPU with a one-frame video parses only the active prefix and
+        # renders exactly like the single record.
+        (work / "long.bin").write_bytes(rpu_src.read_bytes() * 500)
+        long_frame = D.DVTrim(src, "./long.bin").get_frame(0)
+        check(tuple(_tight_bytes(long_frame, pl) for pl in range(3)) == base,
+              "long RPU with a short video changed the rendered frame")
+
         # Missing file: the message must name the actual lookup path.
         try:
             D.DVTrim(src, "./missing-rpu.bin")

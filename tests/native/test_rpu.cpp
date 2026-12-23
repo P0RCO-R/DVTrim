@@ -456,6 +456,40 @@ void test_annexb_leading_data() {
           "genuine short RPU still pads and warns");
 }
 
+void test_long_rpu_short_video() {
+    SynthFrame a = base_frame();
+    a.l1 = SynthL1{true, 0, 3079, 1229};
+    a.l2[0] = SynthL2{2081, 3000, 2500, 2000, 2500, 2500, 2048};
+    const std::size_t count = 500;
+    std::vector<std::vector<std::uint8_t>> nals;
+    nals.reserve(count);
+    for (std::size_t i = 0; i < count; ++i) nals.push_back(make_nal(a));
+    const std::vector<std::uint8_t> bytes = annexb(nals);
+
+    // A short video only parses the active prefix.
+    const RpuTimeline short_tl = parse_rpu_bytes(bytes, 1);
+    check(short_tl.frames.size() == 1 && short_tl.frames[0].l1_max_pq == 3079,
+          "long RPU: short video parses only frame 0");
+    check(!short_tl.warning.has_value(), "long RPU: short video is not a short RPU");
+
+    // A long video parses every NAL and keeps the same frame 0 metadata.
+    const RpuTimeline full_tl = parse_rpu_bytes(bytes, count);
+    check(full_tl.frames.size() == count, "long RPU: full parse keeps all frames");
+    check(full_tl.frames[0].l1_max_pq == 3079 &&
+              full_tl.frames[count - 1].l1_max_pq == 3079,
+          "long RPU: full parse metadata unchanged");
+
+    // A damaged tail is ignored while outside the active prefix and reports
+    // its zero-based frame index once it becomes active.
+    std::vector<std::uint8_t> with_tail = bytes;
+    with_tail.insert(with_tail.end(), {0x00, 0x00, 0x00, 0x01, 0xDE, 0xAD, 0xBE, 0xEF});
+    const RpuTimeline tail_short = parse_rpu_bytes(with_tail, count);
+    check(tail_short.frames.size() == count, "long RPU: damaged tail ignored for short video");
+    check_throws([&] { (void)parse_rpu_bytes(with_tail, count + 1); },
+                 "long RPU: damaged active tail names frame 500",
+                 "RPU frame 500");
+}
+
 void test_synthetic_basic_and_policies() {
     SynthFrame a = base_frame();
     a.l1 = SynthL1{true, 0, 3079, 1229};
@@ -1042,6 +1076,7 @@ void test_file_io_and_assets() {
 int main() {
     test_split_start_codes();
     test_annexb_leading_data();
+    test_long_rpu_short_video();
     test_synthetic_basic_and_policies();
     test_neutral_tail_and_dynamic_l5();
     test_local_missing_l2_and_whole_stream_rules();
