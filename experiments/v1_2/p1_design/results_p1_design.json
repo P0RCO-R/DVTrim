@@ -1,0 +1,318 @@
+{
+  "task": "P1-A: DVTrim 1.2.0 metadata selection (decision C) + warning + module architecture",
+  "version": "1.2.0",
+  "date": "2026-12-23",
+  "status": "design_complete_with_open_questions",
+  "report": "/mnt/data/DV/work/v1_2/p1_design/REPORT_p1_design.md",
+  "interface_draft": "/mnt/data/DV/work/v1_2/p1_design/interface_draft.hpp",
+  "scope": "design only; no production source or git changes",
+  "key_decisions": [
+    "Add a parallel cm_offline path; keep 1.1.0 DEE path, four fixed LUTs and RPU policy untouched for legacy.",
+    "RPU is per-frame: shot/frame scope is materialized by the encoder; DVTrim selects from the frame's RPU block list.",
+    "L2 TID is inferred from target_max_pq: TID1=2081, TID28=2851 (600 nit), TID49=3079 (1000 nit). L8 TID is explicit target_display_index.",
+    "L2 priority TID1>TID28>TID49, independent of block order; same TID last wins; any L2 (any TID/value) disables L8.",
+    "L8 fallback only when no L2: first L8 block TID in RPU order locks, then last block with that TID; other TIDs ignored.",
+    "L8Trim[0:6] uses the same 12-bit encoding as L2 Trim pos3-8; map 1:1 to the six trim fields; mid/clip/vectors ignored.",
+    "Use RPU bitstream order for L8 multi-block; dovi_tool sorts L8 by TID before writing, so the reference XML must preserve RPU order.",
+    "Warnings are computed at create time and delivered through a new dvt_warning_event callback / dvt_create_ex; old dvt_warning is unchanged.",
+    "Offline path does not use 1.1.0 select_trims' no-L5 trim_offset clamp; confirm with a no-L5 offset>2048 case.",
+    "L5 bypass and RGB16->YUV420P16 output stage are interface boundaries; wait for P0-5.",
+    "Input YUV420P12->RGB16 quantization is unresolved (1.1.0 norm_scale is 1/65535, matching cm_offline; decide float R vs round(R*65535) and the YUV test fixture); use a test-only RGB16->RGB16 path for kernel acceptance."
+  ],
+  "conflicts_with_1_1_0": [
+    "R05 duplicate-2081 error -> decision C no error, last wins",
+    "R05 whole-stream no-2081 error -> decision C no error, neutral/TID fallback",
+    "R05 only target 2081 / ignore other targets and L8 -> decision C TID28/49 fallback and L8 fallback",
+    "select_trims no-L5 trim_offset>2048 clamp is DEE-specific; offline uses raw trim codes",
+    "bridge only reads cmv29 -> must read cmv40 for L8",
+    "1.1.0 Python EXPECTED_VERSION 1.1.0 will reject a 1.2.0 library by design"
+  ],
+  "modules": [
+    {
+      "name": "cm_offline_types",
+      "files": ["src/cm_offline_types.hpp"],
+      "responsibility": "Offline data types: L2/L8 raw blocks, raw frame, effective trim, effective frame meta, warning event, CM29Params layout, timeline",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_select",
+      "files": ["src/cm_offline_select.hpp", "src/cm_offline_select.cpp"],
+      "responsibility": "Pure decision-C selection algorithm and warning generation; no bridge/file I/O; unit-testable",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_rpu",
+      "files": ["src/cm_offline_rpu.hpp", "src/cm_offline_rpu.cpp"],
+      "responsibility": "Annex B read, bridge v2 call, DM inheritance, frame alignment, short-RPU padding, timeline construction",
+      "reuse": false,
+      "reuse_helpers": ["cm29::split_annexb_nals"]
+    },
+    {
+      "name": "cm_offline_params",
+      "files": ["src/cm_offline_params.hpp", "src/cm_offline_params.cpp"],
+      "responsibility": "CM29Params builder (L1/source/trim, sourceMid clamp, double solve, float32 output) and per-clip OfflineParamsCache",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_fastmath",
+      "files": ["src/cm_offline_fastmath.hpp", "src/cm_offline_fastmath.cpp"],
+      "responsibility": "Kernel A/B fast_ln, fast_exp, fast_pow, fast_cbrt, FMA helpers and constants",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_input",
+      "files": ["src/cm_offline_input.hpp", "src/cm_offline_input.cpp"],
+      "responsibility": "Kernel A: RGB16 -> pre-tone IPT (LUT0/1/2, fast_ln, frac(u) fallback, exact matrices, M non-fusion, IPT pre-scale)",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_tone",
+      "files": ["src/cm_offline_tone.hpp", "src/cm_offline_tone.cpp"],
+      "responsibility": "Kernel B: pre-tone IPT -> LUT coordinates (fast math, I_adj clamp, unconditional fast_pow, chroma gain, P/T scaling with LUT domain pt_max)",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_lut",
+      "files": ["src/cm_offline_lut.hpp", "src/cm_offline_lut.cpp", "src/cm_offline_data.cpp"],
+      "responsibility": "65^3 target-1 block-4 LUT storage/load/exact trilinear sampling/output quantization; global immutable instance",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_color",
+      "files": ["src/cm_offline_color.hpp", "src/cm_offline_color.cpp"],
+      "responsibility": "Scalar row: YUV->RGB16, kernel A/B, LUT->RGB16; full/bypass entry points (bypass math TBD by P0-5)",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_frame",
+      "files": ["src/cm_offline_frame.hpp", "src/cm_offline_frame.cpp"],
+      "responsibility": "Offline frame loop: integer upsample, L5 segmentation, RGB16->YUV10 (P0-5), chroma downsample, <<6",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_avx2",
+      "files": ["src/cm_offline_avx2.hpp", "src/cm_offline_avx2.cpp"],
+      "responsibility": "Offline AVX2 row kernels, 8 pixels + scalar tail, bit-identical to scalar",
+      "reuse": false
+    },
+    {
+      "name": "cm_offline_data",
+      "files": ["scripts/gen_offline_data.py", "cm29_data/offline_lut4.u16"],
+      "responsibility": "Generate embedded 65^3 LUT uint16 + PQ tables float32 + output constants; validate length/SHA",
+      "reuse": false
+    }
+  ],
+  "existing_files_to_modify_minimally": [
+    "src/cm29_api.h (add dvt_create_ex/warning types; keep old ABI)",
+    "src/cm29_api.cpp (dvt_clip extension, engine dispatch, dvt_create_ex, old dvt_create default offline)",
+    "src/cm29_exports.map (export dvt_create_ex)",
+    "rpu_bridge/src/lib.rs (add v2 parse function/struct; keep old function)",
+    "DVTrim.py (version 1.2.0, dvt_create_ex, warning events, engine option)",
+    "CMakeLists.txt (offline sources/data/tests; keep DEE targets)",
+    "docs/V1_2_PLAN.md, CHANGELOG.md, README* (behavior/version/LUT provenance)"
+  ],
+  "existing_files_unchanged": [
+    "src/cm29_rpu.hpp", "src/cm29_rpu.cpp",
+    "src/cm29_types.hpp",
+    "src/cm29_tables.hpp", "src/cm29_tables.cpp",
+    "src/cm29_frame.hpp", "src/cm29_frame.cpp",
+    "src/cm29_color.hpp", "src/cm29_color.cpp",
+    "src/cm29_avx2.hpp", "src/cm29_avx2.cpp",
+    "src/cm29_cache.hpp", "src/cm29_cache.cpp",
+    "src/cm29_fixed.hpp",
+    "cm29_data/t_pq_in.bin", "cm29_data/t_oetf.bin", "cm29_data/t_pq_out.bin", "cm29_data/t_bt1886.bin",
+    "tests/native/test_rpu.cpp", "tests/native/test_tables.cpp", "tests/native/test_cache.cpp", "tests/native/test_avx2.cpp", "tests/native/test_frame.cpp"
+  ],
+  "bridge_v2": {
+    "existing_function": "dvt_rpu_parse_nal",
+    "new_function": "dvt_rpu_parse_nal_v2",
+    "new_struct": "DvtRpuInfoV2",
+    "new_l2_struct": "DvtL2BlockV2",
+    "new_l8_struct": "DvtL8BlockV2",
+    "max_l2_blocks": 16,
+    "max_l8_blocks": 16,
+    "fields_to_add": [
+      "l2 list: target_max_pq + trim_slope/offset/power/chroma_weight/saturation_gain + ms_weight",
+      "l8 list: target_display_index (TID), length, trim_slope/offset/power/chroma_weight/saturation_gain/ms_weight, target_mid_contrast, clip_trim, saturation_vector_field[6], hue_vector_field[6]",
+      "has_v29/has_v40, l1_count, l5_count, l2_count, l8_count, overflow flags",
+      "affected_dm_metadata_id, current_dm_metadata_id, scene_refresh_flag"
+    ],
+    "libdovi_sources": [
+      "dolby_vision-3.3.2/src/rpu/vdr_dm_data.rs (VdrDmData, compressed, IDs, cmv29/cmv40)",
+      "dolby_vision-3.3.2/src/rpu/extension_metadata/cmv29.rs (L1,L2,L4,L5,L6,L255)",
+      "dolby_vision-3.3.2/src/rpu/extension_metadata/cmv40.rs (L3,L8,L9,L10,L11,L254)",
+      "dolby_vision-3.3.2/src/rpu/extension_metadata/blocks/level2.rs",
+      "dolby_vision-3.3.2/src/rpu/extension_metadata/blocks/level8.rs",
+      "dolby_vision-3.3.2/src/xml/parser.rs (TID->peak nits; L2/L8 trim encoding)",
+      "dolby_vision-3.3.2/src/rpu/generate.rs (shot/frame flattening; replace_metadata_block)",
+      "dolby_vision-3.3.2/src/rpu/extension_metadata/mod.rs (sort_blocks)"
+    ],
+    "shot_frame": "Not present in RPU/libdovi; XML-only concept, flattened by the encoder. RPU exposes DM IDs and scene_refresh_flag only.",
+    "crc": "Validated by DoviRpu::parse_unspec62_nalu; bridge returns error string."
+  },
+  "tid_mapping": {
+    "l2": {
+      "1": 2081,
+      "28": 2851,
+      "49": 3079
+    },
+    "l8": "target_display_index is explicit (1/28/49)",
+    "unknown_l2_target": "any L2 target_max_pq not in {2081,2851,3079}: L8 still disabled; if no known TID, neutral + warning",
+    "unknown_l8_tid": "first L8 TID not in {1,28,49}: neutral + warning"
+  },
+  "warning_api": {
+    "approach": "new dvt_warning_event + dvt_warning_fn2 + dvt_create_ex; old dvt_warning/dvt_warning_fn unchanged",
+    "callback_timing": "synchronously during dvt_create_ex, after RPU parse/selection; never during render",
+    "modes": {
+      "aggregate": "default; one event per (code, tid, flags, block_count, value0), first/last frame + count",
+      "per_frame": "bit 0; one event per affected frame; cap 100000 then DVT_WARN_TRUNCATED",
+      "verbose": "bit 1; optional low-noise codes 9,12-15",
+      "none": "bit 2; suppress all warnings"
+    },
+    "old_dvt_create": "cm_offline engine; old dvt_warning callback only for short RPU; metadata warnings not delivered",
+    "python": "collect events in callback; after create emit warnings.warn per event; keep 1.1.0 short-RPU wording; version check 1.2.0"
+  },
+  "warning_codes": [
+    {"code": 1, "name": "DVT_WARN_SHORT_RPU", "trigger": "video_frames > rpu_frames", "default": true},
+    {"code": 2, "name": "DVT_WARN_L2_TID_FALLBACK", "trigger": "selected L2 TID is 28 or 49", "default": true},
+    {"code": 3, "name": "DVT_WARN_L8_TID_FALLBACK", "trigger": "selected L8 TID is 28 or 49", "default": true},
+    {"code": 4, "name": "DVT_WARN_L2_DUPLICATE", "trigger": "selected TID has >1 L2 block; last wins", "default": true},
+    {"code": 5, "name": "DVT_WARN_L8_DUPLICATE", "trigger": "selected TID has >1 L8 block; last wins", "default": true},
+    {"code": 6, "name": "DVT_WARN_L8_FALLBACK", "trigger": "no L2 and L8 used", "default": true},
+    {"code": 7, "name": "DVT_WARN_NEUTRAL_NO_TRIM", "trigger": "no L2 and no L8", "default": true},
+    {"code": 8, "name": "DVT_WARN_L8_MULTIPLE", "trigger": "more than one L8 block", "default": true},
+    {"code": 9, "name": "DVT_WARN_L8_EXTRAS_IGNORED", "trigger": "selected L8 mid/clip/vectors non-neutral", "default": false, "verbose": true},
+    {"code": 10, "name": "DVT_WARN_L2_UNKNOWN_TARGET", "trigger": "L2 exists but no TID1/28/49; neutral", "default": true},
+    {"code": 11, "name": "DVT_WARN_L8_UNKNOWN_TID", "trigger": "first L8 TID not 1/28/49; neutral", "default": true},
+    {"code": 12, "name": "DVT_WARN_L8_IGNORED_BY_L2", "trigger": "L8 present but L2 selected", "default": false, "verbose": true},
+    {"code": 13, "name": "DVT_WARN_NO_DM_INHERIT", "trigger": "has_dm==0, inherited previous", "default": false, "verbose": true},
+    {"code": 14, "name": "DVT_WARN_L2_NONSELECTED_DUPLICATE", "trigger": "non-selected TID L2 duplicate", "default": false, "verbose": true},
+    {"code": 15, "name": "DVT_WARN_L8_NONSELECTED_DUPLICATE", "trigger": "non-selected TID L8 duplicate", "default": false, "verbose": true},
+    {"code": 16, "name": "DVT_WARN_TRUNCATED", "trigger": "per-frame event cap reached", "default": true}
+  ],
+  "math_interfaces": {
+    "cm29_params": {
+      "struct": "OfflineCm29Params (32 float32, 128 bytes)",
+      "layout_indices": {
+        "target_min_mid_max": [0, 2],
+        "target_min_pq_max_pq": [3, 4],
+        "source_min_mid_max": [5, 7],
+        "raw_l1": [8, 10],
+        "slope_min_mid_max": [11, 13],
+        "sor": 14,
+        "c1_c2_c3": [15, 17],
+        "slope_offset_power": [18, 20],
+        "chroma_weight": 21,
+        "edge_weight": 22,
+        "field_5c": 23,
+        "ms_weight": 24,
+        "field_64": 25
+      },
+      "precision": "L1 float32(code/4095); control points and 3x3 solve in double; output float32; sourceMid clamp [min+0.25*range, min+0.75*range]",
+      "target_constants_f32": {"target_min_pq": "0x3c770300", "target_max_pq": "0x3f02116d"},
+      "l2_direct_formulas": {
+        "slope": "(trim_slope/2048 + 1)/2",
+        "offset": "(trim_offset/2048 - 1)/2",
+        "power": "(trim_power/2048 + 1)/2",
+        "chroma_weight": "(trim_chroma_weight - 2048)/4096",
+        "edge_weight": "1 + (trim_saturation_gain - 2048)/4096",
+        "ms_weight": "(ms_weight - 2048)/2048"
+      }
+    },
+    "kernel_a": {
+      "input": "RGB16 (3 uint16)",
+      "output": "pre-tone IPT float32 (I,P,T)",
+      "tables": {"lut0": 932, "lut1": 944, "lut2": 1025},
+      "key_points": ["fast_ln t^8 = -0.117939234", "frac(u) <= f32(1e-4) or >= f32(0.9999) -> z0", "M non-fusion", "IPT pre-scaled by 1/930.909", "accumulation S->L->M", "no input P/T clamp"]
+    },
+    "kernel_b": {
+      "input": "pre-tone IPT + OfflineCm29Params + LUT domain",
+      "output": "LUT coords (I,P,T)",
+      "key_points": ["fast_ln/fast_exp/fast_pow/fast_cbrt", "clamp(I_adj,0,1) for base curve", "chroma gain uses unclamped I_adj", "unconditional fast_pow(y,power)", "P/T scale uses LUT domain pt_max=0.5080721378326416, not params.target_max=0.508078396", "clamp P/T [-32,32]"]
+    },
+    "lut": {
+      "source": "cm_offline 6.0.0-alpha1 target 1 block 4 at offset 0x11c44a0",
+      "layout": "[R/G/B][T][P][I], 65^3 uint16",
+      "raw_bytes": 1647750,
+      "raw_sha256": "c0ecf235609165ca7593c7f33b324c0f1cf943f260b23de1a27b33406576bdb3",
+      "runtime_float32_bytes": 3295500,
+      "output": "trunc(fma(max(0,v),65535,0.5)) per JIT evidence; note cm29_lut.py uses two-step rounding (no observed difference on LUT values/random scan); confirm which reference is authoritative",
+      "trilinear_order": "T -> P -> I; R/G and B use different FMA operand order"
+    },
+    "pq_tables": {
+      "lut0": {"count": 932, "sha256": "2ed6038be923b0161239b107e5f5d30f52d2bcd766682b5c3fffb14730b99f80"},
+      "lut1": {"count": 944, "sha256": "032a09f62ab2f00ad3bf47614daca0d5321860528ae7f3cb02c1a088fee3e1c5"},
+      "lut2": {"count": 1025, "sha256": "9131c0977435b5cff16a14337a954e6476cf011d692387b8ee60f8b443099274"}
+    }
+  },
+  "open_questions": [
+    "L8 multi-block order: confirm RPU bitstream order as the rule and require the reference XML to preserve RPU order; original XML order is not recoverable from RPU.",
+    "Duplicate L2 in a raw RPU: official cm_offline behavior untested; current policy last-wins + warning.",
+    "Unknown L2 target (e.g. 400 nit 2672) and unknown L8 TID: official behavior untested; current policy neutral + warning.",
+    "Input YUV420P12 -> RGB16 quantization: 1.1.0 norm_scale=0x37800080 is 1/65535 (same scale as cm_offline); remaining questions are the YUV test fixture, matrix/upsample roundtrip exactness, and float R vs round(R*65535).",
+    "L5 bypass semantics in the cm_offline path: wait for P0-5.",
+    "RGB16 -> YUV420P16 output stage constants and 4:2:0 filters: wait for P0-5.",
+    "CM29Params 3x3 solve: match numpy.linalg.solve / cm_offline to float32 rounding; c3 condition number 260-1120.",
+    "No-L5 trim_offset>2048 clamp: 1.1.0 DEE-specific; confirm cm_offline does not clamp.",
+    "Compressed DM inheritance: 1.1.0 inherits previous frame; affected_dm_metadata_id semantics not validated.",
+    "Shot-level metadata is only available if the encoder materialized it on every frame; an RPU that writes shot L2 only on the first frame cannot be distinguished from per-frame metadata.",
+    "No-DM inheritance: 1.1.0 inherits previous fully resolved frame; official behavior untested.",
+    "Multiple L1/L5 blocks: first-wins in 1.1.0; official behavior untested.",
+    "CM4.0-only RPU / L8 without L1: current design requires L1; official behavior untested.",
+    "CM4.0 L3 (L1 offsets) and other non-L8 v40 blocks are ignored; whether non-neutral L3 affects CM2.9 target 1 is untested.",
+    "L8 extras legal ranges and extreme values; current ignore policy confirmed only for tested values.",
+    "LUT/PQ table distribution rights; confirm same permission as existing four tables.",
+    "AVX2 performance with 3.29 MiB LUT and gather; scalar first.",
+    "DVTRIM_CORE_TESTS_ONLY and offline data dependency; decide new build mode.",
+    "Warning API: confirm dvt_create_ex/dvt_warning_event; whether a per-frame query API is needed.",
+    "Old dvt_create default switches to cm_offline; old 1.1.0 Python rejects 1.2.0 library by version.",
+    "L8 length-absent fields are initialized by libdovi Default to neutral 2048/128 (the file-top comment says zero, but the Default impl is authoritative); extras detection should still check length before comparing.",
+    "L2/L8 block cap 16: confirm or make dynamic.",
+    "Short-RPU padded frames: metadata warnings counted only on actual RPU frames; confirm.",
+    "Output overflow >65535: reference does not clamp; LUT values <=1; confirm edge behavior.",
+    "LUT output quantization: JIT/verified reference uses FMA trunc(fma(v,65535,0.5)); cm29_lut.py uses two-step rounding; no difference found on LUT values/random scan, but confirm which Python reference is authoritative for acceptance."
+  ],
+  "risks": [
+    {"id": "R1", "severity": "high", "title": "L8 multi-block order / reference XML order", "detail": "dovi_tool sorts L8 by TID; original XML order lost. Acceptance reference XML must preserve RPU order."},
+    {"id": "R2", "severity": "high", "title": "Duplicate/unknown TID official semantics", "detail": "dovi_tool collapses duplicate L2; raw RPU duplicates and unknown targets/TIDs untested against cm_offline."},
+    {"id": "R3", "severity": "high", "title": "Input YUV->RGB16 quantization", "detail": "1.1.0 norm_scale is 1/65535 (same scale as cm_offline); the remaining risk is the YUV test fixture / matrix+upsample roundtrip and float R vs round(R*65535), which can break 0 LSB acceptance."},
+    {"id": "R4", "severity": "high", "title": "L5 bypass semantics pending P0-5", "detail": "Do not implement bypass math until P0-5 defines it."},
+    {"id": "R5", "severity": "high", "title": "CM29Params solver bit-level match", "detail": "C++ Gaussian elimination vs numpy.linalg.solve; c3 conditioning; test on L1/source grid."},
+    {"id": "R6", "severity": "medium", "title": "L8 extras / ms_weight semantics", "detail": "L8 ms is 12-bit unsigned vs L2 13-bit signed; inert on target 1; other targets untested."},
+    {"id": "R7", "severity": "medium", "title": "sourceMid/non-neutral L1 end-to-end", "detail": "Formula closed; c3 residual <=1.33e-6; 0 LSB not yet verified outside tested domain."},
+    {"id": "R8", "severity": "medium", "title": "LUT provenance/distribution", "detail": "65^3 LUT + PQ tables from cm_offline 6.0.0-alpha1; owner must confirm rights."},
+    {"id": "R9", "severity": "medium", "title": "AVX2 exactness/performance", "detail": "Gather with 3.29 MiB LUT; must preserve FMA order and masked fallbacks."},
+    {"id": "R10", "severity": "medium", "title": "Build/core-tests mode", "detail": "DVTRIM_CORE_TESTS_ONLY is data-free; offline tests need real LUT data."},
+    {"id": "R11", "severity": "medium", "title": "API/version compatibility", "detail": "Old dvt_create default changes; old Python rejects 1.2.0; warning API only via new entry point."},
+    {"id": "R12", "severity": "medium", "title": "Compressed/no-DM inheritance", "detail": "1.1.0 simplified rules retained; affected_dm_metadata_id/scene_refresh not consumed."},
+    {"id": "R13", "severity": "low", "title": "L2/L8 block cap", "detail": "Fixed cap 16; malformed RPU may exceed."},
+    {"id": "R14", "severity": "low", "title": "Output overflow / edge values", "detail": "Reference does not upper-clamp; LUT values <=1; test v near 1."}
+  ],
+  "evidence": {
+    "p0_reports": [
+      "DVTrim/docs/v1_2/experiments/P0_1b_review.md",
+      "DVTrim/docs/v1_2/experiments/P0_2_review.md",
+      "DVTrim/docs/v1_2/experiments/P0_3b_review.md",
+      "DVTrim/docs/v1_2/experiments/P0_3c_review.md"
+    ],
+    "probe_dir": "/mnt/data/DV/work/v1_2/p1_design/probe",
+    "probe_readme": "/mnt/data/DV/work/v1_2/p1_design/probe/README.md",
+    "probe_findings": [
+      "L8-only RPU: cmv29 has L1/L5/L6 but no L2; cmv40 has L8 T1 trim_slope=1229",
+      "lEightFrameOrderB: XML L8 order T28 then T1; RPU JSON order T1 then T28 (sorted)",
+      "dupLiftNeutralShot: XML has two L2 T1 blocks; RPU has one neutral L2 (duplicates collapsed)",
+      "twentyEightLiftLEightOneTwo: L2 target 2851, L8 TID1; both containers present",
+      "fortyNineLiftLEightOneTwo: L2 target 3079 (TID49)",
+      "tidOneLiftTwentyEightNeutral: L2 targets 2081 and 2851 in ascending order"
+    ],
+    "source_refs": [
+      "DVTrim/src/cm29_api.cpp:96-99 (dvt_clip), 105-169 (dvt_create), 179-258 (dvt_render)",
+      "DVTrim/src/cm29_rpu.cpp:117-240 (timeline), 168-176/197-201 (duplicate 2081), 219-221 (no 2081), 223-238 (short RPU)",
+      "DVTrim/src/cm29_tables.cpp:459-487 (select_trims no-L5 clamp), 489+ (compute_cm_params)",
+      "DVTrim/src/cm29_frame.cpp:135+ (render_frame_12to16), L5 segmentation",
+      "DVTrim/src/cm29_color.cpp:162+ (color_row_impl), 300+ (output RGB->YUV)",
+      "DVTrim/rpu_bridge/src/lib.rs:17-47 (DvtRpuInfo), 74-139 (describe, v29 only)",
+      "libdovi 3.3.2: rpu/vdr_dm_data.rs, rpu/extension_metadata/{mod,cmv29,cmv40}.rs, blocks/{level2,level8}.rs, rpu/generate.rs, xml/parser.rs, utils.rs"
+    ]
+  }
+}

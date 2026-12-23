@@ -14,5 +14,6 @@
 | P0-3b-cross-review | 跨会话独立交叉复核：64×64 探针 + 65536 中性码×3 通道；v2 0 反例；f32 阈值/闭区间 | [P0_3b_cross_review.md](P0_3b_cross_review.md) | `experiments/v1_2/p0_3b_cross_review/` | 已完成：192/192、196608/196608 一致 |
 | P0-3c | tone curve 精确闭合（JIT fast cbrt/pow、无条件 fast_pow、rational FMA）；tone 中间量 0 ULP；端到端 0 LSB | [P0_3c_tone.md](P0_3c_tone.md) | `experiments/v1_2/p0_3c/` | 已完成，**已独立复核** |
 | P0-3c-review | 独立复核 P0-3c（新 ramp、全部 1080 行 If、新 L2）；新增 clamp(I_adj,0,1) 发现；高饱和 field_6 修复 | [P0_3c_review.md](P0_3c_review.md) | `experiments/v1_2/p0_3c_review/` | 已完成：6 条 confirmed（声明范围）；clamp 缺口已修复 |
+| P1-A 设计 | 元数据选择层（决策 C）、warning ABI、模块架构、C++/AVX2 接口、测试矩阵 | [P1_design.md](../P1_design.md) | `experiments/v1_2/p1_design/` | 已完成，**待独立复核**；关键决策待确认 |
 
 说明：输入/输出 TIFF、GDB dump、LUT dump 等大文件不提交，保留在 `/mnt/data/DV/work/v1_2/`；报告和 `results_*.json` 记录路径与 sha256。

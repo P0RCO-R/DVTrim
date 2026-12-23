@@ -238,3 +238,29 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 - RGB bit-exact 仍以 cm_offline(RPU 重建参考 XML) 为准；warning 不影响输出。
 - 测试需覆盖：TID28/TID49 回退、按帧 L2/L8 混合、重复 L2、无 L2/L8、L8 多块、L8Trim 非零时 mid/clip/vectors 忽略、shot/frame 覆盖。
+
+
+## 11. P1 设计（P1-A，2026-12-23，待独立复核/用户确认）
+
+设计报告：[P1_design.md](P1_design.md)；材料 `experiments/v1_2/p1_design/`。核心设计：
+
+- **并行 cm_offline 路径**：新增 `cm_offline_*` 模块；`dvt_create` 默认 cm_offline，`dvt_create_ex(engine=1)` 保留 1.1.0 DEE；旧 `cm29_rpu`/`cm29_tables`/四张固定 LUT/`select_trims` 不动。
+- **RPU 是逐帧的**：libdovi/RPU 没有 shot/frame 作用域；shot 级元数据由编码器铺到每帧，frame 级同 TID 通过替换覆盖。DVTrim 按该帧 RPU 块列表选择。
+- **TID 推断**：L2 没有 TID 字段，由 `target_max_pq` 推断：TID1=2081、TID28=2851（600 nit）、TID49=3079（1000 nit）；L8 TID 是显式 `target_display_index`。
+- **L8Trim 与 L2 Trim 同一 12-bit 编码**：RPU 只有 6 个 trim 字段；C++ 直接 1:1 映射；`ms_weight` L2 13-bit signed、L8 12-bit unsigned，target 1 惰性。
+- **L8 多块顺序**：dovi_tool 写出 RPU 前按 `(level,target)` 排序，L8 实际按 TID 升序；原始 XML 文档顺序不可从 RPU 恢复。规则必须按 **RPU 位流顺序**；参考 XML 重建也必须保留 RPU 顺序。`[源码推导]`/待独立复核。
+- **Warning ABI**：新增 `dvt_warning_event` + `dvt_warning_fn2` + `dvt_create_ex`；不修改旧 `dvt_warning`；所有元数据 warning 在 create 时计算并回调；旧 `dvt_create` 继续只发短 RPU warning；16 个 warning code。
+- **Bridge v2**：必须读 `cmv40_metadata`（当前 bridge 只读 `DmData::V29`）；新函数 `dvt_rpu_parse_nal_v2` 暴露全量 L2 列表、全量 L8 列表、has_v29/v40、计数/overflow、DM IDs；旧函数保留。
+- **模块布局**：`cm_offline_types/select/rpu/params/fastmath/input/tone/lut/color/frame/avx2` + 数据 `cm_offline_data`；`cm29_api.*`、`cm29_exports.map`、`DVTrim.py`、`CMakeLists.txt` 最小改动。
+- **L5/输出**：新 row kernel 输出 RGB16；`RGB16→YUV420P16` 与 L5 bypass 数学等 P0-5 报告。
+- **输入**：1.1.0 `norm_scale` 实际是 1/65535（与 cm_offline 一致）；建议先做 test-only RGB16→RGB16 验收，解耦 YUV 输入量化。
+- **1.1.0 冲突**：R05（重复 2081 报错、整片无 2081 报错、只认 2081、忽略 L8）在 1.2.0 offline 路径全部按决策 C 反转；DEE legacy 保留旧策略。
+
+**待用户/lead 确认**：
+1. L8 多块按 RPU 位流顺序；参考 XML 重建保留 RPU 顺序。
+2. 未知 L2 target / 未知 L8 TID：中性 + warning（或其他策略）。
+3. 65³ LUT（1,647,750 B）+ PQ 表（932+944+1025 float32，约 11.3 KiB）的嵌入/分发权限。
+4. 输入验收：先 test-only RGB16→RGB16，再 YUV420P12→RGB16。
+5. warning ABI：`dvt_create_ex`/`dvt_warning_event`；旧 `dvt_create` 默认 cm_offline。
+6. L5 bypass：等 P0-5。
+7. CM29Params C++ 求解器：与 Python 参考网格对照；c3 条件数 260–1120。
