@@ -139,7 +139,7 @@
 - [已完成] 参考 XML 生成规则（P0-2 / P0-2 review）。
 - [已完成] RPU→CM29Params 直接映射、CM29Params 布局与 sourceMid clamp（P0-2 / P0-2 review）。
 - [已完成] L2/L8 官方语义与 TID/按帧/重复/L8 多块规则（P0-1a/P0-1b/P0-1b review）。
-- [进行中] 输入 stage 0 LSB（P0-3a：LUT0/LUT1/LUT2、快速数学、FMA 顺序）。
+- [已完成，待独立复核] 输入 stage 0 LSB（P0-3a：LUT0/LUT1/LUT2、快速数学、FMA 顺序；kernel A 64/64 case 0.0 残差，端到端 64/64 case 0 LSB）。
 - [已决策] 四张固定 LUT 保留为 legacy；cm_offline 新增 PQ 表 + 65³ LUT。
 - [已决策] L5 保留 1.1.0 规则。
 - [待做] 定义 RGB→YUV 验收指标（允许偏差范围）。
@@ -171,6 +171,7 @@
 - P0-1b 独立复核（49 个新用例）：[P0_1b_review.md](v1_2/experiments/P0_1b_review.md)；材料 `experiments/v1_2/p0_1b_review/`；**6/6 confirmed**；新增 L8 多块选择规则、L8Trim 非零时 mid/clip/vectors 仍忽略。
 - P0-2（RPU→参考 XML / RPU→CM29Params 映射）：[P0_2_mapping.md](v1_2/experiments/P0_2_mapping.md)；材料 `experiments/v1_2/p0_2/`；已完成。
 - P0-2 独立复核（10 个新 case、35 次运行、29 次 GDB）：[P0_2_review.md](v1_2/experiments/P0_2_review.md)；材料 `experiments/v1_2/p0_2_review/`；**主结论 confirmed；sourceMid clamp 公式闭合**；发现 dovi_tool 2.3.4 L1 clamp。
+- P0-3a（kernel A 精确输入 stage）：[P0_3a_input_exact.md](v1_2/experiments/P0_3a_input_exact.md)；材料 `experiments/v1_2/p0_3a/`；**已完成，待独立复核**；kernel A 64/64 case 0.0 残差；LUT2 为最终 z 来源；端到端 64/64 case 0 LSB。
 
 
 ## 10. 产品规则决策（2026-12-23，选项 C：官方语义 + warning）
