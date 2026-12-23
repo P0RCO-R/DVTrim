@@ -1,0 +1,1450 @@
+{
+ "meta": {
+  "task": "P1-B1 C++ scalar core prototype (CM29Params + kernel A/B + 65^3 LUT + RGB16->RGB16)",
+  "project": "/mnt/data/DV/DVTrim",
+  "git_branch": "v1.2.0",
+  "git_head": "0eb4b5106abc732975849634c50d8b1504e3cebd",
+  "git_status_dvtrim": "",
+  "write_scope": "work/v1_2/p1_core only; DVTrim/src, DVTrim.py, build files and git untouched",
+  "cm_offline": {
+   "path": "/mnt/data/DV/extracted/cm_offline",
+   "sha256": "9d77554a521e457858ee239e45d698505c89293b02829e1462b527da8485a437"
+  },
+  "lut_block": {
+   "block_offset": "0x11c44a0",
+   "header_bytes": 31,
+   "payload_offset": "0x11c44bf",
+   "payload_length": 1647750,
+   "payload_sha256": "c0ecf235609165ca7593c7f33b324c0f1cf943f260b23de1a27b33406576bdb3",
+   "expected_payload_sha256": "c0ecf235609165ca7593c7f33b324c0f1cf943f260b23de1a27b33406576bdb3",
+   "dims": [
+    65,
+    65,
+    65
+   ],
+   "domain": [
+    0.015076143681142613,
+    0.5080721457564012,
+    -0.5080721457564012,
+    0.5080721457564012,
+    -0.5080721457564012,
+    0.5080721457564012
+   ]
+  },
+  "assets_sha256": {
+   "lut0.npy": "81405bcb41ebd65dfea9fd3e6557572a35ef7dda417b4f30d59399dbe6fd3076",
+   "lut1.npy": "a38fa0826362668a6b9307bd77394fc11ca2284fbb9821b1ea8f7fe3e9351924",
+   "lut2.npy": "45b6f3a45f22b6ba8a9540baaad9ef4ae440a05848f974987627f761a045478d",
+   "mats_f32.json": "38f518c67dc161e691d8ab7d18304bb986c6bead3669a3b908c8d30168470f0c"
+  },
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "cxxflags": "-O2 -std=c++17 -ffp-contract=off -fno-fast-math -Wall -Wextra",
+  "fma_variant_flags": "-DP1_FMA_HW (single-rounding std::fma in kernel A/B)",
+  "python": "3.14.10",
+  "numpy": "2.5.5"
+ },
+ "params": {
+  "json_grid": {
+   "cases": 1018,
+   "bad_cases": 14,
+   "detail": [
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_neutral",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_lift04",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_gain04",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_gamma04",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_lift_gamma",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_chroma02",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_sat04",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_neg",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_ms",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "l1_alt2_norm__src_7_2081__trim_all",
+     "diffs": {
+      "c1": [
+       "20784cfe",
+       "2003126f"
+      ],
+      "c3": [
+       "a7eaf65d",
+       "a7aedb64"
+      ]
+     }
+    },
+    {
+     "name": "random_51",
+     "diffs": {
+      "c3": [
+       "00000000",
+       "a5a409d6"
+      ]
+     }
+    },
+    {
+     "name": "random_103",
+     "diffs": {
+      "c1": [
+       "00000000",
+       "229ebece"
+      ],
+      "c3": [
+       "00000000",
+       "a81cdd62"
+      ]
+     }
+    },
+    {
+     "name": "random_116",
+     "diffs": {
+      "c1": [
+       "00000000",
+       "204127ae"
+      ],
+      "c3": [
+       "00000000",
+       "a71cc2b8"
+      ]
+     }
+    },
+    {
+     "name": "random_155",
+     "diffs": {
+      "c1": [
+       "00000000",
+       "22e5d4ae"
+      ],
+      "c3": [
+       "00000000",
+       "a79417c2"
+      ]
+     }
+    }
+   ]
+  },
+  "xml_cases": {
+   "cases": 17,
+   "bad_cases": 0,
+   "detail": {
+    "cmtest/neutral_cm29_v205.xml": {
+     "diffs": {}
+    },
+    "cmtest/field_6.xml": {
+     "diffs": {}
+    },
+    "cmtest/field_7.xml": {
+     "diffs": {}
+    },
+    "cmtest/field_3.xml": {
+     "diffs": {}
+    },
+    "cmtest/t_lift_gamma.xml": {
+     "diffs": {}
+    },
+    "reverse_tone/t3.xml": {
+     "diffs": {}
+    },
+    "reverse_tone/t4.xml": {
+     "diffs": {}
+    },
+    "reverse_tone/t5.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l1_alt.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l1_alt2.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l1alt_lift02.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_md4000.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l2_t1_liftgain.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l2_t1_liftgain_neg.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l2_t1_chroma.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l2_t1_sat.xml": {
+     "diffs": {}
+    },
+    "reverse_meta/meta/xml/cm29_l2_t1_gamma.xml": {
+     "diffs": {}
+    }
+   }
+  },
+  "gdb_cross_check": {
+   "cases": 10,
+   "cases_with_diffs": 5,
+   "note": "differences are inherited from the Python reference vs P0-2 GDB captures (known c1/c2/c3 solver + target/source rounding residuals); C++ matches the Python reference bit-exactly",
+   "detail": {
+    "revNeutral": {
+     "diff_count": 0,
+     "diffs": []
+    },
+    "revL1A": {
+     "diff_count": 3,
+     "diffs": [
+      {
+       "field": "target_min",
+       "cpp": "3ceeeb0f",
+       "gdb": "3ceeeb10"
+      },
+      {
+       "field": "c1",
+       "cpp": "b9d8d700",
+       "gdb": "b9d8d6ff"
+      },
+      {
+       "field": "c3",
+       "cpp": "404e7d46",
+       "gdb": "404e7d47"
+      }
+     ]
+    },
+    "revL1B": {
+     "diff_count": 5,
+     "diffs": [
+      {
+       "field": "target_mid",
+       "cpp": "3ec748cf",
+       "gdb": "3ec748d0"
+      },
+      {
+       "field": "source_mid",
+       "cpp": "3effffff",
+       "gdb": "3f000000"
+      },
+      {
+       "field": "c1",
+       "cpp": "b7efe666",
+       "gdb": "b7efe665"
+      },
+      {
+       "field": "c2",
+       "cpp": "3f1aba43",
+       "gdb": "3f1aba44"
+      },
+      {
+       "field": "c3",
+       "cpp": "3ef9b34c",
+       "gdb": "3ef9b361"
+      }
+     ]
+    },
+    "revL1C": {
+     "diff_count": 3,
+     "diffs": [
+      {
+       "field": "target_mid",
+       "cpp": "3eb8b3de",
+       "gdb": "3eb8b3dd"
+      },
+      {
+       "field": "source_mid",
+       "cpp": "3ee6c66a",
+       "gdb": "3ee6c669"
+      },
+      {
+       "field": "c3",
+       "cpp": "bf32a166",
+       "gdb": "bf32a173"
+      }
+     ]
+    },
+    "revL1D": {
+     "diff_count": 0,
+     "diffs": []
+    },
+    "revL1E": {
+     "diff_count": 1,
+     "diffs": [
+      {
+       "field": "c3",
+       "cpp": "3fff2259",
+       "gdb": "3fff225b"
+      }
+     ]
+    },
+    "revL1F": {
+     "diff_count": 1,
+     "diffs": [
+      {
+       "field": "c3",
+       "cpp": "3fe830f3",
+       "gdb": "3fe830f5"
+      }
+     ]
+    },
+    "revL2": {
+     "diff_count": 0,
+     "diffs": []
+    },
+    "revL2B": {
+     "diff_count": 0,
+     "diffs": []
+    },
+    "revMD": {
+     "diff_count": 0,
+     "diffs": []
+    }
+   }
+  }
+ },
+ "kernels": {
+  "kernel_a": {
+   "n": 96990,
+   "bad": 0,
+   "first": null,
+   "per_set": {
+    "ramp": {
+     "n": 1080,
+     "bad": 0
+    },
+    "patcolors": {
+     "n": 1080,
+     "bad": 0
+    },
+    "satcolors": {
+     "n": 1080,
+     "bad": 0
+    },
+    "newcases": {
+     "n": 4096,
+     "bad": 0
+    },
+    "review": {
+     "n": 4096,
+     "bad": 0
+    },
+    "neutral_all": {
+     "n": 65536,
+     "bad": 0
+    },
+    "boundary": {
+     "n": 22,
+     "bad": 0
+    },
+    "random": {
+     "n": 20000,
+     "bad": 0
+    }
+   }
+  },
+  "kernel_b": {
+   "neutral": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "field6": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "field7": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "field3": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "lift_gamma": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "lift": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "gain": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "gamma": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "l1_alt": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "l1_alt2": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   },
+   "md4000": {
+    "n": 96990,
+    "bad": 0,
+    "first": null
+   }
+  },
+  "lut": {
+   "n": 31509,
+   "bad": 0,
+   "first": null
+  },
+  "fma_hw_variant": {
+   "kernel_a": {
+    "n": 96990,
+    "bad": 0
+   },
+   "kernel_b": {
+    "neutral": {
+     "n": 96990,
+     "bad": 0
+    },
+    "field6": {
+     "n": 96990,
+     "bad": 0
+    },
+    "field7": {
+     "n": 96990,
+     "bad": 0
+    },
+    "field3": {
+     "n": 96990,
+     "bad": 0
+    },
+    "lift_gamma": {
+     "n": 96990,
+     "bad": 0
+    },
+    "lift": {
+     "n": 96990,
+     "bad": 0
+    },
+    "gain": {
+     "n": 96990,
+     "bad": 0
+    },
+    "gamma": {
+     "n": 96990,
+     "bad": 0
+    },
+    "l1_alt": {
+     "n": 96990,
+     "bad": 0
+    },
+    "l1_alt2": {
+     "n": 96990,
+     "bad": 0
+    },
+    "md4000": {
+     "n": 96990,
+     "bad": 0
+    }
+   },
+   "lut": {
+    "n": 31509,
+    "bad": 0
+   }
+  }
+ },
+ "e2e": {
+  "ramp_neutral": {
+   "note": "neutral 1080-row ramp",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "cmtest/vramp_rgb.tif",
+   "xml_sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+   "input_sha256": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+   "reference_sha256": "4258ef338fbb2517cd0cffbae9331c7e04eed847c96d215e77c4e0312db99ed2",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "pat_neutral": {
+   "note": "16 patch neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "reverse_lut/patcolors_neutral_out.tif",
+   "xml_sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+   "input_sha256": "7d808340f835ffe7382e54496f7915b0b418cb779009afc7bee44843c860deed",
+   "reference_sha256": "2af62a4a7791ba6542fdf57a03db5ad16114f51722d380e540ddf3119ad41ff5",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "pat_field6": {
+   "note": "16 patch chromaWeight=0.2",
+   "xml": "cmtest/field_6.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "cmtest/patrun/alpha.tif",
+   "xml_sha256": "bdc16a291ad4d48552a202b566d1520cac52e8580547f1478c2e2b353f13f871",
+   "input_sha256": "7d808340f835ffe7382e54496f7915b0b418cb779009afc7bee44843c860deed",
+   "reference_sha256": "a4c1721ec1fed8a63ba758dcc1e193ab585319710e12bd3b5e507c041cc611af",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "pat_field7": {
+   "note": "16 patch sat=0.4",
+   "xml": "cmtest/field_7.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "cmtest/patrun/beta.tif",
+   "xml_sha256": "6545305f8ca2de5bdc046586826814c4e0245df0eb4b29b929bff56a9b50162b",
+   "input_sha256": "7d808340f835ffe7382e54496f7915b0b418cb779009afc7bee44843c860deed",
+   "reference_sha256": "cb89987ac27ef9c759e3336c2ad68c43304771e909951595e0ca6a180582c893",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "pat_field3": {
+   "note": "16 patch lift=0.4",
+   "xml": "cmtest/field_3.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "cmtest/patrun/gamma.tif",
+   "xml_sha256": "807175978230769cffbc8116f2e4a440ede60c37d0753db6a5aa68eb91c867c1",
+   "input_sha256": "7d808340f835ffe7382e54496f7915b0b418cb779009afc7bee44843c860deed",
+   "reference_sha256": "db4f72b4b3690bda7e29dcf4a8a2e86a44cf994086e56307e1c4d675a30bc885",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "sat_neutral": {
+   "note": "16 saturated patches neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "reverse_lut/satcolors.tif",
+   "reference": "reverse_lut/satcolors_sat_out.tif",
+   "xml_sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+   "input_sha256": "9eaf25ae42f69fb51cdf9f199edd7bae02364cb350e92989e253cd551e33e30c",
+   "reference_sha256": "1bb4f72fb66f72fe8acfa9e2e59997a488adc3fa01c84a843e75cfcc74b39dcd",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "sat_field6": {
+   "note": "16 saturated patches field_6",
+   "xml": "cmtest/field_6.xml",
+   "input": "reverse_lut/satcolors.tif",
+   "reference": "v1_2/p0_3c_review/out/satfield.tif",
+   "xml_sha256": "bdc16a291ad4d48552a202b566d1520cac52e8580547f1478c2e2b353f13f871",
+   "input_sha256": "9eaf25ae42f69fb51cdf9f199edd7bae02364cb350e92989e253cd551e33e30c",
+   "reference_sha256": "3a2da4043de6fc1b9402e5df658ad1c0d3c6add6140fb5627bdfa63bd9d0d0df",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "ramp_lift": {
+   "note": "lift=0.4",
+   "xml": "reverse_tone/t3.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "reverse_tone/lift.tif",
+   "xml_sha256": "807175978230769cffbc8116f2e4a440ede60c37d0753db6a5aa68eb91c867c1",
+   "input_sha256": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+   "reference_sha256": "a5ee492bb41baf60be4ed1998ce5c4248c1dbf3d16f140fcf6f09f21ae6edb2c",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "ramp_gain": {
+   "note": "gain=0.4",
+   "xml": "reverse_tone/t4.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "reverse_tone/gain.tif",
+   "xml_sha256": "b355e71584f202d672d38bd9da05da94164b286c48db42dcb8a8857dcf004694",
+   "input_sha256": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+   "reference_sha256": "91b493b1027b6d326782f0d7224493d135ae4e14679ef848ec32ab918afe4a7a",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "ramp_gamma": {
+   "note": "gamma=0.4",
+   "xml": "reverse_tone/t5.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "reverse_tone/gamma.tif",
+   "xml_sha256": "f5526d542af0fedef9ffe3f000cdee6b88e198bc59c4edce744971f056b32470",
+   "input_sha256": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+   "reference_sha256": "a67049b5a646cae702acef7e56c1f4034115606211abb1d21a23b274d8539c45",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "ramp_lift_gamma": {
+   "note": "lift=0.4+gamma=0.4",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "cmtest/lift_gamma.tif",
+   "xml_sha256": "f6573e3b094de073ee41856920e1e5ed08dd9f0952537a47df3229001affba49",
+   "input_sha256": "1a6c16975d0950b8956483fa2a83398555ab1d0647da6628f67c9ac0ba92c525",
+   "reference_sha256": "9c62e484c9d88243c10b6918e50c97648b6a682a3e79728bc5b0de389d914597",
+   "n_pixels": 2073600,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 1080,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "newcases_neutral": {
+   "note": "P0-3b 64x64 boundary cases neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "v1_2/p0_3b_input/inputs/newcases.tif",
+   "reference": "v1_2/p0_3b_input/out/refNeutral.tif",
+   "xml_sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+   "input_sha256": "6dcbd6346d127f5640a7dafa7d74324377907c617f8a6fba53aeb0cc77d2220d",
+   "reference_sha256": "fdc124072c71d7c0dd270d80daca449c33a3378d77b307c6f3b12b7499db0a87",
+   "n_pixels": 4096,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 4096,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "newcases_lift": {
+   "note": "P0-3b 64x64 boundary cases lift+gamma",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "input": "v1_2/p0_3b_input/inputs/newcases.tif",
+   "reference": "v1_2/p0_3b_input/out/refLift.tif",
+   "xml_sha256": "f6573e3b094de073ee41856920e1e5ed08dd9f0952537a47df3229001affba49",
+   "input_sha256": "6dcbd6346d127f5640a7dafa7d74324377907c617f8a6fba53aeb0cc77d2220d",
+   "reference_sha256": "73628bc08baf9f42fb253bdd468b277510fc525b82c5c71a46f0968f66f9b62f",
+   "n_pixels": 4096,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 4096,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "review_neutral": {
+   "note": "P0-3b review 64x64 cases neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "v1_2/p0_3b_review/inputs/review_cases.tif",
+   "reference": "v1_2/p0_3b_review/out/refNeutral.tif",
+   "xml_sha256": "e342c23bd576d7dd17deb9e70b5e7e64874eb3d0c0a3eaebe89cd949e834ac32",
+   "input_sha256": "1b2d55331967e8ad5203165b084d78f8f944649f969d429ad55b5c2448ac3a8b",
+   "reference_sha256": "ebefe380ee598600f4fc08c65a4edd4ab42cbf3e0596ba253be74a6aec711f8e",
+   "n_pixels": 4096,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 4096,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  },
+  "review_lift": {
+   "note": "P0-3b review 64x64 cases lift+gamma",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "input": "v1_2/p0_3b_review/inputs/review_cases.tif",
+   "reference": "v1_2/p0_3b_review/out/refLift.tif",
+   "xml_sha256": "f6573e3b094de073ee41856920e1e5ed08dd9f0952537a47df3229001affba49",
+   "input_sha256": "1b2d55331967e8ad5203165b084d78f8f944649f969d429ad55b5c2448ac3a8b",
+   "reference_sha256": "11775cc2fe5ed69e10ab93805c3ef4ba3aae114c250a834a19206805884a6604",
+   "n_pixels": 4096,
+   "ref_bad_pixels": 0,
+   "ref_maxdiff": 0,
+   "ref_bad_rows": 0,
+   "unique_count": 4096,
+   "py_vs_cpp_bad": 0,
+   "py_vs_cpp_maxdiff": 0,
+   "py_vs_cpp_full_bad": 0,
+   "py_vs_cpp_full_maxdiff": 0
+  }
+ },
+ "gdb_checks": {
+  "kernel_a_captures": {
+   "p0_3b_newcases": {
+    "n": 4096,
+    "bad_pixels": 0,
+    "max_abs_diff": 0.0
+   },
+   "p0_3b_review": {
+    "n": 4096,
+    "bad_pixels": 0,
+    "max_abs_diff": 0.0
+   }
+  },
+  "kernel_b_if_captures": {
+   "rows": 1080,
+   "captured_rows": 1080,
+   "cpp_vs_gdb_if_bad": 0,
+   "cpp_vs_gdb_if_max_ulp": 0,
+   "cpp_vs_python_raw_if_bad": 0,
+   "cpp_vs_python_raw_if_max_ulp": 0
+  }
+ },
+ "degenerate_params": {
+  "case": "l1=[0.1,0.2,0.3], source_pq=7/2081, neutral trim",
+  "target_equals_source": true,
+  "cpp_c1_c2_c3": [
+   "20784cfe",
+   "3f800000",
+   "a7eaf65d"
+  ],
+  "py_c1_c2_c3": [
+   "2003126f",
+   "3f800000",
+   "a7aedb64"
+  ],
+  "bit_equal_fields": [
+   "c2",
+   "sor",
+   "target_min",
+   "target_mid",
+   "target_max"
+  ],
+  "bit_diff_fields": [
+   "c1",
+   "c3"
+  ],
+  "max_abs_base_curve_diff": 1.7763568394002505e-15,
+  "e2e_ramp_rows": 1080,
+  "e2e_bad": 0,
+  "e2e_maxdiff": 0
+ },
+ "negative_validation": {
+  "l1_decreasing": {
+   "rc": 1,
+   "stderr": "p1_core: cm29: L1 must be non-decreasing",
+   "expected_error": true
+  },
+  "l1_code_range": {
+   "rc": 1,
+   "stderr": "p1_core: cm29: L1 code out of range",
+   "expected_error": true
+  },
+  "source_pq_equal": {
+   "rc": 1,
+   "stderr": "p1_core: cm29: invalid source PQ range",
+   "expected_error": true
+  },
+  "source_pq_reversed": {
+   "rc": 1,
+   "stderr": "p1_core: cm29: invalid source PQ range",
+   "expected_error": true
+  },
+  "singular_zero_range": {
+   "rc": 1,
+   "stderr": "p1_core: cm29: singular rational system",
+   "expected_error": true
+  }
+ },
+ "fma_hw_e2e": {
+  "ramp_neutral": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "pat_neutral": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "pat_field6": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "pat_field7": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "pat_field3": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "sat_neutral": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "sat_field6": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "ramp_lift": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "ramp_gain": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "ramp_gamma": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "ramp_lift_gamma": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "newcases_neutral": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "newcases_lift": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "review_neutral": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  },
+  "review_lift": {
+   "bad_pixels": 0,
+   "maxdiff": 0
+  }
+ },
+ "quantization_scan": {
+  "lut_values": 823875,
+  "lut_quantization_diffs": 0,
+  "random_values": 2000000,
+  "random_quantization_diffs": 0,
+  "note": "cm29_lut.py two-rounding was used in the C++ implementation and matches cm_offline 0 LSB on all e2e cases; on this scan the FMA form gives identical uint16 results."
+ },
+ "branch_coverage": {
+  "kernel_a": {
+   "pixels": 96990,
+   "channels": 290970,
+   "fallback_frac": 3853,
+   "branch_low": 679,
+   "branch_high": 2262,
+   "branch_mid": 288029,
+   "den_zero": 655,
+   "idx_1024": 0,
+   "z_clamped": 0,
+   "u_j0_ge_1024": 0
+  },
+  "kernel_b": {
+   "neutral": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 24013,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1134,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 1536,
+    "n": 96990
+   },
+   "field6": {
+    "I_adj_gt_1": 462,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 29876,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 872,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 1536,
+    "n": 96990
+   },
+   "field7": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 24013,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1888,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 1536,
+    "n": 96990
+   },
+   "field3": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 58311,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1950,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 10988,
+    "n": 96990
+   },
+   "lift_gamma": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 69303,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 2291,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 13935,
+    "n": 96990
+   },
+   "lift": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 58311,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1950,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 10988,
+    "n": 96990
+   },
+   "gain": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 51453,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1753,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 1642,
+    "n": 96990
+   },
+   "gamma": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 47002,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1567,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 2198,
+    "n": 96990
+   },
+   "l1_alt": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 46708,
+    "If_lt_i_min": 966,
+    "pt_scale_32": 2178,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 1534,
+    "n": 96990
+   },
+   "l1_alt2": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 5055,
+    "If_gt_i_max": 48965,
+    "If_lt_i_min": 5102,
+    "pt_scale_32": 1755,
+    "chroma_gain_clamped_low": 5333,
+    "chroma_gain_clamped_high": 0,
+    "n": 96990
+   },
+   "md4000": {
+    "I_adj_gt_1": 0,
+    "I_adj_lt_0": 0,
+    "rat_zero": 0,
+    "If_gt_i_max": 24013,
+    "If_lt_i_min": 0,
+    "pt_scale_32": 1126,
+    "chroma_gain_clamped_low": 0,
+    "chroma_gain_clamped_high": 1533,
+    "n": 96990
+   }
+  },
+  "lut": {
+   "n": 31509,
+   "I_below_i_min": 1605,
+   "I_above_i_max": 1062,
+   "P_clamped_32": 918,
+   "T_clamped_32": 918,
+   "I_zero_or_negative": 1301
+  }
+ },
+ "python_vs_cm_offline_baseline": {
+  "ramp_neutral": {
+   "note": "neutral 1080-row ramp",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "cmtest/vramp_rgb.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "pat_neutral": {
+   "note": "16 patch neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "reverse_lut/patcolors_neutral_out.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "pat_field6": {
+   "note": "16 patch chromaWeight=0.2",
+   "xml": "cmtest/field_6.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "cmtest/patrun/alpha.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "pat_field7": {
+   "note": "16 patch sat=0.4",
+   "xml": "cmtest/field_7.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "cmtest/patrun/beta.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "pat_field3": {
+   "note": "16 patch lift=0.4",
+   "xml": "cmtest/field_3.xml",
+   "input": "reverse_lut/patcolors.tif",
+   "reference": "cmtest/patrun/gamma.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "sat_neutral": {
+   "note": "16 saturated patches neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "reverse_lut/satcolors.tif",
+   "reference": "reverse_lut/satcolors_sat_out.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "sat_field6": {
+   "note": "16 saturated patches field_6",
+   "xml": "cmtest/field_6.xml",
+   "input": "reverse_lut/satcolors.tif",
+   "reference": "v1_2/p0_3c_review/out/satfield.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "ramp_lift": {
+   "note": "lift=0.4",
+   "xml": "reverse_tone/t3.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "reverse_tone/lift.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "ramp_gain": {
+   "note": "gain=0.4",
+   "xml": "reverse_tone/t4.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "reverse_tone/gain.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "ramp_gamma": {
+   "note": "gamma=0.4",
+   "xml": "reverse_tone/t5.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "reverse_tone/gamma.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "ramp_lift_gamma": {
+   "note": "lift=0.4+gamma=0.4",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "input": "cmtest/vramp.tif",
+   "reference": "cmtest/lift_gamma.tif",
+   "input_shape": [
+    1080,
+    1920,
+    3
+   ],
+   "unique_kind": "rows",
+   "unique_count": 1080,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "newcases_neutral": {
+   "note": "P0-3b 64x64 boundary cases neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "v1_2/p0_3b_input/inputs/newcases.tif",
+   "reference": "v1_2/p0_3b_input/out/refNeutral.tif",
+   "input_shape": [
+    64,
+    64,
+    3
+   ],
+   "unique_kind": "pixels",
+   "unique_count": 4096,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "newcases_lift": {
+   "note": "P0-3b 64x64 boundary cases lift+gamma",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "input": "v1_2/p0_3b_input/inputs/newcases.tif",
+   "reference": "v1_2/p0_3b_input/out/refLift.tif",
+   "input_shape": [
+    64,
+    64,
+    3
+   ],
+   "unique_kind": "pixels",
+   "unique_count": 4096,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "review_neutral": {
+   "note": "P0-3b review 64x64 cases neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "input": "v1_2/p0_3b_review/inputs/review_cases.tif",
+   "reference": "v1_2/p0_3b_review/out/refNeutral.tif",
+   "input_shape": [
+    64,
+    64,
+    3
+   ],
+   "unique_kind": "pixels",
+   "unique_count": 4096,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  },
+  "review_lift": {
+   "note": "P0-3b review 64x64 cases lift+gamma",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "input": "v1_2/p0_3b_review/inputs/review_cases.tif",
+   "reference": "v1_2/p0_3b_review/out/refLift.tif",
+   "input_shape": [
+    64,
+    64,
+    3
+   ],
+   "unique_kind": "pixels",
+   "unique_count": 4096,
+   "ref_vs_py_bad_pixels": 0,
+   "ref_vs_py_maxdiff": 0,
+   "ref_vs_py_bad_rows": 0
+  }
+ },
+ "summary": {
+  "params_json_grid": {
+   "cases": 1018,
+   "bit_exact": 1004,
+   "bad": 14,
+   "note": "all 14 differing cases are target==source identity mappings (c1/c3 round-off noise); e2e verified 0 LSB"
+  },
+  "params_xml": {
+   "cases": 17,
+   "bad": 0
+  },
+  "params_gdb_cross_check": {
+   "cases": 10,
+   "cases_with_diffs": 5,
+   "note": "inherited Python-reference vs P0-2 GDB residuals (c1/c2/c3 solver, target/source rounding); C++ matches Python bit-exactly"
+  },
+  "kernel_a": {
+   "n": 96990,
+   "bad": 0
+  },
+  "kernel_b": {
+   "n": 1066890,
+   "bad": 0,
+   "xml_cases": 11
+  },
+  "lut_sampler": {
+   "n": 31509,
+   "bad": 0,
+   "first": null
+  },
+  "e2e": {
+   "cases": 15,
+   "ref_bad_pixels_total": 0,
+   "ref_maxdiff_max": 0,
+   "py_bad_total": 0
+  },
+  "gdb_kernel_a": {
+   "p0_3b_newcases": {
+    "n": 4096,
+    "bad_pixels": 0,
+    "max_abs_diff": 0.0
+   },
+   "p0_3b_review": {
+    "n": 4096,
+    "bad_pixels": 0,
+    "max_abs_diff": 0.0
+   }
+  },
+  "gdb_kernel_b_if": {
+   "rows": 1080,
+   "captured_rows": 1080,
+   "cpp_vs_gdb_if_bad": 0,
+   "cpp_vs_gdb_if_max_ulp": 0,
+   "cpp_vs_python_raw_if_bad": 0,
+   "cpp_vs_python_raw_if_max_ulp": 0
+  },
+  "fma_hw_variant": {
+   "kernel_a_bad": 0,
+   "kernel_b_bad": 0,
+   "lut_bad": 0,
+   "e2e_bad_pixels": 0,
+   "e2e_maxdiff": 0
+  },
+  "degenerate_e2e": {
+   "bad": 0,
+   "maxdiff": 0
+  },
+  "negative_validation": {
+   "cases": 5,
+   "all_expected_errors": true
+  },
+  "quantization_scan": {
+   "lut_values": 823875,
+   "lut_quantization_diffs": 0,
+   "random_values": 2000000,
+   "random_quantization_diffs": 0,
+   "note": "cm29_lut.py two-rounding was used in the C++ implementation and matches cm_offline 0 LSB on all e2e cases; on this scan the FMA form gives identical uint16 results."
+  }
+ }
+}

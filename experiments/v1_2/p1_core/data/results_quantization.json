@@ -1,0 +1,7 @@
+{
+ "lut_values": 823875,
+ "lut_quantization_diffs": 0,
+ "random_values": 2000000,
+ "random_quantization_diffs": 0,
+ "note": "cm29_lut.py two-rounding was used in the C++ implementation and matches cm_offline 0 LSB on all e2e cases; on this scan the FMA form gives identical uint16 results."
+}

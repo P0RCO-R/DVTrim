@@ -1,0 +1,8 @@
+{
+ "rows": 1080,
+ "captured_rows": 1080,
+ "cpp_vs_gdb_if_bad": 0,
+ "cpp_vs_gdb_if_max_ulp": 0,
+ "cpp_vs_python_raw_if_bad": 0,
+ "cpp_vs_python_raw_if_max_ulp": 0
+}

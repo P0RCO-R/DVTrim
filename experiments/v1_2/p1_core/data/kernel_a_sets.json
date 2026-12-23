@@ -1,0 +1,47 @@
+{
+ "order": [
+  "ramp",
+  "patcolors",
+  "satcolors",
+  "newcases",
+  "review",
+  "neutral_all",
+  "boundary",
+  "random"
+ ],
+ "ranges": {
+  "ramp": [
+   0,
+   1080
+  ],
+  "patcolors": [
+   1080,
+   2160
+  ],
+  "satcolors": [
+   2160,
+   3240
+  ],
+  "newcases": [
+   3240,
+   7336
+  ],
+  "review": [
+   7336,
+   11432
+  ],
+  "neutral_all": [
+   11432,
+   76968
+  ],
+  "boundary": [
+   76968,
+   76990
+  ],
+  "random": [
+   76990,
+   96990
+  ]
+ },
+ "total": 96990
+}

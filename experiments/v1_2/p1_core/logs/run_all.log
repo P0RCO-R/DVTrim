@@ -1,0 +1,92 @@
+[e2e_python_baseline] review_lift 0 0
+[params] ]
+[kernel_vectors] pixels 96990 lut coords 31509
+[kernels] fma_hw bad 0
+[coverage] }
+[e2e] review_lift ref_bad 0 max 0 py_bad 0
+[fma_hw_e2e] {'ramp_neutral': 0, 'pat_neutral': 0, 'pat_field6': 0, 'pat_field7': 0, 'pat_field3': 0, 'sat_neutral': 0, 'sat_field6': 0, 'ramp_lift': 0, 'ramp_gain': 0, 'ram
+[gdb_a] {'p0_3b_newcases': {'n': 4096, 'bad_pixels': 0, 'max_abs_diff': 0.0}, 'p0_3b_review': {'n': 4096, 'bad_pixels': 0, 'max_abs_diff': 0.0}}
+[gdb_if] {'rows': 1080, 'captured_rows': 1080, 'cpp_vs_gdb_if_bad': 0, 'cpp_vs_gdb_if_max_ulp': 0, 'cpp_vs_python_raw_if_bad': 0, 'cpp_vs_python_raw_if_max_ulp': 0}
+[degenerate] {'case': 'l1=[0.1,0.2,0.3], source_pq=7/2081, neutral trim', 'target_equals_source': True, 'cpp_c1_c2_c3': ['20784cfe', '3f800000', 'a7eaf65d'], 'py_c1_c2_c3': 
+[negative] {'l1_decreasing': {'rc': 1, 'stderr': 'p1_core: cm29: L1 must be non-decreasing', 'expected_error': True}, 'l1_code_range': {'rc': 1, 'stderr': 'p1_core: cm29: 
+[quantization] {'lut_values': 823875, 'lut_quantization_diffs': 0, 'random_values': 2000000, 'random_quantization_diffs': 0, 'note': 'cm29_lut.py two-rounding was used in the 
+wrote results_p1_core.json
+{
+ "params_json_grid": {
+  "cases": 1018,
+  "bit_exact": 1004,
+  "bad": 14,
+  "note": "all 14 differing cases are target==source identity mappings (c1/c3 round-off noise); e2e verified 0 LSB"
+ },
+ "params_xml": {
+  "cases": 17,
+  "bad": 0
+ },
+ "params_gdb_cross_check": {
+  "cases": 10,
+  "cases_with_diffs": 5,
+  "note": "inherited Python-reference vs P0-2 GDB residuals (c1/c2/c3 solver, target/source rounding); C++ matches Python bit-exactly"
+ },
+ "kernel_a": {
+  "n": 96990,
+  "bad": 0
+ },
+ "kernel_b": {
+  "n": 1066890,
+  "bad": 0,
+  "xml_cases": 11
+ },
+ "lut_sampler": {
+  "n": 31509,
+  "bad": 0,
+  "first": null
+ },
+ "e2e": {
+  "cases": 15,
+  "ref_bad_pixels_total": 0,
+  "ref_maxdiff_max": 0,
+  "py_bad_total": 0
+ },
+ "gdb_kernel_a": {
+  "p0_3b_newcases": {
+   "n": 4096,
+   "bad_pixels": 0,
+   "max_abs_diff": 0.0
+  },
+  "p0_3b_review": {
+   "n": 4096,
+   "bad_pixels": 0,
+   "max_abs_diff": 0.0
+  }
+ },
+ "gdb_kernel_b_if": {
+  "rows": 1080,
+  "captured_rows": 1080,
+  "cpp_vs_gdb_if_bad": 0,
+  "cpp_vs_gdb_if_max_ulp": 0,
+  "cpp_vs_python_raw_if_bad": 0,
+  "cpp_vs_python_raw_if_max_ulp": 0
+ },
+ "fma_hw_variant": {
+  "kernel_a_bad": 0,
+  "kernel_b_bad": 0,
+  "lut_bad": 0,
+  "e2e_bad_pixels": 0,
+  "e2e_maxdiff": 0
+ },
+ "degenerate_e2e": {
+  "bad": 0,
+  "maxdiff": 0
+ },
+ "negative_validation": {
+  "cases": 5,
+  "all_expected_errors": true
+ },
+ "quantization_scan": {
+  "lut_values": 823875,
+  "lut_quantization_diffs": 0,
+  "random_values": 2000000,
+  "random_quantization_diffs": 0,
+  "note": "cm29_lut.py two-rounding was used in the C++ implementation and matches cm_offline 0 LSB on all e2e cases; on this scan the FMA form gives identical uint16 results."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "case": "l1=[0.1,0.2,0.3], source_pq=7/2081, neutral trim",
+ "target_equals_source": true,
+ "cpp_c1_c2_c3": [
+  "20784cfe",
+  "3f800000",
+  "a7eaf65d"
+ ],
+ "py_c1_c2_c3": [
+  "2003126f",
+  "3f800000",
+  "a7aedb64"
+ ],
+ "bit_equal_fields": [
+  "c2",
+  "sor",
+  "target_min",
+  "target_mid",
+  "target_max"
+ ],
+ "bit_diff_fields": [
+  "c1",
+  "c3"
+ ],
+ "max_abs_base_curve_diff": 1.7763568394002505e-15,
+ "e2e_ramp_rows": 1080,
+ "e2e_bad": 0,
+ "e2e_maxdiff": 0
+}

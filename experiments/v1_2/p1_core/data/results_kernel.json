@@ -1,0 +1,159 @@
+{
+ "kernel_a": {
+  "n": 96990,
+  "bad": 0,
+  "first": null,
+  "per_set": {
+   "ramp": {
+    "n": 1080,
+    "bad": 0
+   },
+   "patcolors": {
+    "n": 1080,
+    "bad": 0
+   },
+   "satcolors": {
+    "n": 1080,
+    "bad": 0
+   },
+   "newcases": {
+    "n": 4096,
+    "bad": 0
+   },
+   "review": {
+    "n": 4096,
+    "bad": 0
+   },
+   "neutral_all": {
+    "n": 65536,
+    "bad": 0
+   },
+   "boundary": {
+    "n": 22,
+    "bad": 0
+   },
+   "random": {
+    "n": 20000,
+    "bad": 0
+   }
+  }
+ },
+ "kernel_b": {
+  "neutral": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "field6": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "field7": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "field3": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "lift_gamma": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "lift": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "gain": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "gamma": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "l1_alt": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "l1_alt2": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  },
+  "md4000": {
+   "n": 96990,
+   "bad": 0,
+   "first": null
+  }
+ },
+ "lut": {
+  "n": 31509,
+  "bad": 0,
+  "first": null
+ },
+ "fma_hw_variant": {
+  "kernel_a": {
+   "n": 96990,
+   "bad": 0
+  },
+  "kernel_b": {
+   "neutral": {
+    "n": 96990,
+    "bad": 0
+   },
+   "field6": {
+    "n": 96990,
+    "bad": 0
+   },
+   "field7": {
+    "n": 96990,
+    "bad": 0
+   },
+   "field3": {
+    "n": 96990,
+    "bad": 0
+   },
+   "lift_gamma": {
+    "n": 96990,
+    "bad": 0
+   },
+   "lift": {
+    "n": 96990,
+    "bad": 0
+   },
+   "gain": {
+    "n": 96990,
+    "bad": 0
+   },
+   "gamma": {
+    "n": 96990,
+    "bad": 0
+   },
+   "l1_alt": {
+    "n": 96990,
+    "bad": 0
+   },
+   "l1_alt2": {
+    "n": 96990,
+    "bad": 0
+   },
+   "md4000": {
+    "n": 96990,
+    "bad": 0
+   }
+  },
+  "lut": {
+   "n": 31509,
+   "bad": 0
+  }
+ }
+}

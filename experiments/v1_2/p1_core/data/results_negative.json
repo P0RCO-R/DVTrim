@@ -1,0 +1,27 @@
+{
+ "l1_decreasing": {
+  "rc": 1,
+  "stderr": "p1_core: cm29: L1 must be non-decreasing",
+  "expected_error": true
+ },
+ "l1_code_range": {
+  "rc": 1,
+  "stderr": "p1_core: cm29: L1 code out of range",
+  "expected_error": true
+ },
+ "source_pq_equal": {
+  "rc": 1,
+  "stderr": "p1_core: cm29: invalid source PQ range",
+  "expected_error": true
+ },
+ "source_pq_reversed": {
+  "rc": 1,
+  "stderr": "p1_core: cm29: invalid source PQ range",
+  "expected_error": true
+ },
+ "singular_zero_range": {
+  "rc": 1,
+  "stderr": "p1_core: cm29: singular rational system",
+  "expected_error": true
+ }
+}

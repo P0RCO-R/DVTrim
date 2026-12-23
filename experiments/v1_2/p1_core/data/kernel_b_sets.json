@@ -1,0 +1,60 @@
+{
+ "xmls": [
+  {
+   "label": "neutral",
+   "xml": "cmtest/neutral_cm29_v205.xml",
+   "n": 96990
+  },
+  {
+   "label": "field6",
+   "xml": "cmtest/field_6.xml",
+   "n": 96990
+  },
+  {
+   "label": "field7",
+   "xml": "cmtest/field_7.xml",
+   "n": 96990
+  },
+  {
+   "label": "field3",
+   "xml": "cmtest/field_3.xml",
+   "n": 96990
+  },
+  {
+   "label": "lift_gamma",
+   "xml": "cmtest/t_lift_gamma.xml",
+   "n": 96990
+  },
+  {
+   "label": "lift",
+   "xml": "reverse_tone/t3.xml",
+   "n": 96990
+  },
+  {
+   "label": "gain",
+   "xml": "reverse_tone/t4.xml",
+   "n": 96990
+  },
+  {
+   "label": "gamma",
+   "xml": "reverse_tone/t5.xml",
+   "n": 96990
+  },
+  {
+   "label": "l1_alt",
+   "xml": "reverse_meta/meta/xml/cm29_l1_alt.xml",
+   "n": 96990
+  },
+  {
+   "label": "l1_alt2",
+   "xml": "reverse_meta/meta/xml/cm29_l1_alt2.xml",
+   "n": 96990
+  },
+  {
+   "label": "md4000",
+   "xml": "reverse_meta/meta/xml/cm29_md4000.xml",
+   "n": 96990
+  }
+ ],
+ "n": 96990
+}

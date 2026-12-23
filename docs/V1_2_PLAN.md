@@ -301,3 +301,23 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 - L5 区外：使用 **neutral L2 trim**（slope=1/offset=0/power=1/chromaWeight=0/edgeWeight=1），但**仍应用 base rational curve + 65³ LUT**；L5 几何/R07 沿用 1.1.0。这样 L5 限制 L2 trim，保留 CM2.9 基础映射；与 1.1.0“跳过整个 DEE tone”不同，需明确记录。
 - RGB16 归一化：`f32(rgb16) * f32(1023.0/65535.0)`（单次 float32 乘），随后走 1.1.0 的矩阵/偏移/量化顺序。
 - 输出阶段不感知 L5；上游按 full/bypass 行模式给出 RGB16 行。
+
+
+## 13. P1-B1 C++ 标量核心原型（2026-12-23，已完成）
+
+报告：[P1_core_prototype.md](P1_core_prototype.md)；材料 `experiments/v1_2/p1_core/`；未改生产源码。
+
+结果：
+- CM29Params：17/17 XML 逐位一致；Python JSON 网格 1018 case 中 1004/1018 逐位一致（14 个 target==source 恒等映射仅 c1/c3 ~1e-19/~1e-15 double 求解噪声，base curve 差 ≤1.8e-15，1080 行 ramp 0 LSB）；P0-2 GDB 10 case 与 Python 一致（继承 Python 对 GDB 1–21 ULP 残差，非移植引入）。
+- Kernel A：96,990 像素（290,970 通道）0 ULP；P0-3b/P0-3b review GDB 各 4096 像素 0 ULP。
+- Kernel B：11 XML × 96,990 点 = 1,066,890 点 0 ULP；P0-3c review 1080 行 If 0 ULP。
+- 65³ LUT：31,509 坐标 0 差；端到端 RGB16→RGB16 15/15 case **0 LSB**（22,825,984 像素，bad=0/maxdiff=0）；FMA_HW 变体 0 差。
+- 输出量化：本原型按 `cm29_lut.py` 两步舍入；扫描两步 vs FMA 0 差异（823,875 LUT + 2M 随机）；生产建议按 JIT 用单舍入硬件 FMA。
+
+未解决/未验证：
+- 非中性 L1 端到端未验证（继承 Python 对 GDB 的 1–21 ULP；需另生成 cm_offline 参考并闭合求解器顺序）。
+- YUV420P12 输入、L5、AVX2、RPU/metadata selection、warning ABI 不在本任务范围。
+- 输出量化两步 vs FMA 的最终生产选择待 lead 按 JIT 证据确认（建议单舍入硬件 FMA）。
+- `idx==1024`/z clamp 等防御分支在有效 RGB16 域不可达。
+
+生产建议：标量/AVX2 统一单舍入硬件 FMA；`-ffp-contract=off`；M 非融合；`fast_pow(y,1)` 不短路；`clamp(I_adj,0,1)` 与未 clamp I_adj 分开；LUT 采样真 `fmaf`；常量用十六进制浮点字面量。

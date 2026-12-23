@@ -1,0 +1,12 @@
+{
+ "p0_3b_newcases": {
+  "n": 4096,
+  "bad_pixels": 0,
+  "max_abs_diff": 0.0
+ },
+ "p0_3b_review": {
+  "n": 4096,
+  "bad_pixels": 0,
+  "max_abs_diff": 0.0
+ }
+}

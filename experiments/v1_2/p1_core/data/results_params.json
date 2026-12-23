@@ -1,0 +1,360 @@
+{
+ "json_grid": {
+  "cases": 1018,
+  "bad_cases": 14,
+  "detail": [
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_neutral",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_lift04",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_gain04",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_gamma04",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_lift_gamma",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_chroma02",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_sat04",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_neg",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_ms",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "l1_alt2_norm__src_7_2081__trim_all",
+    "diffs": {
+     "c1": [
+      "20784cfe",
+      "2003126f"
+     ],
+     "c3": [
+      "a7eaf65d",
+      "a7aedb64"
+     ]
+    }
+   },
+   {
+    "name": "random_51",
+    "diffs": {
+     "c3": [
+      "00000000",
+      "a5a409d6"
+     ]
+    }
+   },
+   {
+    "name": "random_103",
+    "diffs": {
+     "c1": [
+      "00000000",
+      "229ebece"
+     ],
+     "c3": [
+      "00000000",
+      "a81cdd62"
+     ]
+    }
+   },
+   {
+    "name": "random_116",
+    "diffs": {
+     "c1": [
+      "00000000",
+      "204127ae"
+     ],
+     "c3": [
+      "00000000",
+      "a71cc2b8"
+     ]
+    }
+   },
+   {
+    "name": "random_155",
+    "diffs": {
+     "c1": [
+      "00000000",
+      "22e5d4ae"
+     ],
+     "c3": [
+      "00000000",
+      "a79417c2"
+     ]
+    }
+   }
+  ]
+ },
+ "xml_cases": {
+  "cases": 17,
+  "bad_cases": 0,
+  "detail": {
+   "cmtest/neutral_cm29_v205.xml": {
+    "diffs": {}
+   },
+   "cmtest/field_6.xml": {
+    "diffs": {}
+   },
+   "cmtest/field_7.xml": {
+    "diffs": {}
+   },
+   "cmtest/field_3.xml": {
+    "diffs": {}
+   },
+   "cmtest/t_lift_gamma.xml": {
+    "diffs": {}
+   },
+   "reverse_tone/t3.xml": {
+    "diffs": {}
+   },
+   "reverse_tone/t4.xml": {
+    "diffs": {}
+   },
+   "reverse_tone/t5.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l1_alt.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l1_alt2.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l1alt_lift02.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_md4000.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l2_t1_liftgain.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l2_t1_liftgain_neg.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l2_t1_chroma.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l2_t1_sat.xml": {
+    "diffs": {}
+   },
+   "reverse_meta/meta/xml/cm29_l2_t1_gamma.xml": {
+    "diffs": {}
+   }
+  }
+ },
+ "gdb_cross_check": {
+  "cases": 10,
+  "cases_with_diffs": 5,
+  "note": "differences are inherited from the Python reference vs P0-2 GDB captures (known c1/c2/c3 solver + target/source rounding residuals); C++ matches the Python reference bit-exactly",
+  "detail": {
+   "revNeutral": {
+    "diff_count": 0,
+    "diffs": []
+   },
+   "revL1A": {
+    "diff_count": 3,
+    "diffs": [
+     {
+      "field": "target_min",
+      "cpp": "3ceeeb0f",
+      "gdb": "3ceeeb10"
+     },
+     {
+      "field": "c1",
+      "cpp": "b9d8d700",
+      "gdb": "b9d8d6ff"
+     },
+     {
+      "field": "c3",
+      "cpp": "404e7d46",
+      "gdb": "404e7d47"
+     }
+    ]
+   },
+   "revL1B": {
+    "diff_count": 5,
+    "diffs": [
+     {
+      "field": "target_mid",
+      "cpp": "3ec748cf",
+      "gdb": "3ec748d0"
+     },
+     {
+      "field": "source_mid",
+      "cpp": "3effffff",
+      "gdb": "3f000000"
+     },
+     {
+      "field": "c1",
+      "cpp": "b7efe666",
+      "gdb": "b7efe665"
+     },
+     {
+      "field": "c2",
+      "cpp": "3f1aba43",
+      "gdb": "3f1aba44"
+     },
+     {
+      "field": "c3",
+      "cpp": "3ef9b34c",
+      "gdb": "3ef9b361"
+     }
+    ]
+   },
+   "revL1C": {
+    "diff_count": 3,
+    "diffs": [
+     {
+      "field": "target_mid",
+      "cpp": "3eb8b3de",
+      "gdb": "3eb8b3dd"
+     },
+     {
+      "field": "source_mid",
+      "cpp": "3ee6c66a",
+      "gdb": "3ee6c669"
+     },
+     {
+      "field": "c3",
+      "cpp": "bf32a166",
+      "gdb": "bf32a173"
+     }
+    ]
+   },
+   "revL1D": {
+    "diff_count": 0,
+    "diffs": []
+   },
+   "revL1E": {
+    "diff_count": 1,
+    "diffs": [
+     {
+      "field": "c3",
+      "cpp": "3fff2259",
+      "gdb": "3fff225b"
+     }
+    ]
+   },
+   "revL1F": {
+    "diff_count": 1,
+    "diffs": [
+     {
+      "field": "c3",
+      "cpp": "3fe830f3",
+      "gdb": "3fe830f5"
+     }
+    ]
+   },
+   "revL2": {
+    "diff_count": 0,
+    "diffs": []
+   },
+   "revL2B": {
+    "diff_count": 0,
+    "diffs": []
+   },
+   "revMD": {
+    "diff_count": 0,
+    "diffs": []
+   }
+  }
+ }
+}
