@@ -1,4 +1,4 @@
-> **待独立复核（2026-12-23）**：本报告修正了既有 META_REPORT A6 对 CM29Params 布局的理解（+0x14/+0x18/+0x1c 是调整后的 source 锚点；原始 L1 在 +0x20/+0x24/+0x28）。该修正及 L1/L2/source 映射规则正在由新的独立子智能体复核。另：非中性 L1 的 sourceMid 调整公式仍未确认。
+> **独立复核结果（2026-12-23）**：主结论 **confirmed**；一般化表述有修正（见 [P0_2_review.md](P0_2_review.md)）：idx5/idx7 恒等于 raw L1 min/max，只有 idx6 按 `clamp(L1avg, L1min+0.25·range, L1min+0.75·range)` 调整；原始 XML vs RPU 重建 XML 的差异在非中性 L1/dovi_tool 夹取下可远超 12-bit 量化。另发现 dovi_tool 2.3.4 会夹取 L1（v5.1.0 按 CM4.0 解析时 avg 下限 1229；v2.0.5 为 819）。
 >
 > **仓库记录说明**：本报告来自 `/mnt/data/DV/work/v1_2/p0_2_mapping/REPORT_p0_2.md`。脚本、XML、RPU、JSON、结果、日志、GDB 日志已提交在 `experiments/v1_2/p0_2/`；输入/输出 TIFF 留在工作目录（sha256 见 `SHA256SUMS`）。
 >

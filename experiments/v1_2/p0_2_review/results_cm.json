@@ -1,0 +1,1305 @@
+{
+ "revNeutral": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revNeutral.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revNeutral/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "0aa7f6dd1874ab0d9e5e01d6e90f947cd07ff2bd492848d67a1a6beb0388e093",
+   "out": "work/v1_2/p0_2_review/out/revNeutral/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revNeutral_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revNeutral_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revNeutral/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd",
+   "out": "work/v1_2/p0_2_review/out/revNeutral/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revNeutral_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "lsix": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revNeutral_lsix.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revNeutral/lsix.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "83a71804dcf1e626dbe52b2cf777147619730ec153367dbd43e313ed9e9f94ab",
+   "out": "work/v1_2/p0_2_review/out/revNeutral/lsix.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revNeutral_lsix.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "old": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revNeutral_old.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revNeutral/old.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu"
+   ],
+   "sha256": "bb67eb501828ee7653e436981a9dffcc4b229ac7753f06a5b71cd7b969091bdd",
+   "out": "work/v1_2/p0_2_review/out/revNeutral/old.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revNeutral_old.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": []
+   },
+   "flags": ""
+  }
+ },
+ "revL1A": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL1A.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1A/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "45c31875c555575a273502edde4e46e85238472cdcbca8abae4194106991f2e0",
+   "out": "work/v1_2/p0_2_review/out/revL1A/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1A_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1A_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1A/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "29444b6357336413ef89696e96a905399bf84fd8b029ea577e584bbbca565178",
+   "out": "work/v1_2/p0_2_review/out/revL1A/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1A_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "lsix": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1A_lsix.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1A/lsix.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "29444b6357336413ef89696e96a905399bf84fd8b029ea577e584bbbca565178",
+   "out": "work/v1_2/p0_2_review/out/revL1A/lsix.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1A_lsix.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "old": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1A_old.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1A/old.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu"
+   ],
+   "sha256": "29444b6357336413ef89696e96a905399bf84fd8b029ea577e584bbbca565178",
+   "out": "work/v1_2/p0_2_review/out/revL1A/old.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1A_old.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": []
+   },
+   "flags": ""
+  },
+  "md": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1A_md.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1A/md.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "00dc08f8ed9d9925581860b4cea990bb83abcfa21e09c1662e5a2d647072529a",
+   "out": "work/v1_2/p0_2_review/out/revL1A/md.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1A_md.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL1B": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL1B.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1B/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "b72d503d5a04a5802437626d81f698d57a840c1071c68d5f4ed6106cb84fd1ef",
+   "out": "work/v1_2/p0_2_review/out/revL1B/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1B_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1B_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1B/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "111d96daf4d900fd8c43dc813eb42f578f638847e2c842a0cc7bb24db01c4bcc",
+   "out": "work/v1_2/p0_2_review/out/revL1B/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1B_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "lsix": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1B_lsix.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1B/lsix.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "0af9de18efe6838db167e4931087ab915ace1d1d3be97abd46dbf656763675c3",
+   "out": "work/v1_2/p0_2_review/out/revL1B/lsix.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1B_lsix.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL1C": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL1C.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1C/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "d0046b966e643ef08d37b6c3a6e762ac499a9d9eb15cee90b3f69ed0cbe78435",
+   "out": "work/v1_2/p0_2_review/out/revL1C/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1C_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1C_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1C/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "9747a806e525d2d6b0a801cd8c8c9efcace1836626c628958202c529d34bf62a",
+   "out": "work/v1_2/p0_2_review/out/revL1C/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1C_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "md": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1C_md.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1C/md.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "f8afd723646e3b05e4f5b4f24b27a1b86562a2b71c8049e1f73b87c2dfeddcef",
+   "out": "work/v1_2/p0_2_review/out/revL1C/md.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1C_md.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL1D": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL1D.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1D/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "6aa9eb4f1bfc492a6ebba923b187c139fb702473d3b9ebb8408215a5a8c56f00",
+   "out": "work/v1_2/p0_2_review/out/revL1D/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1D_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1D_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1D/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "69d64f461fa4691d956b247b50a93ae79af6abce7478e52d0e66c1ba6c467b05",
+   "out": "work/v1_2/p0_2_review/out/revL1D/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1D_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "md": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1D_md.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1D/md.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "6aa9eb4f1bfc492a6ebba923b187c139fb702473d3b9ebb8408215a5a8c56f00",
+   "out": "work/v1_2/p0_2_review/out/revL1D/md.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1D_md.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL1E": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL1E.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1E/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "1090660aaf44556d7fbec54246a0280ef5c527dfd7a0e1e188da07845c3d4324",
+   "out": "work/v1_2/p0_2_review/out/revL1E/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1E_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1E_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1E/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "9e0cc98dc2f10008ec02a2b0aa1f8988666e8a68b8906ba9f284e53862e48a19",
+   "out": "work/v1_2/p0_2_review/out/revL1E/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1E_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "md": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1E_md.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1E/md.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "ff311f5908392d62732a148ef5e29b90c74b0b5ec189d81e2df89bc8454fe103",
+   "out": "work/v1_2/p0_2_review/out/revL1E/md.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1E_md.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL1F": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL1F.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1F/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "262461e299b11d8b6b19630446d7c5455497115e903d8694d2fe5d55d72a03ea",
+   "out": "work/v1_2/p0_2_review/out/revL1F/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1F_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1F_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1F/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "192fd8326e1dcf004bc0911546509677732edbd7c05a5be77086ecb41b8595ce",
+   "out": "work/v1_2/p0_2_review/out/revL1F/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1F_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "md": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL1F_md.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL1F/md.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "e75cec4538dccaacd967ce2fac81e081c3e6504c68463e4e5f52511671dea789",
+   "out": "work/v1_2/p0_2_review/out/revL1F/md.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL1F_md.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL2": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL2.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "e467db2a79d78d6a7cb9bda84fde2e302c114730e7e70bfb1ee63f570295b975",
+   "out": "work/v1_2/p0_2_review/out/revL2/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL2_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "029b15b3392c6107937e4aa3b696211f229320083adcd5dd06473cd25b88dcb5",
+   "out": "work/v1_2/p0_2_review/out/revL2/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "tsix": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL2_tsix.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2/tsix.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "f5fadfdbf349d3173365d2cb33c759619c16eabf1fac3edc93c7d8a88384b70d",
+   "out": "work/v1_2/p0_2_review/out/revL2/tsix.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2_tsix.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "old": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL2_old.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2/old.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu"
+   ],
+   "sha256": "029b15b3392c6107937e4aa3b696211f229320083adcd5dd06473cd25b88dcb5",
+   "out": "work/v1_2/p0_2_review/out/revL2/old.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2_old.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": []
+   },
+   "flags": ""
+  },
+  "md": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL2_md.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2/md.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "6a0ea2c736d1ad28a7fe0c8d2e0c225c525fa50aa44af69bc432d42d6fe98ec7",
+   "out": "work/v1_2/p0_2_review/out/revL2/md.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2_md.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revL2B": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revL2B.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2B/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "b2c330b54aeb27a8f5e13ec16b761b1b9b50eb8336f4eac6f398c51eb2171b8e",
+   "out": "work/v1_2/p0_2_review/out/revL2B/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2B_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL2B_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2B/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "3583ba1768b9d1a56c8a62bd3c9aacd8fa68adae0db44218b44fd3739ec05177",
+   "out": "work/v1_2/p0_2_review/out/revL2B/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2B_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "tsix": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revL2B_tsix.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revL2B/tsix.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "a5240af9b2ae82173a4a70ea977b020cefa984e25b4fc57d0397beb52e772b64",
+   "out": "work/v1_2/p0_2_review/out/revL2B/tsix.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revL2B_tsix.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  }
+ },
+ "revMD": {
+  "orig": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/orig/revMD.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revMD/orig.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "12fcfbed6cd6bac250a94479dd9e84cfb055b12d28554f23b711213df1271a13",
+   "out": "work/v1_2/p0_2_review/out/revMD/orig.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revMD_orig.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "full": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revMD_full.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revMD/full.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu",
+    "--disable-validation"
+   ],
+   "sha256": "328dc53ec219b20df5190b41220dc144ba2168d06f053ba27fb4ddec70762141",
+   "out": "work/v1_2/p0_2_review/out/revMD/full.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revMD_full.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": [
+     "Validation"
+    ]
+   },
+   "flags": "--disable-validation"
+  },
+  "old": {
+   "rc": 0,
+   "cmd": [
+    "/mnt/data/DV/extracted/cm_offline",
+    "-m",
+    "work/v1_2/p0_2_review/xml/ref/revMD_old.xml",
+    "work/reverse_meta/meta/assets/small.tif",
+    "work/v1_2/p0_2_review/out/revMD/old.tif",
+    "--source-format",
+    "rgb bt2020 pq u16 full 64x64 24fps",
+    "--output-format",
+    "rgb bt709 gamma_bt1886 u16 full 64x64 24fps",
+    "--targ",
+    "1",
+    "--disable-gpu"
+   ],
+   "sha256": "328dc53ec219b20df5190b41220dc144ba2168d06f053ba27fb4ddec70762141",
+   "out": "work/v1_2/p0_2_review/out/revMD/old.tif",
+   "log": "work/v1_2/p0_2_review/logs/cm_revMD_old.log",
+   "keys": {
+    "target": [
+     "Target: 1 (100-nit, BT.709, BT.1886, Full (HOME)) from the metadata (--targ)"
+    ],
+    "cm": [
+     "Content Mapping Algorithm: CM 2.9"
+    ],
+    "wrote": [
+     "FrameWriter: Wrote frame 0"
+    ],
+    "errors": [],
+    "validation": []
+   },
+   "flags": ""
+  }
+ }
+}
