@@ -48,7 +48,7 @@
 - `tests/native/test_fixed.py`、`tests/native/test_color.py` 与 `tests/reference/*` 仍是 DEE/1.1.0 参考脚本（legacy），保留不动；它们不随默认引擎切换而改变期望。`tests/reference/dee_renderer_cm29.py` 通过 `DVTRIM_KOBJ` 或同级 `dee_renderer_cm29/assets`（含 `DVTrim/dee_renderer_cm29/assets`）布局定位外部研究资产；没有资产时测试会明确跳过/失败，不报告通过。
 - `tests/native/data/` 的 golden 与 4 个 RPU 由 P1-B3a 生成（`offline_frame_*` 由 P1-B3d 重新生成：`r07_10x6` 改为非中性 trim 以覆盖无 L5 的 R07），`SHA256SUMS` 由 CI 校验（CTest 直接读取这些文件）；这些文件不是影片级回归集。
 - CTest：完整构建 12 项（`test_tables`、`test_cache`、`test_rpu`、`test_offline_params`、`test_offline_core`、`test_offline_meta`、`test_offline_rpu`、`test_offline_frame`、`test_offline_avx2`、`test_avx2`、`test_frame`、`test_offline_api`）；`DVTRIM_CORE_TESTS_ONLY=ON` 9 项（不含 `test_avx2`/`test_frame`/`test_offline_api`，不生成 DEE 四表、不构建生产库，但 offline 数据与离线测试仍构建）。
-- Python 集成测试（`test_api.py`、`test_vs.py`）依赖外部研究资产目录（`/mnt/data/DVTrim/dee_renderer_cm29/assets`，不随仓库分发）；没有该目录时测试以明确错误退出，不报告通过。CI 不运行这些外部资产测试。
+- Python 集成测试（`test_api.py`、`test_vs.py`）的内置冒烟用例只使用仓库 RPU 与合成素材，无需外部研究资产；依赖外部资产的完整验收用例在缺少目录时逐个 SKIP，并分别报告 passed/skipped/failed，只选中跳过用例时以 77 退出，不报告通过。CI 运行内置用例，外部资产用例跳过。
 - **R04/R05 外部参考缺失**：本环境没有 R04/R05 参考目录，`test_rpu` 中相关用例 SKIP（124 checks，而 `V1_1_VALIDATION.md` 记录为 141）；这不是 1.2.0 回归，属 legacy 覆盖缺口。
 - GitHub Actions 的 Windows 作业与 `DVTRIM_CORE_TESTS_ONLY` 步骤已写入工作流，但本机无法实际触发/验证 Windows 运行；本机已复现 Linux 完整 12/12、core-only 9/9、官方构建脚本与源码包校验。P1-B3d 修复后的复跑结果（12/12、9/9、43 case × 2 内核 0 LSB、Python/DEE 测试、源码包 `--inspect`）记录在 `experiments/v1_2/p1_b3d/REPORT_p1_b3d.md`（不进入源码包）。
 

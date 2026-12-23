@@ -162,6 +162,7 @@ def md5_from_frame(frame):
 
 def test_import_without_numpy(ctx):
     """The wrapper must import and run with NumPy blocked."""
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     code = (
         "import sys, pathlib\n"
         "sys.modules['numpy'] = None\n"
@@ -173,16 +174,17 @@ def test_import_without_numpy(ctx):
         "f = o.get_frame(0)\n"
         "assert f.format.id == vs.YUV420P16\n"
         "print('OK', DVTrim.__version__)\n"
-    ) % (str(ctx.module_dir), str(ctx.assets / "rpu_l2_neutral.bin"))
+    ) % (str(ctx.module_dir), str(rpu))
     r = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True)
     check(r.returncode == 0, "no-numpy subprocess failed: %s" % (r.stderr or r.stdout))
-    check("OK 1.2.0" in r.stdout, "unexpected subprocess output: %r" % r.stdout)
+    check(("OK %s" % ctx.module.__version__) in r.stdout,
+          "unexpected subprocess output: %r" % r.stdout)
     return ["wrapper imported and rendered with numpy blocked"]
 
 
 def test_input_validation(ctx):
     D = ctx.module
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     good = ctx.src16
     for bad in (
         vs.core.std.BlankClip(width=16, height=12, format=vs.YUV420P10, length=1),
@@ -269,7 +271,7 @@ def test_input_validation(ctx):
 
 def test_pathlike_rpu(ctx):
     D = ctx.module
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
 
     class CustomPath:
         def __fspath__(self):
@@ -512,7 +514,7 @@ def test_short_rpu_warning(ctx):
 
 def test_per_frame_errors(ctx):
     D = ctx.module
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
 
     def data(n):
         if n == 2:
@@ -542,7 +544,7 @@ def test_per_frame_errors(ctx):
 
 def test_sizes_strides_low6(ctx):
     D = ctx.module
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     results = []
     for w, h in ((2, 2), (6, 10), (18, 14), (32, 20), (64, 48)):
         src = make_src_clip(w, h, lambda n, w=w, h=h: (
@@ -661,10 +663,10 @@ def test_concurrency_and_isolation(ctx):
 
 def test_lifecycle_and_version(ctx):
     D = ctx.module
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     lib = D._load_library()
     version = lib.dvt_version()
-    check(version == b"1.2.0", "dvt_version=%r" % (version,))
+    check(version == D.EXPECTED_VERSION.encode("ascii"), "dvt_version=%r" % (version,))
     # Repeated create/release and independent clip destruction.
     src = make_src_clip(16, 12, lambda n: ([[1] * 16] * 12, [[2] * 8] * 6,
                                            [[3] * 8] * 6), 1)
@@ -694,14 +696,16 @@ def test_lifecycle_and_version(ctx):
     finally:
         D.EXPECTED_VERSION = saved_version
         D._lib = saved_lib
-    return ["version 1.2.0 checked; 32 create/release cycles; independent clip lifetime"]
+    return ["version %s checked; 32 create/release cycles; independent clip lifetime"
+            % D.EXPECTED_VERSION]
 
 
 def test_engine_selection_and_warnings(ctx):
     """Default cm_offline vs legacy DEE, and aggregate metadata warnings."""
     D = ctx.module
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
-    src = ctx.src16
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    src = make_src_clip(16, 12, lambda n: ([[2000] * 16] * 12, [[1900] * 8] * 6,
+                                           [[2100] * 8] * 6), 1)
     off = D.DVTrim(src, rpu)
     off2 = D.DVTrim(src, rpu, engine="cm_offline")
     dee = D.DVTrim(src, rpu, engine="dee")
@@ -765,10 +769,180 @@ def test_engine_selection_and_warnings(ctx):
     return ["default == cm_offline != DEE; DEE rejects non-2081 RPUs; aggregate warnings via warnings.warn"]
 
 
+def test_builtin_two_line_smoke(ctx):
+    """The documented two-line call works from a package directory and another cwd."""
+    D = ctx.module
+    work = ctx.tmp / "workdir"
+    work.mkdir(exist_ok=True)
+    rpu_src = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    shutil.copy2(rpu_src, work / "RPU.bin")
+    shutil.copy2(rpu_src, work / "RPU 中文.bin")
+    src = vs.core.std.BlankClip(width=32, height=20, format=vs.YUV420P12,
+                                length=1, fpsnum=30000, fpsden=1001)
+    old_cwd = os.getcwd()
+    os.chdir(work)
+    try:
+        # The README example: DVTrim(clip, "./RPU.bin") with the RPU beside the
+        # script's working directory, not beside the module.
+        sdr = D.DVTrim(src, "./RPU.bin")
+        frame = sdr.get_frame(0)
+        check(sdr.format.id == vs.YUV420P16, "two-line: output format %s" % sdr.format.name)
+        check((sdr.width, sdr.height, sdr.num_frames) == (32, 20, 1),
+              "two-line: geometry/length changed")
+        check((sdr.fps_num, sdr.fps_den) == (30000, 1001), "two-line: fps not preserved")
+        p = frame.props
+        check(p["_Matrix"] == vs.MATRIX_BT709 and p["_Transfer"] == vs.TRANSFER_BT709 and
+              p["_Primaries"] == vs.PRIMARIES_BT709 and p["_Range"] == vs.RANGE_LIMITED and
+              p["_ChromaLocation"] == vs.CHROMA_LEFT,
+              "two-line: colour properties wrong: %r" % dict(p))
+        check(pathlib.Path(D.__file__).resolve().parent == ctx.module_dir.resolve(),
+              "imported DVTrim from %s, expected %s" % (D.__file__, ctx.module_dir))
+        check(D.__version__ == D.EXPECTED_VERSION,
+              "wrapper version %r != %r" % (D.__version__, D.EXPECTED_VERSION))
+        base = tuple(_tight_bytes(frame, pl) for pl in range(3))
+
+        # Explicit keyword form and the default rpu path must match.
+        explicit = D.DVTrim(src, rpu="./RPU.bin", engine="cm_offline").get_frame(0)
+        check(tuple(_tight_bytes(explicit, pl) for pl in range(3)) == base,
+              "explicit rpu/engine differs from the two-line call")
+        default = D.DVTrim(src).get_frame(0)
+        check(tuple(_tight_bytes(default, pl) for pl in range(3)) == base,
+              "default rpu path differs from ./RPU.bin")
+        pathlike = D.DVTrim(src, pathlib.Path("RPU.bin")).get_frame(0)
+        check(tuple(_tight_bytes(pathlike, pl) for pl in range(3)) == base,
+              "PathLike rpu differs from ./RPU.bin")
+        dee = D.DVTrim(src, "./RPU.bin", engine="dee").get_frame(0)
+        check(dee.format.id == vs.YUV420P16, "DEE engine failed")
+        chinese = D.DVTrim(src, "./RPU 中文.bin").get_frame(0)
+        check(tuple(_tight_bytes(chinese, pl) for pl in range(3)) == base,
+              "Chinese RPU path differs from the ASCII path")
+
+        # Missing file: the message must name the actual lookup path.
+        try:
+            D.DVTrim(src, "./missing-rpu.bin")
+            raise AssertionError("missing RPU was accepted")
+        except RuntimeError as exc:
+            text = str(exc)
+            check("missing-rpu.bin" in text and "cannot open" in text,
+                  "missing-RPU error lacks the looked-up path: %r" % text)
+
+        # A damaged first start code must fail at frame 0, not pad a short RPU.
+        a = rpu_src.read_bytes()
+        b = (REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu").read_bytes()
+        bad = bytearray(a + b)
+        for i in range(len(bad) - 2):
+            if bad[i] == 0 and bad[i + 1] == 0 and bad[i + 2] == 1:
+                bad[i + 2] = 2
+                break
+        (work / "bad.bin").write_bytes(bytes(bad))
+        try:
+            D.DVTrim(src, "./bad.bin")
+            raise AssertionError("damaged first start code was accepted")
+        except RuntimeError as exc:
+            text = str(exc)
+            check("RPU frame 0" in text and "non-zero data" in text,
+                  "damaged first start code error unclear: %r" % text)
+    finally:
+        os.chdir(old_cwd)
+    return ["two-line call from a package dir; default/explicit/PathLike/Chinese path/DEE agree; "
+            "missing path named; damaged first start code is frame 0"]
+
+
+def test_builtin_concurrency_and_release(ctx):
+    """Out-of-order concurrent frames and resource release after a warning error."""
+    D = ctx.module
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    W, H = 32, 20
+
+    def data(n):
+        return (
+            [[(n * 17 + r * 3 + c * 5) % 4096 for c in range(W)] for r in range(H)],
+            [[(n * 11 + r * 5 + c * 7) % 4096 for c in range(W // 2)] for r in range(H // 2)],
+            [[(n * 13 + r * 7 + c * 3) % 4096 for c in range(W // 2)] for r in range(H // 2)],
+        )
+
+    src = make_src_clip(W, H, data, 2)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        node = D.DVTrim(src, rpu)
+    expected = {}
+    for n in range(2):
+        expected[n] = tuple(_tight_bytes(node.get_frame(n), p) for p in range(3))
+    check(expected[0] != expected[1], "test frames are identical")
+
+    errors = []
+    lock = threading.Lock()
+    n_threads = 4
+    barrier = threading.Barrier(n_threads)
+
+    def worker(tid):
+        rng = random.Random(0x5EED + tid)
+        local = []
+        barrier.wait()
+        for _ in range(20):
+            n = rng.randrange(2)
+            try:
+                got = tuple(_tight_bytes(node.get_frame(n), p) for p in range(3))
+                if got != expected[n]:
+                    local.append("t%d frame %d mismatch" % (tid, n))
+            except Exception as exc:  # noqa: BLE001
+                local.append("t%d frame %d: %r" % (tid, n, exc))
+        with lock:
+            errors.extend(local)
+
+    threads = [threading.Thread(target=worker, args=(t,)) for t in range(n_threads)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    check(not errors, "concurrency failures (%d): %s" % (len(errors), "; ".join(errors[:5])))
+    del node
+
+    # Turning the short-RPU warning into an exception must release the native
+    # clip created inside _NativeClip.__init__ and leave later calls usable.
+    short_rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"  # one frame, no metadata warnings
+    short_src = make_src_clip(16, 12, lambda n: ([[1] * 16] * 12, [[2] * 8] * 6,
+                                                 [[3] * 8] * 6), 2)
+    original_release = D._NativeClip.release
+    original_del = D._NativeClip.__del__
+    released = []
+
+    def counted_release(self):
+        released.append(1)
+        return original_release(self)
+
+    D._NativeClip.release = counted_release
+    # Make the explicit release in __init__'s warning handler observable:
+    # without it the object would only be cleaned up by __del__.
+    D._NativeClip.__del__ = lambda self: None
+    released.clear()
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            try:
+                D.DVTrim(short_src, short_rpu)
+                raise AssertionError("expected the short-RPU warning as an error")
+            except UserWarning:
+                pass
+        check(len(released) >= 1, "warning-as-error did not release the native clip")
+        with warnings.catch_warnings(record=True) as rec:
+            warnings.simplefilter("always")
+            ok = D.DVTrim(short_src, short_rpu)
+        check(len(rec) == 1 and issubclass(rec[0].category, UserWarning),
+              "warning count after warning-as-error: %d" % len(rec))
+        check(ok.get_frame(0).format.id == vs.YUV420P16, "render after warning-as-error failed")
+    finally:
+        D._NativeClip.release = original_release
+        D._NativeClip.__del__ = original_del
+    return ["4 threads x 20 out-of-order frames match; warning-as-error releases the native clip"]
+
+
 TESTS = [
     ("import_without_numpy", test_import_without_numpy),
     ("input_validation", test_input_validation),
     ("pathlike_rpu", test_pathlike_rpu),
+    ("builtin_two_line_smoke", test_builtin_two_line_smoke),
+    ("builtin_concurrency_and_release", test_builtin_concurrency_and_release),
     ("dee_official_colorpatches_md5", test_dee_official_colorpatches_md5),
     ("offline_colorpatches_digest", test_offline_colorpatches_digest),
     ("properties", test_properties),
@@ -779,6 +953,16 @@ TESTS = [
     ("engine_selection_and_warnings", test_engine_selection_and_warnings),
     ("lifecycle_and_version", test_lifecycle_and_version),
 ]
+
+# Tests that still need the external research asset directory.  Everything
+# else runs from the repository RPUs and synthetic clips, so a missing asset
+# tree only skips these cases instead of aborting the whole suite.
+ASSET_TESTS = {
+    "dee_official_colorpatches_md5",
+    "offline_colorpatches_digest",
+    "short_rpu_warning_once",
+    "concurrency_and_isolation",
+}
 
 
 class Ctx:
@@ -801,30 +985,37 @@ def main(argv=None):
     if not lib_path.is_file():
         sys.stderr.write("ERROR: library not found: %s\n" % lib_path)
         return 2
-    for name in ("rpu_l2_neutral.bin", "rpu_l2.bin", "rpu_p3.bin",
-                 "rpu_extra_l1.bin", "colorpatches.yuv"):
-        if not (assets / name).is_file():
-            sys.stderr.write("ERROR: missing asset %s in %s\n" % (name, assets))
+    for name in ("rv_l2_allfields.rpu", "rv_l8_order_t49_t28_t1.rpu",
+                 "rv_l2_t42_l8_t1.rpu", "rv_shot2_l8_t28.rpu"):
+        if not (REPO_RPU_DIR / name).is_file():
+            sys.stderr.write("ERROR: missing repository RPU %s\n" % (REPO_RPU_DIR / name))
             return 2
     if not (ROOT / "DVTrim.py").is_file():
         sys.stderr.write("ERROR: DVTrim.py not found in %s\n" % ROOT)
         return 2
+    missing_assets = [name for name in ("rpu_l2_neutral.bin", "rpu_l2.bin", "rpu_p3.bin",
+                                        "rpu_extra_l1.bin", "colorpatches.yuv")
+                      if not (assets / name).is_file()]
 
     ctx = Ctx()
     ctx.assets = assets
+    ctx.assets_ok = not missing_assets
     ctx.tmp = pathlib.Path(tempfile.mkdtemp(prefix="dvt-vs-", dir="/tmp"))
     ctx.module_dir = ctx.tmp / "module"
     ctx.module_dir.mkdir()
     shutil.copy2(ROOT / "DVTrim.py", ctx.module_dir / "DVTrim.py")
     shutil.copy2(lib_path, ctx.module_dir / "libdvtrim.so")
     ctx.module = load_wrapper(ctx.module_dir)
-    ctx.colorpatches = read_colorpatches(assets)
+    ctx.colorpatches = read_colorpatches(assets) if ctx.assets_ok else None
     ctx.src16 = make_src_clip(16, 12, lambda n: ([[1] * 16] * 12, [[2] * 8] * 6,
                                                  [[3] * 8] * 6), 1)
 
     print("info: module=%s" % ctx.module.__file__)
     print("info: lib=%s" % (ctx.module_dir / "libdvtrim.so"))
     print("info: assets=%s" % assets)
+    if missing_assets:
+        print("info: external assets missing (%s); asset tests will be skipped"
+              % ", ".join(missing_assets))
     print("info: tmp=%s" % ctx.tmp)
     print("info: vapoursynth=%s core=%s" % (vs.__version__, vs.core.core_version))
 
@@ -832,8 +1023,12 @@ def main(argv=None):
     if args.only:
         wanted = {s.strip() for s in args.only.split(",") if s.strip()}
         selected = [t for t in TESTS if t[0] in wanted]
-    passed = failed = 0
+    passed = failed = skipped = 0
     for name, fn in selected:
+        if name in ASSET_TESTS and not ctx.assets_ok:
+            skipped += 1
+            print("SKIP %s: external assets missing" % name)
+            continue
         try:
             notes = fn(ctx) or []
             passed += 1
@@ -846,8 +1041,13 @@ def main(argv=None):
         except Exception as exc:  # noqa: BLE001
             failed += 1
             print("FAIL %s: unexpected %s: %s" % (name, type(exc).__name__, exc))
-    print("SUMMARY: %d passed, %d failed, %d selected" % (passed, failed, len(selected)))
-    return 0 if failed == 0 else 1
+    print("SUMMARY: %d passed, %d skipped, %d failed, %d selected"
+          % (passed, skipped, failed, len(selected)))
+    if failed:
+        return 1
+    if passed == 0 and skipped > 0:
+        return 77  # only skipped asset tests ran; never report that as a pass
+    return 0
 
 
 if __name__ == "__main__":

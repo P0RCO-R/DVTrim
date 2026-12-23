@@ -120,12 +120,22 @@ load the DLL. Windows builds are configured but have not been verified locally.
 
 ## Local integration tests
 
-The Python integration tests need the external research assets (not shipped):
-`$ASSETS` must contain `rpu_l2_neutral.bin`, `rpu_l2.bin`, `rpu_p3.bin`,
-`rpu_extra_l1.bin` and `colorpatches.yuv`. On this machine they live in
-`/mnt/data/DVTrim/dee_renderer_cm29/assets`; on Linux:
+The Python integration tests run from the repository RPUs in
+`tests/native/data/rpu/` and synthetic clips, so the built-in smoke cases need
+no external data. `test_api.py` needs NumPy; `test_vs.py` needs VapourSynth.
+The full asset acceptance cases additionally need `$ASSETS` with
+`rpu_l2_neutral.bin`, `rpu_l2.bin`, `rpu_p3.bin`, `rpu_extra_l1.bin` and
+`colorpatches.yuv`. Missing assets skip only the cases that need them, and the
+summary reports passed/skipped/failed separately; a run where only skipped
+asset cases were selected exits with status 77 instead of reporting a pass.
+On Linux:
 
 ```sh
+# Asset-free built-in cases (the default smoke path).
+python3 -B tests/native/test_api.py --lib build/runtime/libdvtrim.so
+python3 -B tests/test_vs.py --lib build/runtime/libdvtrim.so
+
+# Full acceptance with the external research assets.
 python3 -B tests/native/test_api.py --lib build/runtime/libdvtrim.so --assets "$ASSETS"
 python3 -B tests/test_vs.py --lib build/runtime/libdvtrim.so --assets "$ASSETS"
 python3 -B tests/native/test_fixed.py
@@ -136,10 +146,13 @@ python3 -B tests/reference/test_reference_cm29.py
 
 - `test_api.py` is the ctypes C ABI acceptance test (version 1.2.0, `dvt_create`
   default offline, `dvt_create_ex` engines/warning modes, DEE official MD5,
-  offline determinism/regression, concurrency, padding, low-6-bit zero).
+  offline determinism/regression, concurrency, padding, low-6-bit zero, and
+  built-in repository-RPU smoke cases for the two-line setup, frame-0 leading
+  data and warning paths).
 - `test_vs.py` is the real VapourSynth wrapper test (R82 verified): default
   offline, `engine="dee"`, warning modes, properties, error paths, DEE official
-  MD5 and offline regression MD5.
+  MD5 and offline regression MD5, plus built-in two-line/package-directory,
+  Chinese-path, concurrent out-of-order and warning-as-error release cases.
 - `test_fixed.py`, `test_color.py` and `tests/reference/*` are DEE/1.1.0
   reference tests kept as legacy; they do not use the default engine.
 - `test_color.py` and `test_l5.py` need the generated fixed-data object. With

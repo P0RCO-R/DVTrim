@@ -356,13 +356,13 @@ def test_version_and_exports(ctx):
 
 
 def test_create_errors(ctx):
-    assets = ctx.assets
     tmp = ctx.tmp
+    repo_rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     empty = tmp / "empty.bin"
     empty.write_bytes(b"")
     garbage = tmp / "garbage.bin"
     garbage.write_bytes(b"\xaa" * 64)
-    good = (assets / "rpu_l2_neutral.bin").read_bytes()
+    good = repo_rpu.read_bytes()
     trunc = tmp / "trunc.bin"
     trunc.write_bytes(good[:100])
     subdir = tmp / "adir"
@@ -371,9 +371,9 @@ def test_create_errors(ctx):
     cases = [
         ("null path", None, 1, DVT_E_ARG, "RPU path"),
         ("empty path", b"", 1, DVT_E_ARG, "RPU path"),
-        ("frames=0", assets / "rpu_l2_neutral.bin", 0, DVT_E_ARG, "video_frames"),
-        ("frames=2^32", assets / "rpu_l2_neutral.bin", 1 << 32, DVT_E_ARG, "video_frames"),
-        ("frames=2^64-1", assets / "rpu_l2_neutral.bin", (1 << 64) - 1, DVT_E_ARG, "video_frames"),
+        ("frames=0", repo_rpu, 0, DVT_E_ARG, "video_frames"),
+        ("frames=2^32", repo_rpu, 1 << 32, DVT_E_ARG, "video_frames"),
+        ("frames=2^64-1", repo_rpu, (1 << 64) - 1, DVT_E_ARG, "video_frames"),
         ("missing file", tmp / "nope.bin", 1, DVT_E_RPU, "cannot open"),
         ("empty file", empty, 1, DVT_E_RPU, "empty"),
         ("directory", subdir, 1, DVT_E_RPU, ""),
@@ -390,18 +390,18 @@ def test_create_errors(ctx):
     rc, msg, clip = do_create_ex(ctx, None, 1)
     check(rc == DVT_E_ARG and "dvt_create_ex" in msg and "RPU path" in msg,
           "create_ex null path: rc=%d msg=%r" % (rc, msg))
-    rc, msg, clip = do_create_ex(ctx, assets / "rpu_l2_neutral.bin", 0)
+    rc, msg, clip = do_create_ex(ctx, repo_rpu, 0)
     check(rc == DVT_E_ARG and "video_frames" in msg, "create_ex frames=0: rc=%d msg=%r" % (rc, msg))
     rc, msg, clip = do_create_ex(ctx, tmp / "nope.bin", 1)
     check(rc == DVT_E_RPU and "cannot open" in msg, "create_ex missing: rc=%d msg=%r" % (rc, msg))
 
     # out_clip == NULL
     err = ctypes.create_string_buffer(256)
-    rc = ctx.lib.dvt_create(str(assets / "rpu_l2_neutral.bin").encode(), 1, WARN_FN(), None,
+    rc = ctx.lib.dvt_create(str(repo_rpu).encode(), 1, WARN_FN(), None,
                             None, err, 256)
     check(rc == DVT_E_ARG and b"out_clip" in err.value, "out_clip NULL: rc=%d msg=%r" % (rc, err.value))
     err2 = ctypes.create_string_buffer(256)
-    rc = ctx.lib.dvt_create_ex(str(assets / "rpu_l2_neutral.bin").encode(), 1, None,
+    rc = ctx.lib.dvt_create_ex(str(repo_rpu).encode(), 1, None,
                                WARN2_FN(), None, None, err2, 256)
     check(rc == DVT_E_ARG and b"out_clip" in err2.value,
           "create_ex out_clip NULL: rc=%d msg=%r" % (rc, err2.value))
@@ -417,7 +417,7 @@ def test_create_errors(ctx):
 
 
 def test_create_opts_validation(ctx):
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
 
     def try_opts(mutate):
         o = CreateOpts()
@@ -446,10 +446,9 @@ def test_create_opts_validation(ctx):
 
 
 def test_short_rpu_warning(ctx):
-    assets = ctx.assets
-    rpu = assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     rpu_frames = len(split_nals(rpu.read_bytes()))
-    check(rpu_frames >= 2, "expected >= 2 RPU frames, got %d" % rpu_frames)
+    check(rpu_frames >= 1, "expected >= 1 RPU frames, got %d" % rpu_frames)
     video_frames = rpu_frames + 3
 
     # Legacy dvt_create: old callback receives the short-RPU warning only.
@@ -517,8 +516,7 @@ def test_short_rpu_warning(ctx):
 
 
 def test_out_of_range_and_tail(ctx):
-    assets = ctx.assets
-    rpu = assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
     data = rpu.read_bytes()
     nals = split_nals(data)
     rpu_frames = len(nals)
@@ -557,7 +555,7 @@ def test_out_of_range_and_tail(ctx):
 
 
 def test_crc_errors(ctx):
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
     data = rpu.read_bytes()
     nals = split_nals(data)
     check(len(nals) >= 2, "expected >= 2 NALs")
@@ -576,8 +574,7 @@ def test_crc_errors(ctx):
 
 
 def test_render_error_paths(ctx):
-    assets = ctx.assets
-    rpu = assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
     rpu_frames = len(split_nals(rpu.read_bytes()))
     rc, msg, clip = do_create(ctx, rpu, rpu_frames)
     check(rc == DVT_OK and clip, "create failed: %s" % msg)
@@ -731,7 +728,7 @@ def test_render_error_paths(ctx):
 
 
 def test_destroy_and_lifecycle(ctx):
-    rpu = ctx.assets / "rpu_l2_neutral.bin"
+    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     ctx.lib.dvt_destroy(None)  # NULL accepted
     rc1, m1, a = do_create(ctx, rpu, 1)
     rc2, m2, b = do_create(ctx, rpu, 1)
@@ -838,16 +835,16 @@ def test_official_and_offline_colorpatches(ctx):
 
 
 def test_engine_selection_and_dee_policy(ctx):
-    neutral = ctx.assets / "rpu_l2_neutral.bin"
+    neutral = REPO_RPU_DIR / "rv_l2_allfields.rpu"
     Y, U, V = make_pattern(24, 16, 606)
 
     # dvt_create uses cm_offline; compare it with an explicit offline clip and
     # with a DEE clip.
-    rc, msg, legacy = do_create(ctx, neutral, 2)
+    rc, msg, legacy = do_create(ctx, neutral, 1)
     check(rc == DVT_OK and legacy, "legacy create failed: %s" % msg)
-    rc, msg, off = do_create_ex(ctx, neutral, 2, engine=DVT_ENGINE_CM_OFFLINE)
+    rc, msg, off = do_create_ex(ctx, neutral, 1, engine=DVT_ENGINE_CM_OFFLINE)
     check(rc == DVT_OK and off, "offline create failed: %s" % msg)
-    rc, msg, dee = do_create_ex(ctx, neutral, 2, engine=DVT_ENGINE_DEE)
+    rc, msg, dee = do_create_ex(ctx, neutral, 1, engine=DVT_ENGINE_DEE)
     check(rc == DVT_OK and dee, "DEE create failed: %s" % msg)
     _, _, a = render_np(ctx, legacy, 0, Y, U, V)
     _, _, b = render_np(ctx, off, 0, Y, U, V)
@@ -1091,10 +1088,125 @@ def test_random_concurrency(ctx):
             (n_threads, iters, len(clips))]
 
 
+def test_builtin_smoke(ctx):
+    """Asset-free smoke test using only repository RPUs and synthetic frames."""
+    tmp = ctx.tmp
+    rpu = tmp / "RPU.bin"
+    rpu.write_bytes((REPO_RPU_DIR / "rv_shot2_l8_t28.rpu").read_bytes())
+    Y, U, V = make_pattern(16, 12, 700)
+
+    rc, msg, clip = do_create(ctx, rpu, 2)
+    check(rc == DVT_OK and clip, "builtin: dvt_create failed: rc=%d msg=%r" % (rc, msg))
+    rc0, msg0, o0 = render_np(ctx, clip, 0, Y, U, V)
+    rc1, msg1, o1 = render_np(ctx, clip, 1, Y, U, V)
+    check(rc0 == DVT_OK and rc1 == DVT_OK,
+          "builtin: render failed: %r %r" % (msg0, msg1))
+    check(low6_ok(o0) and low6_ok(o1), "builtin: low 6 bits nonzero")
+    rc1b, msg1b, o1b = render_np(ctx, clip, 1, Y, U, V)
+    check(rc1b == DVT_OK and all(np.array_equal(a, b) for a, b in zip(o1, o1b)),
+          "builtin: repeated out-of-order render changed: %s" % msg1b)
+    ctx.lib.dvt_destroy(clip)
+
+    rc, msg, clip2 = do_create_ex(ctx, rpu, 2)
+    check(rc == DVT_OK and clip2, "builtin: dvt_create_ex failed: rc=%d msg=%r" % (rc, msg))
+    rc2, msg2, o2 = render_np(ctx, clip2, 0, Y, U, V)
+    check(rc2 == DVT_OK and all(np.array_equal(a, b) for a, b in zip(o0, o2)),
+          "builtin: default create_ex differs from dvt_create: %s" % msg2)
+    ctx.lib.dvt_destroy(clip2)
+
+    # Short RPU warning through the legacy callback.
+    short = tmp / "short.bin"
+    short.write_bytes((REPO_RPU_DIR / "rv_l2_allfields.rpu").read_bytes())
+    recs = []
+    cb = make_warn(recs)
+    rc, msg, c = do_create(ctx, short, 3, cb)
+    check(rc == DVT_OK and c, "builtin: short RPU create failed: %s" % msg)
+    check(len(recs) == 1 and
+          (recs[0]["video"], recs[0]["rpu"], recs[0]["padded"]) == (3, 1, 2),
+          "builtin: short RPU warning payload: %r" % (recs,))
+    ctx.lib.dvt_destroy(c)
+
+    # Corrupted first start code: frame 0 error, never a promoted second record.
+    a = (REPO_RPU_DIR / "rv_l2_allfields.rpu").read_bytes()
+    b = (REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu").read_bytes()
+    bad = bytearray(a + b)
+    for i in range(len(bad) - 2):
+        if bad[i] == 0 and bad[i + 1] == 0 and bad[i + 2] == 1:
+            bad[i + 2] = 2
+            break
+    bad_path = tmp / "bad-first-start.bin"
+    bad_path.write_bytes(bytes(bad))
+    rc, msg, c = do_create(ctx, bad_path, 3)
+    check(rc == DVT_E_RPU and c is None,
+          "builtin: damaged first start code rc=%d clip=%r" % (rc, c))
+    check("RPU frame 0" in msg and "non-zero data" in msg,
+          "builtin: damaged first start code message: %r" % msg)
+
+    # Missing file names the actual lookup path.
+    missing = tmp / "missing-rpu.bin"
+    rc, msg, c = do_create(ctx, missing, 1)
+    check(rc == DVT_E_RPU and c is None and "missing-rpu.bin" in msg and "cannot open" in msg,
+          "builtin: missing path message: rc=%d msg=%r" % (rc, msg))
+
+    # Metadata warnings through dvt_create_ex; NONE suppresses them.
+    warn_rpu = REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu"
+    evs = []
+    cb2 = make_warn2(evs)
+    rc, msg, c = do_create_ex(ctx, warn_rpu, 1, warn=cb2)
+    check(rc == DVT_OK and c, "builtin: warning RPU create failed: %s" % msg)
+    check(any(e["code"] == DVT_WARN_L2_UNKNOWN_TARGET for e in evs),
+          "builtin: expected L2 unknown-target warning, got %r" % codes(evs))
+    ctx.lib.dvt_destroy(c)
+    evs2 = []
+    cb3 = make_warn2(evs2)
+    rc, msg, c = do_create_ex(ctx, warn_rpu, 1, warning_mode=DVT_WARN_MODE_NONE, warn=cb3)
+    check(rc == DVT_OK and c and not evs2,
+          "builtin: NONE emitted events %r" % codes(evs2))
+    ctx.lib.dvt_destroy(c)
+
+    # Concurrent out-of-order renders on one shared clip.
+    rc, msg, clip = do_create(ctx, rpu, 2)
+    check(rc == DVT_OK and clip, "builtin: concurrency create failed: %s" % msg)
+    expected = {}
+    for n in range(2):
+        r, m, planes = render_np(ctx, clip, n, Y, U, V)
+        check(r == DVT_OK, "builtin: sequential render %d failed: %s" % (n, m))
+        expected[n] = tuple(p.tobytes() for p in planes)
+    errors = []
+    lock = threading.Lock()
+    barrier = threading.Barrier(4)
+
+    def worker(tid):
+        rng = random.Random(0xBEEF + tid)
+        local = []
+        barrier.wait()
+        for _ in range(20):
+            n = rng.randrange(2)
+            r, m, planes = render_np(ctx, clip, n, Y, U, V)
+            if r != DVT_OK:
+                local.append("t%d frame %d rc=%d %s" % (tid, n, r, m))
+            elif tuple(p.tobytes() for p in planes) != expected[n]:
+                local.append("t%d frame %d mismatch" % (tid, n))
+        with lock:
+            errors.extend(local)
+
+    threads = [threading.Thread(target=worker, args=(t,)) for t in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    check(not errors, "builtin: concurrency failures (%d): %s"
+          % (len(errors), "; ".join(errors[:5])))
+    ctx.lib.dvt_destroy(clip)
+    return ["repo RPU smoke: create/render, short warning, frame-0 leading error, "
+            "missing path, warning modes, concurrency"]
+
+
 TESTS = [
     ("version_and_exports", test_version_and_exports),
     ("create_errors", test_create_errors),
     ("create_opts_validation", test_create_opts_validation),
+    ("builtin_smoke", test_builtin_smoke),
     ("short_rpu_warning_once", test_short_rpu_warning),
     ("out_of_range_and_tail", test_out_of_range_and_tail),
     ("crc_errors_with_frame", test_crc_errors),
@@ -1106,6 +1218,15 @@ TESTS = [
     ("warning_modes_and_events", test_warning_modes),
     ("random_concurrency", test_random_concurrency),
 ]
+
+# Tests that still need the external research asset directory.  The remaining
+# tests use only repository RPUs and synthetic frames, so a missing asset tree
+# skips these cases instead of aborting the whole suite.
+ASSET_TESTS = {
+    "clip_isolation",
+    "official_and_offline_colorpatches_md5",
+    "random_concurrency",
+}
 
 
 def main(argv=None):
@@ -1122,19 +1243,16 @@ def main(argv=None):
     if not lib_path.is_file():
         sys.stderr.write("ERROR: library not found: %s (use --lib or DVTRIM_LIB)\n" % lib_path)
         return 2
-    for name in REQUIRED_ASSETS:
-        if not (assets / name).is_file():
-            sys.stderr.write("ERROR: missing asset %s in %s (use --assets or DVTRIM_ASSETS)\n"
-                             % (name, assets))
-            return 2
     for name in REQUIRED_REPO_RPUS:
         if not (REPO_RPU_DIR / name).is_file():
             sys.stderr.write("ERROR: missing repository RPU %s\n" % (REPO_RPU_DIR / name))
             return 2
+    missing_assets = [name for name in REQUIRED_ASSETS if not (assets / name).is_file()]
 
     ctx = Ctx()
     ctx.lib_path = lib_path
     ctx.assets = assets
+    ctx.assets_ok = not missing_assets
     try:
         ctx.lib = load_lib(lib_path)
     except AttributeError as exc:
@@ -1145,6 +1263,9 @@ def main(argv=None):
 
     print("info: lib=%s" % lib_path)
     print("info: assets=%s" % assets)
+    if missing_assets:
+        print("info: external assets missing (%s); asset tests will be skipped"
+              % ", ".join(missing_assets))
     print("info: repo_rpu=%s" % REPO_RPU_DIR)
     print("info: tmp=%s" % ctx.tmp)
     print("info: dvt_version=%s" % ctx.lib.dvt_version().decode("ascii", "replace"))
@@ -1154,8 +1275,12 @@ def main(argv=None):
         wanted = {s.strip() for s in args.only.split(",") if s.strip()}
         selected = [t for t in TESTS if t[0] in wanted]
 
-    passed = failed = 0
+    passed = failed = skipped = 0
     for name, fn in selected:
+        if name in ASSET_TESTS and not ctx.assets_ok:
+            skipped += 1
+            print("SKIP %s: external assets missing" % name)
+            continue
         try:
             notes = fn(ctx) or []
             passed += 1
@@ -1168,8 +1293,13 @@ def main(argv=None):
         except Exception as exc:  # noqa: BLE001
             failed += 1
             print("FAIL %s: unexpected %s: %s" % (name, type(exc).__name__, exc))
-    print("SUMMARY: %d passed, %d failed, %d selected" % (passed, failed, len(selected)))
-    return 0 if failed == 0 else 1
+    print("SUMMARY: %d passed, %d skipped, %d failed, %d selected"
+          % (passed, skipped, failed, len(selected)))
+    if failed:
+        return 1
+    if passed == 0 and skipped > 0:
+        return 77  # only skipped asset tests ran; never report that as a pass
+    return 0
 
 
 if __name__ == "__main__":

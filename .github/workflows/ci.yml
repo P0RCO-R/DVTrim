@@ -13,17 +13,21 @@ name: DVTrim v1.2.0
 #    test_offline_avx2, test_avx2, test_frame and test_offline_api.
 # 2. On Linux, the DVTRIM_CORE_TESTS_ONLY mode is also configured and run:
 #    9 tests (no DEE fixed tables, no shared library, offline data still built).
-# 3. Source packaging: py_compile of the tracked Python sources, test_fixed.py,
+# 3. On Linux, the asset-free Python integration smoke tests run against the
+#    production library: test_api.py (ctypes) always; test_vs.py (VapourSynth)
+#    only when VapourSynth is importable.  Missing external assets skip only the
+#    cases that need them; the summary reports passed/skipped/failed separately.
+# 4. Source packaging: py_compile of the tracked Python sources, test_fixed.py,
 #    and validation of the source archive produced by scripts/package.py
 #    (including the offline data, the tests/native/data golden files and
 #    docs/V1_2_*).
 #
 # Explicit scope note: this CI does NOT run the full asset/reference test
 # suite.  Tests that need external data (RPU asset directories, reference
-# media/YUV clips, VapourSynth runtime) are not available in the repository
-# and are not executed here; the DEE RPU asset tests inside test_rpu print
-# SKIP and pass when their environment variables are unset.  No conversion is
-# run and nothing is published.
+# media/YUV clips) are not available in the repository; they are reported as
+# SKIP rather than silently passing, and the DEE RPU asset tests inside
+# test_rpu print SKIP and pass when their environment variables are unset.
+# No conversion is run and nothing is published.
 
 on:
   push:
@@ -218,6 +222,24 @@ jobs:
           test "$count" -eq 12
           ctest --test-dir build/ci --output-on-failure -C Release -V
 
+      - name: Run asset-free Python integration tests (Linux)
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet numpy
+          mkdir -p "$RUNNER_TEMP/dvtrim-no-assets"
+          python -B tests/native/test_api.py \
+            --lib build/ci/out/libdvtrim.so \
+            --assets "$RUNNER_TEMP/dvtrim-no-assets"
+          if python -c 'import vapoursynth' >/dev/null 2>&1; then
+            python -B tests/test_vs.py \
+              --lib build/ci/out/libdvtrim.so \
+              --assets "$RUNNER_TEMP/dvtrim-no-assets"
+          else
+            echo "SKIP test_vs.py: VapourSynth is not installed in this runner"
+          fi
+
       - name: Verify DVTRIM_CORE_TESTS_ONLY mode (9 tests, Linux)
         if: matrix.platform == 'linux'
         shell: bash
@@ -247,6 +269,7 @@ jobs:
           echo "Compiler: $(sed -n 's/^set(CMAKE_CXX_COMPILER_ID "\(.*\)")$/\1/p' build/ci/CMakeFiles/*/CMakeCXXCompiler.cmake | head -n 1)"
           echo "Mode: DVTRIM_BUILD_TESTS=ON with the bundled cm29_data DEE tables and offline data."
           echo "NOTE: CI ran the 12 full tests: test_tables, test_cache, test_rpu, test_offline_params, test_offline_core, test_offline_meta, test_offline_rpu, test_offline_frame, test_offline_avx2, test_avx2, test_frame and test_offline_api."
+          echo "NOTE: Linux also runs the asset-free Python smoke tests; cases that need external assets are reported as SKIP."
           echo "NOTE: It does NOT run the full asset/reference test suite (external RPU/media data is not in the repo)."
 
   source-package:
