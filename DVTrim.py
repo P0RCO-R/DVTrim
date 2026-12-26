@@ -4,21 +4,28 @@ The only public entry point is ``DVTrim(clip, rpu="RPU.bin", engine="cm_offline"
 it is not compatible with the 1.0 interface.  Importing this module neither reads the
 RPU, renders a frame, nor calls ``set_output``.  All pixel work and metadata
 handling happens in the C++ library (``src/cm29_api.h``) loaded next to this
-file; this module only passes VapourSynth plane pointers and per-plane strides
-through and maps native status codes to Python exceptions.  It has no NumPy
-dependency and uses only the standard library plus VapourSynth.
+file.  By default the wrapper loads the native VapourSynth filter from that
+library (``VapourSynthPluginInit2``) and calls ``core.dvtrim.DVTrim``, so the
+graph is a single native filter.  If the plugin cannot be loaded, or the
+running VapourSynth has no ``add_log_handler`` to capture plugin warnings, the
+wrapper falls back to the older ctypes + ``ModifyFrame`` path, which passes
+plane pointers and per-plane strides through and maps native status codes to
+Python exceptions.  It has no NumPy dependency and uses only the standard
+library plus VapourSynth.
 
 Engines: ``"cm_offline"`` (default, DVTrim 1.2.1) is the cm_offline CM 2.9
 target-1 path with full L2/L8 metadata selection; ``"dee"`` keeps the legacy
-1.1.0 DEE math and metadata policy.  Metadata warnings are collected through
-``dvt_create_ex`` and emitted with ``warnings.warn`` after the native create
-call returns.
+1.1.0 DEE math and metadata policy.  Metadata warnings are emitted with
+``warnings.warn`` after the native create call returns: the plugin forwards
+them to the VapourSynth log, and the wrapper captures ``DVTrim: `` messages
+with ``core.add_log_handler`` while the node is created.
 
 Threading: the returned node is an ordinary VapourSynth filter, so VapourSynth
 schedules and calls it from as many frame-request threads as it wants.  The
 native clip and its tone-table cache are thread-safe, every frame is rendered
 from its own zero-based frame number, and concurrent renders are not
-serialized by this wrapper.
+serialized by this wrapper.  A module-level lock only serializes node
+creation and log capture, because VapourSynth log handlers are global.
 """
 import ctypes as ct
 import os
@@ -107,13 +114,23 @@ DVT_WARN_SHORT_RPU = 1
 _WARN_FN = ct.CFUNCTYPE(None, ct.c_void_p, ct.POINTER(_DvtWarning))
 _WARN2_FN = ct.CFUNCTYPE(None, ct.c_void_p, ct.POINTER(_DvtWarningEvent))
 
+# Native VapourSynth filter registration (src/dvtrim_vs.cpp).  The plugin is
+# loaded from the same shared library as the ctypes C ABI.
+_PLUGIN_ID = "com.dvtrim"
+_PLUGIN_NAMESPACE = "dvtrim"
+_LOG_PREFIX = "DVTrim: "
+
 _lib = None
+_lib_path = None
 _load_lock = threading.Lock()
+# VapourSynth log handlers are global, so node creation and warning capture
+# are serialized.  Frame rendering is never performed under this lock.
+_create_lock = threading.Lock()
 
 
 def _load_library():
     """Load libdvtrim.so / dvtrim.dll next to this module and check its version."""
-    global _lib
+    global _lib, _lib_path
     with _load_lock:
         if _lib is not None:
             return _lib
@@ -172,6 +189,7 @@ def _load_library():
             raise RuntimeError(
                 "DVTrim native library %s reports version %r, expected %r"
                 % (path, version, EXPECTED_VERSION))
+        _lib_path = str(path)
         _lib = lib
         return lib
 
@@ -194,6 +212,23 @@ def _raise_status(rc, msg, frame=None):
     if rc == DVT_E_INTERNAL:
         raise RuntimeError("DVTrim internal error: %s" % detail)
     raise RuntimeError("DVTrim native error %d: %s" % (rc, detail))
+
+
+def _rpu_path(rpu):
+    """Return an RPU path as str/bytes, rejecting embedded NUL bytes.
+
+    The check runs before the native library sees the path, so a NUL can never
+    silently truncate it.  ``os.fsencode`` later turns a str into the
+    filesystem encoding (UTF-8 on both supported platforms), which is what the
+    native library expects for non-ASCII paths.
+    """
+    path = os.fspath(rpu)
+    if isinstance(path, str):
+        if "\0" in path:
+            raise ValueError("DVTrim: RPU path must not contain NUL bytes")
+    elif b"\0" in path:
+        raise ValueError("DVTrim: RPU path must not contain NUL bytes")
+    return path
 
 
 class _NativeClip:
@@ -232,13 +267,9 @@ class _NativeClip:
             raise ValueError(
                 "DVTrim: engine must be 'cm_offline' or 'dee' (got %r)" % (engine,))
 
-        path = os.fspath(rpu_path)
+        path = _rpu_path(rpu_path)
         if isinstance(path, str):
-            if "\0" in path:
-                raise ValueError("DVTrim: RPU path must not contain NUL bytes")
             path = path.encode("utf-8")
-        elif b"\0" in path:
-            raise ValueError("DVTrim: RPU path must not contain NUL bytes")
         opts = _DvtCreateOpts()
         opts.struct_size = ct.sizeof(_DvtCreateOpts)
         opts.engine = engine_id
@@ -314,6 +345,113 @@ class _NativeClip:
 
 
 # ---------------------------------------------------------------------------
+# Native VapourSynth plugin path
+# ---------------------------------------------------------------------------
+def _plugin_registered(core):
+    """True when the core already exposes the DVTrim plugin namespace."""
+    plugins = getattr(core, "plugins", None)
+    if not callable(plugins):
+        return False
+    try:
+        for plugin in plugins():
+            if getattr(plugin, "identifier", None) == _PLUGIN_ID:
+                return getattr(plugin, "namespace", None) == _PLUGIN_NAMESPACE
+    except Exception:
+        return False
+    return False
+
+
+def _ensure_plugin(core):
+    """Load the native plugin from the ctypes library path if needed."""
+    if _plugin_registered(core):
+        return True
+    path = _lib_path
+    if not path:
+        return False
+    std = getattr(core, "std", None)
+    load = getattr(std, "LoadPlugin", None) if std is not None else None
+    if not callable(load):
+        return False
+    try:
+        load(str(path))
+    except Exception:
+        # A plugin with the same identifier may already be registered (for
+        # example from another path); only the namespace check decides.
+        return _plugin_registered(core)
+    return _plugin_registered(core)
+
+
+def _create_with_plugin(core, clip, rpu_path, engine):
+    """Create the DVTrim node through the native plugin.
+
+    Returns ``None`` when the native path is unavailable and the caller should
+    fall back to the ctypes/ModifyFrame implementation.  Once the plugin is
+    loaded, a real create error (bad RPU, ...) is raised as ``RuntimeError``;
+    it is not a reason to fall back.
+    """
+    with _create_lock:
+        add = getattr(core, "add_log_handler", None)
+        remove = getattr(core, "remove_log_handler", None)
+        if not callable(add) or not callable(remove):
+            # Without log handlers the plugin's short-RPU warning could not be
+            # turned into a Python warning.  Keep the old path's warning
+            # semantics instead of running the plugin silently.
+            return None
+        if not _ensure_plugin(core):
+            return None
+        namespace = getattr(core, _PLUGIN_NAMESPACE, None)
+        func = getattr(namespace, "DVTrim", None) if namespace is not None else None
+        if not callable(func):
+            return None
+
+        messages = []
+        capturing = True
+
+        def on_log(_message_type, message):
+            if not capturing:
+                return
+            try:
+                text = str(message)
+            except Exception:
+                return
+            if text.startswith(_LOG_PREFIX):
+                messages.append(text)
+
+        try:
+            handler = add(on_log)
+        except Exception:
+            # The runtime advertises log handlers but cannot install one; fall
+            # back rather than losing the plugin's warnings.
+            capturing = False
+            return None
+        try:
+            try:
+                node = func(clip=clip, rpu=os.fsencode(rpu_path),
+                            engine=engine.encode("ascii"))
+            except vs.Error as exc:
+                # Keep the native error text; never leak vs.Error from create.
+                raise RuntimeError(
+                    str(exc) or "DVTrim: native plugin create failed") from exc
+        finally:
+            # Stop capturing before removal; if removal itself fails, the
+            # handler is inert instead of collecting messages forever.
+            capturing = False
+            try:
+                remove(handler)
+            except Exception:
+                pass
+        if node is None:
+            raise RuntimeError("DVTrim: native plugin returned no node")
+
+    # Emit warnings after the handler is gone and the lock is released.  A
+    # warning filter turned into an exception can therefore never unwind
+    # through the native plugin call or leave the global handler installed.
+    for text in messages:
+        warnings.warn(text, stacklevel=3)
+    return node
+
+
+# ---------------------------------------------------------------------------
 # Property handling
 # ---------------------------------------------------------------------------
 _OUTPUT_FORMAT = vs.YUV420P16
@@ -376,10 +514,13 @@ def DVTrim(clip, rpu="RPU.bin", engine="cm_offline"):
     1.2.1 CM 2.9 target-1 path with full L2/L8 metadata selection) or ``"dee"``
     (legacy 1.1.0 DEE math and metadata policy).
 
-    The graph is not evaluated here.  The RPU is parsed once when the clip is
-    created; metadata warnings (aggregate mode) are emitted with
-    ``warnings.warn`` after creation.  The short-RPU wording is unchanged from
-    1.1.0.
+    The node is created by the native ``core.dvtrim.DVTrim`` filter when the
+    plugin can be loaded and VapourSynth supports ``add_log_handler``;
+    otherwise the wrapper falls back to the ctypes ``ModifyFrame``
+    implementation.  The graph is not evaluated here.  The RPU is parsed once
+    when the clip is created; metadata warnings (aggregate mode) are emitted
+    with ``warnings.warn`` after creation.  The short-RPU wording is unchanged
+    from 1.1.0.
     """
     if not isinstance(clip, vs.VideoNode):
         raise TypeError("DVTrim: clip must be a VapourSynth VideoNode")
@@ -402,13 +543,25 @@ def DVTrim(clip, rpu="RPU.bin", engine="cm_offline"):
     if num_frames <= 0:
         raise ValueError("DVTrim: clip has no frames")
 
+    rpu_path = _rpu_path(rpu)
     lib = _load_library()
-    # Parse the RPU now (once, for this clip) so RPU errors surface at graph
-    # construction and each DVTrim call owns an independent native clip and
-    # tone-table cache.
-    state = _NativeClip(lib, rpu, num_frames, engine=engine)
-
     core = vs.core
+
+    # Default: one native VapourSynth filter.  _create_with_plugin returns None
+    # only when the plugin or its log-handler support is unavailable; real
+    # create errors (bad RPU, ...) raise RuntimeError and never fall back.
+    out = _create_with_plugin(core, clip, rpu_path, engine)
+    if out is not None:
+        if (out.format is None or out.format.id != vs.YUV420P16
+                or out.width != width or out.height != height
+                or out.num_frames != num_frames):
+            raise RuntimeError("DVTrim: internal error building the output graph")
+        return out
+
+    # Fallback: parse the RPU now (once, for this clip) so RPU errors surface
+    # at graph construction and each DVTrim call owns an independent native
+    # clip and tone-table cache.
+    state = _NativeClip(lib, rpu_path, num_frames, engine=engine)
 
     def select(n, f):
         # ModifyFrame passes [template_frame, source_frame] for a clips list.
