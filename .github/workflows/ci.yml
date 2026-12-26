@@ -22,8 +22,8 @@ name: DVTrim v1.2.2
 # 4. Source packaging: py_compile of the tracked Python sources, test_fixed.py,
 #    and validation of the source archive produced by scripts/package.py
 #    (including the offline data, the tests/native/data golden files,
-#    docs/V1_2_*, src/dvtrim_vs.cpp, the vendored VapourSynth plugin headers,
-#    tests/bench_plugin.py and the new docs/v1_2/V1_2_2_PLUGIN.md).
+#    src/dvtrim_vs.cpp, the vendored VapourSynth plugin headers and
+#    tests/bench_plugin.py).
 #
 # Explicit scope note: this CI does NOT run the full asset/reference test
 # suite.  Tests that need external data (RPU asset directories, reference
@@ -387,16 +387,9 @@ jobs:
                                'tests/native/test_offline_api.cpp',
                                'tests/native/data/SHA256SUMS',
                                'tests/native/data/rpu/rec_01.rpu',
-                               'docs/ALGORITHM.md', 'docs/BUILD.md',
-                               'docs/V1_2_ISSUES.md', 'docs/V1_2_PLAN.md',
-                               'docs/v1_2/P1_design.md',
-                               'docs/v1_2/V1_2_1_PLAN.md',
-                               'docs/v1_2/V1_2_1_P2_02.md',
-                               'docs/v1_2/V1_2_1_P2_03.md',
-                               'docs/v1_2/V1_2_2_PLUGIN.md',
-                               'NOTICE.md', 'LICENSE'):
+                               'README.md', 'README.zh-CN.md', 'NOTICE.md', 'LICENSE'):
                   assert required in rels, required
-          print('Source package validated: %d files, bundled data, offline golden, docs/V1_2_*' % len(names))
+          print('Source package validated: %d files, bundled data and offline golden' % len(names))
           PY
           sha256sum "$OUT"/DVTrim-*-source.zip
 

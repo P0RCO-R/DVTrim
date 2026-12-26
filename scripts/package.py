@@ -14,8 +14,8 @@ outside the archive.
 
 Platform archives (``linux-x86_64`` / ``windows-x64``) contain only
 ``DVTrim.py``, the freshly built native library and a ``docs/`` directory with
-the user-facing documentation, licence/data notices and explicitly supplied
-third-party licence files.  They are only created when the caller passes
+the README, licence/data notices and explicitly supplied third-party licence
+files.  They are only created when the caller passes
 ``--ack-data-rights`` (confirming local authorization to redistribute the data
 used by the native library) and at least one ``--third-party-license PATH``.
 The native library is checked for the matching version and x86-64 architecture
@@ -46,19 +46,8 @@ SOURCE_DOC_FILES = (
     'README.zh-CN.md',
     'NOTICE.md',
     'LICENSE',
-    'CHANGELOG.md',
-    'docs/ALGORITHM.md',
-    'docs/BUILD.md',
-    'docs/V1_2_ISSUES.md',
 )
-SOURCE_DOCS = SOURCE_DOC_FILES + (
-    'docs/V1_1_DECISIONS.md',
-    'docs/V1_1_ISSUES.md',
-    'docs/V1_1_SPECIFICATION.md',
-    'docs/V1_1_TASKS.md',
-    'docs/V1_1_VALIDATION.md',
-    'docs/V1_2_PLAN.md',
-)
+SOURCE_DOCS = SOURCE_DOC_FILES
 # Platform archives keep the two runtime files and a docs/ directory at the
 # root.  User-facing documentation, licences and data notices live under
 # docs/; tests, experiments, historical reports and build output are excluded.
@@ -67,10 +56,6 @@ PLATFORM_DOC_FILES = (
     ('README.zh-CN.md', 'docs/README.zh-CN.md'),
     ('NOTICE.md', 'docs/NOTICE.md'),
     ('LICENSE', 'docs/LICENSE'),
-    ('CHANGELOG.md', 'docs/CHANGELOG.md'),
-    ('docs/ALGORITHM.md', 'docs/ALGORITHM.md'),
-    ('docs/BUILD.md', 'docs/BUILD.md'),
-    ('docs/V1_2_ISSUES.md', 'docs/V1_2_ISSUES.md'),
 )
 # Exact source whitelist: 1.2.2 CMake code for both engines (cm29_* and
 # cm_offline_*), the native VapourSynth filter adapter, the vendored
@@ -325,21 +310,7 @@ def _platform_doc_bytes(source_rel):
 
 def _source_expected_files():
     return (set(SOURCE_FILES) | set(SOURCE_DOCS) | set(RUNTIME_FILES)
-            | set(TEST_DATA_FILES) | set(_v12_docs()))
-
-
-def _v12_docs():
-    """docs/v1_2/*.md (reports and design notes), never docs/v1_2/experiments."""
-    directory = ROOT / 'docs' / 'v1_2'
-    docs = []
-    if directory.is_dir():
-        for path in sorted(directory.glob('*.md')):
-            if path.is_symlink() or not path.is_file():
-                raise PackagingError('docs/v1_2 entry is not a regular file: %s' % path)
-            docs.append('docs/v1_2/' + path.name)
-    if not docs:
-        raise PackagingError('docs/v1_2 has no Markdown reports to package')
-    return tuple(docs)
+            | set(TEST_DATA_FILES))
 
 
 def _zip_date_time():

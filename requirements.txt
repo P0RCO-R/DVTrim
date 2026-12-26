@@ -7,7 +7,5 @@
 # numpy       - required only by the Python reference tests under
 #               tests/reference (and the external reference pipeline), not by
 #               DVTrim.py at runtime.
-#
-# Native build prerequisites (including Rust and fixed data): docs/BUILD.md.
 vapoursynth
 # numpy  # reference tests only: install separately when running tests/reference
