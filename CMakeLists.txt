@@ -282,12 +282,43 @@ endif()
 
 # --- Production shared library -----------------------------------------------
 if(NOT DVTRIM_CORE_TESTS_ONLY)
+  # --- Native VapourSynth 4 filter adapter -----------------------------------
+  # The adapter is compiled only into the production shared library.  It uses
+  # the vendored VapourSynth 4 plugin headers (API 4.0 by default) and the
+  # same C++20/AVX2/strict floating-point flags as the native core.  No
+  # VapourSynth link dependency is added: the VSAPI function table is supplied
+  # by the host core when the plugin is loaded.
+  add_library(dvtrim_vs_objects OBJECT src/dvtrim_vs.cpp)
+  target_include_directories(dvtrim_vs_objects PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/vapoursynth"
+    "${DVTRIM_GEN_DIR}")
+  target_compile_definitions(dvtrim_vs_objects PRIVATE DVTRIM_BUILDING_LIBRARY)
+  if(MSVC)
+    target_compile_options(dvtrim_vs_objects PRIVATE
+      /std:c++20 /O2 /EHsc /arch:AVX2 /fp:precise /permissive- /W4 /utf-8 /bigobj)
+    target_compile_options(dvtrim_vs_objects PRIVATE /fp:precise)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+    target_compile_options(dvtrim_vs_objects PRIVATE
+      -O3 -mavx2 -mno-avx512f -fno-fast-math -ffp-contract=off -Wall -Wextra)
+    target_compile_options(dvtrim_vs_objects PRIVATE -fno-fast-math -ffp-contract=off)
+    if(NOT WIN32)
+      target_compile_options(dvtrim_vs_objects PRIVATE -fvisibility=hidden)
+    endif()
+  else()
+    message(FATAL_ERROR "Unsupported C++ compiler: ${CMAKE_CXX_COMPILER_ID}")
+  endif()
+  if(WIN32)
+    target_compile_definitions(dvtrim_vs_objects PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+  endif()
+
   add_library(dvtrim_fixed OBJECT "${DVTRIM_GEN_SOURCE}")
   target_include_directories(dvtrim_fixed PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
   add_library(dvtrim SHARED
     $<TARGET_OBJECTS:dvtrim_cm29_objects>
     $<TARGET_OBJECTS:dvtrim_offline_objects>
     $<TARGET_OBJECTS:dvtrim_offline_data>
+    $<TARGET_OBJECTS:dvtrim_vs_objects>
     $<TARGET_OBJECTS:dvtrim_fixed>)
   add_library(DVTrim::dvtrim ALIAS dvtrim)
   add_dependencies(dvtrim dvtrim_rpu_bridge)
@@ -299,6 +330,7 @@ if(NOT DVTRIM_CORE_TESTS_ONLY)
 
   target_include_directories(dvtrim PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/vapoursynth"
     "${DVTRIM_GEN_DIR}")
   target_link_libraries(dvtrim PRIVATE Threads::Threads "${DVTRIM_RPU_LIB}")
 

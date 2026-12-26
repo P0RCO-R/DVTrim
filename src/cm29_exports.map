@@ -5,6 +5,7 @@
     dvt_create_ex;
     dvt_destroy;
     dvt_render;
+    VapourSynthPluginInit2;
   local:
     *;
 };
