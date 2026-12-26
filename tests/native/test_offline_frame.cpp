@@ -2,7 +2,7 @@
 // YUV -> RGB16 -> YUV oracle golden, L5 geometry/R07, <<6, stride/padding,
 // empty-active-area errors, and the RGB16 test path L5 semantics.
 
-#include "offline_frame_golden.h"
+#include "frame_golden.h"
 
 #include "cm_offline_data.hpp"
 #include "cm_offline_frame.hpp"

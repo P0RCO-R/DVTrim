@@ -1,12 +1,12 @@
 // DVTrim 1.2.0 offline tests: kernel A/B + 65^3 LUT end-to-end RGB16 -> RGB16
 // against Python-reference golden data (code-derived CM29Params).
 //
-// Golden files live in tests/native/data/ (see offline_core_cases.h and
+// Golden files live in tests/native/data/ (see core_cases.h and
 // work/v1_2/p1_b3a/scripts/gen_offline_golden.py).  The expected output is
 // computed by the validated Python reference; this test checks 0 LSB on every
 // sample.
 
-#include "offline_core_cases.h"
+#include "core_cases.h"
 
 #include "cm_offline_data.hpp"
 #include "cm_offline_frame.hpp"

@@ -2,12 +2,12 @@
 """Generate the DVTrim 1.2.0 offline native-test golden data.
 
 Writes into DVTrim/tests/native/data/:
-  offline_params_golden.h   17 XML-derived metadata sets encoded as 12-bit
+  params_golden.h           17 XML-derived metadata sets encoded as 12-bit
                             RPU codes, with the expected 26 CM29Params float32
                             bit patterns computed by the validated Python
                             reference from the code-decoded trim values.
-  offline_core_cases.h      metadata for the RGB16 -> RGB16 core cases.
-  offline_core_<case>_in.bin / _out.bin
+  core_cases.h              metadata for the RGB16 -> RGB16 core cases.
+  core_<NN>_in.bin / _out.bin
                             interleaved RGB16 input and the Python reference
                             output (code-derived CM29Params).
 
@@ -212,7 +212,7 @@ def emit_params_header(cases: list[dict]) -> None:
     lines.append("")
     lines.append("}  // namespace dvtrim::offline::testdata")
     lines.append("")
-    (OUT / "offline_params_golden.h").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / "params_golden.h").write_text("\n".join(lines), encoding="utf-8")
 
 
 def emit_core_header(cases: list[dict]) -> None:
@@ -257,7 +257,7 @@ def emit_core_header(cases: list[dict]) -> None:
     lines.append("")
     lines.append("}  // namespace dvtrim::offline::testdata")
     lines.append("")
-    (OUT / "offline_core_cases.h").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / "core_cases.h").write_text("\n".join(lines), encoding="utf-8")
 
 
 # (case name, xml, input tif, unique-rows only)
@@ -270,6 +270,15 @@ CORE_CASES = [
     ("review_lift", "cmtest/t_lift_gamma.xml",
      "v1_2/p0_3b_review/inputs/review_cases.tif", False),
 ]
+
+# Neutral file base for each core case (the case names stay in the header).
+CORE_FILE_BASE = {
+    "ramp_neutral": "core_03",
+    "pat_field6": "core_02",
+    "sat_field6": "core_05",
+    "newcases_lift_gamma": "core_01",
+    "review_lift": "core_04",
+}
 
 
 def main() -> int:
@@ -310,8 +319,9 @@ def main() -> int:
             uniq, _kind = unique_rows(img)
             img = uniq.reshape(-1, 1, 3)
         out = render_rgb16(img, p, lut, dom)
-        in_file = f"offline_core_{name}_in.bin"
-        out_file = f"offline_core_{name}_out.bin"
+        base = CORE_FILE_BASE[name]
+        in_file = f"{base}_in.bin"
+        out_file = f"{base}_out.bin"
         (OUT / in_file).write_bytes(np.ascontiguousarray(img, dtype="<u2").tobytes())
         (OUT / out_file).write_bytes(np.ascontiguousarray(out, dtype="<u2").tobytes())
         core_cases.append({

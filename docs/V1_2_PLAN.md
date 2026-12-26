@@ -259,7 +259,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 **已确认（2026-12-23 19:27 用户）**：
 1. L8 多块按 **RPU 位流顺序**；参考 XML 重建保留 RPU 顺序。
 2. 未知 L2 target / 未知 L8 TID：**视为不可用**；无已知 TID 则 **中性 + warning**；不报错。
-3. 65³ LUT（1,647,750 B）+ PQ 表（932+944+1025 float32，约 11.3 KiB）：**允许嵌入并分发**，按现有四表同样方式，附来源/NOTICE；提交 `cm29_data/offline_lut4.u16`（或等价）与 PQ 表。
+3. 65³ LUT（1,647,750 B）+ PQ 表（932+944+1025 float32，约 11.3 KiB）：**允许嵌入并分发**，按现有四表同样方式，附来源/NOTICE；提交 `cm29_data/lut_a.u16`（或等价）与 PQ 表。
 4. 输入验收：先 **test-only RGB16→RGB16**，再 YUV420P12→RGB16。
 5. warning ABI：**`dvt_create_ex` / `dvt_warning_event`**；旧 `dvt_create` 默认 cm_offline；DEE legacy 通过 `engine=1`。
 6. L5 bypass：等 P0-5 报告。
@@ -368,7 +368,7 @@ Warning 传输机制待 P1 设计：可扩展现有 `dvt_warning_fn`、增加每
 
 报告：[P1_b3a_integration.md](v1_2/P1_b3a_integration.md)；材料 `experiments/v1_2/p1_b3a/`。
 
-- **生产代码**：`rpu_bridge/src/lib.rs` 追加 v2；`src/cm_offline_{constants,data,params,lut,kernels,meta,rpu,frame,clip,warning}`；`src/cm29_api.{h,cpp}`（`dvt_create` 默认 cm_offline、`dvt_create_ex` engine/warning、`dvt_render` 分发、`dvt_version` 1.2.0）；`cm29_exports.map`；`DVTrim.py` 1.2.0（`engine="cm_offline"|"dee"`、事件 warning）；`CMakeLists.txt` 1.2.0；`NOTICE.md`/`CHANGELOG.md`/`README*`；`cm29_data/offline_lut4.u16`（1,647,750 B）、`offline_pq.bin`（11,604 B）、`offline_mats.bin`（108 B）；`scripts/gen_cm_offline_data.py`。
+- **生产代码**：`rpu_bridge/src/lib.rs` 追加 v2；`src/cm_offline_{constants,data,params,lut,kernels,meta,rpu,frame,clip,warning}`；`src/cm29_api.{h,cpp}`（`dvt_create` 默认 cm_offline、`dvt_create_ex` engine/warning、`dvt_render` 分发、`dvt_version` 1.2.0）；`cm29_exports.map`；`DVTrim.py` 1.2.0（`engine="cm_offline"|"dee"`、事件 warning）；`CMakeLists.txt` 1.2.0；`NOTICE.md`/`CHANGELOG.md`/`README*`；`cm29_data/lut_a.u16`（1,647,750 B）、`pq_a.bin`（11,604 B）、`mat_a.bin`（108 B）；`scripts/gen_cm_offline_data.py`。
 - **YUV 输入**：1.1.0 整数上采样 + RPU ycc 矩阵 + `(R-0)*f32(1/65535)` + clamp [0,1.5] + `trunc(R*65535+0.5)` → RGB16（DVTrim 输入约定）。
 - **YUV 输出**：`f32(rgb16)*f32(1023/65535)` + 1.1.0 RGB→YUV 矩阵/偏移/量化 + 1.1.0 色度下采样 + `<<6`；offline 自带输出常量（与 1.1.0 fixed tables 位模式一致）。
 - **L5**：1.1.0 几何/R07；区外 neutral-trim CM29Params（仍做 base curve + LUT）；空区报错；全帧下采样。

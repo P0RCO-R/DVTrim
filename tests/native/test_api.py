@@ -68,8 +68,8 @@ OFFLINE_COLORPATCHES_NEUTRAL_MD5 = "7b1d3e2b4b708c70c562c3716d582313"
 
 REQUIRED_ASSETS = ("rpu_l2_neutral.bin", "rpu_l2.bin", "rpu_p3.bin",
                    "rpu_extra_l1.bin", "colorpatches.yuv")
-REQUIRED_REPO_RPUS = ("rv_l2_allfields.rpu", "rv_l8_order_t49_t28_t1.rpu",
-                      "rv_l2_t42_l8_t1.rpu", "rv_shot2_l8_t28.rpu")
+REQUIRED_REPO_RPUS = ("rec_01.rpu", "rec_03.rpu",
+                      "rec_02.rpu", "rec_04.rpu")
 
 DVT_ENGINE_CM_OFFLINE = 0
 DVT_ENGINE_DEE = 1
@@ -357,7 +357,7 @@ def test_version_and_exports(ctx):
 
 def test_create_errors(ctx):
     tmp = ctx.tmp
-    repo_rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    repo_rpu = REPO_RPU_DIR / "rec_01.rpu"
     empty = tmp / "empty.bin"
     empty.write_bytes(b"")
     garbage = tmp / "garbage.bin"
@@ -417,7 +417,7 @@ def test_create_errors(ctx):
 
 
 def test_create_opts_validation(ctx):
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
 
     def try_opts(mutate):
         o = CreateOpts()
@@ -446,7 +446,7 @@ def test_create_opts_validation(ctx):
 
 
 def test_short_rpu_warning(ctx):
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     rpu_frames = len(split_nals(rpu.read_bytes()))
     check(rpu_frames >= 1, "expected >= 1 RPU frames, got %d" % rpu_frames)
     video_frames = rpu_frames + 3
@@ -516,7 +516,7 @@ def test_short_rpu_warning(ctx):
 
 
 def test_out_of_range_and_tail(ctx):
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
     data = rpu.read_bytes()
     nals = split_nals(data)
     rpu_frames = len(nals)
@@ -555,7 +555,7 @@ def test_out_of_range_and_tail(ctx):
 
 
 def test_crc_errors(ctx):
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
     data = rpu.read_bytes()
     nals = split_nals(data)
     check(len(nals) >= 2, "expected >= 2 NALs")
@@ -574,7 +574,7 @@ def test_crc_errors(ctx):
 
 
 def test_render_error_paths(ctx):
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
     rpu_frames = len(split_nals(rpu.read_bytes()))
     rc, msg, clip = do_create(ctx, rpu, rpu_frames)
     check(rc == DVT_OK and clip, "create failed: %s" % msg)
@@ -728,7 +728,7 @@ def test_render_error_paths(ctx):
 
 
 def test_destroy_and_lifecycle(ctx):
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     ctx.lib.dvt_destroy(None)  # NULL accepted
     rc1, m1, a = do_create(ctx, rpu, 1)
     rc2, m2, b = do_create(ctx, rpu, 1)
@@ -835,7 +835,7 @@ def test_official_and_offline_colorpatches(ctx):
 
 
 def test_engine_selection_and_dee_policy(ctx):
-    neutral = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    neutral = REPO_RPU_DIR / "rec_01.rpu"
     Y, U, V = make_pattern(24, 16, 606)
 
     # dvt_create uses cm_offline; compare it with an explicit offline clip and
@@ -859,9 +859,9 @@ def test_engine_selection_and_dee_policy(ctx):
     # DEE keeps the 1.1.0 metadata policy: only L2 target 2081, no 2081 -> error.
     # These repository RPUs are accepted by cm_offline (decision C) and rejected
     # by DEE.
-    for name in ("rv_l2_t42_l8_t1.rpu", "rv_l8_order_t49_t28_t1.rpu", "rv_shot2_l8_t28.rpu"):
+    for name in ("rec_02.rpu", "rec_03.rpu", "rec_04.rpu"):
         rpu = REPO_RPU_DIR / name
-        frames = 2 if name == "rv_shot2_l8_t28.rpu" else 1
+        frames = 2 if name == "rec_04.rpu" else 1
         rc, msg, clip = do_create_ex(ctx, rpu, frames, engine=DVT_ENGINE_DEE)
         check(rc == DVT_E_RPU and clip is None,
               "DEE accepted %s (expected no-2081 error): rc=%d msg=%r" % (name, rc, msg))
@@ -872,7 +872,7 @@ def test_engine_selection_and_dee_policy(ctx):
         ctx.lib.dvt_destroy(clip)
 
     # A target-1 L2 RPU is accepted by both engines.
-    allfields = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    allfields = REPO_RPU_DIR / "rec_01.rpu"
     for engine in (DVT_ENGINE_CM_OFFLINE, DVT_ENGINE_DEE):
         rc, msg, clip = do_create_ex(ctx, allfields, 1, engine=engine)
         check(rc == DVT_OK and clip, "engine=%d rejected rv_l2_allfields: %r" % (engine, msg))
@@ -882,7 +882,7 @@ def test_engine_selection_and_dee_policy(ctx):
 
 def test_warning_modes(ctx):
     # rv_l8_order_t49_t28_t1: one frame, no L2, three L8 blocks (TID 1, 28, 49).
-    rpu = REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu"
+    rpu = REPO_RPU_DIR / "rec_03.rpu"
     expect = {
         DVT_WARN_MODE_AGGREGATE: [DVT_WARN_L8_FALLBACK, DVT_WARN_L8_MULTIPLE],
         DVT_WARN_MODE_PER_FRAME: [DVT_WARN_L8_FALLBACK, DVT_WARN_L8_MULTIPLE],
@@ -906,7 +906,7 @@ def test_warning_modes(ctx):
         ctx.lib.dvt_destroy(clip)
 
     # rv_shot2_l8_t28: two frames, L8 TID 28 only -> TID fallback + L8 fallback.
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
     evs = []
     rc, msg, clip = do_create_ex(ctx, rpu, 2, warning_mode=DVT_WARN_MODE_AGGREGATE,
                                  warn=make_warn2(evs))
@@ -932,7 +932,7 @@ def test_warning_modes(ctx):
 
     # rv_l2_t42_l8_t1: L2 target 2112 + L8 T1.  Any L2 disables L8 and no known
     # L2 exists -> neutral + L2_UNKNOWN_TARGET; verbose adds L8_IGNORED_BY_L2.
-    rpu = REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu"
+    rpu = REPO_RPU_DIR / "rec_02.rpu"
     evs = []
     rc, msg, clip = do_create_ex(ctx, rpu, 1, warning_mode=DVT_WARN_MODE_AGGREGATE,
                                  warn=make_warn2(evs))
@@ -952,7 +952,7 @@ def test_warning_modes(ctx):
     ctx.lib.dvt_destroy(clip)
 
     # rv_l2_allfields: known target 1, no warnings in any mode.
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     for mode in (DVT_WARN_MODE_AGGREGATE, DVT_WARN_MODE_PER_FRAME, DVT_WARN_MODE_VERBOSE):
         evs = []
         rc, msg, clip = do_create_ex(ctx, rpu, 1, warning_mode=mode, warn=make_warn2(evs))
@@ -962,7 +962,7 @@ def test_warning_modes(ctx):
 
     # Short RPU in aggregate mode: metadata events are aggregated over the two
     # RPU frames and the clip-level SHORT_RPU event follows.
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
     evs = []
     rc, msg, clip = do_create_ex(ctx, rpu, 5, warning_mode=DVT_WARN_MODE_AGGREGATE,
                                  warn=make_warn2(evs))
@@ -989,12 +989,12 @@ def test_warning_modes(ctx):
     # The old dvt_create callback receives no metadata warnings, only short RPU.
     recs = []
     cb = make_warn(recs)
-    rc, msg, clip = do_create(ctx, REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu", 1, cb)
+    rc, msg, clip = do_create(ctx, REPO_RPU_DIR / "rec_03.rpu", 1, cb)
     check(rc == DVT_OK and clip, "old create on L8-only failed: %s" % msg)
     check(recs == [], "old callback received metadata warnings: %r" % recs)
     ctx.lib.dvt_destroy(clip)
     recs.clear()
-    rc, msg, clip = do_create(ctx, REPO_RPU_DIR / "rv_shot2_l8_t28.rpu", 5, cb)
+    rc, msg, clip = do_create(ctx, REPO_RPU_DIR / "rec_04.rpu", 5, cb)
     check(rc == DVT_OK and clip, "old create short RPU failed: %s" % msg)
     check(len(recs) == 1 and (recs[0]["video"], recs[0]["rpu"], recs[0]["padded"]) == (5, 2, 3),
           "old callback short RPU records: %r" % recs)
@@ -1092,7 +1092,7 @@ def test_builtin_smoke(ctx):
     """Asset-free smoke test using only repository RPUs and synthetic frames."""
     tmp = ctx.tmp
     rpu = tmp / "RPU.bin"
-    rpu.write_bytes((REPO_RPU_DIR / "rv_shot2_l8_t28.rpu").read_bytes())
+    rpu.write_bytes((REPO_RPU_DIR / "rec_04.rpu").read_bytes())
     Y, U, V = make_pattern(16, 12, 700)
 
     rc, msg, clip = do_create(ctx, rpu, 2)
@@ -1116,7 +1116,7 @@ def test_builtin_smoke(ctx):
 
     # Short RPU warning through the legacy callback.
     short = tmp / "short.bin"
-    short.write_bytes((REPO_RPU_DIR / "rv_l2_allfields.rpu").read_bytes())
+    short.write_bytes((REPO_RPU_DIR / "rec_01.rpu").read_bytes())
     recs = []
     cb = make_warn(recs)
     rc, msg, c = do_create(ctx, short, 3, cb)
@@ -1127,8 +1127,8 @@ def test_builtin_smoke(ctx):
     ctx.lib.dvt_destroy(c)
 
     # Corrupted first start code: frame 0 error, never a promoted second record.
-    a = (REPO_RPU_DIR / "rv_l2_allfields.rpu").read_bytes()
-    b = (REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu").read_bytes()
+    a = (REPO_RPU_DIR / "rec_01.rpu").read_bytes()
+    b = (REPO_RPU_DIR / "rec_03.rpu").read_bytes()
     bad = bytearray(a + b)
     for i in range(len(bad) - 2):
         if bad[i] == 0 and bad[i + 1] == 0 and bad[i + 2] == 1:
@@ -1149,7 +1149,7 @@ def test_builtin_smoke(ctx):
           "builtin: missing path message: rc=%d msg=%r" % (rc, msg))
 
     # Metadata warnings through dvt_create_ex; NONE suppresses them.
-    warn_rpu = REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu"
+    warn_rpu = REPO_RPU_DIR / "rec_02.rpu"
     evs = []
     cb2 = make_warn2(evs)
     rc, msg, c = do_create_ex(ctx, warn_rpu, 1, warn=cb2)

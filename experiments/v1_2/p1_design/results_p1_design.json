@@ -97,7 +97,7 @@
     },
     {
       "name": "cm_offline_data",
-      "files": ["scripts/gen_offline_data.py", "cm29_data/offline_lut4.u16"],
+      "files": ["scripts/gen_offline_data.py", "cm29_data/lut_a.u16"],
       "responsibility": "Generate embedded 65^3 LUT uint16 + PQ tables float32 + output constants; validate length/SHA",
       "reuse": false
     }
@@ -120,7 +120,7 @@
     "src/cm29_avx2.hpp", "src/cm29_avx2.cpp",
     "src/cm29_cache.hpp", "src/cm29_cache.cpp",
     "src/cm29_fixed.hpp",
-    "cm29_data/t_pq_in.bin", "cm29_data/t_oetf.bin", "cm29_data/t_pq_out.bin", "cm29_data/t_bt1886.bin",
+    "cm29_data/tab_a.bin", "cm29_data/tab_b.bin", "cm29_data/tab_c.bin", "cm29_data/tab_d.bin",
     "tests/native/test_rpu.cpp", "tests/native/test_tables.cpp", "tests/native/test_cache.cpp", "tests/native/test_avx2.cpp", "tests/native/test_frame.cpp"
   ],
   "bridge_v2": {

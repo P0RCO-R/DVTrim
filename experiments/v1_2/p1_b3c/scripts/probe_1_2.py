@@ -132,22 +132,22 @@ def oldcb(_u, w):
     ww = w.contents
     recs.append((int(ww.video_frames), int(ww.rpu_frames), int(ww.padded_frames), ct.string_at(ww.message).decode() if ww.message else None))
 clip = ct.c_void_p(); err = ct.create_string_buffer(1024)
-rc = lib.dvt_create(str(DATA/'rv_l8_order_t49_t28_t1.rpu').encode(), 1, oldcb, None, ct.byref(clip), err, 1024)
+rc = lib.dvt_create(str(DATA/'rec_03.rpu').encode(), 1, oldcb, None, ct.byref(clip), err, 1024)
 print('old dvt_create on L8-only: rc', rc, 'err', err.value, 'records', recs)
 if clip.value: lib.dvt_destroy(clip)
 recs.clear()
 clip = ct.c_void_p()
-rc = lib.dvt_create(str(DATA/'rv_shot2_l8_t28.rpu').encode(), 5, oldcb, None, ct.byref(clip), err, 1024)
+rc = lib.dvt_create(str(DATA/'rec_04.rpu').encode(), 5, oldcb, None, ct.byref(clip), err, 1024)
 print('old dvt_create short RPU: rc', rc, 'err', err.value, 'records', recs)
 out['old_create'] = {'rc': rc, 'records': recs}
 if clip.value: lib.dvt_destroy(clip)
 
 # short RPU through create_ex: event fields
-rc, err, clip, evs = create_ex(DATA/'rv_shot2_l8_t28.rpu', 5, 0, 0, True)
+rc, err, clip, evs = create_ex(DATA/'rec_04.rpu', 5, 0, 0, True)
 print('short rpu aggregate events', [(e['code'], e['frame_index'], e['frame_end'], e['count'], e['value0'], e['value1'], e['value2'], e['message']) for e in evs])
 out['short_rpu_events'] = evs
 if clip: lib.dvt_destroy(clip)
-rc, err, clip, evs = create_ex(DATA/'rv_shot2_l8_t28.rpu', 5, 0, 1, True)
+rc, err, clip, evs = create_ex(DATA/'rec_04.rpu', 5, 0, 1, True)
 print('short rpu per_frame events', [(e['code'], e['frame_index'], e['frame_end'], e['count'], e['value0'], e['value1'], e['value2']) for e in evs])
 if clip: lib.dvt_destroy(clip)
 

@@ -2,7 +2,8 @@
 """Native test for the generated fixed CM 2.9 tables (R08/R14).
 
 DEE/1.1.0 legacy: these are the four fixed tables used by the DEE engine.  The
-default DVTrim 1.2.0 engine is cm_offline, which uses cm29_data/offline_*.
+default DVTrim 1.2.0 engine is cm_offline, which uses the other bundled data
+files in cm29_data/.
 
 
 Run with::
@@ -51,6 +52,14 @@ TABLES = (
     ("t_bt1886", 0x76918, 16384, 65536,
      "3aac1bc9f3f7ba95f46c5d632a09511b0a99b2d10cc72e68e56517becf1be1f1"),
 )
+# Bundled file for each fixed table.  The names above are the FixedTables
+# members in src/cm29_fixed.hpp; the files use the neutral cm29_data/ names.
+TABLE_FILES = {
+    "t_pq_in": "tab_a.bin",
+    "t_oetf": "tab_b.bin",
+    "t_pq_out": "tab_c.bin",
+    "t_bt1886": "tab_d.bin",
+}
 MATRICES = (
     ("lms_to_ipt", 0x440),
     ("ipt_to_lms", 0x46380),
@@ -438,7 +447,7 @@ class BundledFixedTablesTest(unittest.TestCase):
     def test_01_bundled_files_are_fixed_manifest(self):
         self.assertTrue(self.data_dir.is_dir())
         for name, _offset, _count, length, digest in TABLES:
-            path = self.data_dir / (name + ".bin")
+            path = self.data_dir / TABLE_FILES[name]
             self.assertTrue(path.is_file(), path)
             data = path.read_bytes()
             self.assertEqual(len(data), length, name)
@@ -453,7 +462,7 @@ class BundledFixedTablesTest(unittest.TestCase):
         got_tables, got_matrices, got_scalars, got_ints = _parse_harness_output(stdout)
         expected_tables = {}
         for name, _offset, count, length, _digest in TABLES:
-            data = (self.data_dir / (name + ".bin")).read_bytes()
+            data = (self.data_dir / TABLE_FILES[name]).read_bytes()
             expected_tables[name] = list(struct.unpack("<%dI" % count, data))
         self.assertEqual(set(got_tables), set(expected_tables))
         for name, expected in expected_tables.items():
@@ -484,16 +493,16 @@ class BundledFixedTablesTest(unittest.TestCase):
 
     def test_04_tampered_bundled_table_rejected(self):
         for name, _offset, _count, _length, _digest in TABLES:
-            data = bytearray((self.data_dir / (name + ".bin")).read_bytes())
+            data = bytearray((self.data_dir / TABLE_FILES[name]).read_bytes())
             data[1000] ^= 0x01
             d = self.tmp / ("bad_" + name)
             d.mkdir(exist_ok=True)
             for other, _o, _c, _l, _d in TABLES:
-                src = self.data_dir / (other + ".bin")
+                src = self.data_dir / TABLE_FILES[other]
                 if other == name:
-                    (d / (other + ".bin")).write_bytes(bytes(data))
+                    (d / TABLE_FILES[other]).write_bytes(bytes(data))
                 else:
-                    (d / (other + ".bin")).write_bytes(src.read_bytes())
+                    (d / TABLE_FILES[other]).write_bytes(src.read_bytes())
             out = self.tmp / ("bad_" + name + ".cpp")
             result = _run_generator_default(out, data_dir=d)
             self.assertNotEqual(result.returncode, 0, name)
@@ -503,7 +512,8 @@ class BundledFixedTablesTest(unittest.TestCase):
         d = self.tmp / "missing_table"
         d.mkdir(exist_ok=True)
         for name, _o, _c, _l, _d in TABLES[1:]:
-            (d / (name + ".bin")).write_bytes((self.data_dir / (name + ".bin")).read_bytes())
+            (d / TABLE_FILES[name]).write_bytes(
+                (self.data_dir / TABLE_FILES[name]).read_bytes())
         out = self.tmp / "missing_table.cpp"
         result = _run_generator_default(out, data_dir=d)
         self.assertNotEqual(result.returncode, 0)

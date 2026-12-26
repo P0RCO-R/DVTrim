@@ -34,7 +34,7 @@ struct RpuGoldenCase {
 
 inline constexpr RpuGoldenCase kRpuGolden[] = {
     {
-        "rv_l2_allfields", "rpu/rv_l2_allfields.rpu", 1, 1, 1,
+        "rv_l2_allfields", "rpu/rec_01.rpu", 1, 1, 1,
         0, {},
         1,
         {
@@ -49,7 +49,7 @@ inline constexpr RpuGoldenCase kRpuGolden[] = {
         },
     },
     {
-        "rv_l8_order_t49_t28_t1", "rpu/rv_l8_order_t49_t28_t1.rpu", 1, 1, 1,
+        "rv_l8_order_t49_t28_t1", "rpu/rec_03.rpu", 1, 1, 1,
         2, {6, 8},
         1,
         {
@@ -64,7 +64,7 @@ inline constexpr RpuGoldenCase kRpuGolden[] = {
         },
     },
     {
-        "rv_l2_t42_l8_t1", "rpu/rv_l2_t42_l8_t1.rpu", 1, 1, 1,
+        "rv_l2_t42_l8_t1", "rpu/rec_02.rpu", 1, 1, 1,
         1, {10},
         1,
         {
@@ -79,7 +79,7 @@ inline constexpr RpuGoldenCase kRpuGolden[] = {
         },
     },
     {
-        "rv_shot2_l8_t28", "rpu/rv_shot2_l8_t28.rpu", 2, 2, 2,
+        "rv_shot2_l8_t28", "rpu/rec_04.rpu", 2, 2, 2,
         2, {3, 6},
         2,
         {

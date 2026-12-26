@@ -9,10 +9,10 @@ The project code and documentation are covered by [LICENSE](LICENSE). That licen
 The four fixed CM 2.9 table files are bundled in `cm29_data/`:
 
 ```text
-cm29_data/t_pq_in.bin    65,536 bytes
-cm29_data/t_oetf.bin    131,072 bytes
-cm29_data/t_pq_out.bin   65,536 bytes
-cm29_data/t_bt1886.bin   65,536 bytes
+cm29_data/tab_a.bin     65,536 bytes
+cm29_data/tab_b.bin    131,072 bytes
+cm29_data/tab_c.bin     65,536 bytes
+cm29_data/tab_d.bin     65,536 bytes
 ```
 
 They are included in the source package and embedded (with the fixed matrices and scalar constants) in the native library. The project owner confirms that these four tables have the same distribution permission as the two LUT data files in DVTrim 1.0, and they are distributed on that basis. The MIT License does not apply to the four table files or to their copies embedded in the native library. Nothing in this repository, the `LICENSE` file, the packages or the build scripts grants any additional right, licence or permission to the table data or to any other LUT data. Whether you may use, copy, forward or redistribute the table files or a library containing them depends on their own source and on the authorization of the rights holder; confirm that authorization yourself before doing so.
@@ -20,12 +20,12 @@ They are included in the source package and embedded (with the fixed matrices an
 DVTrim 1.2.1 also bundles the offline CM 2.9 (cm_offline) data in `cm29_data/`:
 
 ```text
-cm29_data/offline_lut4.u16   1,647,750 bytes  65^3 gamut LUT (3 x 65^3 uint16 LE)
-cm29_data/offline_pq.bin        11,604 bytes  LUT0 (932) + LUT1 (944) + LUT2 (1025) float32 LE
-cm29_data/offline_mats.bin         108 bytes  rgb2xyz[9], xyz2lms[9], ipt[9] float32 LE
+cm29_data/lut_a.u16     1,647,750 bytes  65^3 gamut LUT (3 x 65^3 uint16 LE)
+cm29_data/pq_a.bin         11,604 bytes  LUT0 (932) + LUT1 (944) + LUT2 (1025) float32 LE
+cm29_data/mat_a.bin           108 bytes  rgb2xyz[9], xyz2lms[9], ipt[9] float32 LE
 ```
 
-`offline_lut4.u16` is the 1,647,750-byte payload of the cm_offline 6.0.0-alpha1 built-in target-1 block 4 (31-byte block header at file offset `0x11c44a0`, payload at `0x11c44bf`; SHA-256 `c0ecf235609165ca7593c7f33b324c0f1cf943f260b23de1a27b33406576bdb3`). `offline_pq.bin` and `offline_mats.bin` are the PQ lookup tables and kernel A matrices recovered for the validated cm_offline CM 2.9 reference. They are included in the source package and embedded in the native library (the LUT as uint16, converted to float32 at first use; the PQ tables and matrices as float32) together with the fixed output-stage constants. The project owner confirms that these files have the same distribution permission as the four fixed CM 2.9 tables above, and they are distributed on that basis. The MIT License does not apply to the offline LUT, PQ tables or matrices, or to their copies embedded in the native library. Nothing in this repository, the `LICENSE` file, the packages or the build scripts grants any additional right, licence or permission to this data. Whether you may use, copy, forward or redistribute it, or a library containing it, depends on its own source and on the authorization of the rights holder; confirm that authorization yourself before doing so. The cm_offline binary itself is not included or required by the build.
+`lut_a.u16` is the 1,647,750-byte payload of the cm_offline 6.0.0-alpha1 built-in target-1 block 4 (31-byte block header at file offset `0x11c44a0`, payload at `0x11c44bf`; SHA-256 `c0ecf235609165ca7593c7f33b324c0f1cf943f260b23de1a27b33406576bdb3`). `pq_a.bin` and `mat_a.bin` are the PQ lookup tables and kernel A matrices recovered for the validated cm_offline CM 2.9 reference. They are included in the source package and embedded in the native library (the LUT as uint16, converted to float32 at first use; the PQ tables and matrices as float32) together with the fixed output-stage constants. The project owner confirms that these files have the same distribution permission as the four fixed CM 2.9 tables above, and they are distributed on that basis. The MIT License does not apply to the offline LUT, PQ tables or matrices, or to their copies embedded in the native library. Nothing in this repository, the `LICENSE` file, the packages or the build scripts grants any additional right, licence or permission to this data. Whether you may use, copy, forward or redistribute it, or a library containing it, depends on its own source and on the authorization of the rights holder; confirm that authorization yourself before doing so. The cm_offline binary itself is not included or required by the build.
 
 The full kernel-object dump from which the tables were originally extracted is not included. The small fixed matrices and scalar constants needed to regenerate `cm29_fixed_data.cpp` are embedded as constants in `scripts/gen_cm29_fixed.py`; `scripts/gen_cm29_fixed.py` validates all fixed data against the canonical SHA-256 digests. A local kernel-object dump may still be supplied with `DVTRIM_KOBJ` to override the bundled tables; it is never stored in this repository.
 

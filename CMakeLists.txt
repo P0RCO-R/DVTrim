@@ -83,10 +83,10 @@ if(NOT DVTRIM_CORE_TESTS_ONLY)
   else()
     get_filename_component(DVTRIM_DATA_DIR "${DVTRIM_DATA_DIR}" ABSOLUTE)
     set(DVTRIM_FIXED_FILES
-      "${DVTRIM_DATA_DIR}/t_pq_in.bin"
-      "${DVTRIM_DATA_DIR}/t_oetf.bin"
-      "${DVTRIM_DATA_DIR}/t_pq_out.bin"
-      "${DVTRIM_DATA_DIR}/t_bt1886.bin")
+      "${DVTRIM_DATA_DIR}/tab_a.bin"
+      "${DVTRIM_DATA_DIR}/tab_b.bin"
+      "${DVTRIM_DATA_DIR}/tab_c.bin"
+      "${DVTRIM_DATA_DIR}/tab_d.bin")
     foreach(_fixed_file IN LISTS DVTRIM_FIXED_FILES)
       if(NOT EXISTS "${_fixed_file}" OR IS_DIRECTORY "${_fixed_file}")
         message(FATAL_ERROR
@@ -119,9 +119,9 @@ endif()
 set(DVTRIM_OFFLINE_GEN_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/scripts/gen_cm_offline_data.py")
 set(DVTRIM_OFFLINE_DATA_SOURCE "${DVTRIM_GEN_DIR}/cm_offline_data.cpp")
 set(DVTRIM_OFFLINE_DATA_FILES
-  "${DVTRIM_DATA_DIR}/offline_lut4.u16"
-  "${DVTRIM_DATA_DIR}/offline_pq.bin"
-  "${DVTRIM_DATA_DIR}/offline_mats.bin")
+  "${DVTRIM_DATA_DIR}/lut_a.u16"
+  "${DVTRIM_DATA_DIR}/pq_a.bin"
+  "${DVTRIM_DATA_DIR}/mat_a.bin")
 get_filename_component(DVTRIM_DATA_DIR "${DVTRIM_DATA_DIR}" ABSOLUTE)
 foreach(_offline_file IN LISTS DVTRIM_OFFLINE_DATA_FILES)
   if(NOT EXISTS "${_offline_file}" OR IS_DIRECTORY "${_offline_file}")

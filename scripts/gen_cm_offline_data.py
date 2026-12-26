@@ -3,11 +3,11 @@
 
 Reads the bundled offline data files from ``cm29_data/`` (or --data-dir):
 
-  offline_lut4.u16   1,647,750 bytes  65^3 gamut LUT, 3 x 65^3 uint16 LE,
+  lut_a.u16        1,647,750 bytes  65^3 gamut LUT, 3 x 65^3 uint16 LE,
                                       layout [channel][T][P][I]
-  offline_pq.bin    11,604 bytes       LUT0 (932) + LUT1 (944) + LUT2 (1025)
+  pq_a.bin            11,604 bytes  LUT0 (932) + LUT1 (944) + LUT2 (1025)
                                       float32 LE, in that order
-  offline_mats.bin       108 bytes     27 float32 LE: rgb2xyz[9], xyz2lms[9],
+  mat_a.bin              108 bytes  27 float32 LE: rgb2xyz[9], xyz2lms[9],
                                       ipt[9] (column-major, as used by the
                                       reference), in that order
 
@@ -99,9 +99,9 @@ def hex_float(value: float) -> str:
 
 
 def load_data(data_dir: Path):
-    lut4 = data_dir / "offline_lut4.u16"
-    pq = data_dir / "offline_pq.bin"
-    mats = data_dir / "offline_mats.bin"
+    lut4 = data_dir / "lut_a.u16"
+    pq = data_dir / "pq_a.bin"
+    mats = data_dir / "mat_a.bin"
     for p, n in ((lut4, LUT4_BYTES), (pq, PQ_BYTES), (mats, MATS_BYTES)):
         if not p.is_file():
             raise GenerationError(f"missing data file: {p}")
@@ -126,7 +126,7 @@ def emit_array(name: str, values, fmt: str, out: list[str]) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data-dir", default=None,
-                    help="directory with offline_lut4.u16 / offline_pq.bin / offline_mats.bin")
+                    help="directory with lut_a.u16 / pq_a.bin / mat_a.bin")
     ap.add_argument("--output", required=True, help="output cm_offline_data.cpp")
     args = ap.parse_args()
 
@@ -164,9 +164,9 @@ def main() -> int:
     out.append("// Offline CM 2.9 data for DVTrim 1.2.1: 65^3 gamut LUT, PQ tables,")
     out.append("// kernel A matrices and the fixed output-stage constants.")
     out.append("//")
-    out.append(f"//   offline_lut4.u16  {LUT4_BYTES} bytes  sha256 {LUT4_SHA256}")
-    out.append(f"//   offline_pq.bin    {PQ_BYTES} bytes  sha256 {PQ_SHA256}")
-    out.append(f"//   offline_mats.bin  {MATS_BYTES} bytes  sha256 {MATS_SHA256}")
+    out.append(f"//   lut_a.u16  {LUT4_BYTES} bytes  sha256 {LUT4_SHA256}")
+    out.append(f"//   pq_a.bin   {PQ_BYTES} bytes  sha256 {PQ_SHA256}")
+    out.append(f"//   mat_a.bin  {MATS_BYTES} bytes  sha256 {MATS_SHA256}")
     out.append("//")
     out.append("// The 65^3 LUT and PQ tables are distributed under the project owner's")
     out.append("// LUT distribution rights (see NOTICE.md); the MIT License does not apply.")

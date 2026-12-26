@@ -338,12 +338,12 @@ jobs:
               assert len(tops) == 1, tops
               rels = {n.split('/', 1)[1] for n in names}
               fixed_tables = {
-                  'cm29_data/t_pq_in.bin', 'cm29_data/t_oetf.bin',
-                  'cm29_data/t_pq_out.bin', 'cm29_data/t_bt1886.bin',
+                  'cm29_data/tab_a.bin', 'cm29_data/tab_b.bin',
+                  'cm29_data/tab_c.bin', 'cm29_data/tab_d.bin',
               }
               offline_data = {
-                  'cm29_data/offline_lut4.u16', 'cm29_data/offline_pq.bin',
-                  'cm29_data/offline_mats.bin',
+                  'cm29_data/lut_a.u16', 'cm29_data/pq_a.bin',
+                  'cm29_data/mat_a.bin',
               }
               golden = {n for n in rels if n.startswith('tests/native/data/')
                         and n.endswith(('.bin', '.rpu'))}
@@ -368,7 +368,7 @@ jobs:
                                'tests/native/test_rpu.cpp', 'tests/native/test_offline_core.cpp',
                                'tests/native/test_offline_api.cpp',
                                'tests/native/data/SHA256SUMS',
-                               'tests/native/data/rpu/rv_l2_allfields.rpu',
+                               'tests/native/data/rpu/rec_01.rpu',
                                'docs/ALGORITHM.md', 'docs/BUILD.md',
                                'docs/V1_2_ISSUES.md', 'docs/V1_2_PLAN.md',
                                'docs/v1_2/P1_design.md',

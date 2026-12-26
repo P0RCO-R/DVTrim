@@ -162,7 +162,7 @@ def md5_from_frame(frame):
 
 def test_import_without_numpy(ctx):
     """The wrapper must import and run with NumPy blocked."""
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     code = (
         "import sys, pathlib\n"
         "sys.modules['numpy'] = None\n"
@@ -184,7 +184,7 @@ def test_import_without_numpy(ctx):
 
 def test_input_validation(ctx):
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     good = ctx.src16
     for bad in (
         vs.core.std.BlankClip(width=16, height=12, format=vs.YUV420P10, length=1),
@@ -271,7 +271,7 @@ def test_input_validation(ctx):
 
 def test_pathlike_rpu(ctx):
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
 
     class CustomPath:
         def __fspath__(self):
@@ -391,7 +391,7 @@ def test_properties(ctx):
         [[(r * 17 + c * 5) % 4096 for c in range(W // 2)] for r in range(H // 2)],
         [[(r * 29 + c * 7) % 4096 for c in range(W // 2)] for r in range(H // 2)],
     ), 1, fps=(30000, 1001), props=extra)
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     stale = (
         "DolbyVisionRPU", "_DolbyVisionRPU", "DolbyVisionConfig",
         "HDR10Plus", "_HDR10Plus", "HDR10", "_HDR10",
@@ -514,7 +514,7 @@ def test_short_rpu_warning(ctx):
 
 def test_per_frame_errors(ctx):
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
 
     def data(n):
         if n == 2:
@@ -544,7 +544,7 @@ def test_per_frame_errors(ctx):
 
 def test_sizes_strides_low6(ctx):
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     results = []
     for w, h in ((2, 2), (6, 10), (18, 14), (32, 20), (64, 48)):
         src = make_src_clip(w, h, lambda n, w=w, h=h: (
@@ -663,7 +663,7 @@ def test_concurrency_and_isolation(ctx):
 
 def test_lifecycle_and_version(ctx):
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     lib = D._load_library()
     version = lib.dvt_version()
     check(version == D.EXPECTED_VERSION.encode("ascii"), "dvt_version=%r" % (version,))
@@ -703,7 +703,7 @@ def test_lifecycle_and_version(ctx):
 def test_engine_selection_and_warnings(ctx):
     """Default cm_offline vs legacy DEE, and aggregate metadata warnings."""
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu = REPO_RPU_DIR / "rec_01.rpu"
     src = make_src_clip(16, 12, lambda n: ([[2000] * 16] * 12, [[1900] * 8] * 6,
                                            [[2100] * 8] * 6), 1)
     off = D.DVTrim(src, rpu)
@@ -724,9 +724,9 @@ def test_engine_selection_and_warnings(ctx):
     # The 1.1.0 DEE metadata policy is kept: only L2 target 2081 is accepted,
     # so these repository RPUs raise for DEE but work for cm_offline.
     cases = (
-        ("rv_l2_t42_l8_t1.rpu", 1, 1, "unknown target_max_pq=2112"),
-        ("rv_l8_order_t49_t28_t1.rpu", 1, 2, "L8 TID1"),
-        ("rv_shot2_l8_t28.rpu", 2, 2, "L8 TID28"),
+        ("rec_02.rpu", 1, 1, "unknown target_max_pq=2112"),
+        ("rec_03.rpu", 1, 2, "L8 TID1"),
+        ("rec_04.rpu", 2, 2, "L8 TID28"),
     )
     for name, frames, nwarn, needle in cases:
         path = REPO_RPU_DIR / name
@@ -757,13 +757,13 @@ def test_engine_selection_and_warnings(ctx):
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         try:
-            D.DVTrim(clip, REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu")
+            D.DVTrim(clip, REPO_RPU_DIR / "rec_02.rpu")
             raise AssertionError("expected the metadata warning as an error")
         except UserWarning:
             pass
     with warnings.catch_warnings(record=True) as rec:
         warnings.simplefilter("always")
-        node = D.DVTrim(clip, REPO_RPU_DIR / "rv_l2_t42_l8_t1.rpu")
+        node = D.DVTrim(clip, REPO_RPU_DIR / "rec_02.rpu")
     check(len(rec) == 1, "warning count after a warning-as-error call: %d" % len(rec))
     check(node.get_frame(0).format.id == vs.YUV420P16, "render after warning-as-error failed")
     return ["default == cm_offline != DEE; DEE rejects non-2081 RPUs; aggregate warnings via warnings.warn"]
@@ -774,7 +774,7 @@ def test_builtin_two_line_smoke(ctx):
     D = ctx.module
     work = ctx.tmp / "workdir"
     work.mkdir(exist_ok=True)
-    rpu_src = REPO_RPU_DIR / "rv_l2_allfields.rpu"
+    rpu_src = REPO_RPU_DIR / "rec_01.rpu"
     shutil.copy2(rpu_src, work / "RPU.bin")
     shutil.copy2(rpu_src, work / "RPU 中文.bin")
     src = vs.core.std.BlankClip(width=32, height=20, format=vs.YUV420P12,
@@ -835,7 +835,7 @@ def test_builtin_two_line_smoke(ctx):
 
         # A damaged first start code must fail at frame 0, not pad a short RPU.
         a = rpu_src.read_bytes()
-        b = (REPO_RPU_DIR / "rv_l8_order_t49_t28_t1.rpu").read_bytes()
+        b = (REPO_RPU_DIR / "rec_03.rpu").read_bytes()
         bad = bytearray(a + b)
         for i in range(len(bad) - 2):
             if bad[i] == 0 and bad[i + 1] == 0 and bad[i + 2] == 1:
@@ -858,7 +858,7 @@ def test_builtin_two_line_smoke(ctx):
 def test_builtin_concurrency_and_release(ctx):
     """Out-of-order concurrent frames and resource release after a warning error."""
     D = ctx.module
-    rpu = REPO_RPU_DIR / "rv_shot2_l8_t28.rpu"
+    rpu = REPO_RPU_DIR / "rec_04.rpu"
     W, H = 32, 20
 
     def data(n):
@@ -907,7 +907,7 @@ def test_builtin_concurrency_and_release(ctx):
 
     # Turning the short-RPU warning into an exception must release the native
     # clip created inside _NativeClip.__init__ and leave later calls usable.
-    short_rpu = REPO_RPU_DIR / "rv_l2_allfields.rpu"  # one frame, no metadata warnings
+    short_rpu = REPO_RPU_DIR / "rec_01.rpu"  # one frame, no metadata warnings
     short_src = make_src_clip(16, 12, lambda n: ([[1] * 16] * 12, [[2] * 8] * 6,
                                                  [[3] * 8] * 6), 2)
     original_release = D._NativeClip.release
@@ -992,8 +992,8 @@ def main(argv=None):
     if not lib_path.is_file():
         sys.stderr.write("ERROR: library not found: %s\n" % lib_path)
         return 2
-    for name in ("rv_l2_allfields.rpu", "rv_l8_order_t49_t28_t1.rpu",
-                 "rv_l2_t42_l8_t1.rpu", "rv_shot2_l8_t28.rpu"):
+    for name in ("rec_01.rpu", "rec_03.rpu",
+                 "rec_02.rpu", "rec_04.rpu"):
         if not (REPO_RPU_DIR / name).is_file():
             sys.stderr.write("ERROR: missing repository RPU %s\n" % (REPO_RPU_DIR / name))
             return 2

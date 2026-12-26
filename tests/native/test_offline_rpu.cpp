@@ -2,7 +2,7 @@
 // corpus golden (small RPU files in tests/native/data/rpu/), plus long-RPU
 // tail handling and the Annex B splitter.
 
-#include "offline_rpu_golden.h"
+#include "rpu_golden.h"
 
 #include "cm_offline_meta.hpp"
 #include "cm_offline_rpu.hpp"
@@ -148,7 +148,7 @@ int main() {
 
     // ---- long RPU tail: count but do not parse -----------------------------
     {
-        std::vector<std::uint8_t> base = read_file(dir + "/rpu/rv_l2_allfields.rpu");
+        std::vector<std::uint8_t> base = read_file(dir + "/rpu/rec_01.rpu");
         std::vector<std::uint8_t> with_tail = base;
         // Append a start code followed by garbage that the bridge would reject.
         with_tail.insert(with_tail.end(), {0x00, 0x00, 0x00, 0x01, 0xDE, 0xAD, 0xBE, 0xEF});
@@ -182,8 +182,8 @@ int main() {
 
     // ---- leading data, start-code forms, bare NAL and short RPU ------------
     {
-        const std::vector<std::uint8_t> a = read_file(dir + "/rpu/rv_l2_allfields.rpu");
-        const std::vector<std::uint8_t> b = read_file(dir + "/rpu/rv_l8_order_t49_t28_t1.rpu");
+        const std::vector<std::uint8_t> a = read_file(dir + "/rpu/rec_01.rpu");
+        const std::vector<std::uint8_t> b = read_file(dir + "/rpu/rec_03.rpu");
         const auto &ga = testdata::kRpuGolden[0].frames[0];
         auto expect_a = [&](const std::vector<OfflineRawFrame> &active, const std::string &what) {
             expect(active.size() == 1, what + ": active frames");
@@ -269,7 +269,7 @@ int main() {
 
     // ---- long RPU with a short video vs full parse -------------------------
     {
-        const std::vector<std::uint8_t> a = read_file(dir + "/rpu/rv_l2_allfields.rpu");
+        const std::vector<std::uint8_t> a = read_file(dir + "/rpu/rec_01.rpu");
         const std::size_t count = 500;
         std::vector<std::uint8_t> many;
         many.reserve(a.size() * count);

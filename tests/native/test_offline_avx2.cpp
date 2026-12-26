@@ -9,7 +9,7 @@
 //   * fused RGB16 core row and the full YUV/L5 frame pipeline: 0 LSB
 //
 // Coverage:
-//   * golden vectors in tests/native/data (offline_core_* and offline_frame_*)
+//   * golden vectors in tests/native/data (core_* and frame_*)
 //   * 1,048,576 random RGB16 pixels (kernel A, LUT, core) and 1,048,576 random
 //     LUT coordinates
 //   * random YUV rows and YUV420P12 frames with random L5 geometry (R07,
@@ -24,8 +24,8 @@
 // counters.  The counter check proves the boundary input set really reaches
 // the frac(u) fallback and every LUT2 inversion branch.
 
-#include "offline_core_cases.h"
-#include "offline_frame_golden.h"
+#include "core_cases.h"
+#include "frame_golden.h"
 
 #include "cm_offline_avx2.hpp"
 #include "cm_offline_constants.hpp"

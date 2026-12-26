@@ -296,7 +296,7 @@ ctest --test-dir work/v1_2/p1_b3_review/build_core --output-on-failure
 
 ### 7.4 仓库卫生
 
-- `git ls-files`：无 `.so/.dll/.a/.o/.obj/.pyc/.exe`，无 `build/`、`dist/`、`__pycache__`、`rpu_bridge/target/`，无 `work/` 路径，无外部 assets（cm_offline 二进制未入库）。P1-B3a/b/c 提交中仅 `cm29_data/offline_lut4.u16`（1.65 MB，有意）超过 100 KB。
+- `git ls-files`：无 `.so/.dll/.a/.o/.obj/.pyc/.exe`，无 `build/`、`dist/`、`__pycache__`、`rpu_bridge/target/`，无 `work/` 路径，无外部 assets（cm_offline 二进制未入库）。P1-B3a/b/c 提交中仅 `cm29_data/lut_a.u16`（1.65 MB，有意）超过 100 KB。
 - **m-6**：`experiments/v1_2` 共 22.5 MB tracked，含 126 个 TIFF（3.1 MB）、1.12 MB 的 `p0_3c/logs/gdb_rampif4_all.log`、828 KB 的 `p1_core/data/params_expected.json` 等；这些来自 P0/P1 早期提交，不在 B3 提交中，且被源码包排除。按 V1_2_PLAN 的“大 TIFF、GDB dump 放 work/ 不提交”口径，属于历史卫生偏差，建议后续清理（不影响构建/打包）。
 
 ---

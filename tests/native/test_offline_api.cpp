@@ -119,10 +119,10 @@ bool low6_zero(const YuvFrame &f) {
 int main() {
     expect(std::string(dvt_version()) == "1.2.1", "dvt_version() is 1.2.1");
 
-    const std::string rpu_l2 = data_file("rpu/rv_l2_allfields.rpu");
-    const std::string rpu_l8 = data_file("rpu/rv_l8_order_t49_t28_t1.rpu");
-    const std::string rpu_unknown = data_file("rpu/rv_l2_t42_l8_t1.rpu");
-    const std::string rpu_shot2 = data_file("rpu/rv_shot2_l8_t28.rpu");
+    const std::string rpu_l2 = data_file("rpu/rec_01.rpu");
+    const std::string rpu_l8 = data_file("rpu/rec_03.rpu");
+    const std::string rpu_unknown = data_file("rpu/rec_02.rpu");
+    const std::string rpu_shot2 = data_file("rpu/rec_04.rpu");
 
     // ---- dvt_create: default offline engine + old short-RPU callback --------
     {

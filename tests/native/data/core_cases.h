@@ -21,7 +21,7 @@ struct CoreGoldenCase {
 
 inline constexpr CoreGoldenCase kCoreGolden[] = {
     {
-        "ramp_neutral", "offline_core_ramp_neutral_in.bin", "offline_core_ramp_neutral_out.bin",
+        "ramp_neutral", "core_03_in.bin", "core_03_out.bin",
         1, 1080,
         0, 1229, 3079,
         7, 3079,
@@ -30,7 +30,7 @@ inline constexpr CoreGoldenCase kCoreGolden[] = {
         2048,
     },
     {
-        "pat_field6", "offline_core_pat_field6_in.bin", "offline_core_pat_field6_out.bin",
+        "pat_field6", "core_02_in.bin", "core_02_out.bin",
         1, 1080,
         0, 1229, 3079,
         7, 3079,
@@ -39,7 +39,7 @@ inline constexpr CoreGoldenCase kCoreGolden[] = {
         2048,
     },
     {
-        "sat_field6", "offline_core_sat_field6_in.bin", "offline_core_sat_field6_out.bin",
+        "sat_field6", "core_05_in.bin", "core_05_out.bin",
         1, 1080,
         0, 1229, 3079,
         7, 3079,
@@ -48,7 +48,7 @@ inline constexpr CoreGoldenCase kCoreGolden[] = {
         2048,
     },
     {
-        "newcases_lift_gamma", "offline_core_newcases_lift_gamma_in.bin", "offline_core_newcases_lift_gamma_out.bin",
+        "newcases_lift_gamma", "core_01_in.bin", "core_01_out.bin",
         1, 4096,
         0, 1229, 3079,
         7, 3079,
@@ -57,7 +57,7 @@ inline constexpr CoreGoldenCase kCoreGolden[] = {
         2048,
     },
     {
-        "review_lift", "offline_core_review_lift_in.bin", "offline_core_review_lift_out.bin",
+        "review_lift", "core_04_in.bin", "core_04_out.bin",
         1, 4096,
         0, 1229, 3079,
         7, 3079,

@@ -87,7 +87,7 @@ python3 -B tests/reference/test_l5.py "$obj"
 | `DVTRIM_DATA_DIR` | `<source>/cm29_data` | Read the bundled tables from another location. |
 | `DVTRIM_KOBJ` | Unset | Override only the four DEE tables with a local kernel-object dump. This is not a movie RPU. |
 
-The generators check the input sizes and SHA-256 digests, then write C++ sources into the build tree. `gen_cm29_fixed.py` reads the four DEE tables (`t_pq_in.bin`, `t_oetf.bin`, `t_pq_out.bin`, `t_bt1886.bin`). `gen_cm_offline_data.py` reads the 65³ LUT (`offline_lut4.u16`), PQ tables (`offline_pq.bin`) and matrices (`offline_mats.bin`). A `DVTRIM_KOBJ` override never supplies the offline data.
+The generators check the input sizes and SHA-256 digests, then write C++ sources into the build tree. `gen_cm29_fixed.py` reads the four DEE tables (`tab_a.bin`, `tab_b.bin`, `tab_c.bin`, `tab_d.bin`). `gen_cm_offline_data.py` reads the 65³ LUT (`lut_a.u16`), PQ tables (`pq_a.bin`) and matrices (`mat_a.bin`). A `DVTRIM_KOBJ` override never supplies the offline data.
 
 ## Package a build
 

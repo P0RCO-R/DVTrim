@@ -51,15 +51,15 @@
 | `NOTICE.md` | 新增 offline LUT/PQ/matrices 的来源、长度、sha256 与分发说明 |
 | `CHANGELOG.md` | 1.2.0 条目（默认引擎、元数据选择、ABI、L5、YUV、AVX2 状态、数据、测试、行为变化） |
 | `README.md` / `README.zh-CN.md` | 更新为 1.2.0 使用方式/选择规则/输出/构建说明 |
-| `.gitignore` | 允许 `cm29_data/offline_pq.bin`、`offline_mats.bin` 与 `tests/native/data/*.bin` |
+| `.gitignore` | 允许 `cm29_data/pq_a.bin`、`mat_a.bin` 与 `tests/native/data/*.bin` |
 
 ### 1.3 新增数据与脚本
 
 | 文件 | 内容 |
 |---|---|
-| `cm29_data/offline_lut4.u16` | 1,647,750 B；cm_offline block 4 payload；sha256 `c0ecf235...76bdb3` |
-| `cm29_data/offline_pq.bin` | 11,604 B；LUT0(932)+LUT1(944)+LUT2(1025) float32 LE；sha256 `a733db88...e08e1` |
-| `cm29_data/offline_mats.bin` | 108 B；rgb2xyz[9]+xyz2lms[9]+ipt[9] float32 LE；sha256 `3565ea6b...9dc56` |
+| `cm29_data/lut_a.u16` | 1,647,750 B；cm_offline block 4 payload；sha256 `c0ecf235...76bdb3` |
+| `cm29_data/pq_a.bin` | 11,604 B；LUT0(932)+LUT1(944)+LUT2(1025) float32 LE；sha256 `a733db88...e08e1` |
+| `cm29_data/mat_a.bin` | 108 B；rgb2xyz[9]+xyz2lms[9]+ipt[9] float32 LE；sha256 `3565ea6b...9dc56` |
 | `scripts/gen_cm_offline_data.py` | 校验长度/SHA-256，生成 `cm_offline_data.cpp`；同时嵌入与 1.1.0 fixed tables 位模式相同的 `rgb_to_yuv`/输出标量；`1023/65535` 与 S_IPT 预乘在生成时完成 |
 
 ### 1.4 新增测试（`tests/native/`）
@@ -73,7 +73,7 @@
 - `render_rgb16_cli.cpp`：e2e 工具（非 CTest）。
 - `offline_json_helpers.hpp`：测试 JSON 输出辅助。
 - `tests/native/data/`：golden 头文件、二进制向量、4 个 RPU、`SHA256SUMS`、`README.md`。
-- `tests/native/data/rpu/*.rpu` sha256 见 `SHA256SUMS`（rv_l2_allfields `9e393d95...`、rv_l8_order_t49_t28_t1 `5a97f7a6...`、rv_l2_t42_l8_t1 `20dbb8c2...`、rv_shot2_l8_t28 `e0f5656d...`）。
+- `tests/native/data/rpu/*.rpu` sha256 见 `SHA256SUMS`（rec_01 `9e393d95...`、rec_03 `5a97f7a6...`、rec_02 `20dbb8c2...`、rec_04 `e0f5656d...`）。
 
 ### 1.5 验收脚本（`work/v1_2/p1_b3a/scripts/`）
 
@@ -223,10 +223,10 @@ python3 work/v1_2/p1_b3a/scripts/check_p1b1_xml_direct.py
  11 files changed, 1032 insertions(+), 121 deletions(-)
 ```
 
-未跟踪新增：`cm29_data/offline_*`、`scripts/gen_cm_offline_data.py`、`src/cm_offline_*`、`tests/native/test_offline_*`、`tests/native/render_rgb16_cli.cpp`、`tests/native/offline_json_helpers.hpp`、`tests/native/data/`。完整列表见 `git status --short`；`results_p1_b3a.json` 中记录了数量。
+未跟踪新增：`cm29_data/{lut_a.u16,pq_a.bin,mat_a.bin}`、`scripts/gen_cm_offline_data.py`、`src/cm_offline_*`、`tests/native/test_offline_*`、`tests/native/render_rgb16_cli.cpp`、`tests/native/offline_json_helpers.hpp`、`tests/native/data/`。完整列表见 `git status --short`；`results_p1_b3a.json` 中记录了数量。
 
 ## 10. 交付物路径
 
-- 生产代码：`DVTrim/src/cm_offline_*`、`DVTrim/src/cm29_api.{h,cpp}`、`DVTrim/rpu_bridge/src/lib.rs`、`DVTrim/DVTrim.py`、`DVTrim/CMakeLists.txt`、`DVTrim/NOTICE.md`、`DVTrim/CHANGELOG.md`、`DVTrim/README*.md`、`DVTrim/cm29_data/offline_*`、`DVTrim/scripts/gen_cm_offline_data.py`。
+- 生产代码：`DVTrim/src/cm_offline_*`、`DVTrim/src/cm29_api.{h,cpp}`、`DVTrim/rpu_bridge/src/lib.rs`、`DVTrim/DVTrim.py`、`DVTrim/CMakeLists.txt`、`DVTrim/NOTICE.md`、`DVTrim/CHANGELOG.md`、`DVTrim/README*.md`、`DVTrim/cm29_data/{lut_a.u16,pq_a.bin,mat_a.bin}`、`DVTrim/scripts/gen_cm_offline_data.py`。
 - 测试：`DVTrim/tests/native/test_offline_*`、`render_rgb16_cli.cpp`、`offline_json_helpers.hpp`、`tests/native/data/`。
 - 验收材料：`work/v1_2/p1_b3a/REPORT_p1_b3a.md`（本文件）、`results_p1_b3a.json`、`results_e2e_rgb16.json`、`results_p1b1_xml_direct.json`、`scripts/`、`logs/`、`build*/`。

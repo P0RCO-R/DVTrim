@@ -39,14 +39,14 @@ dist/
 dv_cm29_data/
 
 # Bundled fixed CM 2.9 tables and offline data: the only tracked .bin files
-# (cm29_data/offline_lut4.u16 is a .u16 file and is not ignored by *.bin)
+# (cm29_data/lut_a.u16 is a .u16 file and is not ignored by *.bin)
 !cm29_data/
-!cm29_data/t_pq_in.bin
-!cm29_data/t_oetf.bin
-!cm29_data/t_pq_out.bin
-!cm29_data/t_bt1886.bin
-!cm29_data/offline_pq.bin
-!cm29_data/offline_mats.bin
+!cm29_data/tab_a.bin
+!cm29_data/tab_b.bin
+!cm29_data/tab_c.bin
+!cm29_data/tab_d.bin
+!cm29_data/pq_a.bin
+!cm29_data/mat_a.bin
 
 # Native test golden data (small .bin vectors under tests/native/data/)
 !tests/native/data/

@@ -24,7 +24,7 @@
 
 - **问题**：1.1.0 `cm29_frame.cpp` 的 R07 右缘规则无条件应用（无 L5 时 `R = 0`），`tests/reference/test_l5.py` 也断言无 L5 在宽度 130/132/134/136 上 bypass 尾部；offline 的 `compute_l5_geometry` 原先在 `!frame.has_l5` 时直接返回，跳过了 R07。
 - **修复**：`src/cm_offline_frame.cpp` 只在 `frame.has_l5` 时读取并校验 L5 偏移；R07 对 `width >= 8` 始终应用（无 L5 时 `R = 0`），与 1.1.0 逐条一致。`src/cm_offline_frame.hpp` 注释同步（无 L5 时忽略偏移但仍应用 R07；全零 L5 与无 L5 在 cm_offline 下等价；RGB16 验收集 64×64，`pad = 0`，R07 不影响）。
-- **Golden**：`tests/native/data/offline_frame_r07_10x6_out.bin` 重新生成。P1-B3a 的 `r07_10x6` 使用中性 trim，full 与 bypass 参数相同，旧 golden 对 R07 不敏感；P1-B3d 将该 case 改为 `LIFT_GAMMA_TRIM`（`offline_frame_golden.h` 的 trim 字段更新），现在最后 6 列（`pad = 6`）确实 bypass。新生成器：`work/v1_2/p1_b3d/scripts/gen_offline_frame_golden.py`（取代 B3a 生成器的 R07/no-L5 逻辑），并提交到 `experiments/v1_2/p1_b3d/scripts/`。`tests/native/data/SHA256SUMS` 已更新（`offline_frame_golden.h`、`offline_frame_r07_10x6_out.bin` 两项）。
+- **Golden**：`tests/native/data/frame_03_out.bin` 重新生成。P1-B3a 的 `r07_10x6` 使用中性 trim，full 与 bypass 参数相同，旧 golden 对 R07 不敏感；P1-B3d 将该 case 改为 `LIFT_GAMMA_TRIM`（`frame_golden.h` 的 trim 字段更新），现在最后 6 列（`pad = 6`）确实 bypass。新生成器：`work/v1_2/p1_b3d/scripts/gen_offline_frame_golden.py`（取代 B3a 生成器的 R07/no-L5 逻辑），并提交到 `experiments/v1_2/p1_b3d/scripts/`。`tests/native/data/SHA256SUMS` 已更新（`frame_golden.h`、`frame_03_out.bin` 两项）。
 - **测试**：`tests/native/test_offline_frame.cpp` 新增：
   1. `has_l5 == false`、width 12 → 最后 4 列 bypass（`pad = 4`）；
   2. `has_l5 == false`、width 10 → 最后 6 列 bypass（`pad = 6`）；

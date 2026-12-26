@@ -23,25 +23,25 @@ inline constexpr FrameGoldenCase kFrameGolden[] = {
         "small_neutral_16x8", 16, 8, 0,
         0, 0, 0, 0,
         2048, 2048, 2048, 2048, 2048, 2048,
-        "offline_frame_small_neutral_16x8_in.bin", "offline_frame_small_neutral_16x8_out.bin",
+        "frame_04_in.bin", "frame_04_out.bin",
     },
     {
         "l5_16x8", 16, 8, 1,
         1, 1, 2, 3,
         1229, 2048, 1365, 2048, 2048, 2048,
-        "offline_frame_l5_16x8_in.bin", "offline_frame_l5_16x8_out.bin",
+        "frame_01_in.bin", "frame_01_out.bin",
     },
     {
         "r07_10x6", 10, 6, 0,
         0, 0, 0, 0,
         1229, 2048, 1365, 2048, 2048, 2048,
-        "offline_frame_r07_10x6_in.bin", "offline_frame_r07_10x6_out.bin",
+        "frame_03_in.bin", "frame_03_out.bin",
     },
     {
         "l5_r07_12x8", 12, 8, 1,
         0, 0, 0, 1,
         1229, 2048, 1365, 2048, 2048, 2048,
-        "offline_frame_l5_r07_12x8_in.bin", "offline_frame_l5_r07_12x8_out.bin",
+        "frame_02_in.bin", "frame_02_out.bin",
     },
 };
 

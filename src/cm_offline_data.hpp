@@ -4,9 +4,9 @@
 //
 // The arrays are generated into the build tree by
 // scripts/gen_cm_offline_data.py from the bundled files in cm29_data/:
-//   offline_lut4.u16   65^3 gamut LUT, 3 x 65^3 uint16 LE, [channel][T][P][I]
-//   offline_pq.bin     LUT0 (932) + LUT1 (944) + LUT2 (1025) float32 LE
-//   offline_mats.bin   rgb2xyz[9], xyz2lms[9], ipt[9] float32 LE
+//   lut_a.u16   65^3 gamut LUT, 3 x 65^3 uint16 LE, [channel][T][P][I]
+//   pq_a.bin     LUT0 (932) + LUT1 (944) + LUT2 (1025) float32 LE
+//   mat_a.bin   rgb2xyz[9], xyz2lms[9], ipt[9] float32 LE
 // and the fixed output-stage constants (RGB->YUV matrix, 10-bit offsets and
 // clamps, RGB16->0..1023 scale) copied bit-for-bit from the 1.1.0 DEE fixed
 // tables.  The offline engine does not call dvtrim::cm29::fixed_tables().

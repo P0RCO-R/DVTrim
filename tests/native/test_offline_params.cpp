@@ -2,11 +2,11 @@
 //
 // 17 P1-B1 XML metadata sets encoded as 12-bit RPU codes (L1, source PQ, trim)
 // with expected 26-field float32 bit patterns from the validated Python
-// reference (see tests/native/data/offline_params_golden.h and
+// reference (see tests/native/data/params_golden.h and
 // work/v1_2/p1_b3a/scripts/gen_offline_golden.py).  Also checks the input
 // validation errors (std::invalid_argument).
 
-#include "offline_params_golden.h"
+#include "params_golden.h"
 
 #include "cm_offline_params.hpp"
 

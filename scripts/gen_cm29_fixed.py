@@ -12,7 +12,8 @@ declared in ``src/cm29_fixed.hpp``.
 Fixed data extracted (byte-for-byte, little-endian float32, layout of
 ``tests/reference/dee_renderer_cm29.py`` ``KernelTables.from_kobj``):
 
-  * the four fixed tables ``t_pq_in``, ``t_oetf``, ``t_pq_out``, ``t_bt1886``,
+  * the four fixed tables ``t_pq_in``, ``t_oetf``, ``t_pq_out``, ``t_bt1886``
+    (read from ``tab_a.bin``, ``tab_b.bin``, ``tab_c.bin``, ``tab_d.bin``),
     each checked for its exact length and SHA-256 (R08);
   * the four fixed 3x3 matrices ``lms_to_ipt``, ``ipt_to_lms``, ``lms_to_rgb``,
     ``rgb_to_yuv`` (row-major, stride 0x20);
@@ -51,6 +52,16 @@ FIXED_TABLES = (
     ('t_bt1886', 0x76918, 16384, 65536,
      '3aac1bc9f3f7ba95f46c5d632a09511b0a99b2d10cc72e68e56517becf1be1f1'),
 )
+
+# Bundled file for each fixed table.  The member names above are the
+# FixedTables fields in src/cm29_fixed.hpp; the files themselves use the
+# neutral names shipped in cm29_data/.
+FIXED_TABLE_FILES = {
+    't_pq_in': 'tab_a.bin',
+    't_oetf': 'tab_b.bin',
+    't_pq_out': 'tab_c.bin',
+    't_bt1886': 'tab_d.bin',
+}
 
 # Fixed 3x3 matrices: 9 float32 at base + 0x20 * (3 * row + col).
 FIXED_MATRICES = (
@@ -269,7 +280,7 @@ def _extract_data_dir(data_dir):
     data_dir = Path(data_dir)
     tables = []
     for name, _offset, _count, length, digest in FIXED_TABLES:
-        path = data_dir / (name + '.bin')
+        path = data_dir / FIXED_TABLE_FILES[name]
         if not path.is_file():
             raise GenerationError('bundled fixed table is missing: %s' % path)
         data = path.read_bytes()

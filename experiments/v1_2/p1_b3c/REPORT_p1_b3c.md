@@ -38,7 +38,7 @@
 ### 2.1 `scripts/package.py`
 
 - 版本/描述/帮助文本改为 1.2.0；`--version` 仍从 `CMakeLists.txt` 读取并校验。
-- `SOURCE_FILES` 增加：`src/cm_offline_*.{hpp,cpp}`（19 个）、`scripts/gen_cm_offline_data.py`、`cm29_data/offline_{lut4.u16,pq.bin,mats.bin}`、`tests/native/test_offline_*.cpp`（7 个）、`render_rgb16_cli.cpp`、`offline_json_helpers.hpp`。
+- `SOURCE_FILES` 增加：`src/cm_offline_*.{hpp,cpp}`（19 个）、`scripts/gen_cm_offline_data.py`、`cm29_data/{lut_a.u16,pq_a.bin,mat_a.bin}`、`tests/native/test_offline_*.cpp`（7 个）、`render_rgb16_cli.cpp`、`offline_json_helpers.hpp`。
 - 新增 `TEST_DATA_FILES`（`tests/native/data/` 28 个：golden 头/向量、4 个 RPU、README、SHA256SUMS）。
 - `SOURCE_DOCS` 增加 `docs/V1_2_ISSUES.md`、`docs/V1_2_PLAN.md`；`_v12_docs()` 自动纳入 `docs/v1_2/*.md`（不含 `docs/v1_2/experiments`），因此 lead 新增本点报告到该目录时无需改白名单。
 - 二进制校验：允许集合 = 4 张固定表 + 3 个 offline 数据 + `tests/native/data/` 的 golden/RPU；`.u16`/`.rpu` 加入禁用后缀并在白名单内放行；其它 `.bin/.u16/.rpu/.so/.dll/...` 一律拒绝。`--inspect` 使用同一白名单。
@@ -155,7 +155,7 @@ python3 -B work/v1_2/p1_b3c/scripts/e2e_rgb16.py
 ### 4.4 打包
 
 - 见 §2.1；`--inspect` OK；归档 133 文件 / 1,677,514 B；`pkg/SHA256SUMS`。
-- 关键文件均在：`src/cm_offline_*`、`scripts/gen_cm_offline_data.py`、`cm29_data/offline_*`、`tests/native/test_offline_*`、`tests/native/data/**`、`docs/V1_2_ISSUES.md`、`docs/V1_2_PLAN.md`、`docs/v1_2/*.md`（9 个，无 experiments）、`NOTICE.md`、`LICENSE`、`CHANGELOG.md`、`README*`。
+- 关键文件均在：`src/cm_offline_*`、`scripts/gen_cm_offline_data.py`、`cm29_data/{lut_a.u16,pq_a.bin,mat_a.bin}`、`tests/native/test_offline_*`、`tests/native/data/**`、`docs/V1_2_ISSUES.md`、`docs/V1_2_PLAN.md`、`docs/v1_2/*.md`（9 个，无 experiments）、`NOTICE.md`、`LICENSE`、`CHANGELOG.md`、`README*`。
 - 无禁用二进制：仅 4 固定表 + 3 offline + 22 golden/RPU。
 
 ### 4.5 文档链接

@@ -192,7 +192,7 @@
 | 构建 | `CMakeLists.txt` | 加 offline 源文件、数据生成、测试；DEE 目标不变 |
 | 测试 | `tests/native/*`、`tests/test_vs.py` | 旧测试保留；新增 offline 测试与 1.1.0 DEE 回归 |
 
-**不覆盖原则**：offline 的 `OfflineCm29Params` 与 DEE 的 `Cm29Params` 是两个不同类型；offline 的 `OfflineFrameMeta` 与 DEE 的 `FrameMetadata` 分离；offline 的四张固定 LUT 仍用 DEE 的 `cm29_data/`，新数据放 `cm29_data/offline_*`；`cm29_fixed_data.cpp` 生成内容不变。
+**不覆盖原则**：offline 的 `OfflineCm29Params` 与 DEE 的 `Cm29Params` 是两个不同类型；offline 的 `OfflineFrameMeta` 与 DEE 的 `FrameMetadata` 分离；offline 的四张固定 LUT 仍用 DEE 的 `cm29_data/`，新数据放 `cm29_data/`（`lut_a.u16`、`pq_a.bin`、`mat_a.bin`）；`cm29_fixed_data.cpp` 生成内容不变。
 
 ### 1.4 与 1.1.0 的明确冲突（必须记录）
 
@@ -629,8 +629,8 @@ DVT_API int dvt_create_ex(const char *rpu_path_utf8, uint64_t video_frames,
 | `src/cm_offline_avx2.hpp/.cpp` | offline AVX2 row（8 像素 + scalar tail）；与 scalar 位一致；CPUID/OS 检测 |
 | `src/cm_offline_data.cpp`（生成） | 65³ LUT uint16 + PQ 表 float32 + 输出常量（由脚本生成） |
 | `src/cm_offline_data.hpp`（生成或手写） | 数据访问声明/尺寸/SHA |
-| `scripts/gen_offline_data.py` | 从 `cm29_data/offline_lut4.u16`（或 cm_offline 二进制）生成 `cm_offline_data.cpp`，校验长度/SHA |
-| `cm29_data/offline_lut4.u16` | 65³ LUT 原始 uint16（1,647,750 字节）；是否提交由 lead/分发权限决定 |
+| `scripts/gen_offline_data.py` | 从 `cm29_data/lut_a.u16`（或 cm_offline 二进制）生成 `cm_offline_data.cpp`，校验长度/SHA |
+| `cm29_data/lut_a.u16` | 65³ LUT 原始 uint16（1,647,750 字节）；是否提交由 lead/分发权限决定 |
 | `tests/native/test_offline_meta.cpp` | 选择算法单测（合成 `OfflineRawFrame`） |
 | `tests/native/test_offline_params.cpp` | CM29Params 单测（对照 Python/GDB） |
 | `tests/native/test_offline_kernel.cpp` | kernel A/B/LUT 单测（对照 Python 中间量/0 ULP） |
@@ -1192,7 +1192,7 @@ void offline_render_frame_12to16(std::size_t width, std::size_t height,
 3. **L5 bypass**：等 P0-5 报告后确认；在此之前不实现 bypass 数学。
 4. **未知 target/TID**：确认当前“中性 + warning”策略，或补实验/改为 TID 回退。
 5. **warning API**：确认 `dvt_create_ex`/`dvt_warning_event` 方案；是否需要 per-frame 查询 API。
-6. **LUT 分发**：确认 65³ LUT + PQ 表的分发权限；确认是否提交 `cm29_data/offline_lut4.u16`。
+6. **LUT 分发**：确认 65³ LUT + PQ 表的分发权限；确认是否提交 `cm29_data/lut_a.u16`。
 7. **DEE legacy 入口**：确认 `engine=1` 的命名/默认；旧 `dvt_create` 默认 offline 是否符合预期。
 8. **构建模式**：确认 `DVTRIM_CORE_TESTS_ONLY` 如何处理 offline 数据。
 

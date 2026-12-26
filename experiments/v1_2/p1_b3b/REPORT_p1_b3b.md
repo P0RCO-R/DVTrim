@@ -14,7 +14,7 @@
 | 保持标量 | L5 行分段逻辑；1.1.0 整数色度上采样/下采样；`<<6` 输出；标量尾 |
 | 默认路径 | `opts==NULL` / `KernelMode::Default` → AVX2；`opts->kernel==0` / `KernelMode::Scalar` → 标量参考内核 |
 | 标量 vs AVX2 | kernel A：I/P/T **0 ULP**；kernel B：5 个字段 **0 ULP**；LUT：**0 LSB**；YUV 行：**0 ULP**；core/frame：**0 LSB**。`test_offline_avx2` 共比较 **16,099,583** samples/pixels |
-| 黄金数据 | `offline_core_*` 5 case / 10,432 px：标量与 AVX2 均 **0 LSB**；`offline_frame_*` 4 case：两模式均 **0 LSB** |
+| 黄金数据 | `core_*` 5 case / 10,432 px：标量与 AVX2 均 **0 LSB**；`frame_*` 4 case：两模式均 **0 LSB** |
 | RGB16 端到端 | **43 case × 2 内核**，每内核 192,512 px：**bad=0 / maxdiff=0**（含 `p02_other_v205/v510` 等非中性 L1）；26 个 unknown-target 按决策 C 排除 |
 | CTest | 完整构建（`-DDVTRIM_BUILD_TESTS=ON`）**12/12**；`DVTRIM_CORE_TESTS_ONLY=ON` **9/9**；旧 DEE 5 项全通过 |
 | 性能（1920×1080，10 帧，3 次取中位） | YUV 全流程：标量 496.21 ms → AVX2 **169.87 ms（2.92×）**；RGB16 core：428.68 → **144.71 ms（2.96×）**；L5 场景同量级（2.93–2.97×） |
@@ -162,7 +162,7 @@
 - AVX2 路径不新建/复制表：所有 gather 直接读 `OfflineLut::instance().data()`。
 - 每帧堆分配（bench 内全局 `new` 计数）：YUV 全流程标量与 AVX2 均 **12 次 / 96,000 B**（行缓冲）；RGB16 core 均 **0 次**。
 - RSS：进程启动 4,052 KiB；首次 `OfflineLut::instance()` 后 8,996 KiB（+4,944 KiB，对应 float LUT 3,295,500 B + 源 uint16 载荷 1,647,750 B + 页对齐）；输入分配后 51,864 KiB；全部运行后 56,112 KiB。AVX2 未引入额外常驻表。
-- 说明：源 `offline_lut4.u16`（1,647,750 B）在首次构造后仍映射在 `.rodata`（静态数据），但运行时查找只访问 float LUT。
+- 说明：源 `lut_a.u16`（1,647,750 B）在首次构造后仍映射在 `.rodata`（静态数据），但运行时查找只访问 float LUT。
 
 **瓶颈分析**：65³ LUT 为 3.29 MB 随机访问（超出 1.25 MB L2，落在 L3），每 8 像素 24 次 gather；kernel A 另需 24 次 gather（LUT0/1/2 均 ≤4 KB，基本 L1 命中）。实测约 3× 加速与“LUT 随机访问 + gather 吞吐”一致；kernel B 的 sqrt/div/fast_pow 等算术已向量化，但不是主要瓶颈。若需更高性能，可考虑对 L2 反演用掩码 gather 跳过未用角、对下一批索引做 prefetch、或改 LUT 布局；本点未做，以免改变已验证的逐位语义。
 
