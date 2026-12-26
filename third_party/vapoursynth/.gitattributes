@@ -1,0 +1,3 @@
+# The upstream VapourSynth headers are vendored verbatim and contain a few
+# trailing spaces. Do not report them as whitespace errors in git diff --check.
+*.h whitespace=-trailing-space

@@ -34,3 +34,9 @@ The full kernel-object dump from which the tables were originally extracted is n
 The native library links the Rust `dolby_vision` crate (libdovi, quietvoid, MIT) and its dependencies statically. Versions are pinned by `rpu_bridge/Cargo.lock`. Retain the applicable licence and copyright notices for the exact dependencies and toolchain linked into a binary. The local packaging acknowledgement does not establish licence compliance or automatically obtain notices.
 
 Python, VapourSynth, platform runtime libraries and optional test tools are separate dependencies. NumPy is for development tests only. No Dolby renderer is needed to run the filter.
+
+## VapourSynth plugin headers
+
+`third_party/vapoursynth/` contains the unmodified VapourSynth 4 plugin development headers `VapourSynth4.h`, `VSHelper4.h` and `VSConstants4.h`, taken from VapourSynth R82 (commit `e0fadcc1c8977e99b11ce2e478996a867a939874`). They are used only to compile the native filter; VapourSynth itself, including its runtime libraries, is a separate dependency and is not bundled.
+
+Per their own headers, `VapourSynth4.h` (Copyright (c) 2012-2026 Fredrik Mellbin) and `VSConstants4.h` (Copyright (c) 2021 Fredrik Mellbin) are licensed under the GNU Lesser General Public License, version 2.1 or later, and `VSHelper4.h` (Copyright (c) 2012-2020 Fredrik Mellbin) is licensed under the WTFPL, version 2. The full licence texts are in `third_party/vapoursynth/LICENSE.LGPL-2.1` and `third_party/vapoursynth/LICENSE.WTFPL-2.0`; `third_party/vapoursynth/README.md` records the source and file hashes. These headers are not covered by the project's MIT License.
