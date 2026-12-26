@@ -1,6 +1,14 @@
-# DVTrim 1.2.1：使用限制和引擎差异
+# DVTrim 1.2.2：使用限制和引擎差异
 
 [安装与使用](../README.zh-CN.md) · [映射算法](ALGORITHM.md) · [构建与测试](BUILD.md)
+
+## 1.2.2 的插件路径与回退
+
+从 1.2.2 起，`DVTrim()` 默认从同一原生库加载 VapourSynth 4 滤镜 `core.dvtrim.DVTrim`，`cm_offline` 和 `dee` 都在该滤镜内执行。滤镜以 `fmParallel` 注册，`getFrame` 直接调用 `dvt_render`，不持有全局锁；VapourSynth 可并行调度多帧，每帧独立渲染。插件创建阶段的真实错误（例如 RPU 无法读取）会直接报错，不会触发回退。
+
+插件警告（包括 RPU 过短）先写入 VapourSynth 日志，由封装通过 `core.add_log_handler` 捕获，并在创建节点后转换为 Python warning。若插件无法加载，或当前 VapourSynth 没有 `add_log_handler`，封装才回退到旧的 ctypes/`ModifyFrame` 路径；回退路径输出相同的帧和警告，但每帧会回调 Python。回退仅用于兼容。
+
+数据文件已改为中性命名（`cm29_data/tab_a.bin` 等，以及 `tests/native/data/` 下的 `core_*`、`frame_*` 和 `rec_*.rpu`），文件内容与校验和不变。Linux x86-64、VapourSynth R82 上的 `tests/test_vs.py` 共 19 项，覆盖插件路径与回退；Windows 尚未在本机实测。
 
 ## 映射引擎的差异
 

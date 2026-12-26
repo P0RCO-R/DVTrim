@@ -1,13 +1,15 @@
-name: DVTrim v1.2.1
+name: DVTrim v1.2.2
 
-# Continuous integration for DVTrim 1.2.1.
+# Continuous integration for DVTrim 1.2.2.
 #
 # 1. Native tests on Linux (GCC) and Windows (MSVC) using the bundled data in
 #    cm29_data/: the production shared library and all cm29 and cm_offline
 #    translation units (including the AVX2/FMA kernels; the AVX2 translation
 #    units are compiled with -mf16c, but the offline AVX2 TU emits no F16C
-#    instructions) are built, the Rust RPU bridge is linked, the generated
-#    fixed/offline data digests are checked, and CTest runs the 12 full tests:
+#    instructions) are built, together with the native VapourSynth filter
+#    adapter (src/dvtrim_vs.cpp, against the vendored third_party/vapoursynth
+#    headers).  The Rust RPU bridge is linked, the generated fixed/offline data
+#    digests are checked, and CTest runs the 12 full tests:
 #    test_tables, test_cache, test_rpu, test_offline_params, test_offline_core,
 #    test_offline_meta, test_offline_rpu, test_offline_frame,
 #    test_offline_avx2, test_avx2, test_frame and test_offline_api.
@@ -19,8 +21,9 @@ name: DVTrim v1.2.1
 #    cases that need them; the summary reports passed/skipped/failed separately.
 # 4. Source packaging: py_compile of the tracked Python sources, test_fixed.py,
 #    and validation of the source archive produced by scripts/package.py
-#    (including the offline data, the tests/native/data golden files and
-#    docs/V1_2_*).
+#    (including the offline data, the tests/native/data golden files,
+#    docs/V1_2_*, src/dvtrim_vs.cpp, the vendored VapourSynth plugin headers,
+#    tests/bench_plugin.py and the new docs/v1_2/V1_2_2_PLUGIN.md).
 #
 # Explicit scope note: this CI does NOT run the full asset/reference test
 # suite.  Tests that need external data (RPU asset directories, reference
@@ -199,6 +202,11 @@ jobs:
           if [ "${{ matrix.platform }}" = "linux" ]; then
             test -f build/ci/out/libdvtrim.so
             test -f build/ci/cargo-target/release/libdvt_rpu_bridge.a
+            # The native VapourSynth 4 plugin entry point must be exported from
+            # the production library (the version script keeps it global).
+            nm -D --defined-only build/ci/out/libdvtrim.so \
+              | grep -F ' VapourSynthPluginInit2' >/dev/null
+            echo "VapourSynth plugin entry point exported: VapourSynthPluginInit2"
           else
             test -f build/ci/out/dvtrim.dll
             test -f build/ci/cargo-target/release/dvt_rpu_bridge.lib
@@ -297,6 +305,7 @@ jobs:
             scripts/package.py \
             scripts/gen_cm29_fixed.py \
             scripts/gen_cm_offline_data.py \
+            tests/bench_plugin.py \
             tests/test_vs.py \
             tests/native/test_api.py \
             tests/native/test_color.py \
@@ -361,9 +370,18 @@ jobs:
                                'scripts/gen_cm29_fixed.py', 'scripts/gen_cm_offline_data.py',
                                'src/cm_offline_frame.cpp', 'src/cm_offline_avx2.cpp',
                                'src/cm_offline_meta.cpp', 'src/cm29_api.cpp',
+                               'src/dvtrim_vs.cpp',
                                'src/cm_annexb.hpp', 'src/cm_rpu_file.hpp',
                                'rpu_bridge/Cargo.toml', 'rpu_bridge/Cargo.lock',
                                'rpu_bridge/src/lib.rs',
+                               'third_party/vapoursynth/.gitattributes',
+                               'third_party/vapoursynth/VapourSynth4.h',
+                               'third_party/vapoursynth/VSConstants4.h',
+                               'third_party/vapoursynth/VSHelper4.h',
+                               'third_party/vapoursynth/LICENSE.LGPL-2.1',
+                               'third_party/vapoursynth/LICENSE.WTFPL-2.0',
+                               'third_party/vapoursynth/README.md',
+                               'tests/bench_plugin.py',
                                'tests/native/test_tables.cpp', 'tests/native/test_cache.cpp',
                                'tests/native/test_rpu.cpp', 'tests/native/test_offline_core.cpp',
                                'tests/native/test_offline_api.cpp',
@@ -375,6 +393,7 @@ jobs:
                                'docs/v1_2/V1_2_1_PLAN.md',
                                'docs/v1_2/V1_2_1_P2_02.md',
                                'docs/v1_2/V1_2_1_P2_03.md',
+                               'docs/v1_2/V1_2_2_PLUGIN.md',
                                'NOTICE.md', 'LICENSE'):
                   assert required in rels, required
           print('Source package validated: %d files, bundled data, offline golden, docs/V1_2_*' % len(names))

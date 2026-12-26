@@ -1,6 +1,34 @@
 # Changelog
 
-## 1.2.1 — unreleased
+## 1.2.2 — unreleased
+
+This release adds a native VapourSynth 4 filter to the shared library and makes it the default path of `DVTrim()`. The Python signature, C ABI and output format are unchanged from 1.2.1. When upgrading, replace `DVTrim.py` and the native library together.
+
+### Native filter and threading
+
+- The shared library now builds `src/dvtrim_vs.cpp` against the vendored VapourSynth 4 plugin headers in `third_party/vapoursynth/` and exports `VapourSynthPluginInit2` (plugin identifier `com.dvtrim`, namespace `dvtrim`, function `DVTrim`). The argument signature is `clip:vnode;rpu:data;engine:data:opt;` and the output is `clip:vnode;`. The filter reuses the existing C ABI and mirrors the wrapper's frame-property policy.
+- `DVTrim()` loads that plugin and returns the native node by default. The filter is registered with `fmParallel`; `getFrame` calls `dvt_render` directly and holds no global lock, so VapourSynth can schedule multiple frames in parallel. Each frame is rendered from its own frame number. The RPU is still parsed once at node creation.
+- The older ctypes/`ModifyFrame` implementation remains only as a fallback when the plugin cannot be loaded or the running core has no `add_log_handler`. Plugin create errors are raised as `RuntimeError` and do not trigger the fallback. Plugin warnings are forwarded to the VapourSynth log and captured by the wrapper with `core.add_log_handler`; they are re-emitted with `warnings.warn` after creation. A module-level lock only serializes node creation and log capture.
+- The public C ABI is unchanged from 1.2.1; `dvt_version()` returns `"1.2.2"` and the wrapper checks the same version.
+
+### Data file names
+
+- The bundled tables and test fixtures were renamed to neutral names: `cm29_data/tab_a.bin` … `tab_d.bin`, `lut_a.u16`, `pq_a.bin`, `mat_a.bin`; and `tests/native/data/core_*`, `frame_*`, `params_golden.h`, `rpu_golden.h`, `rpu/rec_*.rpu`. File contents and SHA-256 digests are unchanged.
+
+### Tests
+
+- `tests/test_vs.py` now has 19 tests and covers the plugin path (registration, direct call, warnings, errors, properties, concurrent rendering) and the forced fallback, including pixel equivalence between the two paths. On Linux x86-64 with VapourSynth R82, 19/19 passed.
+- `tests/bench_plugin.py` is a manual throughput benchmark, not part of CTest. On the same Linux machine with a 1920x1080 synthetic clip, the plugin went from 6.19 fps at 1 caller thread to 30.96 fps at 8; the fallback measured about 6.2 fps. These are local measurements, not a general performance claim.
+- `tests/native/test_api.py` and `tests/native/test_offline_api.cpp` check `dvt_version()` `"1.2.2"`.
+
+### Packaging, CI and docs
+
+- `scripts/package.py` includes `src/dvtrim_vs.cpp`, the vendored VapourSynth headers and licences, `tests/bench_plugin.py` and the new `docs/v1_2/V1_2_2_PLUGIN.md` in the source archive. Platform archives still contain only `DVTrim.py`, the native library and `docs/`.
+- CI checks that `VapourSynthPluginInit2` is exported on Linux and validates the new source files in the source package.
+- READMEs, `docs/BUILD.md`, `docs/ALGORITHM.md` and `docs/V1_2_ISSUES.md` describe the native filter, threading, fallback, build/test steps and known limits. `docs/v1_2/V1_2_2_PLUGIN.md` records the design.
+- Windows builds are configured but were not verified locally for this release.
+
+## 1.2.1 — released
 
 This patch keeps the 1.2.0 Python interface and C ABI. When upgrading, replace `DVTrim.py` and the native library together.
 

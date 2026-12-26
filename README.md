@@ -1,4 +1,4 @@
-# DVTrim 1.2.1
+# DVTrim 1.2.2
 
 [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Build](docs/BUILD.md) · [Algorithm](docs/ALGORITHM.md) · [Known limitations (Chinese)](docs/V1_2_ISSUES.md)
 
@@ -14,6 +14,12 @@ sdr = DVTrim.DVTrim(clip, "./RPU.bin")
 ```
 
 The returned `sdr` node can be passed to other filters. To use it as the script output, call `sdr.set_output()`.
+
+## Execution and threading
+
+By default `DVTrim()` registers the native VapourSynth filter `core.dvtrim.DVTrim` from the same library and returns that filter's output node. Both `cm_offline` and `dee` run inside the filter. VapourSynth can schedule several frames at once on its worker threads; each frame is rendered independently, and the filter takes no global lock. The RPU is parsed once when the node is created. Plugin warnings, including the short-RPU warning, are written to the VapourSynth log and re-emitted by the wrapper as Python warnings while the node is created.
+
+If the plugin cannot be loaded, or the running VapourSynth has no `add_log_handler` for capturing plugin warnings, the wrapper falls back to the older ctypes/`ModifyFrame` implementation. The fallback produces the same frames and warnings but calls back into Python for each frame. A plugin create error, such as an unreadable RPU, is reported as an error and does not trigger the fallback. See [known limitations](docs/V1_2_ISSUES.md) for details.
 
 ## Install
 
@@ -76,4 +82,4 @@ The output is `YUV420P16`, tagged as BT.709 with limited range and left-sited ch
 | `RPU shorter than video` | The file contains fewer records than video frames. Verify the edit and starting frame. |
 | L2, L8 or `neutral trim` warnings | The default engine reports which trims it selected. Base mapping still applies when no suitable trim is available. |
 
-DVTrim is an independent, AI-assisted project and is not certified by Dolby. Local testing used Linux x86-64 and VapourSynth R82. See the [data notice](NOTICE.md) for terms governing the bundled tables.
+DVTrim is an independent, AI-assisted project and is not certified by Dolby. Local testing used Linux x86-64 and VapourSynth R82; Windows builds are configured but have not been verified locally. See the [data notice](NOTICE.md) for terms governing the bundled tables.

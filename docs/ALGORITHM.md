@@ -1,4 +1,4 @@
-# CM 2.9 display mapping in DVTrim 1.2.1
+# CM 2.9 display mapping in DVTrim 1.2.2
 
 DVTrim reads the RPU once and builds a timeline of display metadata. When
 VapourSynth requests a frame, DVTrim looks up that frame's parameters, maps
@@ -17,6 +17,28 @@ order. This guide describes DVTrim's implementation, not a Dolby specification.
 
 The comparison with external cm_offline output stops at RGB16. DVTrim handles
 the final conversion to YUV420 itself. See [validation scope](#validation-scope).
+
+## Native VapourSynth filter and threads
+
+The default path is a native VapourSynth 4 filter in the same shared library
+(`src/dvtrim_vs.cpp`, plugin identifier `com.dvtrim`, namespace `dvtrim`,
+function `DVTrim`). The Python wrapper loads it with `core.std.LoadPlugin` and
+calls `core.dvtrim.DVTrim(clip=..., rpu=..., engine=...)`; the argument
+signature is `clip:vnode;rpu:data;engine:data:opt;` and the output is
+`clip:vnode;`. The filter reuses the C ABI below and applies the same frame
+property policy as the wrapper.
+
+The filter is registered with `fmParallel` and requests only input frame `n`.
+`getFrame` calls `dvt_render` directly with plane pointers and byte strides; it
+does not call Python and takes no global lock. `dvt_clip` is immutable after
+creation, and each frame is rendered independently from its own frame number,
+so VapourSynth may run any number of frames concurrently. Warnings are
+produced during creation only; the filter forwards them to the VapourSynth log.
+
+The ctypes/`ModifyFrame` path in `DVTrim.py` remains only as a compatibility
+fallback when the plugin cannot be loaded or the running core has no
+`add_log_handler` to capture plugin warnings. It produces the same frames and
+warnings but calls back into Python for each frame.
 
 ## One timeline per clip
 
@@ -77,7 +99,9 @@ message pointer is valid only during the callback. `dvt_create()` keeps the old
 `dvt_warning` callback, which receives the short-RPU warning only (1.1.0 text);
 metadata warnings are available only through `dvt_create_ex`. The Python wrapper
 uses `dvt_create_ex` in aggregate mode and re-emits the events with
-`warnings.warn` after creation returns.
+`warnings.warn` after creation returns. On the native plugin path the events are
+first forwarded to the VapourSynth log and captured by the wrapper's
+`core.add_log_handler`; the fallback emits them directly.
 
 ## cm_offline parameters
 

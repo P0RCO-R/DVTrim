@@ -1,4 +1,4 @@
-# DVTrim 1.2.1
+# DVTrim 1.2.2
 
 [English](README.md) · [更新记录](CHANGELOG.md) · [构建说明](docs/BUILD.md) · [算法说明](docs/ALGORITHM.md) · [已知限制](docs/V1_2_ISSUES.md)
 
@@ -14,6 +14,12 @@ sdr = DVTrim.DVTrim(clip, "./RPU.bin")
 ```
 
 返回的 `sdr` 节点可继续用于后续处理。如需将其设为脚本输出，调用 `sdr.set_output()`。
+
+## 执行与线程
+
+默认情况下，`DVTrim()` 会从同一原生库注册 VapourSynth 滤镜 `core.dvtrim.DVTrim`，并返回该滤镜的输出节点。`cm_offline` 和 `dee` 两种引擎都在该滤镜内执行。VapourSynth 可在工作线程上并行调度多帧；每帧独立渲染，滤镜不持有全局锁。RPU 在创建节点时解析一次。插件警告（包括 RPU 过短的警告）先写入 VapourSynth 日志，再由封装在创建节点时转换为 Python warning。
+
+若插件无法加载，或当前 VapourSynth 没有用于捕获插件警告的 `add_log_handler`，封装会回退到旧的 ctypes/`ModifyFrame` 实现。回退路径输出相同的帧和警告，但每帧都会回调一次 Python。插件创建阶段的真实错误（例如无法读取 RPU）会直接报错，不会触发回退。详见[已知限制](docs/V1_2_ISSUES.md)。
 
 ## 安装
 
@@ -76,4 +82,4 @@ sdr = DVTrim.DVTrim(clip, Path(__file__).resolve().with_name("RPU.bin"))
 | `RPU shorter than video` | RPU 记录数少于视频帧数。请核对剪辑版本和起始帧。 |
 | L2、L8 或 `neutral trim` 警告 | 默认引擎会报告调整参数的选择情况。无可用参数时仍执行基础映射。 |
 
-DVTrim 是由 AI 辅助开发的独立项目，未经 Dolby 认证。本地测试环境为 Linux x86-64、VapourSynth R82。随附数据的使用与分发条件见[数据声明](NOTICE.md)。
+DVTrim 是由 AI 辅助开发的独立项目，未经 Dolby 认证。本地测试环境为 Linux x86-64、VapourSynth R82；Windows 构建配置已提供，但本地尚未验证。随附数据的使用与分发条件见[数据声明](NOTICE.md)。

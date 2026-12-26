@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""DVTrim 1.2.1 packaging tool (Python standard library only).
+"""DVTrim 1.2.2 packaging tool (Python standard library only).
 
 Default action: create the distributable source archive
-``DVTrim-<version>-source.zip`` from an exact whitelist of the 1.2.1 sources
-(cm_offline and DEE), the bundled fixed/offline data, the Rust lockfile,
-tests, the DEE Python reference module and documentation.  The only binary
-files allowed are the bundled data under ``cm29_data/`` and the small test
-golden/RPU files under ``tests/native/data/``.  The whitelist never includes
-generated files, the old 1.0 code, film/media files, caches or paths outside
-the archive.
+``DVTrim-<version>-source.zip`` from an exact whitelist of the 1.2.2 sources
+(cm_offline and DEE, plus the native VapourSynth filter adapter), the
+vendored VapourSynth 4 plugin headers and their licences, the bundled
+fixed/offline data, the Rust lockfile, tests (including the manual plugin
+benchmark), the DEE Python reference module and documentation.  The only
+binary files allowed are the bundled data under ``cm29_data/`` and the small
+test golden/RPU files under ``tests/native/data/``.  The whitelist never
+includes generated files, the old 1.0 code, film/media files, caches or paths
+outside the archive.
 
 Platform archives (``linux-x86_64`` / ``windows-x64``) contain only
 ``DVTrim.py``, the freshly built native library and a ``docs/`` directory with
@@ -70,9 +72,11 @@ PLATFORM_DOC_FILES = (
     ('docs/BUILD.md', 'docs/BUILD.md'),
     ('docs/V1_2_ISSUES.md', 'docs/V1_2_ISSUES.md'),
 )
-# Exact source whitelist: 1.2.1 CMake code for both engines (cm29_* and
-# cm_offline_*), build/package scripts, the table/offline-data generators, the
-# locked Rust bridge, the tests and the DEE Python reference module
+# Exact source whitelist: 1.2.2 CMake code for both engines (cm29_* and
+# cm_offline_*), the native VapourSynth filter adapter, the vendored
+# VapourSynth 4 plugin headers and their licences, build/package scripts, the
+# table/offline-data generators, the locked Rust bridge, the tests (including
+# tests/bench_plugin.py) and the DEE Python reference module
 # tests/reference/dee_renderer_cm29.py.  Everything else in the working tree
 # (old 1.0 sources, dv_cm29.py, dv_cm29_data, build/, dist/, .github/, caches,
 # media) is excluded.
@@ -125,6 +129,7 @@ SOURCE_FILES = (
     'src/cm_offline_rpu.cpp',
     'src/cm_offline_rpu.hpp',
     'src/cm_offline_warning.hpp',
+    'src/dvtrim_vs.cpp',
     'cm29_data/tab_a.bin',
     'cm29_data/tab_b.bin',
     'cm29_data/tab_c.bin',
@@ -135,6 +140,14 @@ SOURCE_FILES = (
     'rpu_bridge/Cargo.toml',
     'rpu_bridge/Cargo.lock',
     'rpu_bridge/src/lib.rs',
+    'third_party/vapoursynth/.gitattributes',
+    'third_party/vapoursynth/LICENSE.LGPL-2.1',
+    'third_party/vapoursynth/LICENSE.WTFPL-2.0',
+    'third_party/vapoursynth/README.md',
+    'third_party/vapoursynth/VSConstants4.h',
+    'third_party/vapoursynth/VSHelper4.h',
+    'third_party/vapoursynth/VapourSynth4.h',
+    'tests/bench_plugin.py',
     'tests/test_vs.py',
     'tests/native/render_probe.cpp',
     'tests/native/render_rgb16_cli.cpp',
@@ -562,7 +575,7 @@ def write_checksums(out_dir):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='DVTrim 1.2.1 source/platform packaging (local only)')
+    parser = argparse.ArgumentParser(description='DVTrim 1.2.2 source/platform packaging (local only)')
     parser.add_argument('--platform', choices=('source', 'linux', 'windows'), default=None,
                         help='package kind (default: source)')
     parser.add_argument('--version', default=None,

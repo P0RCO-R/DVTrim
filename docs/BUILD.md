@@ -1,4 +1,4 @@
-# Building DVTrim 1.2.1
+# Building DVTrim 1.2.2
 
 This guide covers source builds, testing and packaging. For prebuilt libraries, see [installation](../README.md#install).
 
@@ -10,7 +10,7 @@ Run all commands from the source root. The build scripts place both runtime file
 - CMake 3.20 or later, a C++20 compiler, Python 3.10 or later, and a current stable Rust toolchain with Cargo.
 - Internet access on the first build unless Cargo already has the dependencies pinned in `rpu_bridge/Cargo.lock`. With a populated cache you can set `CARGO_NET_OFFLINE=true`.
 
-Compilation does not require VapourSynth, NumPy or an RPU file. Cargo builds the Rust bridge as a static library. The build embeds all required tables from `cm29_data/`.
+Compilation does not require VapourSynth, NumPy or an RPU file. The native filter is compiled against the VapourSynth 4 plugin headers vendored in `third_party/vapoursynth/`; a VapourSynth installation is only needed to run `tests/test_vs.py` and the plugin. Cargo builds the Rust bridge as a static library. The build embeds all required tables from `cm29_data/`.
 
 ## Build the filter
 
@@ -20,7 +20,7 @@ Compilation does not require VapourSynth, NumPy or an RPU file. Cargo builds the
 bash scripts/build-linux.sh --build-dir build/linux --output-dir build/runtime
 ```
 
-The result is `build/runtime/DVTrim.py` alongside `build/runtime/libdvtrim.so`. Local testing used GCC 16.2.1 and VapourSynth R82.
+The result is `build/runtime/DVTrim.py` alongside `build/runtime/libdvtrim.so`. The shared library also contains the native VapourSynth 4 filter (`src/dvtrim_vs.cpp`), which exports `VapourSynthPluginInit2`; it uses the vendored headers and adds no VapourSynth link dependency. Local testing used GCC 16.2.1 and VapourSynth R82.
 
 ### Windows
 
@@ -55,9 +55,21 @@ python3 -B tests/native/test_api.py --lib build/full/runtime/libdvtrim.so
 python3 -B tests/test_vs.py --lib build/full/runtime/libdvtrim.so
 ```
 
-The first script calls the C API through ctypes. The second imports the wrapper and requests real frames from VapourSynth. Both use the tiny RPUs shipped in `tests/native/data/rpu/` and synthetic inputs. They check paths, errors, warnings and concurrent rendering without needing a film.
+The first script calls the C API through ctypes. The second imports the wrapper and requests real frames from VapourSynth. It covers both the default native-plugin path and the forced ctypes/`ModifyFrame` fallback, including pixel equivalence, warnings, error paths and concurrent rendering. Both use the tiny RPUs shipped in `tests/native/data/rpu/` and synthetic inputs, so no film is needed.
 
 For the full integration suite, add `--assets "$ASSETS"` to each command. The directory must contain `rpu_l2_neutral.bin`, `rpu_l2.bin`, `rpu_p3.bin`, `rpu_extra_l1.bin` and `colorpatches.yuv`. The scripts report passes, skips and failures separately. If every selected case is skipped, the exit status is 77.
+
+### Plugin throughput benchmark
+
+`tests/bench_plugin.py` is a manual benchmark, not a pass/fail test and not part of CTest. It copies `DVTrim.py` and the selected library to a temporary directory, builds a synthetic YUV420P12 clip and reports frames per second for 1, 2, 4 and 8 Python caller threads. It measures the fallback first and then the plugin, because a VapourSynth core cannot unregister a plugin. Use `--fallback` to measure only the legacy path.
+
+```sh
+python3 -B tests/bench_plugin.py --lib build/full/runtime/libdvtrim.so \
+    --rpu tests/native/data/rpu/rec_01.rpu \
+    --width 1920 --height 1080 --frames 16 --threads 1,2,4,8
+```
+
+The script only needs the standard library and VapourSynth and never asserts a speedup. One local measurement is recorded in `docs/v1_2/V1_2_2_PLUGIN.md`.
 
 ### Smaller builds and DEE reference tests
 
@@ -96,10 +108,10 @@ To create and inspect a source archive:
 ```sh
 python3 scripts/package.py --platform source --out dist/source
 python3 scripts/package.py --out dist/source --checksums
-python3 scripts/package.py --inspect dist/source/DVTrim-1.2.1-source.zip
+python3 scripts/package.py --inspect dist/source/DVTrim-1.2.2-source.zip
 ```
 
-The source archive includes both engines, the bundled tables, test data and documentation. The packager uses an explicit file list and also picks up Markdown reports directly under `docs/v1_2/`. It excludes experiment directories, media and local build output.
+The source archive includes both engines, the native VapourSynth filter, the vendored plugin headers and their licences, the bundled tables, test data (including `tests/bench_plugin.py`) and documentation. The packager uses an explicit file list and also picks up Markdown reports directly under `docs/v1_2/`. It excludes experiment directories, media and local build output.
 
 A platform archive contains just `DVTrim.py`, the matching native library and `docs/` at the top level. The documentation directory holds the READMEs, build and algorithm guides, known limitations, changelog, licence, data notice and `THIRD_PARTY_LICENSES/`.
 
@@ -107,6 +119,6 @@ Before distributing a platform archive, read the [data notice](../NOTICE.md). Th
 
 ## Continuous integration
 
-CI builds on Linux with GCC and Windows with MSVC, checks compiler flags and generated data digests, and runs CTest. The Windows jobs use the active MSVC toolchain for both C++ and Rust. Git attributes keep the reference headers in LF format on both platforms so that CI can verify the original bytes against `tests/native/data/SHA256SUMS`.
+CI builds on Linux with GCC and Windows with MSVC, checks compiler flags, generated data digests and the exported `VapourSynthPluginInit2` entry point (Linux), and runs CTest. The Windows jobs use the active MSVC toolchain for both C++ and Rust. Git attributes keep the reference headers in LF format on both platforms so that CI can verify the original bytes against `tests/native/data/SHA256SUMS`.
 
 Linux also runs the core-only build and built-in Python tests (VapourSynth only when available). A separate job checks Python syntax, runs `test_fixed.py` and validates the source ZIP. CI does not supply external reference media or publish a release.
