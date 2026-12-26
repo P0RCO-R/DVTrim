@@ -86,15 +86,15 @@ def main() -> int:
     full_yuv = no_r07
     neutral_yuv = neutral_old
 
-    new = load_golden(DATA / "offline_frame_r07_10x6_out.bin", w, h)
-    in_new = load_golden(DATA / "offline_frame_r07_10x6_in.bin", w, h)
+    new = load_golden(DATA / "frame_03_out.bin", w, h)
+    in_new = load_golden(DATA / "frame_03_in.bin", w, h)
 
     if args.old_golden is not None:
         old = load_golden(args.old_golden, w, h)
     else:
         blob = subprocess.run(
             ["git", "-C", str(ROOT / "DVTrim"), "show",
-             "HEAD:tests/native/data/offline_frame_r07_10x6_out.bin"],
+             "HEAD:tests/native/data/frame_03_out.bin"],
             check=True, capture_output=True).stdout
         tmp = ROOT / "work/v1_2/p1_b3d/out/old_r07_10x6_out.bin"
         tmp.parent.mkdir(parents=True, exist_ok=True)

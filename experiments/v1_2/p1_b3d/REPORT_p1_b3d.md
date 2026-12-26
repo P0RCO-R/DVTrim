@@ -39,11 +39,11 @@
 ### 1.3 Golden 重新生成（含一处必要的 case 元数据调整）
 
 - 生成器：`work/v1_2/p1_b3d/scripts/gen_offline_frame_golden.py`（由 B3a 生成器复制并修改；**取代 B3a 生成器的 R07/no-L5 逻辑**）。`right_eff()` 始终应用 R07、无 L5 时 R=0；`render_oracle()` 不再在 `!has_l5` 时强制 full，而是统一按 top/bottom/left/right_eff 分段。
-- **重要发现**：P1-B3a 的 `r07_10x6` 使用 `NEUTRAL_TRIM`，此时 full 与 bypass 的 CM29Params 完全相同（slope=1, offset=0, power=1, chroma=0, edge=1），旧 golden 对 R07 完全不敏感。若只按原元数据重新生成，`offline_frame_r07_10x6_out.bin` 不会变化，仍无法检测本 bug。
-- 因此把 `r07_10x6` 的 trim 改为 `LIFT_GAMMA_TRIM`（`offline_frame_golden.h` 的 trim 字段由 2048×6 改为 `1229,2048,1365,2048,2048,2048`），使最后 6 列 bypass 在 golden 中可观测。其余 3 个 case 元数据不变；输入文件不变。
+- **重要发现**：P1-B3a 的 `r07_10x6` 使用 `NEUTRAL_TRIM`，此时 full 与 bypass 的 CM29Params 完全相同（slope=1, offset=0, power=1, chroma=0, edge=1），旧 golden 对 R07 完全不敏感。若只按原元数据重新生成，`frame_03_out.bin` 不会变化，仍无法检测本 bug。
+- 因此把 `r07_10x6` 的 trim 改为 `LIFT_GAMMA_TRIM`（`frame_golden.h` 的 trim 字段由 2048×6 改为 `1229,2048,1365,2048,2048,2048`），使最后 6 列 bypass 在 golden 中可观测。其余 3 个 case 元数据不变；输入文件不变。
 - 更新文件：
-  - `tests/native/data/offline_frame_golden.h`：`c714953a…` → `9f81bfcb1bb7094c79098d14c7abd92089da438b60ea8060cfdc0b1d1dc00f74`
-  - `tests/native/data/offline_frame_r07_10x6_out.bin`：`e25bad29…` → `8b0e9d186c7e422143216953a03d7b5b3396975ff3ce06fb0602a596319ce29c`
+  - `tests/native/data/frame_golden.h`：`c714953a…` → `9f81bfcb1bb7094c79098d14c7abd92089da438b60ea8060cfdc0b1d1dc00f74`
+  - `tests/native/data/frame_03_out.bin`：`e25bad29…` → `8b0e9d186c7e422143216953a03d7b5b3396975ff3ce06fb0602a596319ce29c`
   - `tests/native/data/SHA256SUMS`：以上两项；`sha256sum -c` 26/26 通过
   - `tests/native/data/README.md`：注明 P1-B3d 重新生成与 `r07_10x6` 的非中性 trim
 - 验证（`scripts/verify_r07_golden.py`，`logs/verify_r07_golden.log`）`[实测]`：
@@ -207,8 +207,8 @@ python3 -B scripts/package.py --out work/v1_2/p1_b3d/pkg --checksums
  src/cm_offline_kernels.cpp                       |   8 +-
  tests/native/data/README.md                      |  10 ++-
  tests/native/data/SHA256SUMS                     |   4 +-
- tests/native/data/offline_frame_golden.h         |   4 +-
- tests/native/data/offline_frame_r07_10x6_out.bin | Bin 180 -> 180 bytes
+ tests/native/data/frame_golden.h                 |   4 +-
+ tests/native/data/frame_03_out.bin               | Bin 180 -> 180 bytes
  tests/native/test_offline_frame.cpp              | 110 +++++++++++++++++++++--
  21 files changed, 252 insertions(+), 81 deletions(-)
 ```

@@ -13,8 +13,8 @@
     "src/cm_offline_frame.cpp",
     "src/cm_offline_frame.hpp",
     "tests/native/test_offline_frame.cpp",
-    "tests/native/data/offline_frame_golden.h",
-    "tests/native/data/offline_frame_r07_10x6_out.bin",
+    "tests/native/data/frame_golden.h",
+    "tests/native/data/frame_03_out.bin",
     "tests/native/data/SHA256SUMS"
    ],
    "rule": "R07 applies for every frame with width >= 8; R = raw L5 right offset or 0 without L5; pad = (-W) % 8; right_eff = max(R, min(R + pad, 8))",
@@ -204,10 +204,10 @@
    "cm29_fixed.hpp"
   ],
   "fixed_table_sha256": {
-   "t_pq_in.bin": "f22122d0a98bab55a6caecfe6a8b401de4ee421c0b31f4ed3fdba5a6e4bb27ec",
-   "t_oetf.bin": "ee56a2ef5382aa9f944b010833d6f3a4872dc6f1c27fc69e2fcc9f498799bf1c",
-   "t_pq_out.bin": "8c5c8be6f175fcec77b5f1216185b5a7d65bd67ff7031e21fb313b2dd81577bb",
-   "t_bt1886.bin": "3aac1bc9f3f7ba95f46c5d632a09511b0a99b2d10cc72e68e56517becf1be1f1"
+   "tab_a.bin": "f22122d0a98bab55a6caecfe6a8b401de4ee421c0b31f4ed3fdba5a6e4bb27ec",
+   "tab_b.bin": "ee56a2ef5382aa9f944b010833d6f3a4872dc6f1c27fc69e2fcc9f498799bf1c",
+   "tab_c.bin": "8c5c8be6f175fcec77b5f1216185b5a7d65bd67ff7031e21fb313b2dd81577bb",
+   "tab_d.bin": "3aac1bc9f3f7ba95f46c5d632a09511b0a99b2d10cc72e68e56517becf1be1f1"
   }
  },
  "disassembly": {
@@ -279,8 +279,8 @@
    " src/cm_offline_kernels.cpp                       |   8 +-",
    " tests/native/data/README.md                      |  10 ++-",
    " tests/native/data/SHA256SUMS                     |   4 +-",
-   " tests/native/data/offline_frame_golden.h         |   4 +-",
-   " tests/native/data/offline_frame_r07_10x6_out.bin | Bin 180 -> 180 bytes",
+   " tests/native/data/frame_golden.h                 |   4 +-",
+   " tests/native/data/frame_03_out.bin               | Bin 180 -> 180 bytes",
    " tests/native/test_offline_frame.cpp              | 110 +++++++++++++++++++++--",
    " 21 files changed, 252 insertions(+), 81 deletions(-)"
   ],
@@ -303,8 +303,8 @@
    " M src/cm_offline_kernels.cpp",
    " M tests/native/data/README.md",
    " M tests/native/data/SHA256SUMS",
-   " M tests/native/data/offline_frame_golden.h",
-   " M tests/native/data/offline_frame_r07_10x6_out.bin",
+   " M tests/native/data/frame_golden.h",
+   " M tests/native/data/frame_03_out.bin",
    " M tests/native/test_offline_frame.cpp",
    "?? docs/v1_2/P1_b3d_audit_fixes.md",
    "?? experiments/v1_2/p1_b3d/"

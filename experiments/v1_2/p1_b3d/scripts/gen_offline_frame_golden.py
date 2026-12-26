@@ -268,6 +268,14 @@ CASES = [
     ("l5_r07_12x8", 12, 8, True, (0, 0, 0, 1), LIFT_GAMMA_TRIM),
 ]
 
+# Neutral file base for each frame case (the case names stay in the header).
+FRAME_FILE_BASE = {
+    "small_neutral_16x8": "frame_04",
+    "l5_16x8": "frame_01",
+    "r07_10x6": "frame_03",
+    "l5_r07_12x8": "frame_02",
+}
+
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -303,8 +311,9 @@ def main() -> int:
         v = [[(512 + (r * 61 + c * 29) % 500) % 4096 for c in range(w // 2)]
              for r in range(h // 2)]
         out_y, out_u, out_v = render_oracle(y, u, v, w, h, has_l5, l5, trim, lut, dom)
-        in_file = f"offline_frame_{name}_in.bin"
-        out_file = f"offline_frame_{name}_out.bin"
+        base = FRAME_FILE_BASE[name]
+        in_file = f"{base}_in.bin"
+        out_file = f"{base}_out.bin"
         write_planes(OUT / in_file, y, u, v)
         write_planes(OUT / out_file, out_y, out_u, out_v)
         lines.append("    {")
@@ -320,7 +329,7 @@ def main() -> int:
     lines.append("")
     lines.append("}  // namespace dvtrim::offline::testdata")
     lines.append("")
-    (OUT / "offline_frame_golden.h").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / "frame_golden.h").write_text("\n".join(lines), encoding="utf-8")
     return 0
 
 
