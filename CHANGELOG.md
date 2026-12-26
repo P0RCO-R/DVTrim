@@ -13,7 +13,7 @@ This release adds a native VapourSynth 4 filter to the shared library and makes 
 
 ### Data file names
 
-- The bundled tables and test fixtures were renamed to neutral names: `cm29_data/tab_a.bin` … `tab_d.bin`, `lut_a.u16`, `pq_a.bin`, `mat_a.bin`; and `tests/native/data/core_*`, `frame_*`, `params_golden.h`, `rpu_golden.h`, `rpu/rec_*.rpu`. File contents and SHA-256 digests are unchanged.
+- The bundled tables and test fixtures were renamed to neutral names: `cm29_data/tab_a.bin` … `tab_d.bin`, `lut_a.u16`, `pq_a.bin`, `mat_a.bin`; and `tests/native/data/core_*`, `frame_*`, `params_golden.h`, `rpu_golden.h`, `rpu/rec_*.rpu`. Binary contents and their SHA-256 digests are unchanged. The golden `.h` files that embed test-data paths were updated to the new names and their entries in `tests/native/data/SHA256SUMS` were recalculated.
 
 ### Tests
 
